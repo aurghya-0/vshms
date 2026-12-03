@@ -13,6 +13,7 @@ from vshms import __version__
 from vshms.config import Settings, get_settings
 from vshms.db import make_engine, make_session_factory
 from vshms.ui.demo import DemoStore
+from vshms.ui.printing import router as print_router
 from vshms.ui.routes import router as ui_router
 from vshms.ui.templating import PACKAGE_DIR
 
@@ -37,4 +38,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok", "version": __version__, "mode": settings.mode.value}
 
     app.include_router(ui_router)
+    app.include_router(print_router)
     return app

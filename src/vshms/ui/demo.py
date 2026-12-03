@@ -110,6 +110,9 @@ class Invoice:
     received: Decimal
     balance: Decimal
     created_at: datetime
+    token: str = ""
+    doctor: str = ""
+    billed_by: str = ""
 
 
 @dataclass(frozen=True)
@@ -395,6 +398,8 @@ class DemoStore:
         net: Decimal,
         mode: str,
         received: Decimal,
+        token: str = "",
+        billed_by: str = "",
     ) -> Invoice:
         invoice = Invoice(
             sequence=self._next_invoice,
@@ -408,6 +413,9 @@ class DemoStore:
             received=received,
             balance=net - received,
             created_at=self.clock(),
+            token=token,
+            doctor=next((e.doctor for e in self.queue if e.token == token and e.uhid == uhid), ""),
+            billed_by=billed_by,
         )
         self._next_invoice += 1
         self.invoices.append(invoice)

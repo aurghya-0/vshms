@@ -1,0 +1,68 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _('Receipt') }} {{ invoice.number }}{% endblock %}
+{% block page_rule %}@page { size: 80mm {{ page_height_mm }}mm; margin: 0; }{% endblock %}
+{% block heading %}{{ _('Receipt') }} {{ invoice.number }} · 80 mm{% endblock %}
+
+{% block options %}
+<div class="seg" role="radiogroup" aria-label="{{ _('Copy type') }}">
+  <label><input type="radio" name="copy" value="original" x-model="copy">{{ _('Original') }}</label>
+  <label><input type="radio" name="copy" value="duplicate" x-model="copy">{{ _('Duplicate copy') }}</label>
+</div>
+{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--receipt" aria-label="{{ _('Receipt') }} {{ invoice.number }}">
+  <div class="c">
+    <div class="hospital">{{ hospital.name }}</div>
+    {% for line in hospital.address_lines %}<div>{{ line }}</div>{% endfor %}
+    {% if hospital.contact %}<div>{{ hospital.contact }}</div>{% endif %}
+    {% if hospital.registration %}<div>{{ _('Reg. No.') }}: {{ hospital.registration }}</div>{% endif %}
+    {% if hospital.gstin %}<div>GSTIN {{ hospital.gstin }}</div>{% endif %}
+  </div>
+
+  <div class="dash"></div>
+  <div class="c" style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em">{{ _('RECEIPT') }} <span x-show="copy === 'duplicate'" x-cloak style="font-size: 12px; letter-spacing: 0">· {{ _('DUPLICATE') }}</span></div>
+  <div class="dash"></div>
+
+  <div>
+    <div class="rw"><span>{{ _('Receipt') }}</span><span style="font-weight: 700">{{ invoice.number }}</span></div>
+    <div class="rw"><span>{{ _('Date') }}</span><span>{{ invoice.created_at|dmy }} {{ invoice.created_at|hm }}</span></div>
+    <div class="rw"><span>{{ _('UHID') }}</span><span>{{ patient.uhid }}</span></div>
+    <div class="rw"><span>{{ _('Patient') }}</span><span>{{ patient.name }}, {{ patient.age_label }}/{{ patient.sex }}</span></div>
+    {% if invoice.doctor %}<div class="rw"><span>{{ _('Doctor') }}</span><span>{{ invoice.doctor }}</span></div>{% endif %}
+  </div>
+
+  <div class="dash"></div>
+
+  <div>
+    {% for line in invoice.lines %}
+    <div class="rw"><span>{{ line.name }}{% if line.qty > 1 %} × {{ line.qty }}{% endif %}</span><span class="r">{{ line.amount|inr }}</span></div>
+    {% endfor %}
+  </div>
+
+  <div class="dash"></div>
+
+  <div>
+    {% if invoice.discount > 0 %}<div class="rw"><span>{{ _('Discount') }}</span><span class="r">{{ invoice.discount|inr }}</span></div>{% endif %}
+    <div class="rw total"><span>{{ _('TOTAL ₹') }}</span><span class="r">{{ invoice.net|inr }}</span></div>
+    <div class="rw"><span>{{ _('Paid by') }} {{ _(invoice.mode) }}</span><span class="r">{{ invoice.received|inr }}</span></div>
+    <div class="rw"><span>{{ _('Balance') }}</span><span class="r">{{ invoice.balance|inr }}</span></div>
+  </div>
+
+  <div class="dash"></div>
+
+  <div class="c">
+    <div class="receipt-barcode">{{ invoice.number|barcode(_('Bill number') ~ ' ' ~ invoice.number) }}</div>
+    <div>{{ invoice.number }}</div>
+  </div>
+
+  <div class="c">
+    <div style="font-weight: 700">{{ _('Thank you. Get well soon.') }}</div>
+    <div class="hi" lang="hi">धन्यवाद। जल्दी स्वस्थ हों।</div>
+    <div style="margin-top: 4px">{{ _('Bring this receipt and your card.') }}</div>
+  </div>
+
+  <div class="dash"></div>
+  <div class="c">{% if invoice.billed_by %}{{ _('Billed by') }} {{ invoice.billed_by }} · {% endif %}{{ _('Computer generated') }}</div>
+</article>
+{% endblock %}

@@ -3,8 +3,11 @@
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup
 
 from vshms.ui import filters
+from vshms.ui.barcode import code128_svg
+from vshms.ui.words import rupees_in_words
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
 
@@ -21,6 +24,16 @@ templates = Jinja2Templates(directory=PACKAGE_DIR / "templates")
 templates.env.filters["inr"] = filters.inr
 templates.env.filters["dmy"] = filters.dmy
 templates.env.filters["hm"] = filters.hm
+templates.env.filters["words"] = rupees_in_words
+
+
+def barcode(text: str, label: str = "") -> Markup:
+    """A scannable Code 128 barcode as inline SVG. Safe to mark as markup: the SVG is built from
+    numbers and an escaped label only."""
+    return Markup(code128_svg(text, label))  # noqa: S704
+
+
+templates.env.filters["barcode"] = barcode
 templates.env.globals["_"] = _
 
 

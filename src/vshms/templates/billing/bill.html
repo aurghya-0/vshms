@@ -75,8 +75,15 @@
         <span class="badge badge--warn">{{ icon('alert') }}{{ _('Balance due') }} ₹{{ invoice.balance|inr }}</span>
       {% endif %}
     </div>
-    <a class="btn btn--primary" href="/">{{ icon('arrow-right') }}{{ _('Back to the queue') }}<kbd class="kbd">Esc</kbd></a>
-    <a class="btn" href="/billing/new">{{ _('Bill another patient') }}</a>
+    <hr class="divider">
+    <div class="stack" style="display: flex; flex-direction: column; gap: 8px">
+      <a class="btn btn--primary" href="/billing/bills/{{ invoice.sequence }}/print">{{ icon('printer') }}{{ _('Print bill (A4)') }}</a>
+      <a class="btn" href="/billing/bills/{{ invoice.sequence }}/receipt">{{ icon('printer') }}{{ _('Print receipt (80 mm)') }}</a>
+      <a class="btn" href="/patients/{{ patient.uhid }}/card">{{ icon('printer') }}{{ _('Print patient card') }}</a>
+    </div>
+    <hr class="divider">
+    <a class="btn" href="/">{{ icon('arrow-right') }}{{ _('Back to the queue') }}<kbd class="kbd">Esc</kbd></a>
+    <a class="btn btn--ghost" href="/billing/new">{{ _('Bill another patient') }}</a>
   </aside>
 </div>
 {% endblock %}

@@ -37,6 +37,8 @@ uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 
 Open http://127.0.0.1:8710/. The health check is at `/health`.
 
+Bills, receipts and patient cards can be printed from the screens that create them; see [Printing in docs/SETUP.md](docs/SETUP.md#printing) for the hospital details to set.
+
 The screens run on **synthetic demo data** (`src/vshms/ui/demo.py`) held in memory, so restarting the app resets it. Real patients, billing and sign-in arrive with tasks B2, B3, B6 and C6 in [docs/TASKS.md](docs/TASKS.md).
 
 ## Checks (all must pass before a pull request is merged)

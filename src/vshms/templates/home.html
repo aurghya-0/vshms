@@ -30,6 +30,7 @@
     {% endif %}
   </div>
   <div class="notice__actions">
+    {% if notice.registered %}<a class="btn btn--sm" href="/patients/{{ notice.patient.uhid }}/card">{{ icon('printer') }}{{ _('Print card') }}</a>{% endif %}
     <a class="btn btn--sm" href="/billing/new?uhid={{ notice.patient.uhid }}{% if notice.token %}&amp;token={{ notice.token }}{% endif %}">{{ _('Bill now') }}</a>
   </div>
 </div>

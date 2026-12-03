@@ -13,6 +13,7 @@ dependencies = [
     "pydantic-settings>=2.3",
     "jinja2>=3.1",
     "python-multipart>=0.0.9",
+    "python-barcode>=0.16.1",
 ]
 
 [dependency-groups]
@@ -47,6 +48,10 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "desktop"]
+
+[[tool.mypy.overrides]]
+module = ["barcode", "barcode.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

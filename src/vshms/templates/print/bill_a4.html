@@ -1,0 +1,81 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _('Bill') }} {{ invoice.number }}{% endblock %}
+{% block page_rule %}@page { size: 210mm 297mm; margin: 0; }{% endblock %}
+{% block heading %}{{ _('OPD bill') }} {{ invoice.number }} · A4{% endblock %}
+
+{% block options %}
+<div class="seg" role="radiogroup" aria-label="{{ _('Copy type') }}">
+  <label><input type="radio" name="copy" value="original" x-model="copy">{{ _('Original') }}</label>
+  <label><input type="radio" name="copy" value="duplicate" x-model="copy">{{ _('Duplicate copy') }}</label>
+</div>
+<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>
+{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--a4" aria-label="{{ _('OPD bill') }} {{ invoice.number }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _('OPD BILL') }}</strong><span class="k" x-text='copy === "duplicate" ? {{ _("Duplicate copy")|tojson }} : {{ _("Original")|tojson }}'>{{ _('Original') }}</span></div>
+  </header>
+
+  <section class="pair">
+    <div class="box">
+      <div class="k">{{ _('Patient') }}</div><div class="v" style="font-weight: 700">{{ patient.name }}</div>
+      <div class="k">{{ _('Age / sex') }}</div><div class="v">{{ patient.age_label }} / {{ sex_word }}</div>
+      <div class="k">{{ _('UHID') }}</div><div class="v">{{ patient.uhid }}</div>
+      {% if patient.guardian %}<div class="k">{{ _('Guardian') }}</div><div class="v">{{ patient.guardian }}</div>{% endif %}
+      <div class="k">{{ _('Mobile') }}</div><div class="v">{{ patient.mobile }}</div>
+    </div>
+    <div class="box">
+      <div class="k">{{ _('Bill no.') }}</div><div class="v" style="font-weight: 700">{{ invoice.number }}</div>
+      <div class="k">{{ _('Date, time') }}</div><div class="v">{{ invoice.created_at|dmy }}, {{ invoice.created_at|hm }}</div>
+      {% if invoice.doctor %}<div class="k">{{ _('Doctor') }}</div><div class="v">{{ invoice.doctor }}</div>{% endif %}
+      <div class="k">{{ _('Payer') }}</div><div class="v">{{ _('Self pay') }} · {{ patient.category }}</div>
+      {% if invoice.token %}<div class="k">{{ _('Visit') }}</div><div class="v">{{ _('OPD token') }} {{ invoice.token }}</div>{% endif %}
+    </div>
+  </section>
+
+  <table class="tbl">
+    <thead>
+      <tr><th style="width: 32px">#</th><th>{{ _('Service') }}</th><th style="width: 150px">{{ _('Department') }}</th><th class="r" style="width: 44px">{{ _('Qty') }}</th><th class="r" style="width: 84px">{{ _('Rate ₹') }}</th><th class="r" style="width: 96px">{{ _('Amount ₹') }}</th></tr>
+    </thead>
+    <tbody>
+      {% for line in invoice.lines %}
+      <tr><td>{{ loop.index }}</td><td>{{ line.name }}</td><td>{{ line.department }}</td><td class="r">{{ line.qty }}</td><td class="r">{{ line.rate|inr }}</td><td class="r">{{ line.amount|inr }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <section class="bill-bottom">
+    <div>
+      <div><div class="k">{{ _('Amount in words') }}</div><div class="v" style="margin-top: 2px">{{ invoice.net|words }}</div></div>
+      <div><div class="k">{{ _('Payment') }}</div><div class="v" style="margin-top: 2px">{{ _(invoice.mode) }} · {{ invoice.created_at|dmy }}</div></div>
+      {% if hospital.tax_note %}<div class="k" style="line-height: 1.45">{{ hospital.tax_note }}</div>{% endif %}
+    </div>
+    <div class="bill-totals">
+      <div class="tot"><span>{{ _('Subtotal') }}</span><span class="r">{{ invoice.subtotal|inr }}</span></div>
+      <div class="tot"><span>{{ _('Discount') }}</span><span class="r">{{ invoice.discount|inr }}</span></div>
+      <div class="tot tot--net"><span>{{ _('Net amount ₹') }}</span><span class="r">{{ invoice.net|inr }}</span></div>
+      <div class="tot"><span>{{ _('Paid') }}</span><span class="r">{{ invoice.received|inr }}</span></div>
+      <div class="tot"><span>{{ _('Balance due') }}</span><span class="r">{{ invoice.balance|inr }}</span></div>
+    </div>
+  </section>
+
+  <section class="note-box">
+    <div class="v">{{ _('Please bring this bill and the patient card for the report.') }}</div>
+    <div class="k hi" lang="hi">कृपया रिपोर्ट के लिए यह बिल और पेशेंट कार्ड साथ लाएँ।</div>
+  </section>
+
+  <div class="grow"></div>
+
+  <section class="sign-row">
+    <div class="k">{% if invoice.billed_by %}{{ _('Billed by') }}: {{ invoice.billed_by }}{% endif %}</div>
+    <div class="sign k">{{ _('Authorised signatory') }}</div>
+  </section>
+
+  <footer class="foot">
+    <span class="k">{{ _('Computer-generated bill. Corrections are made by void and re-issue.') }}</span>
+    <span class="k">{{ invoice.number }} · {{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }} · {{ _('Page 1 of 1') }}</span>
+  </footer>
+</article>
+{% endblock %}

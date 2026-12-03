@@ -126,12 +126,40 @@ The app reads settings from environment variables that start with `VSHMS_`, or f
 | `VSHMS_DEBUG=true` | Turns on the API docs page at http://127.0.0.1:8710/api/docs |
 | `VSHMS_MODE` | `solo` (default), `hub` or `relay` |
 
+The hospital's own details are printed on bills, receipts and cards. Anything you leave empty is simply left off the paper, never printed as a placeholder; the print preview lists what is still missing.
+
+| Setting | Printed as |
+|---|---|
+| `VSHMS_HOSPITAL_NAME` | The hospital name (header, receipt, card) |
+| `VSHMS_HOSPITAL_ADDRESS` | The address. Use `;` to start a new line: `12 Sample Road; Kalyani, West Bengal 741235` |
+| `VSHMS_HOSPITAL_PHONE`, `VSHMS_HOSPITAL_EMAIL` | The contact line |
+| `VSHMS_HOSPITAL_EMERGENCY_PHONE` | "Emergency, 24 hours" on the back of the patient card |
+| `VSHMS_HOSPITAL_REGISTRATION` | Clinical Establishment registration number |
+| `VSHMS_HOSPITAL_GSTIN` | GSTIN, if the hospital is registered |
+| `VSHMS_HOSPITAL_TAX_NOTE` | The GST wording at the foot of the bill. Use the wording your CA confirms; the app never invents tax text |
+| `VSHMS_HOSPITAL_ACCENT` | Colour of the hospital name and one rule on printouts, as `#RRGGBB`. Default `#0b5d4b` |
+
 Example `.env`:
 
 ```
 VSHMS_DEBUG=true
 VSHMS_DATA_DIR=C:\work\vshms-data
+VSHMS_HOSPITAL_NAME=Kalyani Nursing Home
+VSHMS_HOSPITAL_ADDRESS=12 Sample Road; Kalyani, West Bengal 741235
+VSHMS_HOSPITAL_PHONE=033 0000 0000
 ```
+
+## Printing
+
+After you save a bill, the saved-bill page has **Print bill (A4)**, **Print receipt (80 mm)** and **Print patient card**. After you register a patient, **Print card** appears too. Each opens a preview with the sheet at its real size; **Print** (or `Ctrl+P`) prints only the sheet.
+
+- **Printer dialog:** choose scale **100%** (not "fit to page") and turn off **headers and footers**. Pick the paper size that matches the preview (A4, an 80 mm roll, or a card).
+- **Original or duplicate:** the preview toolbar marks a reprint as "Duplicate copy".
+- **Pre-printed letterhead:** tick "My paper has a letterhead" on the A4 bill. The hospital header is then left blank so it does not print over your letterhead. The choice is remembered on that computer.
+- **Barcodes** are real Code 128, so a scanner reads the UHID on the card and the bill number on the receipt.
+- **Thermal printers:** printing goes through the normal print dialog for now. Direct, silent thermal printing is task C4.
+
+Everything is invented sample data until the real patient and billing models arrive.
 
 **Starting fresh:** stop the app, delete your data folder (`~/.vshms`, or `VSHMS_DATA_DIR` if you set it) and run `uv run alembic upgrade head`. The tests never touch this folder; each test uses its own temporary one.
 

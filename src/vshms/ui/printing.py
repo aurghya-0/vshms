@@ -1,0 +1,113 @@
+"""Print views: A4 bill, 80 mm receipt and patient card.
+
+Each is a preview page with a screen-only toolbar over the sheet at its real size; the browser or
+desktop window prints only the sheet. Silent thermal printing is task C4 in docs/TASKS.md.
+"""
+
+import math
+from typing import Any
+
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse, Response
+
+from vshms.config import Settings
+from vshms.ui.demo import Invoice
+from vshms.ui.routes import render, store_of
+
+router = APIRouter()
+
+SEX_WORDS = {"M": "Male", "F": "Female", "O": "Other"}
+
+
+def hospital_context(settings: Settings) -> dict[str, Any]:
+    """The hospital's own details for paper. Empty settings are simply absent from the paper."""
+    contact = [f"Ph: {settings.hospital_phone}"] if settings.hospital_phone else []
+    if settings.hospital_email:
+        contact.append(settings.hospital_email)
+    missing = [
+        label
+        for label, value in (
+            ("address", settings.hospital_address),
+            ("phone", settings.hospital_phone),
+            ("registration number", settings.hospital_registration),
+        )
+        if not value
+    ]
+    return {
+        "name": settings.hospital_name,
+        "address_lines": [p.strip() for p in settings.hospital_address.split(";") if p.strip()],
+        "contact": " · ".join(contact),
+        "emergency_phone": settings.hospital_emergency_phone,
+        "registration": settings.hospital_registration,
+        "gstin": settings.hospital_gstin,
+        "tax_note": settings.hospital_tax_note,
+        "accent": settings.hospital_accent,
+        "missing": missing,
+    }
+
+
+def wrapped_rows(text: str, per_line: int) -> int:
+    """How many printed rows a text takes when it wraps at ``per_line`` characters."""
+    return max(1, math.ceil(len(text) / per_line))
+
+
+def receipt_page_height_mm(invoice: Invoice, hospital: dict[str, Any]) -> int:
+    """Roll-paper length for one receipt, from its rows. Browsers ignore an automatic page height,
+    so the server estimates it, fitted to measured receipts and leaving a few mm after the last
+    row. Long names and address lines count as wrapped rows so the estimate cannot run short."""
+    header = wrapped_rows(hospital["name"], 24)
+    header += sum(wrapped_rows(line, 38) for line in hospital["address_lines"])
+    header += sum(1 for key in ("contact", "registration", "gstin") if hospital[key])
+    patient = 4 + (1 if invoice.doctor else 0)
+    items = sum(wrapped_rows(line.name, 26) for line in invoice.lines)
+    totals = 3 + (1 if invoice.discount > 0 else 0)
+    fixed = 7  # title, number under the barcode, three thank-you lines, billed-by, bring-card
+    rows = header + patient + items + totals + fixed
+    return math.ceil(49 + rows * 4.45) + 5
+
+
+def context(request: Request, back_url: str, **extra: Any) -> dict[str, Any]:
+    return {
+        "hospital": hospital_context(request.app.state.settings),
+        "back_url": back_url,
+        "printed_at": store_of(request).clock(),
+        **extra,
+    }
+
+
+@router.get("/billing/bills/{sequence}/print", response_class=HTMLResponse)
+def print_bill(request: Request, sequence: int) -> Response:
+    store = store_of(request)
+    invoice = store.invoice(sequence)
+    patient = store.get(invoice.uhid) if invoice else None
+    if invoice is None or patient is None:
+        return Response("Bill not found.", status_code=404)
+    ctx = context(
+        request,
+        f"/billing/bills/{sequence}",
+        invoice=invoice,
+        patient=patient,
+        sex_word=SEX_WORDS.get(patient.sex, patient.sex),
+    )
+    return render(request, "print/bill_a4.html", ctx)
+
+
+@router.get("/billing/bills/{sequence}/receipt", response_class=HTMLResponse)
+def print_receipt(request: Request, sequence: int) -> Response:
+    store = store_of(request)
+    invoice = store.invoice(sequence)
+    patient = store.get(invoice.uhid) if invoice else None
+    if invoice is None or patient is None:
+        return Response("Bill not found.", status_code=404)
+    ctx = context(request, f"/billing/bills/{sequence}", invoice=invoice, patient=patient)
+    ctx["page_height_mm"] = receipt_page_height_mm(invoice, ctx["hospital"])
+    return render(request, "print/receipt_80.html", ctx)
+
+
+@router.get("/patients/{uhid}/card", response_class=HTMLResponse)
+def print_card(request: Request, uhid: str) -> Response:
+    patient = store_of(request).get(uhid)
+    if patient is None:
+        return Response("Patient not found.", status_code=404)
+    ctx = context(request, "/", patient=patient, sex_word=SEX_WORDS.get(patient.sex, patient.sex))
+    return render(request, "print/card.html", ctx)

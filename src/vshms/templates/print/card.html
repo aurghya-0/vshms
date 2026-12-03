@@ -1,0 +1,38 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _('Patient card') }} {{ patient.uhid }}{% endblock %}
+{% block page_rule %}@page { size: 85.6mm 54mm; margin: 0; }{% endblock %}
+{% block heading %}{{ _('Patient card') }} {{ patient.uhid }} · 85.6 × 54 mm{% endblock %}
+
+{% block sheet %}
+<figure>
+  <figcaption>{{ _('Front') }}</figcaption>
+  <article class="card" aria-label="{{ _('Patient card, front') }}">
+    <div class="card__head"><strong>{{ hospital.name }}</strong><span style="font-weight: 600">{{ _('Patient card') }}</span></div>
+    <div>
+      <div class="card__name">{{ patient.name }}</div>
+      <div class="k">{{ sex_word }} · {{ patient.age_label }}</div>
+      <div class="k">{{ _('Mobile') }} {{ patient.mobile }}</div>
+    </div>
+    <div>
+      <div class="k">{{ _('UHID') }}</div>
+      <div class="card__uhid">{{ patient.uhid }}</div>
+    </div>
+    <div class="card__code">{{ patient.uhid|barcode(_('UHID') ~ ' ' ~ patient.uhid) }}</div>
+  </article>
+</figure>
+
+<figure>
+  <figcaption>{{ _('Back') }}</figcaption>
+  <article class="card" aria-label="{{ _('Patient card, back') }}">
+    <div class="card__head"><strong style="font-size: 12px">{{ _('Please bring this card on every visit') }}</strong></div>
+    <div class="hi" lang="hi">कृपया हर बार यह कार्ड साथ लाएँ।</div>
+    <div>
+      <div class="v">{{ hospital.name }}</div>
+      {% for line in hospital.address_lines %}<div class="k">{{ line }}</div>{% endfor %}
+      {% if hospital.contact %}<div class="k">{{ hospital.contact }}</div>{% endif %}
+      {% if hospital.emergency_phone %}<div class="v" style="margin-top: 4px">{{ _('Emergency, 24 hours') }}: {{ hospital.emergency_phone }}</div>{% endif %}
+    </div>
+    <div class="k" style="margin-top: auto">{{ _('If found, please return to the hospital above.') }}</div>
+  </article>
+</figure>
+{% endblock %}

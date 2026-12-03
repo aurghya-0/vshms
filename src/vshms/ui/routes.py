@@ -443,6 +443,8 @@ async def save_bill(request: Request) -> Response:
             context["sums"].net,
             context["mode"],
             context["received"],
+            token=context["token"],
+            billed_by=current_user(store).name,
         )
         return RedirectResponse(f"/billing/bills/{invoice.sequence}", status_code=303)
     return render(request, "billing/new.html", context, status_code=422)

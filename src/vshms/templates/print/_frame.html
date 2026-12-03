@@ -1,0 +1,60 @@
+{#- Print preview frame: a screen-only toolbar over the sheet, shown at true size. Only the sheet prints. -#}
+{% from "partials/_icon.html" import icon %}
+<!doctype html>
+<html lang="en" data-letterhead="printed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ _('Print') }}{% endblock %} · VSHMS</title>
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+  <link rel="stylesheet" href="{{ static('css/print.css') }}">
+  <style>
+    :root { --paper-accent: {{ hospital.accent }}; }
+    {% block page_rule %}{% endblock %}
+  </style>
+  <script>
+    function paperTools() {
+      let saved = false;
+      try { saved = localStorage.getItem('vshms.letterhead') === '1'; } catch (e) { /* storage blocked: default */ }
+      return {
+        copy: 'original',
+        pre: saved,
+        apply() {
+          document.documentElement.dataset.letterhead = this.pre ? 'preprinted' : 'printed';
+          try { localStorage.setItem('vshms.letterhead', this.pre ? '1' : '0'); } catch (e) { /* ignore */ }
+        },
+      };
+    }
+  </script>
+  <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
+</head>
+<body class="preview" x-data="paperTools()" x-init="apply()" @keydown.escape.window='window.location.assign({{ back_url|tojson }})'>
+  {% include "partials/_sprite.html" %}
+
+  <header class="toolbar no-print">
+    <a class="btn btn--ghost" href="{{ back_url }}">{{ icon('arrow-left') }}{{ _('Back') }}<kbd class="kbd">Esc</kbd></a>
+    <h1>{% block heading %}{% endblock %}</h1>
+    <div class="toolbar__opts">
+      {% block options %}{% endblock %}
+      <button class="btn btn--primary" type="button" @click="window.print()">{{ icon('printer') }}{{ _('Print') }}<kbd class="kbd">Ctrl P</kbd></button>
+    </div>
+  </header>
+
+  <div class="preview-notes no-print">
+    {% if hospital.missing %}
+    <div class="notice notice--warn" role="status">
+      {{ icon('info') }}
+      <div class="notice__body">
+        <strong>{{ _('Hospital details missing from the paper') }}</strong>
+        <span>{{ _('Not set:') }} {{ hospital.missing|join(', ') }}. {{ _('Set them in the .env file (VSHMS_HOSPITAL_...) and restart. They are left off the paper until then.') }}</span>
+      </div>
+    </div>
+    {% endif %}
+    <p class="hint">{{ _('In the print dialog choose scale 100% (not "fit to page") and turn off headers and footers.') }}</p>
+  </div>
+
+  <main class="stage">
+    {% block sheet %}{% endblock %}
+  </main>
+</body>
+</html>
