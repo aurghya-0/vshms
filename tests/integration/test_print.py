@@ -77,15 +77,57 @@ def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: 
         "UPI · 03-12-2026",
         "Billed by: Priya S.",
         "कृपया रिपोर्ट के लिए",
-        "Page 1 of 1",
     ):
         assert expected in sheet, expected
 
 
-def test_the_a4_page_is_declared_at_its_real_size_with_no_margin(ui: TestClient, bill: int) -> None:
+def test_the_a4_page_is_declared_at_its_real_size_with_real_margins(
+    ui: TestClient, bill: int
+) -> None:
     page = ui.get(f"/billing/bills/{bill}/print").text
 
-    assert "@page { size: 210mm 297mm; margin: 0; }" in page
+    assert "@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }" in page
+
+
+def test_the_a4_bill_never_claims_a_page_count(ui: TestClient, bill: int) -> None:
+    sheet = paper(ui.get(f"/billing/bills/{bill}/print").text)
+
+    assert "Page 1 of 1" not in sheet
+    assert "Printed 03-12-2026 2:23 PM" in sheet
+
+
+def test_the_a4_discount_row_appears_only_when_a_discount_was_given(ui: TestClient) -> None:
+    ui.post("/billing", data={"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"]})
+    ui.post("/billing", data={"uhid": "KM1-004102", "sid": ["cbc"], "qty": ["1"], "discount": "50"})
+
+    assert "Discount" not in paper(ui.get("/billing/bills/124/print").text)
+    assert "Discount" in paper(ui.get("/billing/bills/125/print").text)
+
+
+def test_a_duplicate_is_marked_by_a_distinct_ink_mark_not_just_a_grey_word(
+    ui: TestClient, bill: int
+) -> None:
+    sheet = paper(ui.get(f"/billing/bills/{bill}/print").text)
+
+    assert 'class="copy-mark"' in sheet
+    assert "DUPLICATE COPY" in sheet
+    assert ">Original<" in sheet
+
+
+def test_an_unset_hospital_name_is_left_off_every_document(ui: TestClient, bill: int) -> None:
+    for path in (
+        f"/billing/bills/{bill}/print",
+        f"/billing/bills/{bill}/receipt",
+        "/patients/KM1-003876/card",
+    ):
+        sheet = paper(ui.get(path).text)
+        assert "Sample Nursing Home" not in sheet
+        assert 'class="letterhead__name"' not in sheet
+        assert 'class="hospital"' not in sheet
+
+
+def test_the_screens_fall_back_to_a_neutral_name_when_none_is_set(ui: TestClient) -> None:
+    assert "Your hospital" in ui.get("/").text
 
 
 def test_unset_hospital_details_never_print_as_placeholders(ui: TestClient, bill: int) -> None:
@@ -96,7 +138,7 @@ def test_unset_hospital_details_never_print_as_placeholders(ui: TestClient, bill
     assert "GSTIN" not in sheet
     assert "[" not in sheet
     assert "None" not in sheet
-    assert "address, phone, registration number" in page  # the screen-only warning names them
+    assert "hospital name, address, phone, registration number" in page  # screen-only warning
 
 
 def test_set_hospital_details_print_and_the_warning_goes_away(
@@ -191,6 +233,14 @@ def test_the_receipt_marks_a_duplicate_and_shows_a_discount_only_when_given(
     assert "Discount" in with_discount
     assert "Discount" not in without
     assert "DUPLICATE" in with_discount  # hidden until chosen, but present for the toggle
+
+
+def test_the_receipt_barcode_is_sized_in_whole_printer_dots(ui: TestClient, bill: int) -> None:
+    sheet = paper(ui.get(f"/billing/bills/{bill}/receipt").text)
+    modules = re.search(r'style="--modules: (\d+)"', sheet)
+
+    assert modules is not None
+    assert int(modules.group(1)) > 100  # the stylesheet multiplies this by 0.25 mm per bar
 
 
 def test_the_receipt_has_no_letterhead_option(ui: TestClient, bill: int) -> None:

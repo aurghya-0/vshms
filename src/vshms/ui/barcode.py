@@ -27,6 +27,7 @@ def code128_svg(text: str, label: str = "") -> str:
     title = label or f"Barcode {text}"
     return (
         f'<svg class="barcode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} 1" '
+        f'style="--modules: {total}" '
         f'preserveAspectRatio="none" role="img" aria-label="{_escape(title)}" '
         f'shape-rendering="crispEdges"><path fill="currentColor" d="{"".join(bars)}"/></svg>'
     )

@@ -1,6 +1,6 @@
 {% extends "print/_frame.html" %}
 {% block title %}{{ _('Bill') }} {{ invoice.number }}{% endblock %}
-{% block page_rule %}@page { size: 210mm 297mm; margin: 0; }{% endblock %}
+{% block page_rule %}@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }{% endblock %}
 {% block heading %}{{ _('OPD bill') }} {{ invoice.number }} · A4{% endblock %}
 
 {% block options %}
@@ -15,7 +15,7 @@
 <article class="sheet sheet--a4" aria-label="{{ _('OPD bill') }} {{ invoice.number }}">
   <header class="letterhead">
     {% include "print/_letterhead.html" %}
-    <div class="doc-title"><strong>{{ _('OPD BILL') }}</strong><span class="k" x-text='copy === "duplicate" ? {{ _("Duplicate copy")|tojson }} : {{ _("Original")|tojson }}'>{{ _('Original') }}</span></div>
+    <div class="doc-title"><strong>{{ _('OPD BILL') }}</strong><span class="k" x-show='copy !== "duplicate"'>{{ _('Original') }}</span><span class="copy-mark" x-show='copy === "duplicate"' x-cloak>{{ _('DUPLICATE COPY') }}</span></div>
   </header>
 
   <section class="pair">
@@ -54,7 +54,7 @@
     </div>
     <div class="bill-totals">
       <div class="tot"><span>{{ _('Subtotal') }}</span><span class="r">{{ invoice.subtotal|inr }}</span></div>
-      <div class="tot"><span>{{ _('Discount') }}</span><span class="r">{{ invoice.discount|inr }}</span></div>
+      {% if invoice.discount > 0 %}<div class="tot"><span>{{ _('Discount') }}</span><span class="r">{{ invoice.discount|inr }}</span></div>{% endif %}
       <div class="tot tot--net"><span>{{ _('Net amount ₹') }}</span><span class="r">{{ invoice.net|inr }}</span></div>
       <div class="tot"><span>{{ _('Paid') }}</span><span class="r">{{ invoice.received|inr }}</span></div>
       <div class="tot"><span>{{ _('Balance due') }}</span><span class="r">{{ invoice.balance|inr }}</span></div>
@@ -75,7 +75,7 @@
 
   <footer class="foot">
     <span class="k">{{ _('Computer-generated bill. Corrections are made by void and re-issue.') }}</span>
-    <span class="k">{{ invoice.number }} · {{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }} · {{ _('Page 1 of 1') }}</span>
+    <span class="k">{{ invoice.number }} · {{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }}</span>
   </footer>
 </article>
 {% endblock %}

@@ -4,8 +4,10 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from vshms.colors import contrast_with_white
 
 
 class Mode(StrEnum):
@@ -25,7 +27,7 @@ class Settings(BaseSettings):
     # Leave empty to use an SQLite file inside data_dir.
     database_url: str = ""
     # Shown in the app header. Set VSHMS_HOSPITAL_NAME; a real settings screen arrives later.
-    hospital_name: str = "Sample Nursing Home"
+    hospital_name: str = ""  # left off the paper when empty; the screens show "Your hospital"
     # Printed on bills, receipts and cards. Anything left empty is left off the paper.
     hospital_address: str = ""
     hospital_phone: str = ""
@@ -38,6 +40,16 @@ class Settings(BaseSettings):
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
     host: str = "127.0.0.1"
     port: int = 8710
+
+    @field_validator("hospital_accent")
+    @classmethod
+    def accent_must_be_readable_on_white(cls, value: str) -> str:
+        if contrast_with_white(value) < 4.5:
+            raise ValueError(
+                "hospital_accent is too light to read on paper (contrast with white is below "
+                "4.5:1). Choose a darker colour, for example #0b5d4b."
+            )
+        return value
 
     @property
     def resolved_database_url(self) -> str:

@@ -1,6 +1,6 @@
 {#- The hospital's own details. Anything not set in settings is left off, never printed as a placeholder. -#}
 <div>
-  <div class="letterhead__name">{{ hospital.name }}</div>
+  {% if hospital.name %}<div class="letterhead__name">{{ hospital.name }}</div>{% endif %}
   {% for line in hospital.address_lines %}<div class="k">{{ line }}</div>{% endfor %}
   {% if hospital.contact %}<div class="k">{{ hospital.contact }}</div>{% endif %}
   {% if hospital.registration %}<div class="k">{{ _('Clinical Establishment Reg. No.') }}: {{ hospital.registration }}</div>{% endif %}

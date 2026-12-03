@@ -11,7 +11,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, Response
 
 from vshms.config import Settings
-from vshms.ui.demo import Invoice
+from vshms.ui.demo import Invoice, Patient
 from vshms.ui.routes import render, store_of
 
 router = APIRouter()
@@ -27,6 +27,7 @@ def hospital_context(settings: Settings) -> dict[str, Any]:
     missing = [
         label
         for label, value in (
+            ("hospital name", settings.hospital_name),
             ("address", settings.hospital_address),
             ("phone", settings.hospital_phone),
             ("registration number", settings.hospital_registration),
@@ -36,6 +37,9 @@ def hospital_context(settings: Settings) -> dict[str, Any]:
     return {
         "name": settings.hospital_name,
         "address_lines": [p.strip() for p in settings.hospital_address.split(";") if p.strip()],
+        "address_inline": ", ".join(
+            p.strip() for p in settings.hospital_address.split(";") if p.strip()
+        ),
         "contact": " · ".join(contact),
         "emergency_phone": settings.hospital_emergency_phone,
         "registration": settings.hospital_registration,
@@ -51,18 +55,24 @@ def wrapped_rows(text: str, per_line: int) -> int:
     return max(1, math.ceil(len(text) / per_line))
 
 
-def receipt_page_height_mm(invoice: Invoice, hospital: dict[str, Any]) -> int:
+def receipt_page_height_mm(invoice: Invoice, patient: Patient, hospital: dict[str, Any]) -> int:
     """Roll-paper length for one receipt, from its rows. Browsers ignore an automatic page height,
     so the server estimates it, fitted to measured receipts and leaving a few mm after the last
-    row. Long names and address lines count as wrapped rows so the estimate cannot run short."""
-    header = wrapped_rows(hospital["name"], 24)
+    row. Anything that can wrap onto a second row is counted as such, so it cannot run short."""
+    header = wrapped_rows(hospital["name"], 24) if hospital["name"] else 0
     header += sum(wrapped_rows(line, 38) for line in hospital["address_lines"])
     header += sum(1 for key in ("contact", "registration", "gstin") if hospital[key])
-    patient = 4 + (1 if invoice.doctor else 0)
-    items = sum(wrapped_rows(line.name, 26) for line in invoice.lines)
+    patient_rows = 3 + wrapped_rows(f"{patient.name}, {patient.age_label}/{patient.sex}", 30)
+    patient_rows += wrapped_rows(invoice.doctor, 30) if invoice.doctor else 0
+    # " x 2" is counted with a plain x: it is as wide as the printed multiplication sign
+    items = sum(
+        wrapped_rows(line.name + (f" x {line.qty}" if line.qty > 1 else ""), 26)
+        for line in invoice.lines
+    )
     totals = 3 + (1 if invoice.discount > 0 else 0)
-    fixed = 7  # title, number under the barcode, three thank-you lines, billed-by, bring-card
-    rows = header + patient + items + totals + fixed
+    billed = wrapped_rows(f"Billed by {invoice.billed_by} · Computer generated", 40)
+    fixed = 6 + billed  # title, number under the barcode, three thank-you lines, bring-card
+    rows = header + patient_rows + items + totals + fixed
     return math.ceil(49 + rows * 4.45) + 5
 
 
@@ -100,7 +110,7 @@ def print_receipt(request: Request, sequence: int) -> Response:
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
     ctx = context(request, f"/billing/bills/{sequence}", invoice=invoice, patient=patient)
-    ctx["page_height_mm"] = receipt_page_height_mm(invoice, ctx["hospital"])
+    ctx["page_height_mm"] = receipt_page_height_mm(invoice, patient, ctx["hospital"])
     return render(request, "print/receipt_80.html", ctx)
 
 

@@ -13,7 +13,7 @@
 {% block sheet %}
 <article class="sheet sheet--receipt" aria-label="{{ _('Receipt') }} {{ invoice.number }}">
   <div class="c">
-    <div class="hospital">{{ hospital.name }}</div>
+    {% if hospital.name %}<div class="hospital">{{ hospital.name }}</div>{% endif %}
     {% for line in hospital.address_lines %}<div>{{ line }}</div>{% endfor %}
     {% if hospital.contact %}<div>{{ hospital.contact }}</div>{% endif %}
     {% if hospital.registration %}<div>{{ _('Reg. No.') }}: {{ hospital.registration }}</div>{% endif %}

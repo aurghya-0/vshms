@@ -55,7 +55,7 @@ def render(
     """Render a template with the context every page shares (hospital, user, status labels)."""
     store = store_of(request)
     base = {
-        "hospital_name": request.app.state.settings.hospital_name,
+        "hospital_name": request.app.state.settings.hospital_name or "Your hospital",
         "user": current_user(store),
         "today": store.clock(),
         "device": store.device,
