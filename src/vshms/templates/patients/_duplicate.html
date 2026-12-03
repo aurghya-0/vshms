@@ -1,0 +1,22 @@
+{#- Shown under the mobile field: patients already on file with this mobile number. -#}
+{% from "partials/_icon.html" import icon %}
+{% if duplicates %}
+  {% if possible_duplicate %}
+  <div class="notice notice--warn" role="status">
+    {{ icon('alert') }}
+    <div class="notice__body">
+      <strong>{{ _('This looks like a patient already on file') }}</strong>
+      <span>{{ possible_duplicate.name }} · {{ possible_duplicate.age_label }} · {{ possible_duplicate.uhid }}. {{ _('Find the existing patient instead of registering again; you can issue a token from the search result.') }}</span>
+    </div>
+    <div class="notice__actions"><a class="btn btn--sm" href="/?q={{ possible_duplicate.uhid }}">{{ _('Find this patient') }}</a></div>
+  </div>
+  {% else %}
+  <div class="notice" role="status">
+    {{ icon('info') }}
+    <div class="notice__body">
+      <strong>{{ duplicates|length }} {{ _('other patient already uses this mobile') if duplicates|length == 1 else _('other patients already use this mobile') }}</strong>
+      <span>{% for p in duplicates %}{{ p.name }} ({{ p.age_label }}){{ ', ' if not loop.last }}{% endfor %}. {{ _('Families often share a phone, so this is only a note.') }}</span>
+    </div>
+  </div>
+  {% endif %}
+{% endif %}

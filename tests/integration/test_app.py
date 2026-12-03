@@ -13,4 +13,4 @@ def test_home_page_renders(client: TestClient) -> None:
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "VSHMS is running" in response.text
+    assert "OPD today" in response.text

@@ -43,3 +43,20 @@ jobs:
       - name: Run the setup script from scratch (installs uv, Python and packages)
         shell: powershell
         run: ./scripts/setup.ps1 -Yes
+      - name: Start the app with run.ps1 and check the home page answers
+        shell: powershell
+        run: |
+          $server = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts\run.ps1', '-NoBrowser', '-Port', '8721' -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 90; $i++) {
+            Start-Sleep -Seconds 1
+            try {
+              if ((Invoke-RestMethod http://127.0.0.1:8721/health -TimeoutSec 2).status -eq 'ok') { $ok = $true; break }
+            } catch { }
+          }
+          if ($ok) {
+            $page = Invoke-WebRequest http://127.0.0.1:8721/ -UseBasicParsing
+            if ($page.Content -notmatch 'OPD today') { $ok = $false }
+          }
+          & taskkill.exe /T /F /PID $server.Id | Out-Null
+          if (-not $ok) { throw 'run.ps1 did not start the app, or the home page was wrong.' }

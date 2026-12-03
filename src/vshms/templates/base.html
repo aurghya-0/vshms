@@ -1,19 +1,85 @@
+{% from "partials/_icon.html" import icon %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}VSHMS{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
-  {# Task B1: vendor htmx and Alpine.js into static/vendor/ (no CDN: the app must work offline). #}
+  <title>{% block title %}Home{% endblock %} · VSHMS</title>
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+  <script src="{{ static('js/app.js') }}"></script>
+  <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
+  <script defer src="{{ static('vendor/htmx.min.js') }}"></script>
 </head>
-<body>
-  <header class="topbar">
-    <span class="brand">VSHMS</span>
-    {% block topbar %}{% endblock %}
-  </header>
-  <main class="content">
-    {% block content %}{% endblock %}
-  </main>
+<body x-data="shell" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}">
+  {% include "partials/_sprite.html" %}
+  <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
+
+  <div class="app">
+    <aside class="rail" aria-label="{{ _('Main') }}">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">V</span>
+        <span class="brand__name"><strong>{{ hospital_name }}</strong><span>VSHMS</span></span>
+      </div>
+
+      <nav aria-label="{{ _('Sections') }}">
+        <ul class="nav">
+          <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
+          <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
+          <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="rail__spacer"></div>
+
+      <button class="btn btn--ghost btn--sm" type="button" @click="help = !help" :aria-expanded="help" aria-controls="help" title="{{ _('Keyboard shortcuts') }}">
+        {{ icon('keyboard') }}<span>{{ _('Shortcuts') }}</span><kbd class="kbd">?</kbd>
+      </button>
+
+      <div class="status" role="status">
+        <strong>{{ icon('drive') }}<span>{{ device.mode }}</span></strong>
+        <span>{{ device.backup }}</span>
+        <span class="status__short" aria-hidden="true">{{ device.short }}</span>
+        <span class="status__short" aria-hidden="true">{{ device.short_backup }}</span>
+      </div>
+
+      <a class="who" href="/login" title="{{ _('Switch user') }}: {{ user.name }}">
+        <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
+        <span><b>{{ user.name }}</b><small>{{ user.role }}</small></span>
+      </a>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <form class="search" action="/" method="get" role="search">
+          {{ icon('search') }}
+          <label class="visually-hidden" for="global-search">{{ _('Search patients') }}</label>
+          <input id="global-search" class="input" type="search" name="q" value="{{ query|default('') }}"
+                 placeholder="{{ _('Search by mobile, name or UHID') }}" autocomplete="off"
+                 {% if live_search %}hx-get="/patients/search" hx-target="#work" hx-trigger="input changed delay:150ms, search" hx-sync="this:replace"{% endif %}>
+          <kbd class="kbd" aria-hidden="true">F3</kbd>
+        </form>
+        <div class="topbar__actions">
+          <a class="btn btn--primary" href="/patients/new">{{ icon('user-plus') }}{{ _('New patient') }}<kbd class="kbd" aria-hidden="true">F2</kbd></a>
+        </div>
+      </header>
+
+      <main id="main" class="page" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="help" class="help" x-show="help" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="{{ _('Keyboard shortcuts') }}" @click.outside="help = false">
+    <h2>{{ _('Keyboard shortcuts') }}</h2>
+    <dl>
+      <dt><kbd class="kbd">F2</kbd></dt><dd>{{ _('New patient') }}</dd>
+      <dt><kbd class="kbd">F3</kbd></dt><dd>{{ _('Search patients') }}</dd>
+      <dt><kbd class="kbd">F4</kbd></dt><dd>{{ _('Add a service to the bill') }}</dd>
+      <dt><kbd class="kbd">F5</kbd></dt><dd>{{ _('Save the bill') }}</dd>
+      <dt><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">S</kbd></dt><dd>{{ _('Save the registration') }}</dd>
+      <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Clear, close or go back') }}</dd>
+      <dt><kbd class="kbd">?</kbd></dt><dd>{{ _('Show or hide this list') }}</dd>
+    </dl>
+  </div>
 </body>
 </html>

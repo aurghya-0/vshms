@@ -3,3 +3,4 @@
 *.sh text eol=lf
 # PowerShell scripts need Windows line endings or a BOM-less UTF-8 file; CRLF is safest.
 *.ps1 text eol=crlf
+*.cmd text eol=crlf

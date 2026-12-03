@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% set nav = "billing" %}
+{% block title %}{{ _('OPD billing') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Which patient is this bill for?') }}</h1>
+  <p>{{ _('Search by mobile, name or UHID.') }}</p>
+</div>
+
+<form action="/billing/new" method="get" role="search" style="max-width: 520px; margin-bottom: 24px">
+  <div class="search" style="max-width: none">
+    {{ icon('search') }}
+    <label class="visually-hidden" for="pick-q">{{ _('Search patients') }}</label>
+    <input id="pick-q" class="input" type="search" name="q" value="{{ query }}" autocomplete="off" autofocus placeholder="{{ _('Search by mobile, name or UHID') }}">
+  </div>
+</form>
+
+{% if query %}
+<section class="panel" aria-label="{{ _('Search results') }}">
+  {% if results %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">{{ _('Patient') }}</th><th scope="col">{{ _('UHID') }}</th><th scope="col">{{ _('Mobile') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+      <tbody>
+        {% for p in results %}
+        <tr>
+          <td><div class="cell-name"><b>{{ p.name }}</b><span>{{ p.age_label }} · {{ p.sex }}</span></div></td>
+          <td>{{ p.uhid }}</td>
+          <td>{{ p.mobile }}</td>
+          <td class="actions"><a class="btn btn--sm btn--primary" href="/billing/new?uhid={{ p.uhid }}">{{ icon('receipt') }}{{ _('Start bill') }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <h2>{{ _('No patient matches') }} “{{ query }}”</h2>
+    <p>{{ _('Check the spelling, or register the patient first.') }}</p>
+    <a class="btn btn--primary" href="/patients/new">{{ icon('user-plus') }}{{ _('Register a patient') }}</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

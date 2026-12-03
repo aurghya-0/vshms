@@ -1,0 +1,25 @@
+{#- Small shared pieces: field errors and queue status badges. -#}
+{% from "partials/_icon.html" import icon %}
+
+{% macro error(errors, name) -%}
+{%- if errors and errors.get(name) -%}
+<p class="error" id="{{ name }}-error" role="alert">{{ icon('alert') }}<span>{{ errors.get(name) }}</span></p>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Attributes that mark an input invalid and tie it to its message. -#}
+{% macro invalid(errors, name) -%}
+{%- if errors and errors.get(name) %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif -%}
+{%- endmacro %}
+
+{% macro status_badge(status) -%}
+{%- if status.value == 'waiting' -%}
+<span class="badge">{{ icon('clock') }}{{ _('Waiting') }}</span>
+{%- elif status.value == 'with_doctor' -%}
+<span class="badge badge--accent">{{ icon('user') }}{{ _('With doctor') }}</span>
+{%- elif status.value == 'to_billing' -%}
+<span class="badge badge--warn">{{ icon('receipt') }}{{ _('To billing') }}</span>
+{%- else -%}
+<span class="badge badge--ok">{{ icon('check') }}{{ _('Done') }}</span>
+{%- endif -%}
+{%- endmacro %}

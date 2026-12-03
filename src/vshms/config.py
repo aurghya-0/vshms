@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     data_dir: Path = Path.home() / ".vshms"
     # Leave empty to use an SQLite file inside data_dir.
     database_url: str = ""
+    # Shown in the app header. Set VSHMS_HOSPITAL_NAME; a real settings screen arrives later.
+    hospital_name: str = "Sample Nursing Home"
     host: str = "127.0.0.1"
     port: int = 8710
 

@@ -1,5 +1,68 @@
 {% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% set nav = "home" %}
+{% set live_search = true %}
+{% block title %}{{ _('Home') }}{% endblock %}
+
 {% block content %}
-  <h1>VSHMS is running</h1>
-  <p>Mode: <strong>{{ mode }}</strong></p>
+<div class="page-head">
+  <h1>{{ _('OPD today') }}</h1>
+  <p>{{ today.strftime('%A') }}, {{ today|dmy }} · {{ counts.total }} {{ _('patients in the queue') }}</p>
+</div>
+
+{% if problem %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">
+  {{ icon('alert') }}
+  <div class="notice__body"><strong>{{ problem }}</strong></div>
+</div>
+{% endif %}
+
+{% if notice and notice.patient %}
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">
+  {{ icon('check-circle') }}
+  <div class="notice__body">
+    {% if notice.registered %}
+    <strong>{{ _('Registered') }} {{ notice.patient.name }} · {{ notice.patient.uhid }}</strong>
+    {% if notice.token %}<span>{{ _('Token') }} {{ notice.token }} {{ _('issued') }}.</span>{% else %}<span>{{ _('No token issued yet.') }}</span>{% endif %}
+    {% else %}
+    <strong>{{ _('Token') }} {{ notice.token }} {{ _('issued') }} · {{ notice.patient.name }}</strong>
+    <span>{{ notice.patient.uhid }}</span>
+    {% endif %}
+  </div>
+  <div class="notice__actions">
+    <a class="btn btn--sm" href="/billing/new?uhid={{ notice.patient.uhid }}{% if notice.token %}&amp;token={{ notice.token }}{% endif %}">{{ _('Bill now') }}</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="home">
+  <div id="work">{% include "partials/_work.html" %}</div>
+
+  <aside class="side" aria-label="{{ _('Today at a glance') }}">
+    <section>
+      <h2>{{ _('Queue') }}</h2>
+      <ul class="list">
+        <li><span>{{ _('Waiting') }}</span><strong>{{ counts.waiting }}</strong></li>
+        <li><span>{{ _('With doctor') }}</span><strong>{{ counts.with_doctor }}</strong></li>
+        <li><span>{{ _('To billing') }}</span><strong>{{ counts.to_billing }}</strong></li>
+        <li><span>{{ _('Done') }}</span><strong>{{ counts.done }}</strong></li>
+      </ul>
+    </section>
+    <section>
+      <h2>{{ _('Doctors') }}</h2>
+      <ul class="list">
+        {% for d in doctors %}
+        <li>
+          <span>{{ d.name }}<small>{{ d.department }}</small></span>
+          <span class="muted">{% if d.available %}{{ waiting_for(d.name) }} {{ _('waiting') }}{% else %}{{ d.note }}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>{{ _('Collected today') }}</h2>
+      <p style="font-size: var(--text-lg); font-weight: 600">₹{{ collected|inr }}</p>
+    </section>
+  </aside>
+</div>
 {% endblock %}

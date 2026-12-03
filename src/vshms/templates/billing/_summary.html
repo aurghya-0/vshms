@@ -1,0 +1,53 @@
+{#- Totals and payment. Rendered with the page, and again out-of-band (oob) after each change. -#}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_ui.html" import error, invalid %}
+<aside id="bill-summary" class="summary" aria-label="{{ _('Bill summary') }}" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <dl>
+    <div class="row"><dt>{{ _('Subtotal') }}</dt><dd>₹{{ sums.subtotal|inr }}</dd></div>
+    <div class="row">
+      <dt><label for="discount">{{ _('Discount ₹') }}</label></dt>
+      <dd>
+        <input id="discount" name="discount" class="input input--num" inputmode="decimal" value="{{ discount_raw }}" placeholder="0.00"
+               hx-post="/billing/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML"{{ invalid(errors, 'discount') }}>
+      </dd>
+    </div>
+    {{ error(errors, 'discount') }}
+    <div class="row net"><dt>{{ _('Net amount') }}</dt><dd>₹{{ sums.net|inr }}</dd></div>
+  </dl>
+
+  <hr class="divider">
+
+  <fieldset class="field" style="border: 0; padding: 0; margin: 0">
+    <legend class="label" style="padding: 0; margin-bottom: 6px">{{ _('Payment') }}</legend>
+    <div class="seg">
+      {% for m in modes %}
+      <label><input type="radio" name="mode" value="{{ m }}" {{ 'checked' if mode == m }} hx-post="/billing/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML">{{ _(m) }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  {% if mode == 'UPI' %}
+  <div class="placeholder-box">{{ _('UPI QR for this amount appears here, made offline when the receipt is built (task C6).') }}</div>
+  {% endif %}
+
+  <div class="field">
+    <label for="received">{{ _('Received ₹') }}</label>
+    <input id="received" name="received" class="input input--num" inputmode="decimal" value="{{ received_raw }}" placeholder="{{ sums.net|inr }}"
+           hx-post="/billing/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML"{{ invalid(errors, 'received') }}>
+    {{ error(errors, 'received') }}
+  </div>
+
+  <div class="row" style="display: flex; justify-content: space-between; align-items: center">
+    <span class="muted">{{ _('Balance') }}</span>
+    {% if balance == 0 and sums.net > 0 %}
+      <span class="badge badge--ok">{{ icon('check') }}{{ _('Paid in full') }}</span>
+    {% elif balance > 0 %}
+      <span class="badge badge--warn">{{ icon('alert') }}{{ _('Balance due') }} ₹{{ balance|inr }}</span>
+    {% else %}
+      <span class="faint">₹0.00</span>
+    {% endif %}
+  </div>
+
+  <button class="btn btn--primary" type="submit">{{ _('Save bill') }}<kbd class="kbd">F5</kbd></button>
+  <a class="btn btn--ghost" href="/">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></a>
+</aside>

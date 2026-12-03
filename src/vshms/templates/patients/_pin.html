@@ -1,0 +1,13 @@
+{#- District and State, filled from the PIN code. Inputs are editable only when the PIN is unknown. -#}
+{% from "partials/_icon.html" import icon %}
+<div class="field c4">
+  <label for="district">{{ _('District') }}</label>
+  <input id="district" name="district" class="input" value="{{ pin_info[0] if pin_info else '' }}" {{ 'readonly' if pin_info }} autocomplete="off">
+</div>
+<div class="field c4">
+  <label for="state">{{ _('State') }}</label>
+  <input id="state" name="state" class="input" value="{{ pin_info[1] if pin_info else '' }}" {{ 'readonly' if pin_info }} autocomplete="off">
+</div>
+{% if pin and not pin_info and pin|length == 6 %}
+<p class="hint c12">{{ _('This PIN code is not in the sample directory. Type the district and state by hand.') }}</p>
+{% endif %}

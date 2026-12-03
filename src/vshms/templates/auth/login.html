@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ _('Sign in') }} · VSHMS</title>
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+  <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
+</head>
+<body>
+  {% include "partials/_sprite.html" %}
+  {% from "partials/_icon.html" import icon %}
+  <main class="bare">
+    <div class="login">
+      <div class="login__brand">
+        <span class="brand__mark" aria-hidden="true">V</span>
+        <div class="brand__name"><strong style="font-size: var(--text-md)">{{ hospital_name }}</strong><span>VSHMS</span></div>
+      </div>
+
+      <form class="login__panel" method="post" action="/login" novalidate x-data>
+        <div>
+          <h1>{{ _('Who is using this computer?') }}</h1>
+          <p class="hi muted" lang="hi" style="margin-top: 2px">यह कंप्यूटर कौन इस्तेमाल कर रहा है?</p>
+        </div>
+
+        <fieldset class="people">
+          <legend class="visually-hidden">{{ _('Choose your name') }}</legend>
+          {% for u in users %}
+          <label>
+            <input type="radio" name="user" value="{{ u.user_id }}" {{ 'checked' if chosen == u.user_id }}>
+            <span class="avatar" aria-hidden="true">{{ u.initials }}</span>
+            <span><b>{{ u.name }}</b><small>{{ u.role }}</small></span>
+          </label>
+          {% endfor %}
+        </fieldset>
+
+        <div class="field">
+          <span class="label" id="pin-label">{{ _('Your 4-digit PIN') }}</span>
+          <div class="pin" role="group" aria-labelledby="pin-label">
+            {% for i in range(1, 5) %}
+            <input class="input" name="pin{{ i }}" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="{{ _('PIN digit') }} {{ i }}"
+                   @input="$el.value = $el.value.replace(/\D/g, ''); if ($el.value) $el.nextElementSibling?.focus()"
+                   @keydown.backspace="if (!$el.value) $el.previousElementSibling?.focus()"{% if error %} aria-invalid="true"{% endif %}>
+            {% endfor %}
+          </div>
+          {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
+          <p class="hint">{{ _('The PIN is not checked yet in this build. Sign-in arrives with task B3.') }}</p>
+        </div>
+
+        <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Continue') }}</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

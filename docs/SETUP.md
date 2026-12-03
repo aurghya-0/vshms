@@ -33,10 +33,10 @@ If uv is missing, the script asks before installing it (press Enter to say yes).
 
 **4. Start the app:**
 
-Windows:
+Windows: double-click **`scripts\run.cmd`**, or run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -Run
+powershell -ExecutionPolicy Bypass -File scripts\run.ps1
 ```
 
 Linux, macOS, WSL or Git Bash:
@@ -45,7 +45,22 @@ Linux, macOS, WSL or Git Bash:
 ./scripts/setup.sh --run
 ```
 
-Open http://127.0.0.1:8710. You should see "VSHMS is running". Stop the app with `Ctrl+C`.
+The browser opens at http://127.0.0.1:8710 and you should see the reception home screen. Stop the app with `Ctrl+C` in its window.
+
+### Starting the app later (Windows)
+
+`scripts\run.cmd` (double-click) or `scripts\run.ps1` starts the app and opens the browser. It waits until the app answers, so the page never opens blank.
+
+| What you want | Option |
+|---|---|
+| Use another port (the default 8710 is busy) | `-Port 8711` |
+| Do not open the browser | `-NoBrowser` |
+| Restart the app when you save a Python file (developers) | `-Reload` |
+
+- If VSHMS is already running, the script just opens it.
+- If something else is using the port, it says so instead of starting a second copy.
+- On a brand-new computer with no uv installed, it runs `setup.ps1` first.
+- The window must stay open while the app runs. Closing it, or pressing `Ctrl+C`, stops the app.
 
 The script is safe to run again whenever you like. Run it after pulling changes if something odd happens: it only installs what is missing.
 

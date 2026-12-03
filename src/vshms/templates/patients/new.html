@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_ui.html" import error, invalid %}
+{% set nav = "register" %}
+{% set age_mode = 'dob' if values.get('age_mode') == 'dob' else 'age' %}
+{% block title %}{{ _('New patient') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('New patient') }}</h1>
+  <p>{{ _('UHID') }} {{ next_uhid }} {{ _('is assigned when you save.') }}</p>
+</div>
+
+{% if errors %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 24px">
+  {{ icon('alert') }}
+  <div class="notice__body"><strong>{{ _('Some details need attention.') }}</strong><span>{{ _('Fix the highlighted fields and save again.') }}</span></div>
+</div>
+{% endif %}
+
+<form id="reg-form" class="reg" method="post" action="/patients" novalidate>
+  <div class="reg__main">
+    <section class="form-section" aria-labelledby="sec-identity">
+      <h2 id="sec-identity">{{ _('Who is the patient') }}</h2>
+      <div class="grid">
+        <div class="field c7">
+          <label for="name">{{ _('Full name') }} <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" class="input" value="{{ values.get('name', '') }}" autocomplete="off" autofocus{{ invalid(errors, 'name') }}>
+          {{ error(errors, 'name') }}
+        </div>
+        <fieldset class="field c5">
+          <legend class="label">{{ _('Sex') }} <span class="req" aria-hidden="true">*</span></legend>
+          <div class="seg">
+            {% for code, label in [('F', _('Female')), ('M', _('Male')), ('O', _('Other'))] %}
+            <label><input type="radio" name="sex" value="{{ code }}" {{ 'checked' if values.get('sex') == code }}>{{ label }}</label>
+            {% endfor %}
+          </div>
+          {{ error(errors, 'sex') }}
+        </fieldset>
+
+        <div class="field c12" x-data="{ mode: '{{ age_mode }}' }">
+          <span class="label" id="age-label">{{ _('Age, or date of birth if known') }} <span class="req" aria-hidden="true">*</span></span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start">
+            <div class="seg" role="radiogroup" aria-labelledby="age-label">
+              <label><input type="radio" name="age_mode" value="age" x-model="mode">{{ _('Age') }}</label>
+              <label><input type="radio" name="age_mode" value="dob" x-model="mode">{{ _('Date of birth') }}</label>
+            </div>
+            <div x-show="mode === 'age'" style="display: flex; gap: 8px">
+              <input id="age_value" name="age_value" class="input input--num" style="width: 96px" inputmode="numeric" value="{{ values.get('age_value', '') }}" aria-label="{{ _('Age') }}"{{ invalid(errors, 'age_value') }}>
+              <select name="age_unit" class="input" style="width: 120px" aria-label="{{ _('Age unit') }}">
+                {% for code, label in [('years', _('years')), ('months', _('months')), ('days', _('days'))] %}
+                <option value="{{ code }}" {{ 'selected' if values.get('age_unit') == code }}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div x-show="mode === 'dob'" x-cloak>
+              <input id="dob" name="dob" type="date" class="input" max="{{ today.date().isoformat() }}" value="{{ values.get('dob', '') }}" aria-label="{{ _('Date of birth') }}"{{ invalid(errors, 'dob') }}>
+            </div>
+          </div>
+          {{ error(errors, 'age_value') }}{{ error(errors, 'dob') }}
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="sec-contact">
+      <h2 id="sec-contact">{{ _('How to reach them') }}</h2>
+      <div class="grid">
+        <div class="field c6">
+          <label for="mobile">{{ _('Mobile') }} <span class="req" aria-hidden="true">*</span></label>
+          <input id="mobile" name="mobile" class="input" inputmode="tel" value="{{ values.get('mobile', '') }}" autocomplete="off"
+                 hx-get="/patients/duplicate-check" hx-trigger="input changed delay:300ms" hx-target="#dup" hx-include="[name='name']"{{ invalid(errors, 'mobile') }}>
+          {{ error(errors, 'mobile') }}
+        </div>
+        <div class="field c6">
+          <label for="alt_mobile">{{ _('Alternate mobile') }}</label>
+          <input id="alt_mobile" name="alt_mobile" class="input" inputmode="tel" value="{{ values.get('alt_mobile', '') }}" autocomplete="off">
+        </div>
+        <div class="c12" id="dup" aria-live="polite">{% include "patients/_duplicate.html" %}</div>
+
+        <div class="field c4">
+          <label for="relation">{{ _('Relation') }}</label>
+          <select id="relation" name="relation" class="input">
+            {% for r in ['S/o', 'D/o', 'W/o', 'C/o'] %}<option {{ 'selected' if values.get('relation') == r }}>{{ r }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field c8">
+          <label for="guardian">{{ _('Father, husband or guardian') }}</label>
+          <input id="guardian" name="guardian" class="input" value="{{ values.get('guardian', '') }}" autocomplete="off">
+        </div>
+
+        <div class="field c12">
+          <label for="address">{{ _('Address') }}</label>
+          <input id="address" name="address" class="input" value="{{ values.get('address', '') }}" placeholder="{{ _('House, street, village or locality') }}" autocomplete="off">
+        </div>
+        <div class="field c4">
+          <label for="pin">{{ _('PIN code') }}</label>
+          <input id="pin" name="pin" class="input" inputmode="numeric" maxlength="6" value="{{ values.get('pin', '') }}" autocomplete="off"
+                 hx-get="/patients/pin-lookup" hx-trigger="input changed delay:200ms" hx-target="#pin-result"{{ invalid(errors, 'pin') }}>
+          {{ error(errors, 'pin') }}
+        </div>
+        <div id="pin-result" class="contents">{% include "patients/_pin.html" %}</div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="reg__side" aria-label="{{ _('Category, consent and token') }}">
+    <div class="field">
+      <label for="category">{{ _('Patient category') }}</label>
+      <select id="category" name="category" class="input"{{ invalid(errors, 'category') }}>
+        {% for c in categories %}<option {{ 'selected' if values.get('category') == c }}>{{ c }}</option>{% endfor %}
+      </select>
+      {{ error(errors, 'category') }}
+    </div>
+
+    <div class="field">
+      <label for="abha">{{ _('ABHA number or address') }}</label>
+      <input id="abha" name="abha" class="input" value="{{ values.get('abha', '') }}" placeholder="{{ _('Optional') }}" autocomplete="off">
+      <p class="hint">{{ _('Checking an ABHA needs internet, so it can be done later. Aadhaar numbers are never stored.') }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label for="doctor">{{ _('Doctor for the OPD token') }}</label>
+      <select id="doctor" name="doctor" class="input"{{ invalid(errors, 'doctor') }}>
+        <option value="">{{ _('Choose a doctor') }}</option>
+        {% for d in doctors %}<option value="{{ d.name }}" {{ 'selected' if values.get('doctor') == d.name }}>{{ d.name }} · {{ d.department }}</option>{% endfor %}
+      </select>
+      {{ error(errors, 'doctor') }}
+    </div>
+
+    <div class="field">
+      <label class="check" for="consent">
+        <input id="consent" name="consent" type="checkbox" {{ 'checked' if values.get('consent') == 'on' }}{{ invalid(errors, 'consent') }}>
+        <span>
+          {{ _('The patient has been told how their data is used and agrees.') }}
+          <span class="hi muted" lang="hi" style="display: block; font-size: var(--text-sm)">मरीज़ को बताया गया है कि उनकी जानकारी का उपयोग कैसे होगा, और वे सहमत हैं।</span>
+        </span>
+      </label>
+      {{ error(errors, 'consent') }}
+    </div>
+
+    <div class="stack">
+      <button id="save-token" class="btn btn--primary" type="submit" name="action" value="token">{{ _('Save and issue token') }}<kbd class="kbd">Ctrl S</kbd></button>
+      <button class="btn" type="submit" name="action" value="save">{{ _('Save only') }}</button>
+      <a class="btn btn--ghost" href="/">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></a>
+    </div>
+  </aside>
+</form>
+{% endblock %}
