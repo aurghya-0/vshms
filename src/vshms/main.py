@@ -14,6 +14,7 @@ from vshms import __version__
 from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
 from vshms.core import auth
+from vshms.core.hlc import HybridClock
 from vshms.db import make_engine, make_session_factory
 from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
@@ -41,7 +42,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.engine = make_engine(settings)
-    app.state.session_factory = make_session_factory(app.state.engine)
+    app.state.hlc = HybridClock(settings.device_code)
+    app.state.session_factory = make_session_factory(
+        app.state.engine,
+        site_id=settings.site_code,
+        device_id=settings.device_code,
+        clock=app.state.hlc,
+    )
     # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
     app.state.demo = DemoStore(clock=datetime.now)
     app.state.hasher = auth.new_hasher()
