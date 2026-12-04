@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,7 @@
         <input type="hidden" name="next" value="{{ next_url }}">
         <div>
           <h1>{% if locked_name %}{{ _('Screen locked') }}{% else %}{{ _('Who is using this computer?') }}{% endif %}</h1>
-          {% if locked_name %}<p class="muted">{{ _('Enter the PIN for') }} {{ locked_name }}{{ _(', or choose someone else.') }}</p>
+          {% if locked_name %}<p class="muted">{{ _('Enter the PIN for %(name)s, or choose someone else.') % {'name': locked_name} }}</p>
           {% else %}<p class="hi muted" lang="hi" style="margin-top: 2px">यह कंप्यूटर कौन इस्तेमाल कर रहा है?</p>{% endif %}
         </div>
 

@@ -18,6 +18,7 @@ from vshms.api.deps import enabled_for, require_module
 from vshms.core import modules
 from vshms.core.auth import csrf_token
 from vshms.core.permissions import Principal
+from vshms.i18n import LANGUAGES, request_language
 from vshms.ui import billing
 from vshms.ui.access import require_ui
 from vshms.ui.demo import (
@@ -61,6 +62,8 @@ def render(
         "hospital_name": request.app.state.settings.hospital_name or "Your hospital",
         "user": user,
         "csrf_token": csrf_token(request),
+        "lang": request_language(request),
+        "languages": LANGUAGES,
         "today": store.clock(),
         "device": store.device,
         "status_labels": STATUS_LABELS,

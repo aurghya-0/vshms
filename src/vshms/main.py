@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from vshms import __version__
+from vshms import __version__, i18n
 from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
 from vshms.core import auth
@@ -52,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
     app.state.demo = DemoStore(clock=datetime.now)
     app.state.hasher = auth.new_hasher()
+    app.state.translations = i18n.load_translations()
     app.state.authenticate = auth.session_authenticator
     # Session cookies are signed, not encrypted: they hold only an id, a time and a CSRF token.
     # No max_age, so the browser drops the cookie when it closes; HTTPS-only is off because the

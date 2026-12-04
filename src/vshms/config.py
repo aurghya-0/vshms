@@ -49,6 +49,8 @@ class Settings(BaseSettings):
     # (docs/TASKS.md A5). Workflow defaults, not legal retention periods.
     backup_hourly_keep: int = Field(default=24, ge=1)
     backup_daily_keep: int = Field(default=30, ge=1)
+    # Language of the screens before anyone has chosen their own ("en" or "hi").
+    default_language: str = Field(default="en", pattern=r"^(en|hi)$")
     host: str = "127.0.0.1"
     port: int = 8710
 

@@ -21,6 +21,7 @@ class Principal:
     permissions: frozenset[str] = field(default_factory=frozenset)
     name: str = ""
     roles: tuple[str, ...] = ()  # role display names, for the header
+    language: str = ""  # "" means the hospital default
 
     @property
     def initials(self) -> str:

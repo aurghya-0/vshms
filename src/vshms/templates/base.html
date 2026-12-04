@@ -1,6 +1,6 @@
 {% from "partials/_icon.html" import icon %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,9 +66,17 @@
         <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
         <span><b>{{ user.name }}</b><small>{{ user.role_label }}</small></span>
       </a>
-      <form class="signout" method="post" action="/logout">
-        <button class="btn btn--ghost" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>
-      </form>
+      <div class="rail__actions">
+        <form method="post" action="/account/language">
+          <input type="hidden" name="next" value="{{ request.url.path }}">
+          {% for code, label in languages.items() if code != lang %}
+          <button class="btn btn--ghost btn--sm" type="submit" name="lang" value="{{ code }}" lang="{{ code }}" title="{{ label }}">{{ icon('globe') }}<span>{{ label }}</span></button>
+          {% endfor %}
+        </form>
+        <form method="post" action="/logout">
+          <button class="btn btn--ghost btn--sm" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>
+        </form>
+      </div>
       {% endif %}
     </aside>
 

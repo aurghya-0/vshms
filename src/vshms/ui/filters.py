@@ -27,6 +27,15 @@ def inr(value: Decimal | int | str | None, places: int = 2) -> str:
     return f"{sign}{grouped}.{fraction}" if places else f"{sign}{grouped}"
 
 
+def rupees(value: Decimal | int | str | None, places: int = 2) -> str:
+    """An amount in rupees with lakh/crore grouping: 123456 -> '₹1,23,456.00'; a negative amount
+    puts the sign first: '-₹1,200.00'."""
+    text = inr(value, places)
+    if not text:
+        return ""
+    return f"-₹{text[1:]}" if text.startswith("-") else f"₹{text}"
+
+
 def dmy(value: date | datetime | None) -> str:
     """DD-MM-YYYY, the date format used on every screen and printout."""
     return "" if value is None else value.strftime("%d-%m-%Y")
@@ -41,6 +50,12 @@ def financial_year(value: date | datetime) -> str:
     """Indian financial year (April to March) as 'YY-YY': 3 Dec 2026 -> '26-27'."""
     start = value.year if value.month >= 4 else value.year - 1
     return f"{start % 100:02d}-{(start + 1) % 100:02d}"
+
+
+def financial_year_bounds(value: date | datetime) -> tuple[date, date]:
+    """First and last day of the financial year (1 April to 31 March) that contains ``value``."""
+    start_year = value.year if value.month >= 4 else value.year - 1
+    return date(start_year, 4, 1), date(start_year + 1, 3, 31)
 
 
 def invoice_number(prefix: str, value: date | datetime, sequence: int) -> str:

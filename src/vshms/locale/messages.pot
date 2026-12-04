@@ -1,0 +1,1403 @@
+# Translations template for VSHMS.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the VSHMS project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: VSHMS VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-04 11:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid ""
+"A patient appears here as soon as a token is issued. Register a new "
+"patient, or search for one who is already on file, to issue the first "
+"token."
+msgstr ""
+
+msgid ""
+"A pharmacy store holds the medicines you sell. Ask the administrator to "
+"add one, or load the sample stock with: uv run python -m "
+"vshms.stock.demo_seed"
+msgstr ""
+
+msgid "A prescription is needed for"
+msgstr ""
+
+msgid ""
+"A sale cannot be edited. If something was wrong, take the medicine back "
+"below; the original line stays on record."
+msgstr ""
+
+msgid "A ward or department asks the store for stock with an indent."
+msgstr ""
+
+msgid "ABHA number or address"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Add a medicine"
+msgstr ""
+
+msgid "Add a medicine: name, generic name or barcode"
+msgstr ""
+
+msgid "Add a service or test"
+msgstr ""
+
+msgid "Add a service or test: consultation, CBC, dressing"
+msgstr ""
+
+msgid "Add a service to the bill"
+msgstr ""
+
+msgid "Add an item"
+msgstr ""
+
+msgid "Add an item from the delivery"
+msgstr ""
+
+msgid "Add an item to order"
+msgstr ""
+
+msgid "Add an item to request"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Against purchase order"
+msgstr ""
+
+msgid "Age"
+msgstr ""
+
+msgid "Age / sex"
+msgstr ""
+
+msgid "Age unit"
+msgstr ""
+
+msgid "Age, or date of birth if known"
+msgstr ""
+
+msgid "All doctors"
+msgstr ""
+
+msgid "All indents"
+msgstr ""
+
+msgid "All orders"
+msgstr ""
+
+msgid "All stock"
+msgstr ""
+
+msgid "Allergy"
+msgstr ""
+
+msgid "Alternate mobile"
+msgstr ""
+
+msgid "Amount in words"
+msgstr ""
+
+msgid "Amount ₹"
+msgstr ""
+
+msgid "An administrator can turn it on under Modules."
+msgstr ""
+
+msgid "Approve"
+msgstr ""
+
+msgid "Approve order"
+msgstr ""
+
+msgid ""
+"Ask the administrator to add a store, or load the sample stock with: uv "
+"run python -m vshms.stock.demo_seed"
+msgstr ""
+
+msgid ""
+"Ask the administrator to give you access, or sign in as someone who has "
+"it."
+msgstr ""
+
+msgid "Ask the store for stock. Quantities are in tablets, ml or pieces."
+msgstr ""
+
+msgid "Ask which store"
+msgstr ""
+
+msgid "Authorised signatory"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Back to home"
+msgstr ""
+
+msgid "Back to queue"
+msgstr ""
+
+msgid "Back to stock"
+msgstr ""
+
+msgid "Back to the queue"
+msgstr ""
+
+msgid "Balance"
+msgstr ""
+
+msgid "Balance due"
+msgstr ""
+
+msgid "Batch"
+msgstr ""
+
+msgid "Batch of"
+msgstr ""
+
+msgid "Batch sold from"
+msgstr ""
+
+msgid "Bill"
+msgstr ""
+
+msgid "Bill another patient"
+msgstr ""
+
+msgid "Bill no."
+msgstr ""
+
+msgid "Bill now"
+msgstr ""
+
+msgid "Bill number"
+msgstr ""
+
+msgid "Bill saved"
+msgstr ""
+
+msgid "Bill summary"
+msgstr ""
+
+msgid "Billed by"
+msgstr ""
+
+msgid "Billing"
+msgstr ""
+
+msgid "Bring this receipt and your card."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cancel indent"
+msgstr ""
+
+msgid "Cancel order"
+msgstr ""
+
+msgid "Category, consent and token"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Check the spelling, or register the patient first."
+msgstr ""
+
+msgid ""
+"Check the spelling, or search by the last digits of the mobile number. If"
+" this is a new patient, register them now."
+msgstr ""
+
+msgid ""
+"Checking an ABHA needs internet, so it can be done later. Aadhaar numbers"
+" are never stored."
+msgstr ""
+
+msgid "Choose a doctor"
+msgstr ""
+
+msgid ""
+"Choose which parts of VSHMS this hospital uses. Turned-off parts "
+"disappear from the menu and cannot be opened."
+msgstr ""
+
+msgid "Choose your name"
+msgstr ""
+
+msgid "Choose…"
+msgstr ""
+
+msgid "Clear sale"
+msgstr ""
+
+msgid "Clear, close or go back"
+msgstr ""
+
+msgid "Clinical Establishment Reg. No."
+msgstr ""
+
+msgid "Close indent"
+msgstr ""
+
+msgid "Close order"
+msgstr ""
+
+msgid "Collected today"
+msgstr ""
+
+msgid "Coming later"
+msgstr ""
+
+msgid "Computer generated"
+msgstr ""
+
+msgid "Computer-generated bill. Corrections are made by void and re-issue."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Copy type"
+msgstr ""
+
+msgid "Correct"
+msgstr ""
+
+msgid "Counted on the shelf"
+msgstr ""
+
+msgid "Create an order from the low-stock list, or start a blank one."
+msgstr ""
+
+msgid "Create order"
+msgstr ""
+
+msgid "DUPLICATE"
+msgstr ""
+
+msgid "DUPLICATE COPY"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date of birth"
+msgstr ""
+
+msgid "Date, time"
+msgstr ""
+
+msgid "Department"
+msgstr ""
+
+msgid "Department or ward"
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "Discount ₹"
+msgstr ""
+
+msgid "Dispense"
+msgstr ""
+
+msgid "District"
+msgstr ""
+
+msgid "Doctor"
+msgstr ""
+
+msgid "Doctor for the OPD token"
+msgstr ""
+
+msgid "Doctor for the token of"
+msgstr ""
+
+msgid "Doctors"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Dose changed, bought twice"
+msgstr ""
+
+msgid "Duplicate copy"
+msgstr ""
+
+msgid "Earliest-expiring batches are used first."
+msgstr ""
+
+msgid "Emergency, 24 hours"
+msgstr ""
+
+msgid "Enter a delivery as it reads on the supplier invoice."
+msgstr ""
+
+msgid "Enter all 4 digits of the PIN."
+msgstr ""
+
+#, python-format
+msgid "Enter the PIN for %(name)s, or choose someone else."
+msgstr ""
+
+msgid "Estimated total before GST"
+msgstr ""
+
+msgid "Every item is above its reorder level."
+msgstr ""
+
+msgid "Existing records are kept when a part is turned off."
+msgstr ""
+
+msgid "Expected"
+msgstr ""
+
+msgid "Expected by"
+msgstr ""
+
+msgid "Expected rate ₹ per pack"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Expired, damaged, lost"
+msgstr ""
+
+msgid "Expiring within 90 days"
+msgstr ""
+
+msgid "Expiry"
+msgstr ""
+
+msgid "Expiry MM/YY"
+msgstr ""
+
+msgid "Expiry of"
+msgstr ""
+
+msgid "Families often share a phone, so this is only a note."
+msgstr ""
+
+msgid "Father, husband or guardian"
+msgstr ""
+
+msgid "Female"
+msgstr ""
+
+msgid "Filter by doctor"
+msgstr ""
+
+msgid "Find an item"
+msgstr ""
+
+msgid "Find an item by name"
+msgstr ""
+
+msgid ""
+"Find the existing patient instead of registering again; you can issue a "
+"token from the search result."
+msgstr ""
+
+msgid "Find this patient"
+msgstr ""
+
+msgid "Fix the highlighted fields and save again."
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Free packs"
+msgstr ""
+
+msgid "Free packs of"
+msgstr ""
+
+msgid "Front"
+msgstr ""
+
+msgid "Full name"
+msgstr ""
+
+msgid "Goods received"
+msgstr ""
+
+msgid "Guardian"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Hospital details missing from the paper"
+msgstr ""
+
+msgid "House, street, village or locality"
+msgstr ""
+
+msgid "How many"
+msgstr ""
+
+msgid "How to reach them"
+msgstr ""
+
+msgid "If found, please return to the hospital above."
+msgstr ""
+
+msgid "In packs"
+msgstr ""
+
+msgid ""
+"In the print dialog choose scale 100% (not \"fit to page\") and turn off "
+"headers and footers."
+msgstr ""
+
+msgid "Indent"
+msgstr ""
+
+msgid "Indent views"
+msgstr ""
+
+msgid "Indents"
+msgstr ""
+
+msgid "Invoice date"
+msgstr ""
+
+msgid "Invoice total before GST"
+msgstr ""
+
+msgid "Issue now"
+msgstr ""
+
+msgid "Issue now of"
+msgstr ""
+
+msgid "Issue stock"
+msgstr ""
+
+msgid "Issue token"
+msgstr ""
+
+msgid "Issued"
+msgstr ""
+
+msgid ""
+"It is stored on this computer. A saved bill cannot be edited; if it is "
+"wrong, void it and issue a new one."
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Items on this indent"
+msgstr ""
+
+msgid "Items on this order"
+msgstr ""
+
+msgid "Items received"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Last visit"
+msgstr ""
+
+msgid "Lines sold"
+msgstr ""
+
+msgid "Low stock"
+msgstr ""
+
+msgid "Lower the quantity or remove the medicine."
+msgstr ""
+
+msgid "MRP of"
+msgstr ""
+
+msgid "MRP ₹"
+msgstr ""
+
+msgid "MRP ₹ per pack"
+msgstr ""
+
+msgid "MRP, GST included."
+msgstr ""
+
+msgid "Main"
+msgstr ""
+
+msgid "Male"
+msgstr ""
+
+msgid "Medicine"
+msgstr ""
+
+msgid "Medicines"
+msgstr ""
+
+msgid "Medicines on this sale"
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+
+msgid "Modules"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Move to another store"
+msgstr ""
+
+msgid ""
+"Must be someone other than you. A PIN check for this arrives with the "
+"login update."
+msgstr ""
+
+msgid "My paper has a letterhead"
+msgstr ""
+
+msgid "Needs"
+msgstr ""
+
+msgid "Net amount"
+msgstr ""
+
+msgid "Net amount ₹"
+msgstr ""
+
+msgid "New indent"
+msgstr ""
+
+msgid "New order"
+msgstr ""
+
+msgid "New patient"
+msgstr ""
+
+msgid "New purchase order"
+msgstr ""
+
+msgid "New sale"
+msgstr ""
+
+msgid "Newest first."
+msgstr ""
+
+msgid "No batches in this view."
+msgstr ""
+
+msgid "No indents here"
+msgstr ""
+
+msgid "No item matches"
+msgstr ""
+
+msgid "No items yet"
+msgstr ""
+
+msgid "No medicine matches"
+msgstr ""
+
+msgid "No medicines on this sale yet"
+msgstr ""
+
+msgid "No movements yet."
+msgstr ""
+
+msgid "No one has a PIN yet. Sign in with your password."
+msgstr ""
+
+msgid "No one has been set up yet"
+msgstr ""
+
+msgid "No orders here"
+msgstr ""
+
+msgid "No patient matches"
+msgstr ""
+
+msgid "No patients in"
+msgstr ""
+
+msgid "No pharmacy store is set up"
+msgstr ""
+
+msgid "No service matches"
+msgstr ""
+
+msgid "No services on this bill yet"
+msgstr ""
+
+msgid "No stock yet"
+msgstr ""
+
+msgid "No store is set up"
+msgstr ""
+
+msgid "No token issued yet."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Not allowed"
+msgstr ""
+
+msgid "Not enough stock for"
+msgstr ""
+
+msgid "Not set:"
+msgstr ""
+
+msgid "Not turned on"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Nothing here"
+msgstr ""
+
+msgid "Nothing is running low"
+msgstr ""
+
+msgid "Nothing matches"
+msgstr ""
+
+msgid "Nothing was saved."
+msgstr ""
+
+msgid "OPD BILL"
+msgstr ""
+
+msgid "OPD bill"
+msgstr ""
+
+msgid "OPD billing"
+msgstr ""
+
+msgid "OPD queue"
+msgstr ""
+
+msgid "OPD today"
+msgstr ""
+
+msgid "OPD token"
+msgstr ""
+
+msgid "On hand"
+msgstr ""
+
+msgid "On this computer, open a terminal in the VSHMS folder and run:"
+msgstr ""
+
+msgid "Only"
+msgstr ""
+
+msgid "Open Modules"
+msgstr ""
+
+msgid "Optional"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Order views"
+msgstr ""
+
+msgid "Ordered"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Out of stock"
+msgstr ""
+
+msgid "PIN code"
+msgstr ""
+
+msgid "PIN digit"
+msgstr ""
+
+msgid "Packs"
+msgstr ""
+
+msgid "Packs of"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid by"
+msgstr ""
+
+msgid "Paid in full"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Patient"
+msgstr ""
+
+msgid "Patient address"
+msgstr ""
+
+msgid "Patient card"
+msgstr ""
+
+msgid "Patient card, back"
+msgstr ""
+
+msgid "Patient card, front"
+msgstr ""
+
+msgid "Patient category"
+msgstr ""
+
+msgid "Patient name"
+msgstr ""
+
+msgid "Payer"
+msgstr ""
+
+msgid "Payment"
+msgstr ""
+
+msgid "Pharmacy and stock"
+msgstr ""
+
+msgid "Pharmacy counter"
+msgstr ""
+
+msgid "Please bring this bill and the patient card for the report."
+msgstr ""
+
+msgid "Please bring this card on every visit"
+msgstr ""
+
+msgid "Please reload"
+msgstr ""
+
+msgid "Prescriber"
+msgstr ""
+
+msgid "Prescription"
+msgstr ""
+
+msgid "Prescription number or date"
+msgstr ""
+
+msgid "Prices are the printed MRP, GST included."
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Print bill (A4)"
+msgstr ""
+
+msgid "Print card"
+msgstr ""
+
+msgid "Print patient card"
+msgstr ""
+
+msgid "Print receipt (80 mm)"
+msgstr ""
+
+msgid "Printed"
+msgstr ""
+
+msgid "Purchase orders"
+msgstr ""
+
+msgid "Qty"
+msgstr ""
+
+msgid "Quantities are in packs, as the supplier sells them."
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Quantity of"
+msgstr ""
+
+msgid "Queue"
+msgstr ""
+
+msgid "RECEIPT"
+msgstr ""
+
+msgid "Rate of"
+msgstr ""
+
+msgid "Rate ₹"
+msgstr ""
+
+msgid "Rate ₹ per pack"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Receipt"
+msgstr ""
+
+msgid "Receive a delivery to start the stock book."
+msgstr ""
+
+msgid "Receive another delivery"
+msgstr ""
+
+msgid "Receive goods"
+msgstr ""
+
+msgid "Received"
+msgstr ""
+
+msgid "Received ₹"
+msgstr ""
+
+msgid "Record count"
+msgstr ""
+
+msgid "Reg. No."
+msgstr ""
+
+msgid "Register a patient"
+msgstr ""
+
+msgid "Register as new patient"
+msgstr ""
+
+msgid "Register patient"
+msgstr ""
+
+msgid "Registered"
+msgstr ""
+
+msgid "Registration number"
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "Reject indent"
+msgstr ""
+
+msgid "Relation"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Removes stock from use. You can void it from the card."
+msgstr ""
+
+msgid "Reorder at"
+msgstr ""
+
+msgid "Requested"
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Sale dispensed"
+msgstr ""
+
+msgid "Sale summary"
+msgstr ""
+
+msgid "Sale total"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save and issue token"
+msgstr ""
+
+msgid "Save bill"
+msgstr ""
+
+msgid "Save goods received"
+msgstr ""
+
+msgid "Save only"
+msgstr ""
+
+msgid "Save the bill"
+msgstr ""
+
+msgid "Save the registration"
+msgstr ""
+
+msgid "Saved. The stock book now shows these items in"
+msgstr ""
+
+msgid ""
+"Schedule H1, X and narcotic sales are entered in the statutory register "
+"automatically."
+msgstr ""
+
+msgid "Screen locked"
+msgstr ""
+
+msgid ""
+"Search above and add each item on the invoice. Choose a purchase order to"
+" fill the lines for you."
+msgstr ""
+
+msgid ""
+"Search above for a consultation, test or procedure and press Enter to add"
+" it."
+msgstr ""
+
+msgid "Search above to add items, or start from the low-stock list."
+msgstr ""
+
+msgid "Search above to add what the department needs."
+msgstr ""
+
+msgid ""
+"Search above, press Enter to add the first match, then type the quantity "
+"in tablets, ml or pieces. The earliest-expiring batch is used "
+"automatically."
+msgstr ""
+
+msgid "Search by mobile, name or UHID"
+msgstr ""
+
+msgid "Search by mobile, name or UHID."
+msgstr ""
+
+msgid "Search patients"
+msgstr ""
+
+msgid "Search results"
+msgstr ""
+
+msgid "Second person signing off"
+msgstr ""
+
+msgid "Sections"
+msgstr ""
+
+msgid "Self pay"
+msgstr ""
+
+msgid "Send indent"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Services"
+msgstr ""
+
+msgid "Services on this bill"
+msgstr ""
+
+msgid ""
+"Set them in the .env file (VSHMS_HOSPITAL_...) and restart. They are left"
+" off the paper until then."
+msgstr ""
+
+msgid "Sets on hand to what you counted; the difference is recorded."
+msgstr ""
+
+msgid "Sex"
+msgstr ""
+
+msgid "Short by"
+msgstr ""
+
+msgid "Shortcuts"
+msgstr ""
+
+msgid "Show or hide this list"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign in with a password instead"
+msgstr ""
+
+msgid "Sign in with your password"
+msgstr ""
+
+msgid "Sign out"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Some details need attention."
+msgstr ""
+
+msgid "Start a purchase order from these"
+msgstr ""
+
+msgid "Start bill"
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Still due"
+msgstr ""
+
+msgid "Still needed"
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+msgid "Stock card"
+msgstr ""
+
+msgid "Stock count"
+msgstr ""
+
+msgid "Stock has been updated."
+msgstr ""
+
+msgid "Stock value at cost"
+msgstr ""
+
+msgid "Stock views"
+msgstr ""
+
+msgid "Stocktake"
+msgstr ""
+
+msgid "Stops owing the rest."
+msgstr ""
+
+msgid "Stops waiting for the rest."
+msgstr ""
+
+msgid "Store"
+msgstr ""
+
+msgid "Subtotal"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Supplier's invoice number"
+msgstr ""
+
+msgid "Switch user"
+msgstr ""
+
+msgid "TOTAL ₹"
+msgstr ""
+
+msgid "Take back"
+msgstr ""
+
+msgid "Take back into stock"
+msgstr ""
+
+msgid "Thank you. Get well soon."
+msgstr ""
+
+msgid "That PIN is not right."
+msgstr ""
+
+#, python-format
+msgid "That PIN is not right. %(left)d tries left."
+msgstr ""
+
+msgid "That PIN is not right. 1 try left."
+msgstr ""
+
+msgid "The original line stays on record."
+msgstr ""
+
+msgid ""
+"The page was open too long or came from somewhere else. Go back, reload "
+"it and try again."
+msgstr ""
+
+msgid "The patient has been told how their data is used and agrees."
+msgstr ""
+
+msgid "The ward sees this reason."
+msgstr ""
+
+msgid "Then reload this page and sign in."
+msgstr ""
+
+msgid ""
+"This PIN code is not in the sample directory. Type the district and state"
+" by hand."
+msgstr ""
+
+msgid "This hospital does not use this part of VSHMS."
+msgstr ""
+
+msgid "This looks like a patient already on file"
+msgstr ""
+
+msgid "This page has expired"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "To billing"
+msgstr ""
+
+msgid "To issue"
+msgstr ""
+
+msgid "Today at a glance"
+msgstr ""
+
+msgid "Token"
+msgstr ""
+
+#, python-format
+msgid "Too many wrong tries. This account is locked until %(time)s."
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total before GST"
+msgstr ""
+
+msgid "UHID"
+msgstr ""
+
+msgid "UHID and mobile"
+msgstr ""
+
+msgid ""
+"UPI QR for this amount appears here, made offline when the receipt is "
+"built (task C6)."
+msgstr ""
+
+msgid "Usable in store"
+msgstr ""
+
+msgid "Usable now"
+msgstr ""
+
+msgid "Use my PIN instead"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Value at cost ₹"
+msgstr ""
+
+msgid "View bill"
+msgstr ""
+
+msgid "View stock"
+msgstr ""
+
+msgid "Visit"
+msgstr ""
+
+msgid "Void"
+msgstr ""
+
+msgid "Void this line"
+msgstr ""
+
+msgid "Voided"
+msgstr ""
+
+msgid "Wait"
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid "Waiting for approval"
+msgstr ""
+
+msgid "Waiting for delivery"
+msgstr ""
+
+msgid "What happened"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Which patient is this bill for?"
+msgstr ""
+
+msgid "Who is the patient"
+msgstr ""
+
+msgid "Who is using this computer?"
+msgstr ""
+
+msgid "With doctor"
+msgstr ""
+
+msgid "Write off"
+msgstr ""
+
+msgid "Wrong username or password."
+msgstr ""
+
+msgid "You cannot do this"
+msgstr ""
+
+msgid "Your 4-digit PIN"
+msgstr ""
+
+msgid "Your role does not include this screen."
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "expected"
+msgstr ""
+
+msgid "expired, not counted"
+msgstr ""
+
+msgid "for"
+msgstr ""
+
+msgid "if the patient is registered"
+msgstr ""
+
+msgid "in stock"
+msgstr ""
+
+msgid "invoice"
+msgstr ""
+
+msgid "is assigned when you save."
+msgstr ""
+
+msgid "is not turned on"
+msgstr ""
+
+msgid "issued"
+msgstr ""
+
+msgid "loose"
+msgstr ""
+
+msgid "min"
+msgstr ""
+
+msgid "months"
+msgstr ""
+
+msgid "not applicable"
+msgstr ""
+
+msgid "not priced"
+msgstr ""
+
+msgid "optional"
+msgstr ""
+
+msgid "order"
+msgstr ""
+
+msgid "ordered"
+msgstr ""
+
+msgid "other patient already uses this mobile"
+msgstr ""
+
+msgid "other patients already use this mobile"
+msgstr ""
+
+msgid "pack of"
+msgstr ""
+
+msgid "patients in the queue"
+msgstr ""
+
+msgid "patients share the mobile"
+msgstr ""
+
+msgid "per"
+msgstr ""
+
+msgid "result"
+msgstr ""
+
+msgid "results"
+msgstr ""
+
+msgid "sold singly"
+msgstr ""
+
+msgid "taken back"
+msgstr ""
+
+msgid "taken back into stock."
+msgstr ""
+
+msgid "the queue"
+msgstr ""
+
+msgid "usable"
+msgstr ""
+
+msgid "waiting"
+msgstr ""
+
+msgid "years"
+msgstr ""
+

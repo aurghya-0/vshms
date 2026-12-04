@@ -32,6 +32,8 @@ class User(SyncBase, Base):
         DateTime(timezone=True), nullable=True
     )
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Language of the screens for this person ("en", "hi"); empty means the hospital default.
+    language: Mapped[str] = mapped_column(String(8), default="", server_default="")
 
 
 class Role(SyncBase, Base):
@@ -87,6 +89,18 @@ def create_user(session: Session, *, username: str, full_name: str, role_codes: 
     for code in role_codes:
         assign_role(session, user_id=user.id, role_code=code)
     return user
+
+
+def set_language(session: Session, *, user_id: str, language: str) -> None:
+    from vshms.i18n import LANGUAGES
+
+    user = session.get(User, user_id)
+    if user is None:
+        raise AccountError("Unknown user")
+    if language not in LANGUAGES:
+        raise AccountError(f"Unknown language {language}")
+    user.language = language
+    session.flush()
 
 
 def assign_role(session: Session, *, user_id: str, role_code: str) -> None:
@@ -177,5 +191,9 @@ def principal_for(session: Session, user_id: str) -> Principal | None:
         .order_by(Role.name)
     )
     return Principal(
-        user_id, permissions_for(session, user_id), name=user.full_name, roles=tuple(names)
+        user_id,
+        permissions_for(session, user_id),
+        name=user.full_name,
+        roles=tuple(names),
+        language=user.language,
     )
