@@ -10,8 +10,11 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from vshms import __version__
+from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
 from vshms.db import make_engine, make_session_factory
+from vshms.pharmacy.routes import router as pharmacy_router
+from vshms.stock.routes import router as stock_router
 from vshms.ui.demo import DemoStore
 from vshms.ui.printing import router as print_router
 from vshms.ui.routes import router as ui_router
@@ -37,6 +40,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok", "version": __version__, "mode": settings.mode.value}
 
+    install_error_handlers(app)
+    app.include_router(stock_router)
+    app.include_router(pharmacy_router)
     app.include_router(ui_router)
     app.include_router(print_router)
     return app

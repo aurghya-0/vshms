@@ -32,9 +32,21 @@ follow in Phase 1.
 - **Callers commit.** Services flush; the route (or test) commits, so a sale and its register lines land together or not at all. On `StockError`, roll the session back.
 - Time is passed in (`today`, `now`), never read inside a service.
 
+## JSON API
+
+Routers: `src/vshms/stock/routes.py` (`/api/stock/...`) and `src/vshms/pharmacy/routes.py` (`/api/pharmacy/...`). With `VSHMS_DEBUG=true` the interactive docs are at `/api/docs`. Prices are integer paise, quantities whole base units, dates ISO 8601.
+
+- **Closed by default.** Every route needs a permission through `require("code")` (`src/vshms/core/permissions.py`). No authenticator is installed until task B3, so every route answers 401. B3 sets `app.state.authenticate`; tests install their own.
+- **Permission codes used:** `stock.view`, `stock.masters`, `stock.receive`, `stock.issue`, `stock.adjust`, `stock.void`, `purchasing.order`, `purchasing.approve`, `indent.request`, `indent.approve`, `indent.issue`, `pharmacy.dispense`, `pharmacy.return`. B2 maps them to roles.
+- **Errors:** a refused request is 422 (`StockError`) or 409 when there is not enough stock; unknown order or indent ids are 404. A refused request writes nothing.
+- **Dates:** "today" is the calendar date in India (UTC+05:30), so the financial year turns at local midnight. `Settings.device_code` (`VSHMS_DEVICE_CODE`, default `1`) is part of every document number.
+- **The database is not migrated at start-up.** Run `uv run alembic upgrade head` before using the API.
+
 ## Not done yet (needs other tracks)
 
-- HTTP routes and screens (permissions B2, UI B6).
+- Real sign-in and roles (B2, B3); screens (B6).
+- A route that **reads** the H1/X/NDPS registers: every read must be audited and the audit log (A2) does not exist yet.
+- The narcotics second signer is a user id the caller supplies; it is not yet authenticated (needs the PIN switch from B3).
 - Outbox, HLC stamping and `site_id`/`device_id` on rows (sync tasks A1–A3). `SyncBase` holds the columns with default values until then.
 - Audit entries (A2) for register reads and stock adjustments.
 - A supplier ledger and payments, and purchase returns against an order.

@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     hospital_tax_note: str = ""  # GST wording, as confirmed by the hospital's CA
     # Hospital accent on printouts. Strictly a #RRGGBB colour: it goes into a stylesheet.
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
+    # Letters and digits only, up to 4: part of every document number made on this device.
+    device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
     host: str = "127.0.0.1"
     port: int = 8710
 

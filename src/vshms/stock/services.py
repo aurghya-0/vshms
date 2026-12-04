@@ -126,6 +126,35 @@ def create_item(
     return item
 
 
+def list_stores(session: Session) -> list[Store]:
+    return list(session.scalars(select(Store).where(Store.active.is_(True)).order_by(Store.code)))
+
+
+def list_suppliers(session: Session) -> list[Supplier]:
+    return list(
+        session.scalars(select(Supplier).where(Supplier.active.is_(True)).order_by(Supplier.name))
+    )
+
+
+def search_items(
+    session: Session, *, text: str = "", store_kind: StoreKind | None = None, limit: int = 50
+) -> list[Item]:
+    """Active items whose name, generic name, code or barcode contains ``text``."""
+    query = select(Item).where(Item.active.is_(True))
+    if store_kind is not None:
+        query = query.where(Item.store_kind == store_kind)
+    needle = text.strip()
+    if needle:
+        pattern = f"%{needle.replace('%', '').replace('_', '')}%"
+        query = query.where(
+            Item.name.ilike(pattern)
+            | Item.generic_name.ilike(pattern)
+            | Item.code.ilike(pattern)
+            | (Item.barcode == needle)
+        )
+    return list(session.scalars(query.order_by(Item.name).limit(min(limit, 200))))
+
+
 # ---------------------------------------------------------------- ledger primitives
 
 
