@@ -6,6 +6,8 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 datas = (
     collect_data_files("vshms")  # templates, static, locale, masters samples
+    + collect_data_files("sqladmin")  # its templates and static files
+    + collect_data_files("babel")  # locale data used by the number and date formats
     + [("../migrations", "migrations"), ("../alembic.ini", ".")]
 )
 hidden = collect_submodules("vshms") + collect_submodules("uvicorn") + ["argon2", "sqladmin"]
