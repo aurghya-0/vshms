@@ -5,7 +5,7 @@
 {% block content %}
 <div class="page-head">
   <h1>{{ _('Stock') }}</h1>
-  <p>{% if o.store %}{{ o.store.name }} · {{ _('Stock value') }} ₹{{ o.value_paise|paise }} · {% endif %}{{ on|dmy }}</p>
+  <p>{% if o.store %}{{ o.store.name }} · {{ _('Stock value at cost') }} ₹{{ o.value_paise|paise }} · {% endif %}{{ on|dmy }}</p>
 </div>
 {% if not o.store %}
 <section class="panel"><div class="empty"><h2>{{ _('No store is set up') }}</h2>

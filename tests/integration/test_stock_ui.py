@@ -345,7 +345,7 @@ def test_receive_item_search(ui: TestClient) -> None:
 
     assert "Cetirizine" in response.text
     assert "No item matches" in ui.get("/stock/receive/items?q=zzz").text
-    assert "Type an item name" in ui.get("/stock/receive/items?q=").text
+    assert ui.get("/stock/receive/items?q=").text.strip() == ""
 
 
 def test_receive_add_and_remove_a_line(app: FastAPI, ui: TestClient) -> None:
@@ -717,7 +717,7 @@ def test_counter_renders_and_searches(ui: TestClient) -> None:
     assert "Pharmacy counter" in ui.get("/pharmacy").text
     found = ui.get("/pharmacy/items?q=amox")
     assert "Amoxicillin" in found.text and "Schedule H" in found.text
-    assert "Type a medicine name" in ui.get("/pharmacy/items?q=").text
+    assert ui.get("/pharmacy/items?q=").text.strip() == ""
 
 
 def test_counter_lines_price_and_remove(app: FastAPI, ui: TestClient) -> None:
@@ -845,3 +845,21 @@ def test_pharmacy_without_a_store_shows_empty_state(app: FastAPI) -> None:
     Base.metadata.create_all(app.state.engine)
     with TestClient(app) as client:
         assert "No pharmacy store is set up" in client.get("/pharmacy").text
+
+
+def test_low_stock_tab_explains_expired_stock_that_does_not_count(ui: TestClient) -> None:
+    response = ui.get("/stock?view=low")
+
+    assert "expired, not counted" in response.text
+
+
+def test_single_unit_items_show_their_unit_on_hand(ui: TestClient) -> None:
+    response = ui.get("/stock/table?q=saline")
+
+    assert "bottle" in response.text
+
+
+def test_empty_order_tabs_hide_zero_counts(ui: TestClient) -> None:
+    response = ui.get("/stock/indents")
+
+    assert 'class="badge">0' not in response.text

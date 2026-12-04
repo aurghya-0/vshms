@@ -4,11 +4,12 @@
 {% block title %}{{ _('Indents') }}{% endblock %}
 {% block back %}/stock{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Indents') }}</h1><p><a class="btn btn--primary btn--sm" href="/stock/indents/new">{{ icon('plus') }}{{ _('New indent') }}</a></p></div>
+<div class="page-head"><h1>{{ _('Indents') }}</h1><p>{{ _("Newest first.") }}</p></div>
+<p><a class="btn btn--primary" href="/stock/indents/new">{{ icon('plus') }}{{ _('New indent') }}</a></p>
 {{ flash(done, problem) }}
 <nav class="tabs" aria-label="{{ _('Indent views') }}">
   {% for key, label in [('open', _('To issue')), ('pending', _('Waiting for approval')), ('all', _('All indents'))] %}
-  <a class="tab" href="/stock/indents?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} <span class="badge">{{ counts[key] }}</span></a>{% endfor %}
+  <a class="tab" href="/stock/indents?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} {% if counts[key] %}<span class="badge">{{ counts[key] }}</span>{% endif %}</a>{% endfor %}
 </nav>
 <section class="panel">
 {% if indents %}

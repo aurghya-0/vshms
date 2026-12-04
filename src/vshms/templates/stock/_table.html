@@ -14,21 +14,22 @@
     <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Usable now') }}</th><th scope="col" class="num">{{ _('Reorder at') }}</th><th scope="col" class="num">{{ _('Short by') }}</th></tr></thead>
     <tbody>{% for row, item in o.low %}<tr>
       <td><div class="cell-name"><b>{{ item.name }}</b><span>{{ item.generic_name }}</span></div></td>
-      <td class="num">{{ row.on_hand }} <small class="unit">{{ item.unit }}</small></td>
+      <td class="num">{{ row.on_hand }} <small class="unit">{{ item.unit }}</small>
+        {% set gone = o.expired_by_item.get(item.id) %}{% if gone %}<small class="unit"><a href="/stock/batches/{{ gone.batch_id }}?store={{ o.store.id }}">{{ gone.on_hand }} {{ _('expired, not counted') }}</a></small>{% endif %}</td>
       <td class="num">{{ row.reorder_level }}</td>
       <td class="num"><span class="badge badge--warn">{{ icon('alert') }}{{ row.shortfall }}</span></td></tr>{% endfor %}</tbody></table></div>
-  <p class="hint" style="padding: 12px 16px"><a href="/stock/orders/new?suggest=1&store={{ o.store.id }}">{{ _('Start a purchase order from these') }}</a></p>
+  <p class="hint" style="padding: 4px 16px"><a class="block-link" href="/stock/orders/new?suggest=1&store={{ o.store.id }}">{{ _('Start a purchase order from these') }}</a></p>
   {% else %}<div class="empty"><h2>{{ _('Nothing is running low') }}</h2><p>{{ _('Every item is above its reorder level.') }}</p></div>{% endif %}
 {% else %}
   {% if o.batches %}
   <div class="table-wrap"><table class="table">
     <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th>
-      <th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value ₹') }}</th></tr></thead>
+      <th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value at cost ₹') }}</th></tr></thead>
     <tbody>{% for b in o.batches %}<tr>
       <td><div class="cell-name"><b><a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a></b></div></td>
       <td>{{ b.batch_no }}</td>
       <td>{{ expiry_badge(b.expiry, on) }}</td>
-      <td class="num">{{ b.on_hand }}{% if b.pack_size > 1 %} <small class="unit">{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}</small>{% endif %}</td>
+      <td class="num">{{ b.on_hand }}<small class="unit">{% if b.pack_size > 1 %}{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}{% else %}{{ b.unit }}{% endif %}</small></td>
       <td class="num">{{ b.mrp_paise|paise }}</td>
       <td class="num">{{ ((b.on_hand * b.purchase_rate_paise) // b.pack_size)|paise }}</td></tr>{% endfor %}</tbody></table></div>
   {% else %}

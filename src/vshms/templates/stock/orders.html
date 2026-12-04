@@ -4,11 +4,12 @@
 {% block title %}{{ _('Purchase orders') }}{% endblock %}
 {% block back %}/stock{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Purchase orders') }}</h1><p><a class="btn btn--primary btn--sm" href="/stock/orders/new">{{ icon('plus') }}{{ _('New order') }}</a></p></div>
+<div class="page-head"><h1>{{ _('Purchase orders') }}</h1><p>{{ _("Newest first.") }}</p></div>
+<p><a class="btn btn--primary" href="/stock/orders/new">{{ icon('plus') }}{{ _('New order') }}</a></p>
 {{ flash(done, problem) }}
 <nav class="tabs" aria-label="{{ _('Order views') }}">
   {% for key, label in [('open', _('Waiting for delivery')), ('pending', _('Waiting for approval')), ('all', _('All orders'))] %}
-  <a class="tab" href="/stock/orders?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} <span class="badge">{{ counts[key] }}</span></a>{% endfor %}
+  <a class="tab" href="/stock/orders?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} {% if counts[key] %}<span class="badge">{{ counts[key] }}</span>{% endif %}</a>{% endfor %}
 </nav>
 <section class="panel">
 {% if orders %}

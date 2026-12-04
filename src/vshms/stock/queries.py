@@ -24,6 +24,7 @@ class BatchStock:
     mrp_paise: int
     purchase_rate_paise: int
     pack_size: int
+    unit: str = ""
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,7 @@ def stock_by_batch(
             batch.mrp_paise,
             batch.purchase_rate_paise,
             item.pack_size,
+            item.unit,
         )
         for batch, item, qty in session.execute(query).all()
     ]

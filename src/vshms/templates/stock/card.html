@@ -20,7 +20,7 @@
         <td class="num"><strong>{{ '%+d'|format(m.quantity) }}</strong></td>
         <td>{{ m.reason }}</td>
         <td class="actions">{% if m.kind != VOID and not r.voided and not m.amends_id %}
-          {{ reason_form('/stock/movements/' ~ m.id ~ '/void', _('Void'), _('Void this line'), _('The original line stays on record.')) }}
+          {{ reason_form('/stock/movements/' ~ m.id ~ '/void', _('Void'), _('Void this line'), _('The original line stays on record.'), _('Void') ~ ' ' ~ ('%+d'|format(m.quantity)) ~ ' ' ~ _(kinds[m.kind]) ~ ' ' ~ (m.occurred_at|dmy)) }}
           {% endif %}</td></tr>
       {% else %}<tr><td colspan="5" class="muted">{{ _('No movements yet.') }}</td></tr>{% endfor %}</tbody></table></div>
   </section>
@@ -31,11 +31,13 @@
       <h3>{{ _('Stock count') }}</h3>
       <div class="field"><label for="counted">{{ _('Counted on the shelf') }} ({{ item.unit }})</label><input id="counted" class="input input--num" name="counted" inputmode="numeric" required></div>
       <div class="field"><label for="count-reason">{{ _('Reason') }}</label><input id="count-reason" class="input" name="reason" required maxlength="200" value="{{ _('Stocktake') }}"></div>
+      <p class="hint">{{ _('Sets on hand to what you counted; the difference is recorded.') }}</p>
       <button class="btn btn--primary btn--sm" type="submit">{{ _('Record count') }}</button></form>
     <form method="post" action="/stock/batches/{{ batch.id }}/write-off"><input type="hidden" name="store" value="{{ store.id }}">
       <h3>{{ _('Write off') }}</h3>
       <div class="field"><label for="wo-q">{{ _('Quantity') }} ({{ item.unit }})</label><input id="wo-q" class="input input--num" name="quantity" inputmode="numeric" required></div>
       <div class="field"><label for="wo-r">{{ _('Reason') }}</label><input id="wo-r" class="input" name="reason" required maxlength="200" placeholder="{{ _('Expired, damaged, lost') }}"></div>
+      <p class="hint">{{ _('Removes stock from use. You can void it from the card.') }}</p>
       <button class="btn btn--sm" type="submit">{{ _('Write off') }}</button></form>
     {% if others %}
     <form method="post" action="/stock/batches/{{ batch.id }}/transfer"><input type="hidden" name="store" value="{{ store.id }}">

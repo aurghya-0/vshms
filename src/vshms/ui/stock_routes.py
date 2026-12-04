@@ -75,6 +75,7 @@ class Overview:
     value_paise: int
     batches: list[queries.BatchStock] = field(default_factory=list)
     low: list[tuple[queries.ReorderRow, Item]] = field(default_factory=list)
+    expired_by_item: dict[str, queries.BatchStock] = field(default_factory=dict)
 
 
 def build_overview(db: Session, store_id: str, view: str, query: str, today: date) -> Overview:
@@ -97,6 +98,8 @@ def build_overview(db: Session, store_id: str, view: str, query: str, today: dat
     needle = overview.query.lower()
     chosen = {"all": everything, "near": near, "expired": expired}.get(view, [])
     overview.batches = [b for b in chosen if not needle or needle in b.item_name.lower()]
+    for batch in expired:
+        overview.expired_by_item.setdefault(batch.item_id, batch)
     if view == "low":
         for row in low:
             item = db.get(Item, row.item_id)
