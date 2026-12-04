@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 23:26+0530\n"
+"POT-Creation-Date: 2026-12-04 23:37+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -527,6 +527,9 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+msgid "Date given"
+msgstr ""
+
 msgid "Date of admission"
 msgstr ""
 
@@ -721,6 +724,9 @@ msgstr ""
 msgid "Final bill made"
 msgstr ""
 
+msgid "Find a medicine"
+msgstr ""
+
 msgid "Find an item"
 msgstr ""
 
@@ -859,6 +865,9 @@ msgstr ""
 msgid "IPD bill"
 msgstr ""
 
+msgid "IPD chart"
+msgstr ""
+
 msgid "If found, please return to the hospital above."
 msgstr ""
 
@@ -904,6 +913,12 @@ msgid "Invoice date"
 msgstr ""
 
 msgid "Invoice total before GST"
+msgstr ""
+
+msgid "Issue"
+msgstr ""
+
+msgid "Issue medicines"
 msgstr ""
 
 msgid "Issue now"
@@ -989,6 +1004,9 @@ msgstr ""
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
 
+msgid "MRP"
+msgstr ""
+
 msgid "MRP of"
 msgstr ""
 
@@ -1043,6 +1061,14 @@ msgstr ""
 msgid "Medicines are charged at MRP, which includes GST."
 msgstr ""
 
+msgid "Medicines found"
+msgstr ""
+
+msgid ""
+"Medicines go on the bill at MRP. The earliest-expiring batch is used. "
+"Unused medicines are taken back from the charges list above."
+msgstr ""
+
 msgid "Medicines on this sale"
 msgstr ""
 
@@ -1079,6 +1105,9 @@ msgid "Name"
 msgstr ""
 
 msgid "Name and roles"
+msgstr ""
+
+msgid "Narcotic drugs only."
 msgstr ""
 
 msgid "Needed when the admission was more than 30 minutes ago."
@@ -1227,6 +1256,9 @@ msgid "Not taking patients"
 msgstr ""
 
 msgid "Not turned on"
+msgstr ""
+
+msgid "Not used"
 msgstr ""
 
 msgid "Not yet chosen"
@@ -1430,6 +1462,9 @@ msgstr ""
 msgid "Prescription number or date"
 msgstr ""
 
+msgid "Prescription, for scheduled drugs"
+msgstr ""
+
 msgid "Prices are the printed MRP, GST included."
 msgstr ""
 
@@ -1571,6 +1606,9 @@ msgid "Reorder level (units)"
 msgstr ""
 
 msgid "Requested"
+msgstr ""
+
+msgid "Return"
 msgstr ""
 
 msgid "Reversal"
@@ -1852,6 +1890,9 @@ msgid "Switched off"
 msgstr ""
 
 msgid "TOTAL ₹"
+msgstr ""
+
+msgid "Tablets, ml or pieces"
 msgstr ""
 
 msgid "Take a deposit"
@@ -2169,6 +2210,9 @@ msgid "patients share the mobile"
 msgstr ""
 
 msgid "per"
+msgstr ""
+
+msgid "per pack of"
 msgstr ""
 
 msgid "printed on tokens, prescriptions and bills"

@@ -102,7 +102,11 @@
   {% for row in o.charges %}{% set c = row.line %}<tr{% if row.reversed or row.is_reversal %} class="struck"{% endif %}>
     <td class="nowrap">{{ c.charge_date|dmy }}</td><td>{{ c.description }} <span class="hint">· {{ kind_names[c.kind] }}</span>{% if row.is_reversal %} <span class="badge badge--warn">{{ _('Reversal') }}</span> <span class="hint">{{ c.reason }}</span>{% endif %}</td>
     <td class="num">{{ c.qty }}</td><td class="num">{{ c.rate_paise|paise }}</td><td class="num">{{ c.amount_paise|paise }}</td>
-    <td>{% if not locked and not row.reversed and not row.is_reversal and not c.automatic and c.kind != 'medicine' and 'ipd.charge' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/charges/' ~ c.id ~ '/reverse', _('Reverse'), _('Why it was wrong')) }}{% endif %}</td></tr>{% endfor %}
+    <td>{% if not locked and not row.reversed and not row.is_reversal and not c.automatic and c.kind != 'medicine' and 'ipd.charge' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/charges/' ~ c.id ~ '/reverse', _('Reverse'), _('Why it was wrong')) }}
+      {% elif not locked and row.returnable > 0 and 'pharmacy.return' in can %}
+      <details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Return') }}</summary>
+        <form method="post" action="/ipd/admissions/{{ a.id }}/medicines/{{ c.id }}/return" class="row-form" novalidate><input class="input input--num" name="quantity" value="{{ row.returnable }}" inputmode="numeric" aria-label="{{ _('Quantity') }}"><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Not used') }}" autocomplete="off"><button class="btn btn--sm" type="submit">{{ _('Take back') }}</button></form></details>
+      {% endif %}</td></tr>{% endfor %}
   </tbody></table></div>
   {% else %}<p class="hint">{{ _('No charges entered yet.') }}</p>{% endif %}
   {% if not locked and 'ipd.charge' in can %}
@@ -117,6 +121,35 @@
     </form></details>
   {% endif %}
 </div></section>
+
+{% if not locked and 'pharmacy.dispense' in can and stores %}
+<section id="medicines" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Issue medicines') }}</h2>
+  <p class="hint">{{ _('Medicines go on the bill at MRP. The earliest-expiring batch is used. Unused medicines are taken back from the charges list above.') }}</p>
+  <form method="post" action="/ipd/admissions/{{ a.id }}/medicines" novalidate>
+    <div class="grid">
+      {% if stores|length > 1 %}<div class="field c4"><label for="m-store">{{ _('Store') }}</label><select id="m-store" class="input" name="store_id">{% for st in stores %}<option value="{{ st.id }}">{{ st.name }}</option>{% endfor %}</select></div>
+      {% else %}<input type="hidden" name="store_id" value="{{ stores[0].id }}">{% endif %}
+      <div class="field c8"><label for="m-find">{{ _('Find a medicine') }}</label>
+        <input id="m-find" class="input" type="search" name="q" autocomplete="off" hx-get="/ipd/medicines/items" hx-target="#m-found" hx-trigger="input changed delay:200ms, search" hx-include="[name='store_id']" hx-sync="this:replace"></div>
+    </div>
+    <div id="m-found" aria-live="polite"></div>
+    <div class="grid">
+      <div class="field c3"><label for="m-qty">{{ _('Quantity') }}</label><input id="m-qty" class="input input--num" name="quantity" inputmode="numeric" autocomplete="off"><p class="hint">{{ _('Tablets, ml or pieces') }}</p></div>
+      <div class="field c3"><label for="m-on">{{ _('Date given') }}</label><input id="m-on" class="input" type="date" name="charge_date" value="{{ (o.discharged_at.date().isoformat()) if o.discharged_at else today_iso }}"></div>
+    </div>
+    {% if 'pharmacy.dispense_scheduled' in can %}
+    <details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Prescription, for scheduled drugs') }}</summary>
+      <div class="grid">
+        <div class="field c4"><label for="m-doc">{{ _('Prescriber') }}</label><input id="m-doc" class="input" name="prescriber_name" value="{{ o.doctor }}" autocomplete="off"></div>
+        <div class="field c4"><label for="m-reg">{{ _('Registration number') }}</label><input id="m-reg" class="input" name="prescriber_reg" autocomplete="off"></div>
+        <div class="field c4"><label for="m-rx">{{ _('Prescription number or date') }}</label><input id="m-rx" class="input" name="prescription_ref" value="{{ _('IPD chart') }} {{ a.number }}" autocomplete="off"></div>
+        <div class="field c6"><label for="m-second">{{ _('Second person signing off') }}</label><input id="m-second" class="input" name="second_signer" autocomplete="off"><p class="hint">{{ _('Narcotic drugs only.') }}</p></div>
+      </div></details>
+    {% endif %}
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('pill') }}{{ _('Issue') }}</button></p>
+  </form>
+</div></section>
+{% endif %}
 
 <section id="bills" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Bills') }}</h2>
   {% if o.bills %}

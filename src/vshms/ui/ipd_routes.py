@@ -14,12 +14,17 @@ from vshms.billing import services as billing
 from vshms.core.clock import INDIA
 from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
-from vshms.ipd import beds, bills, board, charges, deposits, overview
+from vshms.ipd import beds, bills, board, charges, deposits, medicines, overview
 from vshms.ipd.models import BillingMode, BillKind, ChargeKind, DischargeKind
 from vshms.opd import services as opd
 from vshms.patients import services as patients
+from vshms.pharmacy.services import DispenseRequest, Prescriber
+from vshms.stock import queries
+from vshms.stock.models import StoreKind
+from vshms.stock.services import search_items
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
+from vshms.ui.pharmacy_routes import pharmacy_stores
 from vshms.ui.printing import SEX_WORDS, context
 from vshms.ui.routes import Desk, render
 from vshms.ui.stockfmt import paise_to_rupees
@@ -178,7 +183,7 @@ Mover = Annotated[Principal, Depends(require_ui("ipd.transfer"))]
 Discharger = Annotated[Principal, Depends(require_ui("ipd.discharge"))]
 Canceller = Annotated[Principal, Depends(require_ui("ipd.enter_late"))]
 REFUSED = (adm.AdmissionError, charges.ChargeError, deposits.DepositError, bills.BillError,
-           beds.WardError)  # fmt: skip
+           beds.WardError, medicines.MedicineError)  # fmt: skip
 DISCHARGE_KINDS = ("normal", "lama", "referred", "absconded", "death")
 
 
@@ -210,6 +215,7 @@ def admission_page(
         "o": found, "nav": "ipd", "can": user.permissions, "today_iso": local.date().isoformat(),
         "time_now": local.strftime("%H:%M"), "services": billing.list_services(db, limit=500),
         "free_beds": overview.transfer_beds(db), "pay_modes": MODES,
+        "stores": pharmacy_stores(db),
         "discharge_kinds": DISCHARGE_KINDS,
         "done": request.query_params.get("done", ""),
         "problem": request.query_params.get("problem", ""),
@@ -403,3 +409,68 @@ async def cancel_admission(
         db.rollback()
         return _page(admission_id, problem=str(error), anchor="#stay")
     return RedirectResponse(f"/ipd?done={quote('Admission cancelled')}", status_code=303)
+
+
+# ---- medicines --------------------------------------------------------------------------------
+
+Issuer = Annotated[Principal, Depends(require_ui("pharmacy.dispense"))]
+Taker = Annotated[Principal, Depends(require_ui("pharmacy.return"))]
+
+
+@router.get("/ipd/medicines/items", response_class=HTMLResponse)
+def medicine_choices(
+    request: Request, db: DbSession, _: Issuer, today: Today, q: str = "", store: str = ""
+) -> Response:
+    """Medicines matching ``q`` with what is usable in the chosen pharmacy store."""
+    stores = pharmacy_stores(db)
+    chosen = next((s for s in stores if s.id == store), stores[0] if stores else None)
+    items = search_items(db, text=q, store_kind=StoreKind.PHARMACY, limit=8) if q.strip() else []
+    usable = queries.usable_by_item(db, chosen.id, [i.id for i in items], today=today) if chosen \
+        else {}  # fmt: skip
+    rows = [(i, usable.get(i.id, 0), queries.latest_mrp_paise(db, i.id, today=today))
+            for i in items]  # fmt: skip
+    return render(request, "ipd/_medicines.html", {"rows": rows, "query": q})
+
+
+@router.post("/ipd/admissions/{admission_id}/medicines")
+async def issue_medicine(
+    request: Request, db: DbSession, user: Issuer, now: Now, today: Today, admission_id: str
+) -> Response:
+    form = await request.form()
+    name, reg = formparse.text(form, "prescriber_name"), formparse.text(form, "prescriber_reg")
+
+    def act() -> None:
+        raw = formparse.text(form, "quantity")
+        if not raw.isdigit() or int(raw) <= 0:
+            raise medicines.MedicineError("Enter how many tablets, ml or pieces were given")
+        if not formparse.text(form, "item_id"):
+            raise medicines.MedicineError("Choose the medicine")
+        medicines.issue(
+            db, admission_id=admission_id, store_id=formparse.text(form, "store_id"),
+            requests=[DispenseRequest(formparse.text(form, "item_id"), int(raw))],
+            charge_date=_on(form), entry=entry_for(user, now), today=today,
+            may_dispense_scheduled="pharmacy.dispense_scheduled" in user.permissions,
+            prescriber=Prescriber(name, reg) if name or reg else None,
+            prescription_ref=formparse.text(form, "prescription_ref"),
+            second_signer_id=formparse.text(form, "second_signer"),
+        )  # fmt: skip
+
+    return _carry_out(db, admission_id, "Medicine issued", "#medicines", act)
+
+
+@router.post("/ipd/admissions/{admission_id}/medicines/{charge_id}/return")
+async def return_medicine(
+    request: Request, db: DbSession, user: Taker, now: Now, today: Today, admission_id: str,
+    charge_id: str,
+) -> Response:  # fmt: skip
+    form = await request.form()
+
+    def act() -> None:
+        raw = formparse.text(form, "quantity")
+        if not raw.isdigit() or int(raw) <= 0:
+            raise medicines.MedicineError("Enter how many are coming back")
+        medicines.give_back(db, charge_id=charge_id, quantity=int(raw),
+                            reason=formparse.text(form, "reason"), entry=entry_for(user, now),
+                            today=today)  # fmt: skip
+
+    return _carry_out(db, admission_id, "Medicine taken back", "#medicines", act)

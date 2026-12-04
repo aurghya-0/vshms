@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:26+0530\n"
+"POT-Creation-Date: 2026-12-04 23:37+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -553,6 +553,9 @@ msgstr "डुप्लिकेट प्रति"
 msgid "Date"
 msgstr "तारीख"
 
+msgid "Date given"
+msgstr "देने की तारीख"
+
 msgid "Date of admission"
 msgstr "भर्ती की तारीख"
 
@@ -751,6 +754,9 @@ msgstr "अंतिम"
 msgid "Final bill made"
 msgstr "अंतिम बिल बना"
 
+msgid "Find a medicine"
+msgstr "दवा खोजें"
+
 msgid "Find an item"
 msgstr ""
 
@@ -895,6 +901,9 @@ msgstr "आईपीडी अंतरिम बिल"
 msgid "IPD bill"
 msgstr "आईपीडी बिल"
 
+msgid "IPD chart"
+msgstr "आईपीडी चार्ट"
+
 msgid "If found, please return to the hospital above."
 msgstr "मिलने पर कृपया ऊपर दिए अस्पताल में लौटा दें।"
 
@@ -943,6 +952,12 @@ msgstr ""
 
 msgid "Invoice total before GST"
 msgstr ""
+
+msgid "Issue"
+msgstr "दें"
+
+msgid "Issue medicines"
+msgstr "दवाएँ दें"
 
 msgid "Issue now"
 msgstr ""
@@ -1031,6 +1046,9 @@ msgstr ""
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
 
+msgid "MRP"
+msgstr "एमआरपी"
+
 msgid "MRP of"
 msgstr ""
 
@@ -1085,6 +1103,16 @@ msgstr "दवाएँ और आपूर्तिकर्ता"
 msgid "Medicines are charged at MRP, which includes GST."
 msgstr "दवाइयाँ एमआरपी पर ली जाती हैं, जिसमें जीएसटी शामिल है।"
 
+msgid "Medicines found"
+msgstr "मिली दवाएँ"
+
+msgid ""
+"Medicines go on the bill at MRP. The earliest-expiring batch is used. "
+"Unused medicines are taken back from the charges list above."
+msgstr ""
+"दवाएँ एमआरपी पर बिल में जुड़ती हैं। सबसे पहले समाप्त होने वाला बैच दिया "
+"जाता है। बची दवाएँ ऊपर की शुल्क सूची से वापस ली जाती हैं।"
+
 msgid "Medicines on this sale"
 msgstr ""
 
@@ -1122,6 +1150,9 @@ msgstr "नाम"
 
 msgid "Name and roles"
 msgstr "नाम और भूमिकाएँ"
+
+msgid "Narcotic drugs only."
+msgstr "केवल नशीली (नारकोटिक) दवाओं के लिए।"
 
 msgid "Needed when the admission was more than 30 minutes ago."
 msgstr "जब भर्ती 30 मिनट से पहले हुई हो, तब ज़रूरी।"
@@ -1190,7 +1221,7 @@ msgid "No items yet"
 msgstr "अभी कोई सामान नहीं"
 
 msgid "No medicine matches"
-msgstr ""
+msgstr "कोई दवा नहीं मिली"
 
 msgid "No medicines on this sale yet"
 msgstr ""
@@ -1272,6 +1303,9 @@ msgstr "मरीज़ नहीं देख रहे"
 
 msgid "Not turned on"
 msgstr "चालू नहीं है"
+
+msgid "Not used"
+msgstr "उपयोग नहीं हुआ"
 
 msgid "Not yet chosen"
 msgstr "अभी नहीं चुना"
@@ -1373,7 +1407,7 @@ msgid "Out of service"
 msgstr "बंद"
 
 msgid "Out of stock"
-msgstr ""
+msgstr "स्टॉक में नहीं"
 
 msgid "PIN (4 digits)"
 msgstr "PIN (4 अंक)"
@@ -1466,13 +1500,16 @@ msgid "Please reload"
 msgstr "कृपया पेज दोबारा खोलें"
 
 msgid "Prescriber"
-msgstr ""
+msgstr "पर्चा लिखने वाले डॉक्टर"
 
 msgid "Prescription"
 msgstr ""
 
 msgid "Prescription number or date"
-msgstr ""
+msgstr "पर्चे का नंबर या तारीख"
+
+msgid "Prescription, for scheduled drugs"
+msgstr "पर्चा, शेड्यूल दवाओं के लिए"
 
 msgid "Prices are the printed MRP, GST included."
 msgstr ""
@@ -1508,7 +1545,7 @@ msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
 
 msgid "Quantity"
-msgstr ""
+msgstr "मात्रा"
 
 msgid "Quantity of"
 msgstr "मात्रा:"
@@ -1616,6 +1653,9 @@ msgstr "पुनः ऑर्डर स्तर (इकाई)"
 
 msgid "Requested"
 msgstr ""
+
+msgid "Return"
+msgstr "वापस लें"
 
 msgid "Reversal"
 msgstr "उलटी प्रविष्टि"
@@ -1732,7 +1772,7 @@ msgid "Search to narrow the list."
 msgstr "सूची छोटी करने के लिए खोजें।"
 
 msgid "Second person signing off"
-msgstr ""
+msgstr "दूसरे हस्ताक्षरकर्ता"
 
 msgid "Sections"
 msgstr "अनुभाग"
@@ -1865,7 +1905,7 @@ msgid "Stops waiting for the rest."
 msgstr ""
 
 msgid "Store"
-msgstr ""
+msgstr "स्टोर"
 
 msgid "Store code"
 msgstr "भंडार कोड"
@@ -1900,11 +1940,14 @@ msgstr "बंद किया गया"
 msgid "TOTAL ₹"
 msgstr "कुल ₹"
 
+msgid "Tablets, ml or pieces"
+msgstr "गोलियाँ, ml या नग"
+
 msgid "Take a deposit"
 msgstr "जमा राशि लें"
 
 msgid "Take back"
-msgstr ""
+msgstr "वापस लें"
 
 msgid "Take back into stock"
 msgstr ""
@@ -2225,6 +2268,9 @@ msgstr "मरीज़ एक ही मोबाइल साझा करत�
 msgid "per"
 msgstr ""
 
+msgid "per pack of"
+msgstr "प्रति पैक, जिसमें"
+
 msgid "printed on tokens, prescriptions and bills"
 msgstr "टोकन, पर्चे और बिलों पर छपता है"
 
@@ -2256,7 +2302,7 @@ msgid "to now"
 msgstr "से अब तक"
 
 msgid "usable"
-msgstr ""
+msgstr "उपयोग योग्य"
 
 msgid "waiting"
 msgstr "प्रतीक्षा में"

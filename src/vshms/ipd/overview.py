@@ -34,6 +34,7 @@ class ChargeRow:
     line: IpdCharge
     reversed: bool  # a later line cancels it
     is_reversal: bool
+    returnable: int = 0  # a medicine line: how many can still be taken back
 
 
 @dataclass(frozen=True)
@@ -83,13 +84,19 @@ def overview(
               if state.admission.doctor_id else None)  # fmt: skip
     every = charges.lines(session, admission_id)
     reversed_ids = {c.reverses_id for c in every if c.reverses_id}
+    returned: dict[str, int] = {}
+    for c in every:
+        if c.returns_id:
+            returned[c.returns_id] = returned.get(c.returns_id, 0) - c.qty
     return Overview(
         state=state, patient=patient, doctor=doctor.full_name if doctor else "",
         stays=[StayRow(_bed_text(session, s.bed_id), _local(s.start),
                        _local(s.end) if s.end else None) for s in state.stays],
         discharged_at=_local(state.discharge.discharged_at) if state.discharge else None,
         days=len(charges.expected_days(session, admission_id, as_of=as_of)),
-        charges=[ChargeRow(c, c.id in reversed_ids, c.reverses_id is not None) for c in every],
+        charges=[ChargeRow(c, c.id in reversed_ids, c.reverses_id is not None,
+                           c.qty - returned.get(c.id, 0) if c.stock_movement_id
+                           and not c.returns_id else 0) for c in every],
         receipts=deposits.receipts(session, admission_id),
         bills=bills.bills(session, admission_id),
         account=deposits.account(session, admission_id, as_of=as_of, room_gst=room_gst),
