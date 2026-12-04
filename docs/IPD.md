@@ -8,7 +8,7 @@ Both modes share one set of records: an **admission**, the **bed stays** (which 
 
 | | Running bill (general rule) | Bill at discharge (small hospital) |
 |---|---|---|
-| Admission | Entered when the patient arrives | Entered on arrival **or** later on discharge day, with a past admission time (`ipd.admit_late`: admin and manager; a reason is required and the entry is audited) |
+| Admission | Entered when the patient arrives | Entered on arrival **or** later on discharge day, with a past admission time (`ipd.enter_late`: admin and manager; a reason is required and the entry is audited) |
 | Bed, nursing and doctor visit charges | Posted automatically each day | Worked out at discharge from the bed stays, then shown for checking |
 | Medicines, consumables, procedures | Charged to the admission as given | Entered at discharge, often from the ward's paper sheet |
 | Deposits | At admission and later | Optional |
@@ -24,9 +24,9 @@ The hospital chooses its usual mode in settings, and it can be changed for one a
 - **GST on room rent:** non-ICU rooms above the threshold in PLAN.md (₹5,000 a day, 5%) are taxed. The threshold and rate live in configuration. `TODO(compliance): verify`.
 - **Medicines** are issued from the pharmacy against the admission and appear on the IPD bill; nobody pays at the counter during the stay. The scheduled-drug rules of the pharmacy counter still apply.
 - **Append-only:** a wrong charge is corrected by a reversing charge that references it. A final bill is voided and re-made, as OPD bills are.
-- **Bill numbers:** a separate IPD series per device, e.g. `I1/26-27/00001` (at most 16 characters, restarting each April).
+- **Numbers:** admissions are numbered per device, e.g. `A1/26-27/00001`. IPD bills get their own series too (at most 16 characters, restarting each April). The letter is chosen in part 5, because `I` is already used for indents.
 - **Discharge types:** normal, against medical advice (LAMA/DAMA), referred, absconded, death. For a death, only the type is recorded in this round.
-- **Permissions:** `ipd.admit` (reception, nurse), `ipd.admit_late` (admin, manager), `ipd.transfer` (nurse, reception), `ipd.discharge` (doctor), `ipd.charge` (nurse, billing, pharmacist for medicines), `ipd.deposit` and `ipd.bill` (reception, billing). Admin holds everything.
+- **Permissions:** `ipd.view` (everyone who works with inpatients), `ipd.admit` and `ipd.transfer` (reception, nurse), `ipd.discharge` (doctor), `ipd.enter_late` (manager), and later `ipd.charge`, `ipd.deposit` and `ipd.bill`. Admin holds everything. A time more than 30 minutes ago counts as late entry (`LATE_AFTER`, a workflow default). Cancelling an admission needs `ipd.enter_late`; undoing a transfer or a discharge needs `ipd.transfer` or `ipd.discharge`.
 - **Beds when offline on several devices:** follow PLAN.md section 5.4 (class D): if two devices give out the same bed, both entries are kept and the bed board shows a conflict.
 
 ## Not in this round
@@ -36,7 +36,7 @@ Packages (they come with insurance, TPA and PM-JAY in M12), clinical notes and m
 ## Pull requests (each under about 400 lines, with tests)
 
 1. **Wards, rooms and beds:** masters, bed categories and rates, admin screen (`/settings/wards`). **Done.** A room is a label on the bed rather than its own record.
-2. **Admit, transfer, discharge:** admission and bed-stay records, late admission entry, discharge types.
+2. **Admit, transfer, discharge:** admission and bed-stay records, late admission entry, discharge types. **Done** (service and permissions; the screens come in part 6). Each step is an append-only row; mistakes are cancelled with a void row.
 3. **Charges:** a charge row against the admission, reversals, and the bed-day calculator for all three counting rules (property tests: no day counted twice, the same-day stay rule, the 31 March to 1 April boundary).
 4. **Deposits and refunds** against an admission.
 5. **Bills:** interim and final IPD bill, IPD bill series, print, GST on room rent; daily auto-posting for running-bill mode.

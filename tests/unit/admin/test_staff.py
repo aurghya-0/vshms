@@ -294,3 +294,14 @@ def test_the_manager_approves_orders_and_indents_but_does_not_handle_stock() -> 
 
     assert {"purchasing.approve", "indent.approve", "billing.view", "stock.view"} <= perms
     assert not perms & {"stock.receive", "pharmacy.dispense", "admin.masters"}
+
+
+def test_ipd_desk_staff_admit_doctors_discharge_and_only_managers_enter_late() -> None:
+    roles = {code: perms for code, (_n, perms) in DEFAULT_ROLES.items()}
+
+    for desk in ("nurse", "reception"):
+        assert {"ipd.view", "ipd.admit", "ipd.transfer"} <= roles[desk], desk
+        assert not roles[desk] & {"ipd.discharge", "ipd.enter_late"}, desk
+    assert "ipd.discharge" in roles["doctor"] and "ipd.admit" not in roles["doctor"]
+    late = {code for code, perms in roles.items() if "ipd.enter_late" in perms}
+    assert late == {"manager", "admin"}

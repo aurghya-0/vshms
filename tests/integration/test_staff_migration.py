@@ -67,7 +67,7 @@ def test_an_old_database_gets_the_new_grants_but_keeps_a_removed_one_removed(
         session.commit()
     engine.dispose()
 
-    command.upgrade(alembic_config, "head")
+    command.upgrade(alembic_config, "890d2db9cd13")  # this migration only; later ones add more
 
     after = grants(settings)
     assert after["nurse"]["pharmacy.dispense"] is True

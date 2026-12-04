@@ -81,6 +81,11 @@ CATALOGUE: dict[str, str] = {
     "pharmacy.dispense": "Dispense medicines at the pharmacy counter",
     "pharmacy.dispense_scheduled": "Dispense Schedule H, H1, X and narcotic drugs",
     "pharmacy.return": "Take back medicines from a sale",
+    "ipd.view": "See admitted patients and the bed board",
+    "ipd.admit": "Admit patients to a bed",
+    "ipd.transfer": "Move admitted patients between beds",
+    "ipd.discharge": "Discharge patients",
+    "ipd.enter_late": "Enter admissions, transfers and discharges after the event, with a reason",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
 }
@@ -97,26 +102,34 @@ _PHARMACY = {
 # Act 1948 expect Schedule H, H1, X and narcotic drugs to be dispensed by or under a registered
 # pharmacist; a hospital can grant "pharmacy.dispense_scheduled" to other roles if it decides so.
 _COUNTER = {"pharmacy.dispense", "stock.view"}
+# Admitting and moving patients is done at the desk and on the ward; discharging is the doctor's
+# decision; entering a stay after the event, or cancelling one, can change a bill, so only the
+# manager (and the administrator) may.
+_IPD_DESK = {"ipd.view", "ipd.admit", "ipd.transfer"}
 
 # Role code -> (display name, permission codes). One user can hold several roles.
 DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view"} | _COUNTER),
+                   "billing.view"} | _COUNTER | _IPD_DESK),
     ),
-    "doctor": ("Doctor", frozenset({"patient.view", "queue.manage", "stock.view"})),
-    "nurse": ("Nurse", frozenset({"patient.view", "indent.request"} | _COUNTER)),
+    "doctor": (
+        "Doctor",
+        frozenset({"patient.view", "queue.manage", "stock.view", "ipd.view", "ipd.discharge"}),
+    ),
+    "nurse": ("Nurse", frozenset({"patient.view", "indent.request"} | _COUNTER | _IPD_DESK)),
     "pharmacist": ("Pharmacist", frozenset(_PHARMACY)),
     "manager": (
         "Manager",
         frozenset({"patient.view", "billing.view", "stock.view", "purchasing.approve",
-                   "indent.approve"}),
+                   "indent.approve", "ipd.view", "ipd.enter_late"}),
     ),
     "lab": ("Laboratory", frozenset({"patient.view"})),
     "billing": (
         "Billing",
-        frozenset({"patient.view", "billing.create", "billing.view", "billing.refund"}),
+        frozenset({"patient.view", "billing.create", "billing.view", "billing.refund",
+                   "ipd.view"}),
     ),
     "admin": ("Administrator", frozenset(CATALOGUE)),
 }  # fmt: skip
