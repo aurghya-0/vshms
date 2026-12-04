@@ -41,10 +41,11 @@ class Account:
     refunds_paise: int
     charged_paise: int  # lines already on the account
     pending_paise: int  # bed, nursing and visit days not yet on it
+    gst_paise: int = 0  # GST on room rent, on both of the above
 
     @property
     def charges_paise(self) -> int:
-        return self.charged_paise + self.pending_paise
+        return self.charged_paise + self.pending_paise + self.gst_paise
 
     @property
     def balance_paise(self) -> int:
@@ -63,7 +64,8 @@ def receipts(session: Session, admission_id: str) -> list[tuple[IpdReceipt, bool
     return [(r, r.id in voided) for r in rows]
 
 
-def account(session: Session, admission_id: str, *, as_of: datetime) -> Account:
+def money_in_and_out(session: Session, admission_id: str) -> tuple[int, int]:
+    """(deposits, refunds) not cancelled, in paise."""
     deposits = refunds = 0
     for receipt, voided in receipts(session, admission_id):
         if voided:
@@ -72,8 +74,19 @@ def account(session: Session, admission_id: str, *, as_of: datetime) -> Account:
             deposits += receipt.amount_paise
         else:
             refunds += receipt.amount_paise
-    pending = charges.plan_daily(session, admission_id=admission_id, as_of=as_of).pending_paise
-    return Account(deposits, refunds, charges.total_paise(session, admission_id), pending)
+    return deposits, refunds
+
+
+def account(
+    session: Session, admission_id: str, *, as_of: datetime, room_gst: charges.RoomGst
+) -> Account:
+    deposits, refunds = money_in_and_out(session, admission_id)
+    plan = charges.plan_daily(session, admission_id=admission_id, as_of=as_of)
+    gst = charges.gst_paise(session, admission_id, room_gst) + plan.pending_gst_paise(
+        session, room_gst
+    )
+    charged = charges.total_paise(session, admission_id)
+    return Account(deposits, refunds, charged, plan.pending_paise, gst)
 
 
 def _check(amount_paise: int, mode: str, reference: str) -> str:
@@ -130,7 +143,8 @@ def take_deposit(
 
 def refund(
     session: Session, *, admission_id: str, amount_paise: int, mode: str, reason: str,
-    entry: adm.Entry, device_code: str, today: date, reference: str = "",
+    entry: adm.Entry, device_code: str, today: date, room_gst: charges.RoomGst,
+    reference: str = "",
 ) -> IpdReceipt:  # fmt: skip
     """Give money back. Never more than the family has in credit after every charge so far."""
     state = _admission(session, admission_id)
@@ -138,7 +152,7 @@ def refund(
     why = " ".join(reason.split())
     if not why:
         raise DepositError("Say why the money is being given back")
-    credit = account(session, admission_id, as_of=entry.now).balance_paise
+    credit = account(session, admission_id, as_of=entry.now, room_gst=room_gst).balance_paise
     if amount_paise > credit:
         available = Decimal(max(credit, 0)) / 100
         raise DepositError(f"Only {rupees(available)} can be given back after the charges so far")
@@ -159,8 +173,8 @@ def cancel_receipt(session: Session, *, receipt_id: str, reason: str, entry: adm
     if not why:
         raise DepositError("Say why the receipt is being cancelled")
     if receipt.kind == ReceiptKind.DEPOSIT:
-        after = account(session, receipt.admission_id, as_of=entry.now)
-        if after.deposits_paise - receipt.amount_paise < after.refunds_paise:
+        deposits, refunds = money_in_and_out(session, receipt.admission_id)
+        if deposits - receipt.amount_paise < refunds:
             raise DepositError("Cancel the refund first: it was paid out of this deposit")
     row = IpdVoid(target_id=receipt.id, target_kind="receipt", reason=why,
                   voided_at=adm.utc(entry.now), voided_by_id=entry.actor_id)  # fmt: skip

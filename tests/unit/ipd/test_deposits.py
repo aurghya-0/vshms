@@ -15,9 +15,11 @@ from vshms.core.append_only import AppendOnlyError
 from vshms.core.clock import INDIA
 from vshms.ipd import admissions as adm
 from vshms.ipd import charges, deposits
+from vshms.ipd.charges import RoomGst
 from vshms.ipd.models import Admission, Bed, BillingMode, ChargeKind, DischargeKind, IpdReceipt
 
 NOW = datetime(2026, 12, 10, 11, 0, tzinfo=INDIA)
+ROOM_GST = RoomGst(threshold_paise=500_000, rate_bp=500)
 
 
 def entry(now: datetime = NOW) -> adm.Entry:
@@ -46,7 +48,7 @@ def give_back(session: Session, admission: Admission, rupees: int,
               reason: str = "Excess deposit") -> IpdReceipt:  # fmt: skip
     return deposits.refund(session, admission_id=admission.id, amount_paise=rupees * 100,
                            mode="Cash", reason=reason, entry=entry(), device_code="1",
-                           today=TODAY)  # fmt: skip
+                           today=TODAY, room_gst=ROOM_GST)  # fmt: skip
 
 
 # ---- taking deposits --------------------------------------------------------------------------
@@ -132,7 +134,7 @@ def test_the_balance_counts_bed_days_not_yet_charged(
     admission = admit(session, ward_beds[0], at(8, 10))
     pay(session, admission, 5000)
 
-    account = deposits.account(session, admission.id, as_of=NOW)
+    account = deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST)
 
     assert (account.charged_paise, account.pending_paise) == (0, 240000)
     assert account.balance_paise == 500000 - 240000
@@ -143,10 +145,10 @@ def test_posting_the_days_does_not_change_the_balance(
 ) -> None:
     admission = admit(session, ward_beds[0], at(8, 10), mode=BillingMode.RUNNING)
     pay(session, admission, 5000)
-    before = deposits.account(session, admission.id, as_of=NOW)
+    before = deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST)
 
     charges.sync_daily_charges(session, admission_id=admission.id, entry=entry())
-    after = deposits.account(session, admission.id, as_of=NOW)
+    after = deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST)
 
     assert after.balance_paise == before.balance_paise
     assert (after.charged_paise, after.pending_paise) == (240000, 0)
@@ -161,7 +163,7 @@ def test_a_family_that_owes_money_has_a_negative_balance(
                        description="Dressing", qty=1, rate_paise=50000,
                        charge_date=date(2026, 12, 9), entry=entry())  # fmt: skip
 
-    account = deposits.account(session, admission.id, as_of=NOW)
+    account = deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST)
 
     assert account.charges_paise == 240000 + 50000
     assert account.balance_paise == 100000 - 290000
@@ -183,7 +185,7 @@ def test_the_excess_is_refunded_at_discharge_with_a_voucher(
 
     assert voucher.number == "V1/26-27/00001"
     assert voucher.note == "Excess deposit"
-    assert deposits.account(session, admission.id, as_of=NOW).balance_paise == 0
+    assert deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST).balance_paise == 0
 
 
 def test_a_refund_cannot_be_more_than_the_credit(session: Session, ward_beds: list[Bed]) -> None:
@@ -231,7 +233,7 @@ def test_a_mistaken_receipt_is_cancelled_and_kept(session: Session, ward_beds: l
 
     listed = deposits.receipts(session, admission.id)
     assert listed == [(wrong, True)]
-    assert deposits.account(session, admission.id, as_of=NOW).deposits_paise == 0
+    assert deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST).deposits_paise == 0
     with pytest.raises(deposits.DepositError, match="already cancelled"):
         deposits.cancel_receipt(session, receipt_id=wrong.id, reason="again", entry=entry())
     with pytest.raises(deposits.DepositError, match="No such receipt"):
@@ -253,7 +255,7 @@ def test_a_deposit_that_paid_for_a_refund_cannot_be_cancelled_first(
     deposits.cancel_receipt(session, receipt_id=voucher.id, reason="Not paid out", entry=entry())
     deposits.cancel_receipt(session, receipt_id=deposit.id, reason="Wrong", entry=entry())
 
-    assert deposits.account(session, admission.id, as_of=NOW).deposits_paise == 0
+    assert deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST).deposits_paise == 0
 
 
 def test_an_admission_holding_money_cannot_be_cancelled(
@@ -315,7 +317,7 @@ def test_the_family_is_never_given_back_more_than_it_paid(
                                             reason="Test", entry=entry())  # fmt: skip
         except deposits.DepositError:
             pass
-        account = deposits.account(session, admission.id, as_of=NOW)
+        account = deposits.account(session, admission.id, as_of=NOW, room_gst=ROOM_GST)
         assert account.deposits_paise >= account.refunds_paise
         assert account.balance_paise == (
             account.deposits_paise - account.refunds_paise - account.charges_paise

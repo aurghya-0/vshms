@@ -46,6 +46,38 @@ class ChargeError(Exception):
     """A charge was refused; the message says why in plain words."""
 
 
+# ---- GST on room rent -------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class RoomGst:
+    """From configuration (``ipd_room_gst_*`` in vshms.config, with its source)."""
+
+    threshold_paise: int  # a room charged at more than this a day is taxed
+    rate_bp: int  # total GST in basis points: 500 is 5%
+
+
+def gst_rate_bp(kind: str, category: BedCategory | None, rate_paise: int, room: RoomGst) -> int:
+    """The GST rate on one line. Only the bed (room rent) of a non-ICU category above the
+    threshold is taxed; other healthcare services are exempt and medicines carry GST in their
+    MRP already."""
+    if kind != ChargeKind.BED or category is None or category.icu:
+        return 0
+    return room.rate_bp if rate_paise > room.threshold_paise else 0
+
+
+def gst_on(amount_paise: int, rate_bp: int) -> int:
+    """GST on an amount, rounded half up to the paisa; a reversal gets the same amount back."""
+    whole = (abs(amount_paise) * rate_bp + 5_000) // 10_000
+    return whole if amount_paise >= 0 else -whole
+
+
+def _gst(session: Session, line_kind: str, category_id: str, rate: int, amount: int,
+         room: RoomGst) -> int:  # fmt: skip
+    category = session.get(BedCategory, category_id) if category_id else None
+    return gst_on(amount, gst_rate_bp(line_kind, category, rate, room))
+
+
 # ---- the hospital's policy --------------------------------------------------------------------
 
 
@@ -109,7 +141,7 @@ def total_paise(session: Session, admission_id: str) -> int:
     ) or 0  # fmt: skip
 
 
-def _standing(session: Session, admission_id: str) -> list[IpdCharge]:
+def standing(session: Session, admission_id: str) -> list[IpdCharge]:
     """Lines that are not reversals and have not been reversed."""
     every = lines(session, admission_id)
     reversed_ids = {c.reverses_id for c in every if c.reverses_id}
@@ -166,6 +198,19 @@ class DailyPlan:
         """The change to the account if the plan were carried out."""
         return sum(rate for *_, rate in self.to_add) - sum(c.amount_paise for c in self.to_reverse)
 
+    def pending_gst_paise(self, session: Session, room: RoomGst) -> int:
+        added = sum(gst_on(rate, gst_rate_bp(kind, category, rate, room))
+                    for kind, _on, category, rate in self.to_add)  # fmt: skip
+        taken = sum(_gst(session, c.kind, c.category_id, c.rate_paise, c.amount_paise, room)
+                    for c in self.to_reverse)  # fmt: skip
+        return added - taken
+
+
+def gst_paise(session: Session, admission_id: str, room: RoomGst) -> int:
+    """GST on the lines standing now."""
+    return sum(_gst(session, c.kind, c.category_id, c.rate_paise, c.amount_paise, room)
+               for c in standing(session, admission_id))  # fmt: skip
+
 
 def plan_daily(session: Session, *, admission_id: str, as_of: datetime) -> DailyPlan:
     """Work out, without writing anything, how the daily lines differ from the stay."""
@@ -182,10 +227,10 @@ def plan_daily(session: Session, *, admission_id: str, as_of: datetime) -> Daily
                 rate = _rate(category, kind)
                 if rate > 0:
                     wanted[(kind.value, day.on)] = (category, rate)
-    standing = {(c.kind, c.charge_date): c for c in _standing(session, admission_id) if c.automatic}
+    daily = {(c.kind, c.charge_date): c for c in standing(session, admission_id) if c.automatic}
     to_reverse = [
         line
-        for key, line in standing.items()
+        for key, line in daily.items()
         if (target := wanted.get(key)) is None or target[0].id != line.category_id
     ]
     to_add = [
@@ -193,7 +238,7 @@ def plan_daily(session: Session, *, admission_id: str, as_of: datetime) -> Daily
         for (code, on), (category, rate) in sorted(
             wanted.items(), key=lambda kv: (kv[0][1], kv[0][0])
         )
-        if (posted := standing.get((code, on))) is None or posted.category_id != category.id
+        if (posted := daily.get((code, on))) is None or posted.category_id != category.id
     ]  # a day already charged in the same category keeps the rate of that day
     return DailyPlan(to_reverse, to_add)
 
@@ -204,6 +249,8 @@ def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry)
     entered earlier, a cancelled admission, a different category after a transfer was undone).
     Calling it again with nothing changed adds and reverses nothing."""
     plan = plan_daily(session, admission_id=admission_id, as_of=entry.now)
+    if (plan.to_add or plan.to_reverse) and adm.final_bill(session, admission_id):
+        raise ChargeError("This stay has a final bill: cancel the bill first to change charges")
     for line in plan.to_reverse:
         _reverse(session, line, "The stay changed", entry)
     for code, on, category, rate in plan.to_add:
@@ -241,6 +288,7 @@ def add_charge(
         state = adm.get(session, admission_id)
     except adm.AdmissionError as error:
         raise ChargeError(str(error)) from error
+    _check_open(session, admission_id)
     kind = ChargeKind(kind)
     if kind in DAILY_KINDS:
         raise ChargeError("Bed, nursing and visit charges come from the stay itself")
@@ -284,6 +332,13 @@ def add_service(
                       charge_date=charge_date, entry=entry, service_code=service.code)  # fmt: skip
 
 
+def _check_open(session: Session, admission_id: str) -> None:
+    try:
+        adm.check_not_billed(session, admission_id)
+    except adm.AdmissionError as error:
+        raise ChargeError(str(error)) from error
+
+
 def _reverse(session: Session, line: IpdCharge, reason: str, entry: adm.Entry) -> IpdCharge:
     reversal = IpdCharge(
         admission_id=line.admission_id, kind=line.kind, charge_date=line.charge_date,
@@ -306,7 +361,8 @@ def reverse_charge(session: Session, *, charge_id: str, reason: str, entry: adm.
         raise ChargeError("This line is itself a reversal")
     if line.automatic:
         raise ChargeError("Bed, nursing and visit charges follow the stay: correct the stay")
-    if line not in _standing(session, line.admission_id):
+    _check_open(session, line.admission_id)
+    if line not in standing(session, line.admission_id):
         raise ChargeError("This charge has already been reversed")
     why = " ".join(reason.split())
     if not why:

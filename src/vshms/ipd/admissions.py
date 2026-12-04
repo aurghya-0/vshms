@@ -30,6 +30,7 @@ from vshms.ipd.models import (
     BillingMode,
     Discharge,
     DischargeKind,
+    IpdBill,
     IpdReceipt,
     IpdVoid,
 )
@@ -93,6 +94,20 @@ def utc(moment: datetime) -> datetime:
 
 def _voided(session: Session) -> set[str]:
     return set(session.scalars(select(IpdVoid.target_id)))
+
+
+def final_bill(session: Session, admission_id: str) -> IpdBill | None:
+    """The admission's final bill, if one stands (not cancelled)."""
+    voided = _voided(session)
+    rows = session.scalars(
+        select(IpdBill).where(IpdBill.admission_id == admission_id, IpdBill.kind == "final")
+    )
+    return next((b for b in rows if b.id not in voided), None)
+
+
+def check_not_billed(session: Session, admission_id: str) -> None:
+    if final_bill(session, admission_id) is not None:
+        raise AdmissionError("This stay has a final bill: cancel the bill first to change it")
 
 
 def state(session: Session, admission: Admission, voided: set[str] | None = None) -> AdmissionState:
@@ -354,6 +369,7 @@ def _void(
 def cancel_admission(session: Session, *, admission_id: str, reason: str, entry: Entry) -> IpdVoid:
     """The patient was admitted by mistake (wrong patient, or never stayed)."""
     now_state = get(session, admission_id)
+    check_not_billed(session, admission_id)
     voided = _voided(session)
     held = sum(
         r.amount_paise if r.kind == "deposit" else -r.amount_paise
@@ -385,6 +401,7 @@ def undo_discharge(session: Session, *, admission_id: str, reason: str, entry: E
     now_state = get(session, admission_id)
     if now_state.discharge is None:
         raise AdmissionError("This patient has not been discharged")
+    check_not_billed(session, admission_id)
     bed = _any_bed(session, now_state.stays[-1].bed_id)
     _check_bed_free(session, bed, utc(now_state.discharge.discharged_at),
                     ignore_admission=admission_id)  # fmt: skip

@@ -51,7 +51,7 @@ def daily(session: Session, admission: Admission) -> list[tuple[int, str, int]]:
     """(day of month, kind, amount in rupees) for the standing automatic lines."""
     return sorted(
         (c.charge_date.day, c.kind, c.amount_paise // 100)
-        for c in charges._standing(session, admission.id)
+        for c in charges.standing(session, admission.id)
         if c.automatic
     )
 

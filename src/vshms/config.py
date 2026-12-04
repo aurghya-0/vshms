@@ -40,6 +40,14 @@ class Settings(BaseSettings):
     hospital_registration: str = ""  # Clinical Establishment registration number
     hospital_gstin: str = ""
     hospital_tax_note: str = ""  # GST wording, as confirmed by the hospital's CA
+    # GST on inpatient room rent (docs/IPD.md). Healthcare services are exempt, except a room
+    # (not ICU, CCU, ICCU or NICU) charged at more than this per patient per day, which is taxed
+    # at the rate below without input tax credit. Source: CBIC Notification No. 04/2022-Central
+    # Tax (Rate), 13-07-2022, amending entry 3 of Notification 12/2017. The rate is the total
+    # (CGST + SGST) in basis points. TODO(compliance): verify both values and whether nursing
+    # charges billed per day count as room rent, with the hospital's CA.
+    ipd_room_gst_threshold_paise: int = Field(default=500_000, ge=0)
+    ipd_room_gst_rate_bp: int = Field(default=500, ge=0, le=2800)
     # Hospital accent on printouts. Strictly a #RRGGBB colour: it goes into a stylesheet.
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
     # Letters and digits only, up to 4: part of every document number made on this device.

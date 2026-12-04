@@ -118,14 +118,13 @@ class Discharge(SyncBase, Base):
 
 @append_only
 class IpdVoid(SyncBase, Base):
-    """Cancels one admission, bed move, discharge or receipt that was entered by mistake."""
+    """Cancels one admission, bed move, discharge, receipt or bill that was made by mistake."""
 
     __tablename__ = "ipd_void"
 
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
-    target_kind: Mapped[str] = mapped_column(
-        String(16)
-    )  # admission | bed_move | discharge | receipt
+    # admission | bed_move | discharge | receipt | bill
+    target_kind: Mapped[str] = mapped_column(String(16))
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")
@@ -206,3 +205,48 @@ class IpdReceipt(SyncBase, Base):
     note: Mapped[str] = mapped_column(Text, default="")  # a refund's reason
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+# ---- bills (docs/IPD.md, part 5) --------------------------------------------------------------
+
+
+class BillKind(StrEnum):
+    INTERIM = "interim"  # a statement of the account so far, during the stay
+    FINAL = "final"  # the bill at discharge
+
+
+@append_only
+class IpdBill(SyncBase, Base):
+    """A bill made from the charges standing at that moment. The figures are copied in, so later
+    charges never change it. A wrong bill is cancelled with an ``IpdVoid`` row (``target_kind``
+    'bill') and made again."""
+
+    __tablename__ = "ipd_bill"
+
+    number: Mapped[str] = mapped_column(String(16), unique=True)  # 'B1/26-27/00007'
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(8))
+    bill_date: Mapped[date] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    charges_paise: Mapped[int] = mapped_column(Integer)  # before GST
+    gst_paise: Mapped[int] = mapped_column(Integer, default=0)
+    total_paise: Mapped[int] = mapped_column(Integer)
+    paid_paise: Mapped[int] = mapped_column(Integer)  # deposits less refunds when billed
+    balance_paise: Mapped[int] = mapped_column(Integer)  # negative: to be refunded
+    billed_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
+class IpdBillLine(SyncBase, Base):
+    __tablename__ = "ipd_bill_line"
+
+    bill_id: Mapped[str] = mapped_column(ForeignKey("ipd_bill.id"), index=True)
+    charge_id: Mapped[str] = mapped_column(String(36))
+    charge_date: Mapped[date] = mapped_column(Date)
+    kind: Mapped[str] = mapped_column(String(16))
+    description: Mapped[str] = mapped_column(String(120))
+    qty: Mapped[int] = mapped_column(Integer)
+    rate_paise: Mapped[int] = mapped_column(Integer)
+    amount_paise: Mapped[int] = mapped_column(Integer)
+    gst_rate_bp: Mapped[int] = mapped_column(Integer, default=0)
+    gst_paise: Mapped[int] = mapped_column(Integer, default=0)
