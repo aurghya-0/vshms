@@ -104,3 +104,17 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 });
+
+// Plain form posts carry the CSRF token in a hidden field (HTMX sends it in a header instead,
+// set on <body>). The server rejects an unsafe request without one.
+document.addEventListener("submit", (e) => {
+  const form = e.target;
+  const token = document.body && document.body.dataset.csrf;
+  if (!token || !(form instanceof HTMLFormElement) || form.method.toLowerCase() !== "post") return;
+  if (form.querySelector('input[name="csrf_token"]')) return;
+  const field = document.createElement("input");
+  field.type = "hidden";
+  field.name = "csrf_token";
+  field.value = token;
+  form.appendChild(field);
+}, true);

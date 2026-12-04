@@ -25,29 +25,29 @@ colors:
   danger-soft: "oklch(96% 0.03 25)"
 typography:
   title:
-    fontFamily: "Noto Sans, Noto Sans Devanagari, system-ui, Segoe UI, sans-serif"
+    fontFamily: "Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Noto Sans, Noto Sans Devanagari, system-ui, Segoe UI, sans-serif"
+    fontFamily: "Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "Noto Sans, Noto Sans Devanagari, system-ui, Segoe UI, sans-serif"
+    fontFamily: "Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "tnum"
   label:
-    fontFamily: "Noto Sans, Noto Sans Devanagari, system-ui, Segoe UI, sans-serif"
+    fontFamily: "Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.5
   caption:
-    fontFamily: "Noto Sans, Noto Sans Devanagari, system-ui, Segoe UI, sans-serif"
+    fontFamily: "Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
@@ -164,7 +164,7 @@ The system is keyboard-first (F2, F3, F4, F5, Ctrl+S, Esc, ?) and shows its shor
 **Key Characteristics:**
 - Light, high-contrast, cool-tinted neutrals; white work surfaces on a cool ground.
 - One accent (blue); state colours are reserved and never carry meaning alone.
-- One family, Noto Sans, with Noto Sans Devanagari for Hindi, on a fixed six-step scale.
+- One family, Noto Sans, with Noto Sans Devanagari for Hindi and Marathi and Noto Sans Bengali for Bengali, on a fixed six-step scale.
 - 44px minimum for every interactive target.
 - Hairline borders and tonal layers instead of shadows; 4, 6 and 8px radii.
 - Tabular numerals everywhere (body default), so money and IDs align.
@@ -202,7 +202,7 @@ Cool, quiet neutrals with a single saturated blue. Chroma stays under 0.02 in th
 ## Typography
 
 **Display Font:** none; the interface has no display face.
-**Body Font:** Noto Sans (variable, weight 100-900), with Noto Sans Devanagari, system-ui, Segoe UI, sans-serif behind it.
+**Body Font:** Noto Sans (variable, weight 100-900), with Noto Sans Devanagari, Noto Sans Bengali, system-ui, Segoe UI, sans-serif behind it.
 **Label/Mono Font:** same family; tabular numerals stand in for mono.
 
 **Character:** One humanist family that covers English and Hindi with matching colour and x-height, so a bilingual line reads as one voice. Hierarchy comes from size and weight, never from a second face.

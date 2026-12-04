@@ -1,60 +1,42 @@
-"""Who may use the stock and pharmacy screens.
+"""Who may use the screens, and what a refused request looks like.
 
-There is no real sign-in yet (tasks B2/B3), so the signed-in "demo user" holds the permissions in
-``app.state.ui_permissions``, which ``create_app`` sets to everything the stock screens need.
-That is a stand-in: when B3 lands, ``ui_user`` reads the real session instead and nothing else
-in the routes changes. Tests set ``ui_permissions`` to a smaller set to check the denied case.
+The signed-in person comes from the session (``vshms.core.auth``); ``require_ui`` checks one
+permission code. A request from nobody signed in goes to the sign-in page (an HTMX request is
+told to redirect there); a signed-in person without the permission gets the "not allowed" page.
+The JSON API keeps its JSON errors.
 """
 
 from collections.abc import Callable
+from urllib.parse import quote
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
+from fastapi import FastAPI, Request, Response, status
 from fastapi.exception_handlers import http_exception_handler
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import RedirectResponse
 
-from vshms.core.permissions import Principal
+from vshms.core.auth import CSRF_DETAIL
+from vshms.core.permissions import Principal, require
 
-DEMO_USER_ID = "demo-user"
-
-# Every permission code the stock and pharmacy screens use (see docs/STOCK.md).
-STOCK_PERMISSIONS = frozenset(
-    {
-        "stock.view", "stock.receive", "stock.issue", "stock.adjust", "stock.void",
-        "purchasing.order", "purchasing.approve", "indent.request", "indent.approve",
-        "indent.issue", "pharmacy.dispense", "pharmacy.return",
-    }
-)  # fmt: skip
-
-# Held by the administrator role only (the owner or hospital administrator, PLAN.md section 1).
-# Role assignment arrives with B2; until then ``create_app`` grants these to the demo user only
-# while ``Settings.demo_admin`` is on, so no ordinary stand-in role can switch modules.
-ADMIN_ONLY_PERMISSIONS = frozenset({"settings.modules"})
-UI_PERMISSIONS = STOCK_PERMISSIONS | ADMIN_ONLY_PERMISSIONS
-
-
-def ui_user(request: Request) -> Principal:
-    permissions: frozenset[str] = request.app.state.ui_permissions
-    return Principal(DEMO_USER_ID, permissions)
-
-
-def require_ui(permission: str) -> Callable[[Principal], Principal]:
-    def check(principal: Principal = Depends(ui_user)) -> Principal:  # noqa: B008
-        if permission not in principal.permissions:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have permission")
-        return principal
-
-    return check
+require_ui: Callable[[str], Callable[[Principal], Principal]] = require
 
 
 def install_denied_page(app: FastAPI) -> None:
-    """A refused screen shows a plain page; the JSON API keeps its JSON error."""
+    """Refused screens show a plain page or go to sign-in; the JSON API keeps its JSON error."""
 
     @app.exception_handler(StarletteHTTPException)
     async def handle(request: Request, error: StarletteHTTPException) -> Response:
-        if error.status_code == status.HTTP_403_FORBIDDEN and not request.url.path.startswith(
-            "/api/"
-        ):
+        if request.url.path.startswith("/api/"):
+            return await http_exception_handler(request, error)
+        if error.status_code == status.HTTP_401_UNAUTHORIZED:
+            if request.headers.get("hx-request"):
+                return Response(status_code=401, headers={"HX-Redirect": "/login"})
+            target = "/login"
+            if request.method == "GET" and request.url.path != "/":
+                target += f"?next={quote(request.url.path)}"
+            return RedirectResponse(target, status_code=303)
+        if error.status_code == status.HTTP_403_FORBIDDEN:
             from vshms.ui.routes import render
 
-            return render(request, "errors/denied.html", {"nav": ""}, status_code=403)
+            page = "errors/session.html" if error.detail == CSRF_DETAIL else "errors/denied.html"
+            return render(request, page, {"nav": ""}, status_code=403)
         return await http_exception_handler(request, error)

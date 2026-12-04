@@ -2,8 +2,8 @@ from decimal import Decimal
 
 import pytest
 
+from vshms.opd.reception import Reception
 from vshms.ui import billing
-from vshms.ui.demo import DemoStore
 
 
 @pytest.mark.parametrize(
@@ -24,7 +24,7 @@ def test_parse_money_rejects_junk(raw: str) -> None:
         billing.parse_money(raw)
 
 
-def test_build_lines_prices_from_the_rate_list(store: DemoStore) -> None:
+def test_build_lines_prices_from_the_rate_list(store: Reception) -> None:
     lines = billing.build_lines(store, [("consult", 1), ("cbc", 2)])
 
     assert [(line.name, line.qty, line.amount) for line in lines] == [
@@ -33,24 +33,24 @@ def test_build_lines_prices_from_the_rate_list(store: DemoStore) -> None:
     ]
 
 
-def test_build_lines_merges_repeated_services(store: DemoStore) -> None:
+def test_build_lines_merges_repeated_services(store: Reception) -> None:
     lines = billing.build_lines(store, [("cbc", 1), ("cbc", 2)])
 
     assert len(lines) == 1
     assert lines[0].qty == 3
 
 
-def test_build_lines_drops_unknown_services_and_zero_quantities(store: DemoStore) -> None:
+def test_build_lines_drops_unknown_services_and_zero_quantities(store: Reception) -> None:
     assert billing.build_lines(store, [("no-such", 1), ("cbc", 0), ("ecg", -4)]) == []
 
 
-def test_build_lines_caps_quantity(store: DemoStore) -> None:
+def test_build_lines_caps_quantity(store: Reception) -> None:
     lines = billing.build_lines(store, [("rbs", 5000)])
 
     assert lines[0].qty == billing.MAX_QTY
 
 
-def test_totals_use_exact_decimals(store: DemoStore) -> None:
+def test_totals_use_exact_decimals(store: Reception) -> None:
     lines = billing.build_lines(store, [("consult", 1), ("cbc", 1), ("dressing", 1)])
 
     sums = billing.totals(lines, Decimal("0"))
@@ -62,13 +62,13 @@ def test_totals_use_exact_decimals(store: DemoStore) -> None:
     )
 
 
-def test_discount_never_exceeds_the_subtotal(store: DemoStore) -> None:
+def test_discount_never_exceeds_the_subtotal(store: Reception) -> None:
     lines = billing.build_lines(store, [("cbc", 1)])
 
     assert billing.totals(lines, Decimal("5000")).net == Decimal("0.00")
 
 
-def test_negative_discount_is_ignored(store: DemoStore) -> None:
+def test_negative_discount_is_ignored(store: Reception) -> None:
     lines = billing.build_lines(store, [("cbc", 1)])
 
     sums = billing.totals(lines, Decimal("-50"))

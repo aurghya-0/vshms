@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     data_dir: Path = Path.home() / ".vshms"
     # Leave empty to use an SQLite file inside data_dir.
     database_url: str = ""
+    # Encrypts the SQLite file with SQLCipher when set: 64 hex characters (a 256-bit key).
+    # Needs the "encrypted" extra (``uv sync --extra encrypted``). Where the key is kept on a
+    # real install is still open: see docs/adr/0005-sqlcipher-spike.md.
+    database_key: str = Field(default="", pattern=r"^([0-9a-fA-F]{64})?$")
     # Shown in the app header. Set VSHMS_HOSPITAL_NAME; a real settings screen arrives later.
     hospital_name: str = ""  # left off the paper when empty; the screens show "Your hospital"
     # Printed on bills, receipts and cards. Anything left empty is left off the paper.
@@ -39,10 +43,18 @@ class Settings(BaseSettings):
     # Hospital accent on printouts. Strictly a #RRGGBB colour: it goes into a stylesheet.
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
     # Letters and digits only, up to 4: part of every document number made on this device.
+    # Names this hospital in synced data (up to 16 letters/digits); empty until sites are paired.
+    site_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
-    # Stand-in until roles (B2/B3): the demo user also holds administrator-only permissions such
-    # as switching modules. Set VSHMS_DEMO_ADMIN=false to see the screens as a non-administrator.
-    demo_admin: bool = True
+    # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
+    # default for a shared reception computer, not a legal value; hospitals may change it.
+    idle_lock_minutes: int = Field(default=10, ge=1, le=480)
+    # How many automatic snapshots to keep: the newest of each of the last N hours / N days
+    # (docs/TASKS.md A5). Workflow defaults, not legal retention periods.
+    backup_hourly_keep: int = Field(default=24, ge=1)
+    backup_daily_keep: int = Field(default=30, ge=1)
+    # Language of the screens before anyone has chosen their own ("en", "hi", "bn" or "mr").
+    default_language: str = Field(default="en", pattern=r"^(en|hi|bn|mr)$")
     host: str = "127.0.0.1"
     port: int = 8710
 
@@ -55,6 +67,10 @@ class Settings(BaseSettings):
                 "4.5:1). Choose a darker colour, for example #0b5d4b."
             )
         return value
+
+    @property
+    def backup_dir(self) -> Path:
+        return self.data_dir / "backups"
 
     @property
     def resolved_database_url(self) -> str:

@@ -3,7 +3,10 @@
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
+from jinja2 import pass_context
+from jinja2.runtime import Context
 
+from vshms import i18n
 from vshms.ui import filters, stockfmt
 from vshms.ui.barcode import code128_parts
 from vshms.ui.words import rupees_in_words
@@ -11,17 +14,18 @@ from vshms.ui.words import rupees_in_words
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
 
 
-def _(text: str) -> str:
-    """Translation hook. Returns the text unchanged until task B5 adds Babel and language packs.
-
-    Every user-visible string in a template goes through ``_()`` so it can be translated later.
-    """
-    return text
+@pass_context
+def _(context: Context, text: str) -> str:
+    """Translate ``text`` for the page being rendered (its ``lang``); English if unknown."""
+    request = context.get("request")
+    tables = getattr(request.app.state, "translations", {}) if request else {}
+    return i18n.translate(tables, str(context.get("lang", i18n.DEFAULT_LANGUAGE)), text)
 
 
 templates = Jinja2Templates(directory=PACKAGE_DIR / "templates")
 templates.env.filters["inr"] = filters.inr
 templates.env.filters["dmy"] = filters.dmy
+templates.env.filters["rupees"] = filters.rupees
 templates.env.filters["hm"] = filters.hm
 templates.env.filters["words"] = rupees_in_words
 templates.env.filters["paise"] = lambda p: filters.inr(stockfmt.paise_to_rupees(p))

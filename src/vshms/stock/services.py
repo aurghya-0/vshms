@@ -15,6 +15,7 @@ from datetime import date, datetime
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from vshms.core import audit
 from vshms.core.ids import uuid7
 from vshms.stock.errors import InsufficientStock, StockError
 from vshms.stock.models import (
@@ -558,7 +559,7 @@ def adjust_to_count(
     difference = counted - batch_on_hand(session, store_id, batch_id)
     if difference == 0:
         return None
-    return record_movement(
+    movement = record_movement(
         session,
         store_id=store_id,
         batch_id=batch_id,
@@ -568,6 +569,12 @@ def adjust_to_count(
         now=now,
         reason=reason.strip(),
     )
+    audit.record(
+        session, action="stock.adjusted", now=now, actor_id=actor_id,
+        entity_type="stock_movement", entity_id=movement.id,
+        detail={"store": store_id, "batch": batch_id, "quantity": difference},
+    )  # fmt: skip
+    return movement
 
 
 def write_off(
@@ -585,7 +592,7 @@ def write_off(
         raise StockError("Quantity must be positive")
     if not reason.strip():
         raise StockError("A reason is required for a write-off")
-    return record_movement(
+    movement = record_movement(
         session,
         store_id=store_id,
         batch_id=batch_id,
@@ -595,6 +602,12 @@ def write_off(
         now=now,
         reason=reason.strip(),
     )
+    audit.record(
+        session, action="stock.written_off", now=now, actor_id=actor_id,
+        entity_type="stock_movement", entity_id=movement.id,
+        detail={"store": store_id, "batch": batch_id, "quantity": -quantity},
+    )  # fmt: skip
+    return movement
 
 
 def transfer(
@@ -649,7 +662,7 @@ def void_movement(
         raise StockError("A void cannot itself be voided; record a new movement instead")
     if session.scalar(select(StockMovement.id).where(StockMovement.amends_id == movement_id)):
         raise StockError("This movement has already been voided")
-    return record_movement(
+    voided = record_movement(
         session,
         store_id=original.store_id,
         batch_id=original.batch_id,
@@ -661,3 +674,9 @@ def void_movement(
         reference=original.reference,
         amends_id=original.id,
     )
+    audit.record(
+        session, action="stock.voided", now=now, actor_id=actor_id,
+        entity_type="stock_movement", entity_id=voided.id,
+        detail={"amends": original.id, "quantity": voided.quantity},
+    )  # fmt: skip
+    return voided

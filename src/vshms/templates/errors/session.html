@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Please reload') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>{{ _('This page has expired') }}</h1></div>
+<div class="notice notice--warn" role="alert">
+  {{ icon('alert') }}
+  <div class="notice__body">
+    <strong>{{ _('Nothing was saved.') }}</strong>
+    <span>{{ _('The page was open too long or came from somewhere else. Go back, reload it and try again.') }}</span>
+  </div>
+  <div class="notice__actions"><a class="btn" href="/">{{ icon('arrow-left') }}{{ _('Back to home') }}</a></div>
+</div>
+{% endblock %}

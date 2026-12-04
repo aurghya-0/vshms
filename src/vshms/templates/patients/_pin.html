@@ -9,5 +9,5 @@
   <input id="state" name="state" class="input" value="{{ pin_info[1] if pin_info else '' }}" {{ 'readonly' if pin_info }} autocomplete="off">
 </div>
 {% if pin and not pin_info and pin|length == 6 %}
-<p class="hint c12">{{ _('This PIN code is not in the sample directory. Type the district and state by hand.') }}</p>
+<p class="hint c12">{{ _('This PIN code is not in the PIN directory on this computer. Type the district and state by hand.') }}</p>
 {% endif %}

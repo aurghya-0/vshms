@@ -8,6 +8,8 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
+from tests.helpers import restrict, signed_in_client
+from vshms.core import modules
 from vshms.db import Base
 from vshms.stock import demo_seed
 from vshms.stock.models import (
@@ -31,7 +33,7 @@ def ui(app: FastAPI) -> Iterator[TestClient]:
     app.state.clock = lambda: NOW
     with app.state.session_factory() as session:
         demo_seed.seed(session, TODAY, NOW, "1")
-    with TestClient(app, follow_redirects=False) as client:
+    with signed_in_client(app) as client:
         yield client
 
 
@@ -57,10 +59,6 @@ def batch_id(app: FastAPI, code: str) -> str:
             .first()
             .id
         )  # type: ignore[union-attr]
-
-
-def restrict(app: FastAPI, *codes: str) -> None:
-    app.state.ui_permissions = frozenset(codes)
 
 
 # ---------------------------------------------------------------- the demo seed
@@ -123,8 +121,7 @@ def test_overview_unknown_view_falls_back_to_all(ui: TestClient) -> None:
 
 
 def test_overview_without_stores_shows_empty_state(app: FastAPI) -> None:
-    Base.metadata.create_all(app.state.engine)
-    with TestClient(app) as client:
+    with signed_in_client(app) as client:
         response = client.get("/stock")
 
     assert "No store is set up" in response.text
@@ -842,8 +839,7 @@ def test_pharmacy_denied_without_permission(app: FastAPI, ui: TestClient) -> Non
 
 
 def test_pharmacy_without_a_store_shows_empty_state(app: FastAPI) -> None:
-    Base.metadata.create_all(app.state.engine)
-    with TestClient(app) as client:
+    with signed_in_client(app) as client:
         assert "No pharmacy store is set up" in client.get("/pharmacy").text
 
 
@@ -960,21 +956,19 @@ def test_modules_screen_denied_without_permission(app: FastAPI, ui: TestClient) 
 
 
 def test_unmigrated_database_keeps_every_module_on(app: FastAPI) -> None:
-    with TestClient(app) as client:  # no tables created
+    with signed_in_client(app) as client:
+        modules.ModuleSetting.__table__.drop(app.state.engine)  # as before the migration ran
+        modules.ModuleChange.__table__.drop(app.state.engine)
+
         assert client.get("/patients/new").status_code == 200
 
 
-def test_non_administrator_cannot_see_or_open_modules(tmp_path) -> None:  # type: ignore[no-untyped-def]
-    from vshms.config import Settings
-    from vshms.main import create_app
+def test_non_administrator_cannot_see_or_open_modules(app: FastAPI, ui: TestClient) -> None:
+    restrict(app, "stock.view")
 
-    app = create_app(Settings(data_dir=tmp_path / "d", demo_admin=False))
-    Base.metadata.create_all(app.state.engine)
-    with TestClient(app) as client:
-        page = client.get("/stock")
-        denied = client.get("/settings/modules")
-        refused = client.post("/settings/modules", data={"on": ["opd"]}, follow_redirects=False)
-    app.state.engine.dispose()
+    page = ui.get("/stock")
+    denied = ui.get("/settings/modules")
+    refused = ui.post("/settings/modules", data={"on": ["opd"]})
 
     assert page.status_code == 200
     assert 'href="/settings/modules"' not in page.text
@@ -987,7 +981,9 @@ def test_administrator_sees_and_opens_modules(ui: TestClient) -> None:
     assert ui.get("/settings/modules").status_code == 200
 
 
-def test_no_stock_permission_includes_the_administrator_only_ones() -> None:
-    from vshms.ui.access import ADMIN_ONLY_PERMISSIONS, STOCK_PERMISSIONS
+def test_only_the_administrator_role_holds_the_administrator_only_permissions() -> None:
+    from vshms.core.permissions import ADMIN_ONLY, DEFAULT_ROLES
 
-    assert not ADMIN_ONLY_PERMISSIONS & STOCK_PERMISSIONS
+    for code, (_name, held) in DEFAULT_ROLES.items():
+        if code != "admin":
+            assert not ADMIN_ONLY & held, code

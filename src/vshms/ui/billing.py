@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
-from vshms.ui.demo import BillLine, DemoStore
+from vshms.opd.reception import BillLine, Reception
 
 MAX_QTY = 99
 PAYMENT_MODES: tuple[str, ...] = ("Cash", "UPI", "Card")
@@ -31,7 +31,7 @@ def parse_money(raw: str, default: Decimal = Decimal(0)) -> Decimal:
     return value.quantize(TWO_PLACES, rounding=ROUND_HALF_UP)
 
 
-def build_lines(store: DemoStore, items: list[tuple[str, int]]) -> list[BillLine]:
+def build_lines(store: Reception, items: list[tuple[str, int]]) -> list[BillLine]:
     """Turn (service id, quantity) pairs into priced lines; repeats merge, unknowns drop."""
     merged: dict[str, int] = {}
     for service_id, qty in items:

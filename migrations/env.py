@@ -4,10 +4,19 @@ from logging.config import fileConfig
 
 from alembic import context
 
+import vshms.admin.models
+import vshms.billing.models
+
 # Import every module's models here so autogenerate can see them, e.g.:
+import vshms.core.accounts
+import vshms.core.audit
 import vshms.core.modules
+import vshms.masters.models
+import vshms.opd.models
+import vshms.patients.models
 import vshms.pharmacy.models
-import vshms.stock.models  # noqa: F401
+import vshms.stock.models
+import vshms.sync.outbox  # noqa: F401
 from vshms.config import get_settings
 from vshms.db import Base, make_engine
 

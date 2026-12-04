@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
+from tests.helpers import fast_hasher
 from vshms.config import Settings
 from vshms.db import make_engine, make_session_factory
 from vshms.main import create_app
@@ -17,7 +18,7 @@ from vshms.main import create_app
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
     """Settings pointing at a throwaway data directory. Never touches ~/.vshms."""
-    return Settings(data_dir=tmp_path / "data", debug=True)
+    return Settings(data_dir=tmp_path / "data", debug=True, site_code="KM")
 
 
 @pytest.fixture
@@ -37,6 +38,7 @@ def session(engine: Engine) -> Iterator[Session]:
 @pytest.fixture
 def app(settings: Settings) -> Iterator[FastAPI]:
     app = create_app(settings)
+    app.state.hasher = fast_hasher()
     yield app
     app.state.engine.dispose()
 

@@ -12,8 +12,10 @@ from fastapi.responses import HTMLResponse, Response
 
 from vshms.api.deps import require_module
 from vshms.config import Settings
-from vshms.ui.demo import Invoice, Patient
-from vshms.ui.routes import render, store_of
+from vshms.core.clock import INDIA, now_utc
+from vshms.opd.reception import Invoice, Patient
+from vshms.ui.access import require_ui
+from vshms.ui.routes import Desk, render
 
 router = APIRouter(dependencies=[Depends(require_module("opd"))])
 
@@ -81,16 +83,19 @@ def context(request: Request, back_url: str, **extra: Any) -> dict[str, Any]:
     return {
         "hospital": hospital_context(request.app.state.settings),
         "back_url": back_url,
-        "printed_at": store_of(request).clock(),
+        "printed_at": now_utc(request).astimezone(INDIA),
         **extra,
     }
 
 
-@router.get("/billing/bills/{sequence}/print", response_class=HTMLResponse)
-def print_bill(request: Request, sequence: int) -> Response:
-    store = store_of(request)
+@router.get(
+    "/billing/bills/{sequence}/print",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.view"))],
+)
+def print_bill(request: Request, store: Desk, sequence: str) -> Response:
     invoice = store.invoice(sequence)
-    patient = store.get(invoice.uhid) if invoice else None
+    patient = store.invoice_patient(sequence)
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
     ctx = context(
@@ -103,11 +108,14 @@ def print_bill(request: Request, sequence: int) -> Response:
     return render(request, "print/bill_a4.html", ctx)
 
 
-@router.get("/billing/bills/{sequence}/receipt", response_class=HTMLResponse)
-def print_receipt(request: Request, sequence: int) -> Response:
-    store = store_of(request)
+@router.get(
+    "/billing/bills/{sequence}/receipt",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.view"))],
+)
+def print_receipt(request: Request, store: Desk, sequence: str) -> Response:
     invoice = store.invoice(sequence)
-    patient = store.get(invoice.uhid) if invoice else None
+    patient = store.invoice_patient(sequence)
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
     ctx = context(request, f"/billing/bills/{sequence}", invoice=invoice, patient=patient)
@@ -115,9 +123,13 @@ def print_receipt(request: Request, sequence: int) -> Response:
     return render(request, "print/receipt_80.html", ctx)
 
 
-@router.get("/patients/{uhid}/card", response_class=HTMLResponse)
-def print_card(request: Request, uhid: str) -> Response:
-    patient = store_of(request).get(uhid)
+@router.get(
+    "/patients/{uhid}/card",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.view"))],
+)
+def print_card(request: Request, store: Desk, uhid: str) -> Response:
+    patient = store.get(uhid)
     if patient is None:
         return Response("Patient not found.", status_code=404)
     ctx = context(request, "/", patient=patient, sex_word=SEX_WORDS.get(patient.sex, patient.sex))

@@ -36,3 +36,23 @@ jobs:
         run: uv run mypy
       - name: Tests with coverage
         run: uv run pytest --cov
+
+  encrypted-db:
+    # C2: does SQLCipher install and work on both systems? Informational until Windows is proven.
+    name: Encrypted database (${{ matrix.os }})
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install uv
+      - run: uv sync --locked --extra encrypted
+      - run: uv run python spikes/sqlcipher_spike.py
+      - run: uv run pytest tests/unit/core/test_encrypted_db.py -q
