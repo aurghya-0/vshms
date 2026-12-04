@@ -14,6 +14,7 @@ from sqlalchemy import Boolean, DateTime, String, select
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
+from vshms.core import audit
 from vshms.core.append_only import append_only
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
@@ -124,5 +125,9 @@ def set_enabled(
     else:
         setting.enabled, setting.changed_by, setting.changed_at = enabled, actor_id, now
     session.add(ModuleChange(code=code, enabled=enabled, actor_id=actor_id, occurred_at=now))
+    audit.record(
+        session, action="module.switched", now=now, actor_id=actor_id,
+        entity_type="module", entity_id=code, detail={"enabled": enabled},
+    )  # fmt: skip
     session.flush()
     return True

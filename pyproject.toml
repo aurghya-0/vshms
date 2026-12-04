@@ -20,6 +20,9 @@ dependencies = [
     "babel>=2.19.0",
 ]
 
+[project.scripts]
+vshms = "vshms.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8",
