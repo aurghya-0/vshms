@@ -56,7 +56,7 @@ jobs:
           }
           if ($ok) {
             $page = Invoke-WebRequest http://127.0.0.1:8721/ -UseBasicParsing
-            if ($page.Content -notmatch 'OPD today') { $ok = $false }
+            if ($page.Content -notmatch 'No one has been set up yet') { $ok = $false }
           }
           & taskkill.exe /T /F /PID $server.Id | Out-Null
           if (-not $ok) { throw 'run.ps1 did not start the app, or the home page was wrong.' }
