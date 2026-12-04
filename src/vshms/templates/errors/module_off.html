@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Not turned on') }}{% endblock %}
+{% block back %}/{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ module.name }} {{ _('is not turned on') }}</h1></div>
+<div class="notice notice--warn" role="alert">
+  {{ icon('info') }}
+  <div class="notice__body">
+    <strong>{{ _('This hospital does not use this part of VSHMS.') }}</strong>
+    <span>{{ _('An administrator can turn it on under Modules.') }}</span>
+  </div>
+  <div class="notice__actions">
+    {% if can_manage_modules %}<a class="btn" href="/settings/modules">{{ _('Open Modules') }}</a>{% endif %}
+    <a class="btn btn--ghost" href="/">{{ icon('arrow-left') }}{{ _('Back') }}</a>
+  </div>
+</div>
+{% endblock %}

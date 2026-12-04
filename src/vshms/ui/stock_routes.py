@@ -15,7 +15,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from vshms.api.deps import AppSettings, DbSession, Now, Today
+from vshms.api.deps import AppSettings, DbSession, Now, Today, require_module
 from vshms.core.permissions import Principal
 from vshms.stock import purchasing, queries, services
 from vshms.stock.errors import StockError
@@ -33,7 +33,7 @@ from vshms.ui import formparse, stockfmt
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_module("stock"))])
 
 View = Annotated[Principal, Depends(require_ui("stock.view"))]
 Adjust = Annotated[Principal, Depends(require_ui("stock.adjust"))]

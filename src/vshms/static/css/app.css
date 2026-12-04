@@ -1579,6 +1579,28 @@ a.tab[aria-current="page"] {
     text-align: right;
   }
 }
+.modules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.modules__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.modules__row small {
+  display: block;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.nav--end {
+  margin-top: 18px;
+}
 @media print {
   .rail,
   .topbar,

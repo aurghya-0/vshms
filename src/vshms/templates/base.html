@@ -22,19 +22,30 @@
       </div>
 
       <nav aria-label="{{ _('Sections') }}">
+        {% if 'opd' in modules %}
         <ul class="nav">
           <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
           <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
           <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
         </ul>
-        <p class="nav__group">{{ _('Pharmacy and stock') }}</p>
+        {% endif %}
+        {% if 'pharmacy' in modules or 'stock' in modules %}
+        {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
         <ul class="nav">
-          <li><a href="/pharmacy" title="{{ _('Pharmacy counter') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>
+          {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Pharmacy counter') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
+          {% if 'stock' in modules %}
           <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
           <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
           <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
           <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>
+          {% endif %}
         </ul>
+        {% endif %}
+        {% if can_manage_modules %}
+        <ul class="nav nav--end">
+          <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>
+        </ul>
+        {% endif %}
       </nav>
 
       <div class="rail__spacer"></div>
@@ -57,6 +68,7 @@
     </aside>
 
     <div class="main">
+      {% if 'opd' in modules %}
       <header class="topbar">
         <form class="search" action="/" method="get" role="search">
           {{ icon('search') }}
@@ -70,6 +82,7 @@
           <a class="btn btn--primary" href="/patients/new">{{ icon('user-plus') }}{{ _('New patient') }}<kbd class="kbd" aria-hidden="true">F2</kbd></a>
         </div>
       </header>
+      {% endif %}
 
       <main id="main" class="page" tabindex="-1">
         {% block content %}{% endblock %}

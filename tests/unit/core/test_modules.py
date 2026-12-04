@@ -1,0 +1,87 @@
+from datetime import UTC, datetime
+
+import pytest
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from vshms.core import modules
+from vshms.core.append_only import AppendOnlyError
+
+NOW = datetime(2026, 12, 4, 10, 30, tzinfo=UTC)
+ALL_BUILT = frozenset({"opd", "pharmacy", "stock"})
+
+
+def switch(session: Session, code: str, enabled: bool) -> bool:
+    return modules.set_enabled(session, code=code, enabled=enabled, actor_id="admin-1", now=NOW)
+
+
+def test_every_built_module_is_on_by_default(session: Session) -> None:
+    assert modules.enabled_codes(session) == ALL_BUILT
+
+
+def test_reserved_modules_cannot_be_turned_on(session: Session) -> None:
+    with pytest.raises(modules.ModuleError, match="not available yet"):
+        switch(session, "ipd", True)
+
+
+def test_unknown_module_is_refused(session: Session) -> None:
+    with pytest.raises(modules.ModuleError, match="Unknown module"):
+        switch(session, "nope", False)
+
+
+def test_a_pharmacy_only_hospital_turns_off_opd(session: Session) -> None:
+    changed = switch(session, "opd", False)
+
+    assert changed is True
+    assert modules.enabled_codes(session) == {"pharmacy", "stock"}
+
+
+def test_switching_to_the_current_state_changes_nothing(session: Session) -> None:
+    assert switch(session, "opd", True) is False
+    assert session.scalars(select(modules.ModuleChange)).first() is None
+
+
+def test_pharmacy_needs_stock_and_stock_cannot_go_while_pharmacy_is_on(session: Session) -> None:
+    with pytest.raises(modules.ModuleError, match="Turn off Pharmacy first"):
+        switch(session, "stock", False)
+
+    switch(session, "pharmacy", False)
+    switch(session, "stock", False)
+    with pytest.raises(modules.ModuleError, match="needs Stock and purchasing"):
+        switch(session, "pharmacy", True)
+
+
+def test_the_last_module_cannot_be_turned_off(session: Session) -> None:
+    switch(session, "pharmacy", False)
+    switch(session, "stock", False)
+
+    with pytest.raises(modules.ModuleError, match="At least one module"):
+        switch(session, "opd", False)
+
+
+def test_turning_back_on_updates_the_setting_and_keeps_the_history(session: Session) -> None:
+    switch(session, "opd", False)
+    switch(session, "opd", True)
+
+    settings = session.scalars(select(modules.ModuleSetting)).all()
+    history = session.scalars(
+        select(modules.ModuleChange).order_by(modules.ModuleChange.created_at)
+    )
+    assert [(s.code, s.enabled) for s in settings] == [("opd", True)]
+    assert [(c.enabled, c.actor_id) for c in history] == [(False, "admin-1"), (True, "admin-1")]
+
+
+def test_module_changes_are_append_only(session: Session) -> None:
+    switch(session, "opd", False)
+    session.commit()
+    change = session.scalars(select(modules.ModuleChange)).one()
+
+    change.enabled = True
+    with pytest.raises(AppendOnlyError):
+        session.flush()
+
+
+def test_landing_is_the_first_module_that_is_on() -> None:
+    assert modules.landing_path(ALL_BUILT) == "/"
+    assert modules.landing_path(frozenset({"pharmacy", "stock"})) == "/pharmacy"
+    assert modules.landing_path(frozenset({"stock"})) == "/stock"

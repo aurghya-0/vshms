@@ -5,6 +5,7 @@ from logging.config import fileConfig
 from alembic import context
 
 # Import every module's models here so autogenerate can see them, e.g.:
+import vshms.core.modules
 import vshms.pharmacy.models
 import vshms.stock.models  # noqa: F401
 from vshms.config import get_settings

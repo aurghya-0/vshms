@@ -9,10 +9,12 @@ from decimal import Decimal
 from typing import Any
 from urllib.parse import quote
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.datastructures import FormData
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
+from vshms.api.deps import enabled_for, require_module
+from vshms.core import modules
 from vshms.ui import billing
 from vshms.ui.demo import (
     CATEGORIES,
@@ -28,6 +30,7 @@ from vshms.ui.demo import (
 from vshms.ui.templating import templates
 
 router = APIRouter()
+opd = APIRouter(dependencies=[Depends(require_module("opd"))])  # everything OPD-only
 
 STATUS_LABELS: dict[Status, str] = {
     Status.WAITING: "Waiting",
@@ -61,6 +64,8 @@ def render(
         "device": store.device,
         "status_labels": STATUS_LABELS,
         "Status": Status,
+        "modules": enabled_for(request),
+        "can_manage_modules": "settings.modules" in request.app.state.ui_permissions,
     }
     return templates.TemplateResponse(request, name, {**base, **context}, status_code=status_code)
 
@@ -137,6 +142,8 @@ def home(
     token: str = "",
     problem: str = "",
 ) -> Response:
+    if "opd" not in enabled_for(request):
+        return RedirectResponse(modules.landing_path(enabled_for(request)), status_code=303)
     store = store_of(request)
     context = home_context(store, doctor, q.strip())
     uhid = registered or issued
@@ -149,12 +156,12 @@ def home(
     return render(request, "home.html", context)
 
 
-@router.get("/queue", response_class=HTMLResponse)
+@opd.get("/queue", response_class=HTMLResponse)
 def queue_fragment(request: Request, doctor: str = "") -> Response:
     return render(request, "partials/_work.html", home_context(store_of(request), doctor))
 
 
-@router.get("/patients/search", response_class=HTMLResponse)
+@opd.get("/patients/search", response_class=HTMLResponse)
 def search_fragment(request: Request, q: str = "", doctor: str = "") -> Response:
     return render(
         request, "partials/_work.html", home_context(store_of(request), doctor, q.strip())
@@ -186,7 +193,7 @@ def registration_context(
     }
 
 
-@router.get("/patients/new", response_class=HTMLResponse)
+@opd.get("/patients/new", response_class=HTMLResponse)
 def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Response:
     values = {
         "sex": "",
@@ -201,7 +208,7 @@ def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Resp
     )
 
 
-@router.post("/patients/{uhid}/token")
+@opd.post("/patients/{uhid}/token")
 async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     """Put a patient who is already on file into a doctor's queue."""
     store = store_of(request)
@@ -220,13 +227,13 @@ async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     return RedirectResponse(f"/?q={uhid}&problem={quote(problem)}", status_code=303)
 
 
-@router.get("/patients/pin-lookup", response_class=HTMLResponse)
+@opd.get("/patients/pin-lookup", response_class=HTMLResponse)
 def pin_lookup(request: Request, pin: str = "") -> Response:
     pin = pin.strip()
     return render(request, "patients/_pin.html", {"pin": pin, "pin_info": PIN_DIRECTORY.get(pin)})
 
 
-@router.get("/patients/duplicate-check", response_class=HTMLResponse)
+@opd.get("/patients/duplicate-check", response_class=HTMLResponse)
 def duplicate_check(request: Request, mobile: str = "", name: str = "") -> Response:
     return render(
         request, "patients/_duplicate.html", duplicate_context(store_of(request), mobile, name)
@@ -298,7 +305,7 @@ def validate_patient(
     )
 
 
-@router.post("/patients")
+@opd.post("/patients")
 async def register_patient(request: Request) -> Response:
     store = store_of(request)
     form = await request.form()
@@ -371,7 +378,7 @@ def bill_context(
     }
 
 
-@router.get("/billing/new", response_class=HTMLResponse)
+@opd.get("/billing/new", response_class=HTMLResponse)
 def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = "") -> Response:
     store = store_of(request)
     patient = store.get(uhid)
@@ -383,7 +390,7 @@ def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = ""
     return render(request, "billing/new.html", {**context, "page_error": ""})
 
 
-@router.get("/billing/services", response_class=HTMLResponse)
+@opd.get("/billing/services", response_class=HTMLResponse)
 def service_suggestions(request: Request, q: str = "") -> Response:
     return render(
         request,
@@ -392,7 +399,7 @@ def service_suggestions(request: Request, q: str = "") -> Response:
     )
 
 
-@router.post("/billing/lines", response_class=HTMLResponse)
+@opd.post("/billing/lines", response_class=HTMLResponse)
 async def update_bill_lines(request: Request, add: str = "", remove: str = "") -> Response:
     store = store_of(request)
     form = await request.form()
@@ -414,7 +421,7 @@ async def update_bill_lines(request: Request, add: str = "", remove: str = "") -
     return render(request, "billing/_body.html", {**context, "page_error": ""})
 
 
-@router.post("/billing")
+@opd.post("/billing")
 async def save_bill(request: Request) -> Response:
     store = store_of(request)
     form = await request.form()
@@ -450,7 +457,7 @@ async def save_bill(request: Request) -> Response:
     return render(request, "billing/new.html", context, status_code=422)
 
 
-@router.get("/billing/bills/{sequence}", response_class=HTMLResponse)
+@opd.get("/billing/bills/{sequence}", response_class=HTMLResponse)
 def saved_bill(request: Request, sequence: int) -> Response:
     store = store_of(request)
     invoice = store.invoice(sequence)
@@ -458,3 +465,6 @@ def saved_bill(request: Request, sequence: int) -> Response:
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
     return render(request, "billing/bill.html", {"invoice": invoice, "patient": patient})
+
+
+router.include_router(opd)

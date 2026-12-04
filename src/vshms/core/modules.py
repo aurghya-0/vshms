@@ -1,0 +1,128 @@
+"""Hospital modules: which parts of VSHMS a hospital has turned on.
+
+A pharmacy-only hospital turns off Reception and OPD and never sees those screens. The
+registry below says what exists and what depends on what. A hospital's choices are stored in
+``ModuleSetting`` (one row per module that has been changed; no row means the default, which
+is on for every module that is built). Each change also adds a ``ModuleChange`` row so there is
+a record of who switched what and when. Nothing here is a statutory value.
+"""
+
+from dataclasses import dataclass
+from datetime import datetime
+
+from sqlalchemy import Boolean, DateTime, String, select
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from vshms.core.append_only import append_only
+from vshms.core.sync_base import SyncBase
+from vshms.db import Base
+
+
+class ModuleError(Exception):
+    """A module change was refused. The message says why, in plain words."""
+
+
+@dataclass(frozen=True)
+class Module:
+    code: str
+    name: str
+    summary: str
+    landing: str  # where a user lands when this is the first module they have
+    requires: tuple[str, ...] = ()
+    available: bool = True  # False: reserved name, not built yet
+
+
+REGISTRY: tuple[Module, ...] = (
+    Module(
+        "opd", "Reception and OPD",
+        "Patient registration, the OPD queue, OPD billing and their print layouts.", "/",
+    ),
+    Module(
+        "pharmacy", "Pharmacy",
+        "The pharmacy counter: sales, prescriptions for scheduled drugs, take-backs.",
+        "/pharmacy", requires=("stock",),
+    ),
+    Module(
+        "stock", "Stock and purchasing",
+        "Stock overview, receiving goods, purchase orders and indents.", "/stock",
+    ),
+    Module("ipd", "IPD and wards", "Admissions, beds and ward care.", "/", available=False),
+    Module("lab", "Laboratory", "Test orders and results.", "/", available=False),
+)  # fmt: skip
+BY_CODE = {m.code: m for m in REGISTRY}
+DEFAULT_ENABLED = frozenset(m.code for m in REGISTRY if m.available)
+
+
+class ModuleSetting(SyncBase, Base):
+    """The current choice for one module. Changed through ``set_enabled`` only."""
+
+    __tablename__ = "core_module_setting"
+
+    code: Mapped[str] = mapped_column(String(16), unique=True)
+    enabled: Mapped[bool] = mapped_column(Boolean)
+    changed_by: Mapped[str] = mapped_column(String(36))
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+@append_only
+class ModuleChange(SyncBase, Base):
+    """One switch of a module on or off. Never edited or deleted."""
+
+    __tablename__ = "core_module_change"
+
+    code: Mapped[str] = mapped_column(String(16), index=True)
+    enabled: Mapped[bool] = mapped_column(Boolean)
+    actor_id: Mapped[str] = mapped_column(String(36))
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+def enabled_codes(session: Session) -> frozenset[str]:
+    """Modules that are on. Before the tables exist (an unmigrated database) every built
+    module counts as on, so an existing install behaves as it always did."""
+    try:
+        rows = session.execute(select(ModuleSetting.code, ModuleSetting.enabled)).all()
+    except DBAPIError:
+        session.rollback()
+        return DEFAULT_ENABLED
+    chosen = {code: enabled for code, enabled in rows}
+    return frozenset(m.code for m in REGISTRY if m.available and chosen.get(m.code, True))
+
+
+def landing_path(enabled: frozenset[str]) -> str:
+    for module in REGISTRY:
+        if module.code in enabled:
+            return module.landing
+    return "/settings/modules"
+
+
+def set_enabled(
+    session: Session, *, code: str, enabled: bool, actor_id: str, now: datetime
+) -> bool:
+    """Turn a module on or off. Returns False when nothing changed."""
+    module = BY_CODE.get(code)
+    if module is None:
+        raise ModuleError("Unknown module")
+    if not module.available:
+        raise ModuleError(f"{module.name} is not available yet")
+    current = enabled_codes(session)
+    if (code in current) == enabled:
+        return False
+    if enabled:
+        missing = [BY_CODE[r].name for r in module.requires if r not in current]
+        if missing:
+            raise ModuleError(f"{module.name} needs {', '.join(missing)} turned on first")
+    else:
+        needing = [m.name for m in REGISTRY if code in m.requires and m.code in current]
+        if needing:
+            raise ModuleError(f"Turn off {', '.join(needing)} first: it needs {module.name}")
+        if current == {code}:
+            raise ModuleError("At least one module must stay on")
+    setting = session.scalars(select(ModuleSetting).where(ModuleSetting.code == code)).first()
+    if setting is None:
+        session.add(ModuleSetting(code=code, enabled=enabled, changed_by=actor_id, changed_at=now))
+    else:
+        setting.enabled, setting.changed_by, setting.changed_at = enabled, actor_id, now
+    session.add(ModuleChange(code=code, enabled=enabled, actor_id=actor_id, occurred_at=now))
+    session.flush()
+    return True

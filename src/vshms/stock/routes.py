@@ -9,13 +9,15 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from vshms.api.deps import AppSettings, DbSession, Now, Today
+from vshms.api.deps import AppSettings, DbSession, Now, Today, require_module
 from vshms.core.permissions import Principal, require
 from vshms.stock import indents, purchasing, queries, services
 from vshms.stock import schemas as s
 from vshms.stock.models import Indent, PurchaseOrder, StoreKind
 
-router = APIRouter(prefix="/api/stock", tags=["stock"])
+router = APIRouter(
+    prefix="/api/stock", tags=["stock"], dependencies=[Depends(require_module("stock"))]
+)
 
 View = Annotated[Principal, Depends(require("stock.view"))]
 Masters = Annotated[Principal, Depends(require("stock.masters"))]

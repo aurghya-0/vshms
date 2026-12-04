@@ -9,13 +9,15 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 
-from vshms.api.deps import DbSession, Now, Today
+from vshms.api.deps import DbSession, Now, Today, require_module
 from vshms.core.permissions import Principal, require
 from vshms.pharmacy import schemas as s
 from vshms.pharmacy import services
 from vshms.stock import schemas as stock_schemas
 
-router = APIRouter(prefix="/api/pharmacy", tags=["pharmacy"])
+router = APIRouter(
+    prefix="/api/pharmacy", tags=["pharmacy"], dependencies=[Depends(require_module("pharmacy"))]
+)
 
 Dispenser = Annotated[Principal, Depends(require("pharmacy.dispense"))]
 Returner = Annotated[Principal, Depends(require("pharmacy.return"))]

@@ -14,7 +14,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from vshms.api.deps import DbSession, Now, Today
+from vshms.api.deps import DbSession, Now, Today, require_module
 from vshms.core.clock import INDIA
 from vshms.core.permissions import Principal
 from vshms.pharmacy import services as ph
@@ -26,7 +26,7 @@ from vshms.ui import formparse
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_module("pharmacy"))])
 
 Dispenser = Annotated[Principal, Depends(require_ui("pharmacy.dispense"))]
 Returner = Annotated[Principal, Depends(require_ui("pharmacy.return"))]

@@ -1,5 +1,6 @@
 """Dependencies shared by the JSON routers."""
 
+from collections.abc import Callable
 from datetime import date, datetime
 from typing import Annotated
 
@@ -8,6 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from vshms.config import Settings
+from vshms.core import modules
 from vshms.core.clock import now_utc, today_local
 from vshms.db import get_session
 from vshms.stock.errors import InsufficientStock, StockError
@@ -23,6 +25,29 @@ def get_settings_from_app(request: Request) -> Settings:
 
 
 AppSettings = Annotated[Settings, Depends(get_settings_from_app)]
+
+
+class ModuleOff(Exception):
+    def __init__(self, code: str) -> None:
+        self.code = code
+
+
+def enabled_for(request: Request) -> frozenset[str]:
+    """Modules that are on, looked up once per request."""
+    cached: frozenset[str] | None = getattr(request.state, "modules", None)
+    if cached is None:
+        with request.app.state.session_factory() as session:
+            cached = modules.enabled_codes(session)
+        request.state.modules = cached
+    return cached
+
+
+def require_module(code: str) -> Callable[[Request], None]:
+    def check(request: Request) -> None:
+        if code not in enabled_for(request):
+            raise ModuleOff(code)
+
+    return check
 
 
 def install_error_handlers(app: FastAPI) -> None:

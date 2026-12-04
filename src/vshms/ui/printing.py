@@ -7,14 +7,15 @@ desktop window prints only the sheet. Silent thermal printing is task C4 in docs
 import math
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, Response
 
+from vshms.api.deps import require_module
 from vshms.config import Settings
 from vshms.ui.demo import Invoice, Patient
 from vshms.ui.routes import render, store_of
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_module("opd"))])
 
 SEX_WORDS = {"M": "Male", "F": "Female", "O": "Other"}
 

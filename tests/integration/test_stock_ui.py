@@ -863,3 +863,102 @@ def test_empty_order_tabs_hide_zero_counts(ui: TestClient) -> None:
     response = ui.get("/stock/indents")
 
     assert 'class="badge">0' not in response.text
+
+
+# ---------------------------------------------------------------- module switches
+
+
+def switch_modules(ui: TestClient, *on: str) -> None:
+    response = ui.post("/settings/modules", data={"on": list(on)})
+    assert response.status_code == 303
+
+
+def test_modules_page_lists_every_module(ui: TestClient) -> None:
+    page = ui.get("/settings/modules")
+
+    assert page.status_code == 200
+    assert "Reception and OPD" in page.text and "Coming later" in page.text
+
+
+def test_pharmacy_only_hospital_loses_opd_screens_and_nav(ui: TestClient) -> None:
+    switch_modules(ui, "pharmacy", "stock")
+
+    assert "not turned on" in ui.get("/patients/new").text
+    assert ui.get("/patients/new").status_code == 404
+    assert ui.get("/billing/new").status_code == 404
+    assert ui.get("/queue").status_code == 404
+    page = ui.get("/pharmacy").text
+    assert "Pharmacy counter" in page
+    assert "Register patient" not in page
+    assert 'href="/billing/new"' not in page
+
+
+def test_home_goes_to_the_first_module_that_is_on(ui: TestClient) -> None:
+    switch_modules(ui, "pharmacy", "stock")
+
+    response = ui.get("/")
+
+    assert response.status_code == 303
+    assert response.headers["location"] == "/pharmacy"
+
+
+def test_login_still_works_when_opd_is_off(ui: TestClient) -> None:
+    switch_modules(ui, "pharmacy", "stock")
+
+    assert ui.get("/login").status_code == 200
+
+
+def test_opd_only_hospital_has_no_pharmacy_or_stock(app: FastAPI, ui: TestClient) -> None:
+    switch_modules(ui, "opd")
+
+    assert ui.get("/pharmacy").status_code == 404
+    assert ui.get("/stock").status_code == 404
+    assert ui.get("/stock/orders").status_code == 404
+    assert "Pharmacy counter" not in ui.get("/patients/new").text
+
+
+def test_json_api_follows_the_switch(ui: TestClient) -> None:
+    switch_modules(ui, "opd")
+
+    response = ui.get("/api/stock/stores", headers={"x-test-user": "u"})
+
+    assert response.status_code == 404
+    assert "not turned on" in response.json()["detail"]
+
+
+def test_modules_with_a_dependency_are_refused_with_a_reason(ui: TestClient) -> None:
+    response = ui.post("/settings/modules", data={"on": ["opd", "pharmacy"]})
+
+    assert "it needs Stock and purchasing" in ui.get(response.headers["location"]).text
+
+
+def test_turning_everything_off_is_refused(ui: TestClient) -> None:
+    response = ui.post("/settings/modules", data={})
+
+    assert "At least one module" in ui.get(response.headers["location"]).text
+
+
+def test_saving_the_same_choice_says_no_changes(ui: TestClient) -> None:
+    response = ui.post("/settings/modules", data={"on": ["opd", "pharmacy", "stock"]})
+
+    assert "No changes" in ui.get(response.headers["location"]).text
+
+
+def test_modules_can_be_turned_back_on(ui: TestClient) -> None:
+    switch_modules(ui, "pharmacy", "stock")
+    switch_modules(ui, "opd", "pharmacy", "stock")
+
+    assert ui.get("/patients/new").status_code == 200
+
+
+def test_modules_screen_denied_without_permission(app: FastAPI, ui: TestClient) -> None:
+    restrict(app, "stock.view")
+
+    assert ui.get("/settings/modules").status_code == 403
+    assert ui.post("/settings/modules", data={"on": ["opd"]}).status_code == 403
+    assert "Modules" not in ui.get("/stock").text.split('class="rail"')[1].split("</aside>")[0]
+
+
+def test_unmigrated_database_keeps_every_module_on(app: FastAPI) -> None:
+    with TestClient(app) as client:  # no tables created
+        assert client.get("/patients/new").status_code == 200

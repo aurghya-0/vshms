@@ -25,6 +25,9 @@ STOCK_PERMISSIONS = frozenset(
     }
 )  # fmt: skip
 
+# Everything the demo user may do: the stock permissions plus switching modules.
+UI_PERMISSIONS = STOCK_PERMISSIONS | {"settings.modules"}
+
 
 def ui_user(request: Request) -> Principal:
     permissions: frozenset[str] = request.app.state.ui_permissions
