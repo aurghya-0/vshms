@@ -1,4 +1,5 @@
 {% extends "print/_frame.html" %}
+{% from "partials/_barcode.html" import barcode %}
 {% block title %}{{ _('Patient card') }} {{ patient.uhid }}{% endblock %}
 {% block page_rule %}@page { size: 85.6mm 54mm; margin: 0; }{% endblock %}
 {% block heading %}{{ _('Patient card') }} {{ patient.uhid }} · 85.6 × 54 mm{% endblock %}
@@ -13,7 +14,7 @@
       <div class="k">{{ sex_word }} · {{ patient.age_label }} · {{ _('Mobile') }} {{ patient.mobile }}</div>
     </div>
     <div class="card__uhid"><span class="k">{{ _('UHID') }}</span> {{ patient.uhid }}</div>
-    <div class="card__code">{{ patient.uhid|barcode(_('UHID') ~ ' ' ~ patient.uhid) }}</div>
+    <div class="card__code">{{ barcode(patient.uhid, _('UHID') ~ ' ' ~ patient.uhid) }}</div>
   </article>
 </figure>
 

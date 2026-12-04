@@ -10,8 +10,12 @@ from barcode.writer import SVGWriter
 QUIET_MODULES = 10  # blank margin each side that scanners need
 
 
-def code128_svg(text: str, label: str = "") -> str:
-    """An inline SVG of ``text`` as a Code 128 barcode. Raises ValueError for non-ASCII text."""
+def code128_parts(text: str) -> tuple[int, str]:
+    """Width in modules and the SVG path of the bars. Raises ValueError for non-ASCII text.
+
+    Templates draw the SVG from these two values (``partials/_barcode.html``), so the label is
+    escaped by Jinja and no markup is built by hand.
+    """
     if not text or not text.isascii():
         raise ValueError("Barcodes need plain ASCII text")
     pattern: str = Code128(text, writer=SVGWriter()).build()[0]
@@ -24,12 +28,18 @@ def code128_svg(text: str, label: str = "") -> str:
         elif module != "1" and start is not None:
             bars.append(f"M{start + QUIET_MODULES} 0h{index - start}v1h-{index - start}z")
             start = None
+    return total, "".join(bars)
+
+
+def code128_svg(text: str, label: str = "") -> str:
+    """An inline SVG of ``text`` as a Code 128 barcode (for tests and non-template callers)."""
+    total, path = code128_parts(text)
     title = label or f"Barcode {text}"
     return (
         f'<svg class="barcode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} 1" '
         f'style="--modules: {total}" '
         f'preserveAspectRatio="none" role="img" aria-label="{_escape(title)}" '
-        f'shape-rendering="crispEdges"><path fill="currentColor" d="{"".join(bars)}"/></svg>'
+        f'shape-rendering="crispEdges"><path fill="currentColor" d="{path}"/></svg>'
     )
 
 

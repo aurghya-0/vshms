@@ -1,4 +1,5 @@
 {% extends "print/_frame.html" %}
+{% from "partials/_barcode.html" import barcode %}
 {% block title %}{{ _('Receipt') }} {{ invoice.number }}{% endblock %}
 {% block page_rule %}@page { size: 80mm {{ page_height_mm }}mm; margin: 0; }{% endblock %}
 {% block heading %}{{ _('Receipt') }} {{ invoice.number }} · 80 mm{% endblock %}
@@ -52,7 +53,7 @@
   <div class="dash"></div>
 
   <div class="c">
-    <div class="receipt-barcode">{{ invoice.number|barcode(_('Bill number') ~ ' ' ~ invoice.number) }}</div>
+    <div class="receipt-barcode">{{ barcode(invoice.number, _('Bill number') ~ ' ' ~ invoice.number) }}</div>
     <div>{{ invoice.number }}</div>
   </div>
 

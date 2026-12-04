@@ -1,0 +1,2 @@
+{#- A Code 128 barcode drawn as inline SVG. The label is escaped by Jinja; no markup is built by hand. -#}
+{% macro barcode(text, label='') %}{% set total, bars = barcode_parts(text) %}<svg class="barcode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ total }} 1" style="--modules: {{ total }}" preserveAspectRatio="none" role="img" aria-label="{{ label or 'Barcode ' ~ text }}" shape-rendering="crispEdges"><path fill="currentColor" d="{{ bars }}"/></svg>{% endmacro %}
