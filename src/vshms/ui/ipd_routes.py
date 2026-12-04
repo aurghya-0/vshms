@@ -10,11 +10,12 @@ from fastapi.datastructures import FormData
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from vshms.api.deps import DbSession, Now, Today, require_module
+from vshms.billing import services as billing
 from vshms.core.clock import INDIA
 from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
-from vshms.ipd import beds, bills, board, charges, deposits
-from vshms.ipd.models import BillingMode
+from vshms.ipd import beds, bills, board, charges, deposits, overview
+from vshms.ipd.models import BillingMode, BillKind, ChargeKind, DischargeKind
 from vshms.opd import services as opd
 from vshms.patients import services as patients
 from vshms.ui import formparse
@@ -165,3 +166,240 @@ def print_ipd_bill(
         total_words=rupees_in_words(paise_to_rupees(found.bill.total_paise)),
     )  # fmt: skip
     return render(request, "print/ipd_bill_a4.html", ctx)
+
+
+# ---- the admission page -----------------------------------------------------------------------
+
+Charger = Annotated[Principal, Depends(require_ui("ipd.charge"))]
+Cashier = Annotated[Principal, Depends(require_ui("ipd.deposit"))]
+Biller = Annotated[Principal, Depends(require_ui("ipd.bill"))]
+Refunder = Annotated[Principal, Depends(require_ui("billing.refund"))]
+Mover = Annotated[Principal, Depends(require_ui("ipd.transfer"))]
+Discharger = Annotated[Principal, Depends(require_ui("ipd.discharge"))]
+Canceller = Annotated[Principal, Depends(require_ui("ipd.enter_late"))]
+REFUSED = (adm.AdmissionError, charges.ChargeError, deposits.DepositError, bills.BillError,
+           beds.WardError)  # fmt: skip
+DISCHARGE_KINDS = ("normal", "lama", "referred", "absconded", "death")
+
+
+def _page(admission_id: str, done: str = "", problem: str = "", anchor: str = "") -> Response:
+    """Back to the admission page. Messages never carry a patient's name (URLs are logged)."""
+    query = f"?problem={quote(problem)}" if problem else (f"?done={quote(done)}" if done else "")
+    return RedirectResponse(f"/ipd/admissions/{admission_id}{query}{anchor}", status_code=303)
+
+
+def _carry_out(db: DbSession, admission_id: str, done: str, anchor: str, act: Any) -> Response:
+    try:
+        act()
+        db.commit()
+    except REFUSED as error:
+        db.rollback()
+        return _page(admission_id, problem=str(error), anchor=anchor)
+    return _page(admission_id, done=done, anchor=anchor)
+
+
+@router.get("/ipd/admissions/{admission_id}", response_class=HTMLResponse)
+def admission_page(
+    request: Request, db: DbSession, user: Viewer, now: Now, admission_id: str
+) -> Response:
+    found = overview.overview(db, admission_id, as_of=now, room_gst=room_gst(request))
+    if found is None:
+        return Response("Admission not found.", status_code=404)
+    local = now.astimezone(INDIA)
+    return render(request, "ipd/admission.html", {
+        "o": found, "nav": "ipd", "can": user.permissions, "today_iso": local.date().isoformat(),
+        "time_now": local.strftime("%H:%M"), "services": billing.list_services(db, limit=500),
+        "free_beds": overview.transfer_beds(db), "pay_modes": MODES,
+        "discharge_kinds": DISCHARGE_KINDS,
+        "done": request.query_params.get("done", ""),
+        "problem": request.query_params.get("problem", ""),
+    })  # fmt: skip
+
+
+def _money(form: FormData, key: str, what: str) -> int:
+    return beds.parse_rupees(formparse.text(form, key), what=what, required=True)
+
+
+def _quantity(form: FormData) -> int:
+    raw = formparse.text(form, "qty") or "1"
+    if not raw.isdigit():
+        raise charges.ChargeError("Enter the quantity as a whole number")
+    return int(raw)
+
+
+def _on(form: FormData, key: str = "charge_date") -> date:
+    try:
+        return date.fromisoformat(formparse.text(form, key))
+    except ValueError as error:
+        raise charges.ChargeError("Enter the date of the charge") from error
+
+
+@router.post("/ipd/admissions/{admission_id}/charges")
+async def add_charge(
+    request: Request, db: DbSession, user: Charger, now: Now, admission_id: str
+) -> Response:
+    form = await request.form()
+    entry = entry_for(user, now)
+
+    def act() -> None:
+        code = formparse.text(form, "service_code")
+        if code:
+            charges.add_service(
+                db, admission_id=admission_id, service_code=code, qty=_quantity(form),
+                charge_date=_on(form), entry=entry,
+            )  # fmt: skip
+            return
+        charges.add_charge(db, admission_id=admission_id, kind=ChargeKind.OTHER,
+                           description=formparse.text(form, "description"), qty=_quantity(form),
+                           rate_paise=_money(form, "rate", "rate"), charge_date=_on(form),
+                           entry=entry)  # fmt: skip
+
+    return _carry_out(db, admission_id, "Charge added", "#charges", act)
+
+
+@router.post("/ipd/admissions/{admission_id}/charges/{charge_id}/reverse")
+async def reverse_charge(
+    request: Request, db: DbSession, user: Charger, now: Now, admission_id: str, charge_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Charge reversed", "#charges", lambda: (
+        charges.reverse_charge(db, charge_id=charge_id, reason=reason, entry=entry_for(user, now))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/deposits")
+async def take_deposit(
+    request: Request, db: DbSession, user: Cashier, now: Now, today: Today, admission_id: str
+) -> Response:
+    form = await request.form()
+    device = request.app.state.settings.device_code
+    return _carry_out(db, admission_id, "Deposit received", "#money", lambda: (
+        deposits.take_deposit(db, admission_id=admission_id,
+                              amount_paise=_money(form, "amount", "amount"),
+                              mode=formparse.text(form, "mode"), entry=entry_for(user, now),
+                              device_code=device, today=today,
+                              reference=formparse.text(form, "reference"))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/refunds")
+async def refund(
+    request: Request, db: DbSession, user: Refunder, now: Now, today: Today, admission_id: str
+) -> Response:
+    form = await request.form()
+    device = request.app.state.settings.device_code
+    return _carry_out(db, admission_id, "Refund paid", "#money", lambda: (
+        deposits.refund(db, admission_id=admission_id,
+                        amount_paise=_money(form, "amount", "amount"),
+                        mode=formparse.text(form, "mode"), reason=formparse.text(form, "reason"),
+                        entry=entry_for(user, now), device_code=device, today=today,
+                        room_gst=room_gst(request), reference=formparse.text(form, "reference"))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/receipts/{receipt_id}/cancel")
+async def cancel_receipt(
+    request: Request, db: DbSession, user: Refunder, now: Now, admission_id: str, receipt_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Receipt cancelled", "#money", lambda: (
+        deposits.cancel_receipt(db, receipt_id=receipt_id, reason=reason,
+                                entry=entry_for(user, now))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/bills")
+async def make_bill(
+    request: Request, db: DbSession, user: Biller, now: Now, today: Today, admission_id: str
+) -> Response:
+    form = await request.form()
+    device = request.app.state.settings.device_code
+
+    def act() -> None:
+        try:
+            kind = BillKind(formparse.text(form, "kind"))
+        except ValueError as error:
+            raise bills.BillError("Choose an interim or a final bill") from error
+        bills.make_bill(db, admission_id=admission_id, kind=kind, entry=entry_for(user, now),
+                        device_code=device, today=today, room_gst=room_gst(request))  # fmt: skip
+
+    return _carry_out(db, admission_id, "Bill made", "#bills", act)
+
+
+@router.post("/ipd/admissions/{admission_id}/bills/{bill_id}/cancel")
+async def cancel_bill(
+    request: Request, db: DbSession, user: Refunder, now: Now, admission_id: str, bill_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Bill cancelled", "#bills", lambda: (
+        bills.cancel_bill(db, bill_id=bill_id, reason=reason, entry=entry_for(user, now))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/transfer")
+async def transfer(
+    request: Request, db: DbSession, user: Mover, now: Now, admission_id: str
+) -> Response:
+    form = await request.form()
+    entry = entry_for(user, now, formparse.text(form, "late_reason"))
+    return _carry_out(db, admission_id, "Moved to the new bed", "#stay", lambda: adm.transfer(
+        db, admission_id=admission_id, bed_id=formparse.text(form, "bed_id"),
+        moved_at=parse_moment(formparse.text(form, "on"), formparse.text(form, "at")),
+        entry=entry,
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/discharge")
+async def discharge(
+    request: Request, db: DbSession, user: Discharger, now: Now, admission_id: str
+) -> Response:
+    form = await request.form()
+    entry = entry_for(user, now, formparse.text(form, "late_reason"))
+
+    def act() -> None:
+        try:
+            kind = DischargeKind(formparse.text(form, "kind"))
+        except ValueError as error:
+            raise adm.AdmissionError("Choose how the patient left") from error
+        adm.discharge(db, admission_id=admission_id, kind=kind, entry=entry,
+                      discharged_at=parse_moment(formparse.text(form, "on"),
+                                                 formparse.text(form, "at")))  # fmt: skip
+
+    return _carry_out(db, admission_id, "Discharged", "#stay", act)
+
+
+@router.post("/ipd/admissions/{admission_id}/undo-transfer")
+async def undo_transfer(
+    request: Request, db: DbSession, user: Mover, now: Now, admission_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Transfer undone", "#stay", lambda: (
+        adm.undo_last_transfer(db, admission_id=admission_id, reason=reason,
+                               entry=entry_for(user, now))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/undo-discharge")
+async def undo_discharge(
+    request: Request, db: DbSession, user: Discharger, now: Now, admission_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Discharge undone", "#stay", lambda: (
+        adm.undo_discharge(db, admission_id=admission_id, reason=reason,
+                           entry=entry_for(user, now))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/cancel")
+async def cancel_admission(
+    request: Request, db: DbSession, user: Canceller, now: Now, admission_id: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    try:
+        adm.cancel_admission(db, admission_id=admission_id, reason=reason,
+                             entry=entry_for(user, now))  # fmt: skip
+        db.commit()
+    except REFUSED as error:
+        db.rollback()
+        return _page(admission_id, problem=str(error), anchor="#stay")
+    return RedirectResponse(f"/ipd?done={quote('Admission cancelled')}", status_code=303)
