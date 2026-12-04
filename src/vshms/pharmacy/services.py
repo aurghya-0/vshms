@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from vshms.core.ids import uuid7
 from vshms.pharmacy.models import RegisterEntry
+from vshms.stock.errors import StockError
 from vshms.stock.models import (
     Batch,
     DrugSchedule,
@@ -25,7 +26,7 @@ from vshms.stock.models import (
     StoreKind,
 )
 from vshms.stock.queries import unit_price_paise
-from vshms.stock.services import Allocation, StockError, draw_fefo, record_movement
+from vshms.stock.services import Allocation, draw_fefo, record_movement
 
 # TODO(compliance): verify with the mentor which schedules need a prescription reference and
 # which need a register line. PLAN.md names H1, X (registers) and NDPS (double sign-off); a

@@ -150,6 +150,11 @@ class Grn(SyncBase, Base):
     supplier_invoice_date: Mapped[date] = mapped_column(Date)
     received_on: Mapped[date] = mapped_column(Date)
     received_by: Mapped[str] = mapped_column(String(36))
+    purchase_order_id: Mapped[str | None] = mapped_column(
+        ForeignKey("stock_purchase_order.id", name="fk_grn_purchase_order"),
+        nullable=True,
+        index=True,
+    )
 
     lines: Mapped[list["GrnLine"]] = relationship(back_populates="grn")
 
@@ -169,5 +174,105 @@ class GrnLine(SyncBase, Base):
     free_quantity: Mapped[int] = mapped_column(Integer, default=0)  # scheme / bonus units
     purchase_rate_paise: Mapped[int] = mapped_column(Integer)  # per pack, before GST
     mrp_paise: Mapped[int] = mapped_column(Integer)  # per pack
+    po_line_id: Mapped[str | None] = mapped_column(
+        ForeignKey("stock_purchase_order_line.id", name="fk_grn_line_po_line"),
+        nullable=True,
+        index=True,
+    )
 
     grn: Mapped[Grn] = relationship(back_populates="lines")
+
+
+class OrderEventKind(StrEnum):
+    APPROVED = "approved"
+    REJECTED = "rejected"  # indents only: the store refuses the request
+    CANCELLED = "cancelled"  # withdrawn before anything was received or issued
+    CLOSED = "closed"  # finished early: the rest will not be delivered or issued
+
+
+@append_only
+class PurchaseOrder(SyncBase, Base):
+    """An order to one supplier for one store. Lines never change; its status comes from events
+    (approved, cancelled, closed) and from the GRNs received against it."""
+
+    __tablename__ = "stock_purchase_order"
+
+    number: Mapped[str] = mapped_column(String(16), unique=True)  # e.g. P1/26-27/00003
+    store_id: Mapped[str] = mapped_column(ForeignKey("stock_store.id"))
+    supplier_id: Mapped[str] = mapped_column(ForeignKey("stock_supplier.id"))
+    ordered_on: Mapped[date] = mapped_column(Date)
+    expected_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    created_by: Mapped[str] = mapped_column(String(36))
+    notes: Mapped[str] = mapped_column(String(200), default="")
+
+    lines: Mapped[list["PurchaseOrderLine"]] = relationship(back_populates="order")
+
+
+@append_only
+class PurchaseOrderLine(SyncBase, Base):
+    __tablename__ = "stock_purchase_order_line"
+    __table_args__ = (
+        CheckConstraint("quantity > 0", name="ck_po_line_qty"),
+        UniqueConstraint("order_id", "item_id", name="uq_po_line_item"),
+    )
+
+    order_id: Mapped[str] = mapped_column(ForeignKey("stock_purchase_order.id"), index=True)
+    item_id: Mapped[str] = mapped_column(ForeignKey("stock_item.id"))
+    quantity: Mapped[int] = mapped_column(Integer)  # base units ordered
+    rate_paise: Mapped[int] = mapped_column(Integer, default=0)  # expected, per pack, before GST
+
+    order: Mapped[PurchaseOrder] = relationship(back_populates="lines")
+
+
+@append_only
+class PurchaseOrderEvent(SyncBase, Base):
+    __tablename__ = "stock_purchase_order_event"
+
+    order_id: Mapped[str] = mapped_column(ForeignKey("stock_purchase_order.id"), index=True)
+    kind: Mapped[OrderEventKind] = mapped_column(String(12))
+    actor_id: Mapped[str] = mapped_column(String(36))
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reason: Mapped[str] = mapped_column(String(200), default="")
+
+
+@append_only
+class Indent(SyncBase, Base):
+    """A department's request for stock from a store. Lines never change; status comes from
+    events and from what has been issued against it."""
+
+    __tablename__ = "stock_indent"
+
+    number: Mapped[str] = mapped_column(String(16), unique=True)  # e.g. I1/26-27/00007
+    store_id: Mapped[str] = mapped_column(ForeignKey("stock_store.id"))  # the store asked
+    department: Mapped[str] = mapped_column(String(60))
+    requested_by: Mapped[str] = mapped_column(String(36))
+    requested_on: Mapped[date] = mapped_column(Date)
+    notes: Mapped[str] = mapped_column(String(200), default="")
+
+    lines: Mapped[list["IndentLine"]] = relationship(back_populates="indent")
+
+
+@append_only
+class IndentLine(SyncBase, Base):
+    __tablename__ = "stock_indent_line"
+    __table_args__ = (
+        CheckConstraint("quantity > 0", name="ck_indent_line_qty"),
+        UniqueConstraint("indent_id", "item_id", name="uq_indent_line_item"),
+    )
+
+    indent_id: Mapped[str] = mapped_column(ForeignKey("stock_indent.id"), index=True)
+    item_id: Mapped[str] = mapped_column(ForeignKey("stock_item.id"))
+    quantity: Mapped[int] = mapped_column(Integer)  # base units requested
+
+    indent: Mapped[Indent] = relationship(back_populates="lines")
+
+
+@append_only
+class IndentEvent(SyncBase, Base):
+    __tablename__ = "stock_indent_event"
+
+    indent_id: Mapped[str] = mapped_column(ForeignKey("stock_indent.id"), index=True)
+    kind: Mapped[OrderEventKind] = mapped_column(String(12))
+    actor_id: Mapped[str] = mapped_column(String(36))
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reason: Mapped[str] = mapped_column(String(200), default="")

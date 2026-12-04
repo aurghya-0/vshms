@@ -151,3 +151,44 @@ def test_two_sessions_selling_the_last_unit_cannot_both_succeed(file_engine: Eng
         assert queries.on_hand(check, store_id, item_id) == 0
         assert queries.negative_stock(check, store_id) == []
     assert sorted(outcomes) == ["refused", "sold"]
+
+
+@given(st.lists(st.integers(1, 30), max_size=12))
+@settings(max_examples=40, deadline=None, suppress_health_check=[HealthCheck.too_slow])
+def test_issues_against_an_indent_never_exceed_what_it_asked_for(attempts: list[int]) -> None:
+    """Invariant: however many issues are attempted, issued <= requested and stock stays >= 0."""
+    from vshms.stock import indents
+    from vshms.stock.errors import StockError
+
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    with make_session_factory(engine)() as session:
+        store = services.create_store(session, code="HS1", name="G", kind=StoreKind.HOSPITAL)
+        supplier = services.create_supplier(session, name="S")
+        item = make_item(session, kind=StoreKind.HOSPITAL)
+        receive(session, store, supplier, item, quantity=50)
+        line = indents.IndentLineInput(item.id, 40)
+        indent = indents.create_indent(
+            session,
+            store_id=store.id,
+            department="W",
+            lines=[line],
+            device_code="1",
+            requested_by="n",
+            today=TODAY,
+        )
+        indents.approve_indent(session, indent_id=indent.id, actor_id="s", now=NOW)
+        session.commit()
+        for quantity in attempts:
+            try:
+                indents.issue_against_indent(
+                    session, indent_id=indent.id, quantities={item.id: quantity},
+                    issuer_id="s", today=TODAY, now=NOW,
+                )  # fmt: skip
+                session.commit()
+            except StockError:
+                session.rollback()
+        (line,) = indents.line_statuses(session, indent.id)
+        assert 0 <= line.issued <= 40
+        assert queries.on_hand(session, store.id, item.id) == 50 - line.issued
+    engine.dispose()

@@ -16,6 +16,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from vshms.core.ids import uuid7
+from vshms.stock.errors import InsufficientStock, StockError
 from vshms.stock.models import (
     Batch,
     DrugSchedule,
@@ -29,14 +30,7 @@ from vshms.stock.models import (
     Supplier,
 )
 from vshms.stock.numbers import grn_number
-
-
-class StockError(ValueError):
-    """A stock request that cannot be done as asked (bad input or a rule broken)."""
-
-
-class InsufficientStock(StockError):
-    """Not enough usable stock in the store for the requested quantity."""
+from vshms.stock.purchasing import check_receipt
 
 
 @dataclass(frozen=True)
@@ -248,8 +242,14 @@ def receive_goods(
     actor_id: str,
     today: date,
     now: datetime,
+    purchase_order_id: str | None = None,
 ) -> Grn:
-    """Post a goods received note: one GRN, its lines, and a RECEIPT movement per line."""
+    """Post a goods received note: one GRN, its lines, and a RECEIPT movement per line.
+
+    Pass ``purchase_order_id`` to receive against an approved order: the order must be for this
+    store and supplier, every item must be on it, and paid quantities (free units do not count)
+    cannot exceed what is still due.
+    """
     store = _get_store(session, store_id)
     if session.get(Supplier, supplier_id) is None:
         raise StockError("Unknown supplier")
@@ -260,7 +260,20 @@ def receive_goods(
     if supplier_invoice_date > today:
         raise StockError("The supplier's invoice date is in the future")
 
+    po_lines = {}
+    if purchase_order_id is not None:
+        paid: dict[str, int] = {}
+        for line in lines:
+            paid[line.item_id] = paid.get(line.item_id, 0) + line.quantity
+        po_lines = check_receipt(
+            session,
+            order_id=purchase_order_id,
+            store_id=store.id,
+            supplier_id=supplier_id,
+            paid_by_item=paid,
+        )
     grn = Grn(
+        purchase_order_id=purchase_order_id,
         number=grn_number(session, device_code, today),
         store_id=store.id,
         supplier_id=supplier_id,
@@ -272,7 +285,17 @@ def receive_goods(
     session.add(grn)
     session.flush()
     for line in lines:
-        _post_grn_line(session, store, grn, line, today=today, now=now, actor_id=actor_id)
+        po_line = po_lines.get(line.item_id)
+        _post_grn_line(
+            session,
+            store,
+            grn,
+            line,
+            today=today,
+            now=now,
+            actor_id=actor_id,
+            po_line_id=po_line.id if po_line else None,
+        )
     return grn
 
 
@@ -285,6 +308,7 @@ def _post_grn_line(
     today: date,
     now: datetime,
     actor_id: str,
+    po_line_id: str | None = None,
 ) -> None:
     item = _get_item(session, line.item_id, store)
     if line.quantity <= 0 or line.free_quantity < 0:
@@ -312,6 +336,7 @@ def _post_grn_line(
             free_quantity=line.free_quantity,
             purchase_rate_paise=line.purchase_rate_paise,
             mrp_paise=line.mrp_paise,
+            po_line_id=po_line_id,
         )
     )
     record_movement(
