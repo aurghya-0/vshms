@@ -1,0 +1,30 @@
+{#- Total and the Dispense button. Rendered with the page, and again out-of-band (oob) after each change. -#}
+{% from "partials/_icon.html" import icon %}
+{% set short_lines = c.lines|selectattr('short')|list %}
+<aside id="bill-summary" class="summary" aria-label="{{ _('Sale summary') }}" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <input type="hidden" name="store" value="{{ c.store.id if c.store }}">
+  {% if c.stores|length > 1 %}
+  <div class="field">
+    <label for="store-pick">{{ _('Store') }}</label>
+    <select id="store-pick" class="input" name="store" hx-post="/pharmacy/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML">
+      {% for s in c.stores %}<option value="{{ s.id }}" {{ 'selected' if c.store and s.id == c.store.id }}>{{ s.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <dl>
+    <div class="row"><dt>{{ _('Medicines') }}</dt><dd>{{ c.lines|length }}</dd></div>
+    <div class="row net"><dt>{{ _('Total') }}</dt><dd>₹{{ c.total_paise|paise }}</dd></div>
+  </dl>
+  <p class="hint" style="margin: 0">{{ _('Prices are the printed MRP, GST included.') }}</p>
+
+  {% if short_lines %}
+  <div class="notice notice--danger" role="alert">
+    {{ icon('alert') }}
+    <div class="notice__body"><strong>{{ _('Not enough stock for') }} {{ short_lines|map(attribute='item.name')|join(', ') }}.</strong>
+      <span>{{ _('Lower the quantity or remove the medicine.') }}</span></div>
+  </div>
+  {% endif %}
+
+  <button class="btn btn--primary" type="submit" {{ 'disabled' if short_lines or not c.lines }}>{{ _('Dispense') }}<kbd class="kbd">F5</kbd></button>
+  <a class="btn btn--ghost" href="/pharmacy">{{ _('Clear sale') }}<kbd class="kbd">Esc</kbd></a>
+</aside>

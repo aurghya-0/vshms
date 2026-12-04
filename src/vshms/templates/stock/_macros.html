@@ -1,0 +1,32 @@
+{% macro flash(done, problem) %}
+{% from "partials/_icon.html" import icon %}
+{% if problem %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ problem }}</strong></div></div>
+{% elif done %}
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ done }}</strong></div></div>
+{% endif %}
+{% endmacro %}
+
+{% macro expiry_badge(expiry, on) %}
+{% from "partials/_icon.html" import icon %}
+{% set s = expiry_state(expiry, on) %}
+{{ expiry|expiry_mmyy }}
+{% if s.kind == 'expired' %}<span class="badge badge--danger">{{ icon('alert') }}{{ _(s.label) }}</span>
+{% elif s.kind in ('soon', 'near') %}<span class="badge badge--warn">{{ icon('clock') }}{{ _(s.label) }}</span>{% endif %}
+{% endmacro %}
+
+{% macro status_badge(value) %}
+{% set tone = {'approved': 'ok', 'received': 'ok', 'issued': 'ok', 'pending_approval': 'warn', 'part_received': 'warn', 'part_issued': 'warn', 'rejected': 'danger', 'cancelled': 'danger', 'closed': ''}[value] %}
+<span class="badge {{ 'badge--' ~ tone if tone }}">{{ _(value.replace('_', ' ')|capitalize) }}</span>
+{% endmacro %}
+
+{% macro reason_form(action, label, button, note='') %}
+<details class="take-back">
+  <summary class="btn btn--ghost btn--sm">{{ label }}</summary>
+  <form method="post" action="{{ action }}">
+    <div class="field"><label>{{ _('Reason') }} <span class="req">*</span>
+      <input class="input" name="reason" required maxlength="200" autocomplete="off"></label>{% if note %}<p class="hint">{{ note }}</p>{% endif %}</div>
+    <button class="btn btn--primary btn--sm" type="submit">{{ button }}</button>
+  </form>
+</details>
+{% endmacro %}

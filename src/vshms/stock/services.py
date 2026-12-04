@@ -106,7 +106,7 @@ def create_item(
         raise StockError("Reorder level cannot be negative")
     if gst_rate_bp is not None and not 0 <= gst_rate_bp <= 10_000:
         raise StockError("GST rate must be between 0% and 100%")
-    if schedule is not DrugSchedule.NONE and store_kind is not StoreKind.PHARMACY:
+    if schedule != DrugSchedule.NONE and store_kind != StoreKind.PHARMACY:
         raise StockError("Scheduled drugs belong in a pharmacy store")
     item = Item(
         code=code.strip().upper(),
@@ -126,8 +126,11 @@ def create_item(
     return item
 
 
-def list_stores(session: Session) -> list[Store]:
-    return list(session.scalars(select(Store).where(Store.active.is_(True)).order_by(Store.code)))
+def list_stores(session: Session, *, pharmacy_first: bool = False) -> list[Store]:
+    """Active stores by code; screens pass ``pharmacy_first`` to default to the pharmacy."""
+    query = select(Store).where(Store.active.is_(True))
+    order = (Store.kind.desc(), Store.code) if pharmacy_first else (Store.code,)
+    return list(session.scalars(query.order_by(*order)))
 
 
 def list_suppliers(session: Session) -> list[Supplier]:

@@ -200,7 +200,7 @@ def _check_schedule_rules(
             )
         if not prescription_ref.strip():
             raise StockError(f"{item.name} (Schedule {item.schedule}) needs a prescription")
-    if item.schedule is DrugSchedule.NDPS:
+    if item.schedule == DrugSchedule.NDPS:
         if not second_signer_id:
             raise StockError(f"{item.name} is a narcotic: a second person must sign off")
         if second_signer_id == pharmacist_id:
@@ -311,3 +311,90 @@ def register_entries(
             .order_by(RegisterEntry.dispensed_on, RegisterEntry.created_at, RegisterEntry.id)
         )
     )
+
+
+@dataclass(frozen=True)
+class QuoteLine:
+    """What a sale line would do right now, without writing anything."""
+
+    item: Item
+    quantity: int
+    usable: int
+    amount_paise: int  # GST-inclusive MRP, priced batch by batch as FEFO would pick them
+    batches: list[tuple[str, date, int]]  # (batch no, expiry, units) in FEFO order
+
+    @property
+    def short(self) -> bool:
+        return self.usable < self.quantity
+
+
+def quote_dispense(
+    session: Session, *, store_id: str, requests: list[DispenseRequest], today: date
+) -> list[QuoteLine]:
+    """Price a sale and show the batches FEFO would use; never writes. Unknown items are skipped."""
+    from vshms.stock.services import usable_batches
+
+    quote: list[QuoteLine] = []
+    for request in requests:
+        item = session.get(Item, request.item_id)
+        if item is None or request.quantity <= 0:
+            continue
+        remaining = request.quantity
+        amount = 0
+        used: list[tuple[str, date, int]] = []
+        batches = usable_batches(session, store_id, item.id, today)
+        for batch, on_hand in batches:
+            take = min(on_hand, remaining)
+            if take <= 0:
+                break
+            amount += unit_price_paise(batch.mrp_paise, item.pack_size, take)
+            used.append((batch.batch_no, batch.expiry, take))
+            remaining -= take
+        quote.append(QuoteLine(item, request.quantity, sum(q for _, q in batches), amount, used))
+    return quote
+
+
+@dataclass(frozen=True)
+class SaleLine:
+    movement_id: str
+    item_name: str
+    batch_no: str
+    expiry: date
+    quantity: int
+    returned: int
+    amount_paise: int
+    pack_size: int
+    when: datetime
+    sold_by: str
+
+
+def sale_lines(session: Session, dispense_id: str) -> list[SaleLine]:
+    """The lines of a finished sale, rebuilt from its movements, with what was returned since."""
+    sales = session.scalars(
+        select(StockMovement)
+        .where(StockMovement.kind == MovementKind.SALE, StockMovement.reference == dispense_id)
+        .order_by(StockMovement.created_at, StockMovement.id)
+    ).all()
+    lines = []
+    for sale in sales:
+        batch = session.get(Batch, sale.batch_id)
+        item = session.get(Item, sale.item_id)
+        assert batch is not None and item is not None  # noqa: S101 - foreign keys
+        returned = sum(
+            m.quantity
+            for m in session.scalars(
+                select(StockMovement).where(
+                    StockMovement.kind == MovementKind.RETURN_IN,
+                    StockMovement.reference == f"return:{sale.id}",
+                )
+            )
+        )
+        units = -sale.quantity
+        lines.append(
+            SaleLine(
+                sale.id, item.name, batch.batch_no, batch.expiry, units, returned,
+                unit_price_paise(batch.mrp_paise, item.pack_size, units), item.pack_size,
+                sale.occurred_at, sale.actor_id,
+            )
+        )  # fmt: skip
+    return lines

@@ -292,3 +292,13 @@ def reorder_suggestions(session: Session, store_id: str, *, today: date) -> list
                 )
             )
     return suggestions
+
+
+def list_orders(
+    session: Session, *, store_id: str | None = None, limit: int = 200
+) -> list[tuple[PurchaseOrder, PoStatus]]:
+    """Newest first, each with its derived status."""
+    query = select(PurchaseOrder).order_by(PurchaseOrder.created_at.desc(), PurchaseOrder.id.desc())
+    if store_id is not None:
+        query = query.where(PurchaseOrder.store_id == store_id)
+    return [(o, po_status(session, o.id)) for o in session.scalars(query.limit(limit))]

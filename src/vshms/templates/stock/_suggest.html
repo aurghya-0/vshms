@@ -1,0 +1,9 @@
+{#- Item suggestions under a search box. A pick posts the whole form to `target` and swaps the lines. -#}
+{% for item in items %}
+<button type="button" role="option" hx-post="{{ target }}?add={{ item.id }}" hx-include="#doc-form" hx-target="#doc-lines" hx-swap="outerHTML"
+        hx-on::after-request="var q = document.getElementById('svc-q'); q.value = ''; document.getElementById('suggest').innerHTML = ''; q.focus();">
+  <span>{{ item.name }}<small>{{ item.generic_name }}{% if item.generic_name %} · {% endif %}{% if item.pack_size > 1 %}{{ _('pack of') }} {{ item.pack_size }} {{ item.unit }}{% else %}{{ item.unit }}{% endif %}</small></span>
+</button>
+{% else %}
+<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{% if query.strip() %}{{ _('No item matches') }} “{{ query }}”.{% else %}{{ _('Type an item name.') }}{% endif %}</p>
+{% endfor %}

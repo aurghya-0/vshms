@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash, status_badge %}
+{% block title %}{{ _('Indents') }}{% endblock %}
+{% block back %}/stock{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Indents') }}</h1><p><a class="btn btn--primary btn--sm" href="/stock/indents/new">{{ icon('plus') }}{{ _('New indent') }}</a></p></div>
+{{ flash(done, problem) }}
+<nav class="tabs" aria-label="{{ _('Indent views') }}">
+  {% for key, label in [('open', _('To issue')), ('pending', _('Waiting for approval')), ('all', _('All indents'))] %}
+  <a class="tab" href="/stock/indents?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} <span class="badge">{{ counts[key] }}</span></a>{% endfor %}
+</nav>
+<section class="panel">
+{% if indents %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Indent') }}</th><th scope="col">{{ _('Department') }}</th><th scope="col">{{ _('Requested') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+  <tbody>{% for i, st in indents %}<tr><td><b><a href="/stock/indents/{{ i.id }}">{{ i.number }}</a></b></td><td>{{ i.department }}</td><td>{{ i.requested_on|dmy }}</td><td>{{ status_badge(st.value) }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><h2>{{ _('No indents here') }}</h2><p>{{ _('A ward or department asks the store for stock with an indent.') }}</p></div>{% endif %}
+</section>
+{% endblock %}

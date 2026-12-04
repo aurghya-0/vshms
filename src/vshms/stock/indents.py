@@ -258,3 +258,13 @@ def issue_against_indent(
             reason=f"Indent {indent.number} to {indent.department}"[:200],
         )
     return issued
+
+
+def list_indents(
+    session: Session, *, store_id: str | None = None, limit: int = 200
+) -> list[tuple[Indent, IndentStatus]]:
+    """Newest first, each with its derived status."""
+    query = select(Indent).order_by(Indent.created_at.desc(), Indent.id.desc())
+    if store_id is not None:
+        query = query.where(Indent.store_id == store_id)
+    return [(i, indent_status(session, i.id)) for i in session.scalars(query.limit(limit))]

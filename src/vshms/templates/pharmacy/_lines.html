@@ -1,0 +1,54 @@
+{#- The medicines on the sale. Swapped by HTMX whenever a line or quantity changes. -#}
+{% from "partials/_icon.html" import icon %}
+<section id="bill-lines" class="panel" aria-label="{{ _('Medicines on this sale') }}" {% if oob %}hx-swap-oob="true"{% endif %}>
+  {% if c.lines %}
+  <div class="table-wrap">
+    <table class="table lines">
+      <thead>
+        <tr>
+          <th scope="col">{{ _('Medicine') }}</th>
+          <th scope="col">{{ _('Batch sold from') }}</th>
+          <th scope="col" class="num">{{ _('Quantity') }}</th>
+          <th scope="col" class="num">{{ _('Amount ₹') }}</th>
+          <th scope="col"><span class="visually-hidden">{{ _('Remove') }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in c.lines %}
+        <tr>
+          <td>
+            <input type="hidden" name="iid" value="{{ line.item.id }}">
+            <div class="cell-name"><b>{{ line.item.name }}</b>
+              <span>{% if line.item.schedule != 'none' %}{{ _(schedule_note[line.item.schedule]) }} · {% endif %}{% if line.item.pack_size > 1 %}{{ _('pack of') }} {{ line.item.pack_size }}{% else %}{{ _('sold singly') }}{% endif %}</span></div>
+          </td>
+          <td>
+            {% if line.short %}
+              <span class="badge badge--danger">{{ icon('alert') }}{{ _('Only') }} {{ line.usable }} {{ _('usable') }}</span>
+            {% else %}
+              {% for batch_no, expiry, units in line.batches %}
+              {% set state = expiry_state(expiry, c.on) %}
+              <div class="batchline">{{ batch_no }} · {{ expiry|expiry_mmyy }} · {{ units }}
+                {% if state.kind in ('soon', 'near') %}<span class="badge badge--warn">{{ icon('clock') }}{{ _(state.label) }}</span>{% endif %}</div>
+              {% endfor %}
+            {% endif %}
+          </td>
+          <td class="num">
+            <input class="input input--num qty" name="qty" inputmode="numeric" value="{{ line.quantity }}" aria-label="{{ _('Quantity of') }} {{ line.item.name }} ({{ line.item.unit }})"
+                   hx-post="/pharmacy/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML">
+            <small class="unit">{{ line.item.unit }}{% if line.item.pack_size > 1 %} · {{ line.quantity|pack_text(line.item.pack_size) or _('loose') }}{% endif %}</small>
+          </td>
+          <td class="num">{% if line.short %}<span class="faint" aria-label="{{ _('not priced') }}">–</span>{% else %}<strong>{{ line.amount_paise|paise }}</strong>{% endif %}</td>
+          <td class="actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="{{ _('Remove') }} {{ line.item.name }}"
+                                       hx-post="/pharmacy/lines?remove={{ line.item.id }}" hx-target="#bill-lines" hx-swap="outerHTML">{{ icon('trash') }}</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <h2>{{ _('No medicines on this sale yet') }}</h2>
+    <p>{{ _('Search above, press Enter to add the first match, then type the quantity in tablets, ml or pieces. The earliest-expiring batch is used automatically.') }}</p>
+  </div>
+  {% endif %}
+</section>

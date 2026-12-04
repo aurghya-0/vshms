@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Not allowed') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>{{ _('You cannot do this') }}</h1></div>
+<div class="notice notice--warn" role="alert">
+  {{ icon('lock') }}
+  <div class="notice__body">
+    <strong>{{ _('Your role does not include this screen.') }}</strong>
+    <span>{{ _('Ask the administrator to give you access, or sign in as someone who has it.') }}</span>
+  </div>
+  <div class="notice__actions"><a class="btn" href="/">{{ icon('arrow-left') }}{{ _('Back to home') }}</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "stock/_macros.html" import expiry_badge %}
+{% block title %}{{ _('Goods received') }} {{ grn.number }}{% endblock %}
+{% block back %}/stock/receive{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Goods received') }} {{ grn.number }}</h1>
+  <p>{{ supplier.name if supplier }} · {{ _('invoice') }} {{ grn.supplier_invoice_no }} {{ grn.supplier_invoice_date|dmy }}{% if order %} · {{ _('order') }} <a href="/stock/orders/{{ order.id }}">{{ order.number }}</a>{% endif %}</p></div>
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px"><div class="notice__body"><strong>{{ _('Saved. The stock book now shows these items in') }} {{ store.name if store }}.</strong></div></div>
+<section class="panel"><div class="table-wrap"><table class="table">
+  <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th><th scope="col" class="num">{{ _('Received') }}</th><th scope="col" class="num">{{ _('Free') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th></tr></thead>
+  <tbody>{% for line, item, batch in lines %}<tr><td><b>{{ item.name if item }}</b></td><td>{{ batch.batch_no if batch }}</td><td>{% if batch %}{{ expiry_badge(batch.expiry, today.date()) }}{% endif %}</td>
+    <td class="num">{{ line.quantity }} {{ item.unit if item }}</td><td class="num">{{ line.free_quantity }}</td><td class="num">{{ line.purchase_rate_paise|paise }}</td></tr>{% endfor %}</tbody></table></div></section>
+<p style="margin-top: 16px"><strong>{{ _('Total before GST') }} ₹{{ total_paise|paise }}</strong></p>
+<p style="margin-top: 16px"><a class="btn btn--primary" href="/stock/receive">{{ _('Receive another delivery') }}</a> <a class="btn btn--ghost" href="/stock">{{ _('Back to stock') }}</a></p>
+{% endblock %}

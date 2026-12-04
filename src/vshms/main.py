@@ -15,9 +15,13 @@ from vshms.config import Settings, get_settings
 from vshms.db import make_engine, make_session_factory
 from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
+from vshms.ui.access import STOCK_PERMISSIONS, install_denied_page
 from vshms.ui.demo import DemoStore
+from vshms.ui.orders_routes import router as orders_ui_router
+from vshms.ui.pharmacy_routes import router as pharmacy_ui_router
 from vshms.ui.printing import router as print_router
 from vshms.ui.routes import router as ui_router
+from vshms.ui.stock_routes import router as stock_ui_router
 from vshms.ui.templating import PACKAGE_DIR
 
 
@@ -34,6 +38,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.session_factory = make_session_factory(app.state.engine)
     # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
     app.state.demo = DemoStore(clock=datetime.now)
+    # Stand-in until real sign-in (B3): the demo user may use every stock screen.
+    app.state.ui_permissions = STOCK_PERMISSIONS
     app.mount("/static", StaticFiles(directory=PACKAGE_DIR / "static"), name="static")
 
     @app.get("/health")
@@ -41,7 +47,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok", "version": __version__, "mode": settings.mode.value}
 
     install_error_handlers(app)
+    install_denied_page(app)
     app.include_router(stock_router)
+    app.include_router(stock_ui_router)
+    app.include_router(pharmacy_ui_router)
+    app.include_router(orders_ui_router)
     app.include_router(pharmacy_router)
     app.include_router(ui_router)
     app.include_router(print_router)

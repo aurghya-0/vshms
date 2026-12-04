@@ -42,9 +42,27 @@ Routers: `src/vshms/stock/routes.py` (`/api/stock/...`) and `src/vshms/pharmacy/
 - **Dates:** "today" is the calendar date in India (UTC+05:30), so the financial year turns at local midnight. `Settings.device_code` (`VSHMS_DEVICE_CODE`, default `1`) is part of every document number.
 - **The database is not migrated at start-up.** Run `uv run alembic upgrade head` before using the API.
 
+## Screens
+
+Server-rendered pages (Jinja2 + HTMX) in `src/vshms/ui/{pharmacy,stock,orders}_routes.py`, templates under `templates/pharmacy/` and `templates/stock/`. They call the same services as the JSON API, so every rule above applies to both.
+
+| Screen | Path | Permission |
+|---|---|---|
+| Pharmacy counter, sale, take back | `/pharmacy`, `/pharmacy/sales/{id}` | `pharmacy.dispense`, `pharmacy.return` |
+| Stock overview (all, low, near expiry, expired) | `/stock` | `stock.view` |
+| Batch stock card: count, write off, move, void | `/stock/batches/{id}` | `stock.adjust`, `stock.issue`, `stock.void` |
+| Receive goods (optionally against an order) | `/stock/receive`, `/stock/grns/{id}` | `stock.receive` |
+| Purchase orders | `/stock/orders`, `/stock/orders/new`, `/stock/orders/{id}` | `purchasing.order`, `purchasing.approve` |
+| Indents and issuing | `/stock/indents`, `/stock/indents/new`, `/stock/indents/{id}` | `indent.request`, `indent.approve`, `indent.issue` |
+
+- **Typing conventions:** deliveries and orders are typed in packs, indents and the counter in loose units; expiry is typed as printed on the pack (`03/27` is the last day of March 2027). Amounts take rupees (`1,250.50`).
+- **Permissions are a stand-in until B3.** `create_app` gives the signed-in demo user every stock permission (`app.state.ui_permissions`). Tests set a smaller set to check the "not allowed" page. The JSON API stays closed.
+- **Try it with sample stock:** `uv run alembic upgrade head`, then `uv run python -m vshms.stock.demo_seed`. It creates a pharmacy, a general store, two suppliers and 22 invented items that show every alert. It does nothing if stores already exist. Prices are illustrative, not a price list.
+- **Not on screen yet:** a printed pharmacy invoice, a register report (needs the audit log), barcode scanning by camera (a scanner that types works in the search box).
+
 ## Not done yet (needs other tracks)
 
-- Real sign-in and roles (B2, B3); screens (B6).
+- Real sign-in and roles (B2, B3).
 - A route that **reads** the H1/X/NDPS registers: every read must be audited and the audit log (A2) does not exist yet.
 - The narcotics second signer is a user id the caller supplies; it is not yet authenticated (needs the PIN switch from B3).
 - Outbox, HLC stamping and `site_id`/`device_id` on rows (sync tasks A1–A3). `SyncBase` holds the columns with default values until then.

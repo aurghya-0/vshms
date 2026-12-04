@@ -104,6 +104,7 @@ Always put `uv run` in front. It uses the project's private environment, so you 
 | Type check | `uv run mypy` |
 | New database migration | `uv run alembic revision --autogenerate -m "what changed"` |
 | Apply migrations | `uv run alembic upgrade head` |
+| Load sample pharmacy and store stock (synthetic) | `uv run python -m vshms.stock.demo_seed` |
 | Install packages after a `git pull` | `uv sync --locked` (or run the setup script again) |
 
 **Before every commit**, run the full check and see it pass:

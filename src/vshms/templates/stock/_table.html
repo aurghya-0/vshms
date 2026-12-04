@@ -1,0 +1,39 @@
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import expiry_badge %}
+{% set tabs = [('all', _('All stock')), ('low', _('Low stock')), ('near', _('Expiring within 90 days')), ('expired', _('Expired'))] %}
+<nav class="tabs" aria-label="{{ _('Stock views') }}">
+  {% for key, label in tabs %}
+  <a class="tab" href="/stock?view={{ key }}&store={{ o.store.id }}&q={{ o.query|urlencode }}" {% if o.view == key %}aria-current="page"{% endif %}>{{ label }}
+    <span class="badge {{ 'badge--danger' if key == 'expired' and o.counts[key] else 'badge--warn' if key in ('low', 'near') and o.counts[key] }}">{{ o.counts[key] }}</span></a>
+  {% endfor %}
+</nav>
+<section class="panel">
+{% if o.view == 'low' %}
+  {% if o.low %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Usable now') }}</th><th scope="col" class="num">{{ _('Reorder at') }}</th><th scope="col" class="num">{{ _('Short by') }}</th></tr></thead>
+    <tbody>{% for row, item in o.low %}<tr>
+      <td><div class="cell-name"><b>{{ item.name }}</b><span>{{ item.generic_name }}</span></div></td>
+      <td class="num">{{ row.on_hand }} <small class="unit">{{ item.unit }}</small></td>
+      <td class="num">{{ row.reorder_level }}</td>
+      <td class="num"><span class="badge badge--warn">{{ icon('alert') }}{{ row.shortfall }}</span></td></tr>{% endfor %}</tbody></table></div>
+  <p class="hint" style="padding: 12px 16px"><a href="/stock/orders/new?suggest=1&store={{ o.store.id }}">{{ _('Start a purchase order from these') }}</a></p>
+  {% else %}<div class="empty"><h2>{{ _('Nothing is running low') }}</h2><p>{{ _('Every item is above its reorder level.') }}</p></div>{% endif %}
+{% else %}
+  {% if o.batches %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th>
+      <th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value ₹') }}</th></tr></thead>
+    <tbody>{% for b in o.batches %}<tr>
+      <td><div class="cell-name"><b><a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a></b></div></td>
+      <td>{{ b.batch_no }}</td>
+      <td>{{ expiry_badge(b.expiry, on) }}</td>
+      <td class="num">{{ b.on_hand }}{% if b.pack_size > 1 %} <small class="unit">{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}</small>{% endif %}</td>
+      <td class="num">{{ b.mrp_paise|paise }}</td>
+      <td class="num">{{ ((b.on_hand * b.purchase_rate_paise) // b.pack_size)|paise }}</td></tr>{% endfor %}</tbody></table></div>
+  {% else %}
+  <div class="empty"><h2>{% if o.query %}{{ _('Nothing matches') }} “{{ o.query }}”{% elif o.view == 'all' %}{{ _('No stock yet') }}{% else %}{{ _('Nothing here') }}{% endif %}</h2>
+    <p>{% if o.view == 'all' and not o.query %}{{ _('Receive a delivery to start the stock book.') }} <a href="/stock/receive">{{ _('Receive goods') }}</a>{% else %}{{ _('No batches in this view.') }}{% endif %}</p></div>
+  {% endif %}
+{% endif %}
+</section>

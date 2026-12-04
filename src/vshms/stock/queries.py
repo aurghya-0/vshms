@@ -151,3 +151,57 @@ def movement_history(
         query = query.where(StockMovement.batch_id == batch_id)
     query = query.order_by(StockMovement.occurred_at.desc(), StockMovement.id.desc()).limit(limit)
     return list(session.scalars(query))
+
+
+def usable_on_hand(session: Session, store_id: str, item_id: str, *, today: date) -> int:
+    """Units that can be sold today: in stock and not past their last day of use."""
+    total = session.scalar(
+        select(func.coalesce(func.sum(StockMovement.quantity), 0))
+        .join(Batch, Batch.id == StockMovement.batch_id)
+        .where(
+            StockMovement.store_id == store_id,
+            StockMovement.item_id == item_id,
+            Batch.expiry >= today,
+        )
+    )
+    return int(total or 0)
+
+
+def usable_by_item(
+    session: Session, store_id: str, item_ids: list[str], *, today: date
+) -> dict[str, int]:
+    """``usable_on_hand`` for many items in one query (items with none are 0)."""
+    if not item_ids:
+        return {}
+    rows = session.execute(
+        select(StockMovement.item_id, func.sum(StockMovement.quantity))
+        .join(Batch, Batch.id == StockMovement.batch_id)
+        .where(
+            StockMovement.store_id == store_id,
+            StockMovement.item_id.in_(item_ids),
+            Batch.expiry >= today,
+        )
+        .group_by(StockMovement.item_id)
+    )
+    found = {item_id: int(total or 0) for item_id, total in rows}
+    return {item_id: found.get(item_id, 0) for item_id in item_ids}
+
+
+def latest_mrp_paise(session: Session, item_id: str, *, today: date) -> int | None:
+    """MRP per pack of the batch that FEFO would sell next anywhere, for price hints."""
+    return session.scalar(
+        select(Batch.mrp_paise)
+        .where(Batch.item_id == item_id, Batch.expiry >= today)
+        .order_by(Batch.expiry, Batch.id)
+        .limit(1)
+    )
+
+
+def batch_on_hand_total(session: Session, store_id: str, batch_id: str) -> int:
+    """Units of one batch in one store."""
+    total = session.scalar(
+        select(func.coalesce(func.sum(StockMovement.quantity), 0)).where(
+            StockMovement.store_id == store_id, StockMovement.batch_id == batch_id
+        )
+    )
+    return int(total or 0)

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Sale') }}{% endblock %}
+{% block back %}/pharmacy{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Sale dispensed') }}</h1>
+  <p>{{ when|dmy }}, {{ when|hm }}</p>
+</div>
+
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">
+  {{ icon('check-circle') }}
+  <div class="notice__body">
+    <strong>{{ _('Stock has been updated.') }}</strong>
+    <span>{{ _('A sale cannot be edited. If something was wrong, take the medicine back below; the original line stays on record.') }}</span>
+  </div>
+</div>
+{% if returned %}
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">{{ icon('check') }}<div class="notice__body"><strong>{{ returned }} {{ _('taken back into stock.') }}</strong></div></div>
+{% endif %}
+{% if problem %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ problem }}</strong></div></div>
+{% endif %}
+
+<div class="bill">
+  <section class="panel" aria-label="{{ _('Lines sold') }}">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">{{ _('Medicine') }}</th>
+            <th scope="col">{{ _('Batch') }}</th>
+            <th scope="col" class="num">{{ _('Quantity') }}</th>
+            <th scope="col" class="num">{{ _('Amount ₹') }}</th>
+            <th scope="col"><span class="visually-hidden">{{ _('Take back') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ line.item_name }}</td>
+            <td>{{ line.batch_no }} <span class="muted">· {{ line.expiry|expiry_mmyy }}</span></td>
+            <td class="num">{{ line.quantity }}{% if line.returned %}<br><span class="badge">{{ icon('undo') }}{{ line.returned }} {{ _('taken back') }}</span>{% endif %}</td>
+            <td class="num"><strong>{{ line.amount_paise|paise }}</strong></td>
+            <td class="actions">
+              {% if line.quantity - line.returned > 0 %}
+              <details class="take-back">
+                <summary class="btn btn--sm">{{ icon('undo') }}{{ _('Take back') }}</summary>
+                <form method="post" action="/pharmacy/returns" class="take-back__form">
+                  <input type="hidden" name="movement" value="{{ line.movement_id }}">
+                  <input type="hidden" name="sale" value="{{ dispense_id }}">
+                  <div class="field"><label for="q-{{ line.movement_id }}">{{ _('How many') }}</label>
+                    <input id="q-{{ line.movement_id }}" class="input input--num" name="quantity" inputmode="numeric" value="{{ line.quantity - line.returned }}"></div>
+                  <div class="field"><label for="r-{{ line.movement_id }}">{{ _('Reason') }}</label>
+                    <input id="r-{{ line.movement_id }}" class="input" name="reason" autocomplete="off" placeholder="{{ _('Dose changed, bought twice') }}"></div>
+                  <button class="btn btn--sm btn--primary" type="submit">{{ _('Take back into stock') }}</button>
+                </form>
+              </details>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="summary" aria-label="{{ _('Sale total') }}">
+    <dl><div class="row net"><dt>{{ _('Total') }}</dt><dd>₹{{ total_paise|paise }}</dd></div></dl>
+    <p class="hint" style="margin: 0">{{ _('MRP, GST included.') }}</p>
+    <a class="btn btn--primary" href="/pharmacy">{{ icon('pill') }}{{ _('New sale') }}</a>
+    <a class="btn btn--ghost" href="/stock">{{ icon('boxes') }}{{ _('View stock') }}</a>
+  </aside>
+</div>
+{% endblock %}

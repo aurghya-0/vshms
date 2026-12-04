@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "stock/_macros.html" import flash, status_badge, reason_form %}
+{% block title %}{{ _('Indent') }} {{ indent.number }}{% endblock %}
+{% block back %}/stock/indents{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Indent') }} {{ indent.number }} {{ status_badge(status.value) }}</h1>
+  <p>{{ indent.department }} → {{ store.name if store }} · {{ indent.requested_on|dmy }}</p></div>
+{{ flash(done, problem) }}
+{% if indent.notes %}<p class="muted">{{ indent.notes }}</p>{% endif %}
+{% set issuing = status.value in ('approved', 'part_issued') %}
+<form method="post" action="/stock/indents/{{ indent.id }}/issue">
+<section class="panel"><div class="table-wrap"><table class="table">
+  <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Requested') }}</th><th scope="col" class="num">{{ _('Issued') }}</th><th scope="col" class="num">{{ _('Still needed') }}</th>
+    {% if issuing %}<th scope="col" class="num">{{ _('Usable in store') }}</th><th scope="col" class="num">{{ _('Issue now') }}</th>{% endif %}</tr></thead>
+  <tbody>{% for line, item, st, usable in lines %}<tr><td><b>{{ item.name }}</b></td><td class="num">{{ line.quantity }}</td><td class="num">{{ st.issued }}</td><td class="num">{{ st.pending }}</td>
+    {% if issuing %}<td class="num">{{ usable }}</td><td class="num">{% if st.pending %}<input type="hidden" name="iid" value="{{ item.id }}"><input class="input input--num qty" name="qty" inputmode="numeric" value="{{ [st.pending, usable]|min }}" aria-label="{{ _('Issue now of') }} {{ item.name }}">{% endif %}</td>{% endif %}</tr>{% endfor %}</tbody></table></div></section>
+{% if issuing %}<div class="actions-row"><button class="btn btn--primary" type="submit">{{ _('Issue stock') }}</button><span class="hint">{{ _('Earliest-expiring batches are used first.') }}</span></div>{% endif %}
+</form>
+<div class="actions-row">
+  {% if status.value == 'pending_approval' %}<form method="post" action="/stock/indents/{{ indent.id }}/approve"><button class="btn btn--primary" type="submit">{{ _('Approve') }}</button></form>
+    {{ reason_form('/stock/indents/' ~ indent.id ~ '/reject', _('Reject'), _('Reject indent'), _('The ward sees this reason.')) }}{% endif %}
+  {% if status.value in ('pending_approval', 'approved') %}{{ reason_form('/stock/indents/' ~ indent.id ~ '/cancel', _('Cancel indent'), _('Cancel indent')) }}{% endif %}
+  {% if status.value == 'part_issued' %}{{ reason_form('/stock/indents/' ~ indent.id ~ '/close', _('Close indent'), _('Close indent'), _('Stops owing the rest.')) }}{% endif %}
+</div>
+{% endblock %}

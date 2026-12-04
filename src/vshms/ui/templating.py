@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup
 
-from vshms.ui import filters
+from vshms.ui import filters, stockfmt
 from vshms.ui.barcode import code128_svg
 from vshms.ui.words import rupees_in_words
 
@@ -25,6 +25,10 @@ templates.env.filters["inr"] = filters.inr
 templates.env.filters["dmy"] = filters.dmy
 templates.env.filters["hm"] = filters.hm
 templates.env.filters["words"] = rupees_in_words
+templates.env.filters["paise"] = lambda p: filters.inr(stockfmt.paise_to_rupees(p))
+templates.env.filters["expiry_mmyy"] = stockfmt.expiry_text
+templates.env.filters["pack_text"] = stockfmt.pack_text
+templates.env.globals["expiry_state"] = stockfmt.expiry_state
 
 
 def barcode(text: str, label: str = "") -> Markup:

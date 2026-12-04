@@ -228,6 +228,18 @@ def test_ndps_needs_a_second_signer_who_is_a_different_person(
     assert (entry.schedule, entry.second_signer) == (DrugSchedule.NDPS, "user-nurse-2")
 
 
+def test_ndps_rule_holds_when_the_item_is_reloaded_from_the_database(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    """Items read back from the database carry plain-string schedules, as in a real request."""
+    item = _scheduled(session, pharmacy, supplier, DrugSchedule.NDPS)
+    session.commit()
+    session.expire_all()
+
+    with pytest.raises(StockError, match="second person"):
+        _sell(session, pharmacy, DispenseRequest(item.id, 1), **RX)
+
+
 def test_register_lines_are_append_only(
     session: Session, pharmacy: Store, supplier: Supplier
 ) -> None:

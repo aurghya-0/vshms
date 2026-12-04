@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Stock') }}{% endblock %}
+{% block back %}/{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Stock') }}</h1>
+  <p>{% if o.store %}{{ o.store.name }} · {{ _('Stock value') }} ₹{{ o.value_paise|paise }} · {% endif %}{{ on|dmy }}</p>
+</div>
+{% if not o.store %}
+<section class="panel"><div class="empty"><h2>{{ _('No store is set up') }}</h2>
+  <p>{{ _('Ask the administrator to add a store, or load the sample stock with: uv run python -m vshms.stock.demo_seed') }}</p></div></section>
+{% else %}
+<form class="stock-filter" method="get" action="/stock" hx-get="/stock/table" hx-trigger="input changed delay:150ms from:#stock-q, change from:#stock-store" hx-target="#stock-table" hx-push-url="false">
+  <input type="hidden" name="view" value="{{ o.view }}" id="stock-view">
+  {% if o.stores|length > 1 %}
+  <div class="field"><label for="stock-store">{{ _('Store') }}</label>
+    <select id="stock-store" class="input" name="store">{% for s in o.stores %}<option value="{{ s.id }}" {{ 'selected' if s.id == o.store.id }}>{{ s.name }}</option>{% endfor %}</select></div>
+  {% else %}<input type="hidden" name="store" value="{{ o.store.id }}">{% endif %}
+  <div class="search" style="max-width: none">{{ icon('search') }}
+    <label class="visually-hidden" for="stock-q">{{ _('Find an item') }}</label>
+    <input id="stock-q" class="input" type="search" name="q" value="{{ o.query }}" autocomplete="off" placeholder="{{ _('Find an item by name') }}"></div>
+</form>
+<div id="stock-table">{% include "stock/_table.html" %}</div>
+{% endif %}
+{% endblock %}
