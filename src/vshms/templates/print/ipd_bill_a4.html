@@ -1,0 +1,84 @@
+{% extends "print/_frame.html" %}
+{% set b = sheet.bill %}
+{% set final = b.kind == 'final' %}
+{% block title %}{{ _('Bill') }} {{ b.number }}{% endblock %}
+{% block page_rule %}@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }
+.tbl--dense td { padding: 5px 8px; } .tbl--dense .nw { white-space: nowrap; }{% endblock %}
+{% block heading %}{{ _('IPD bill') if final else _('Interim bill') }} {{ b.number }} · A4{% endblock %}
+
+{% block options %}
+<div class="seg" role="radiogroup" aria-label="{{ _('Copy type') }}">
+  <label><input type="radio" name="copy" value="original" x-model="copy">{{ _('Original') }}</label>
+  <label><input type="radio" name="copy" value="duplicate" x-model="copy">{{ _('Duplicate copy') }}</label>
+</div>
+<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>
+{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--a4" aria-label="{{ _('IPD bill') }} {{ b.number }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _('IPD FINAL BILL') if final else _('IPD INTERIM BILL') }}</strong>
+      {% if sheet.cancelled %}<span class="copy-mark">{{ _('CANCELLED') }}</span>{% else %}<span class="k" x-show='copy !== "duplicate"'>{{ _('Original') }}</span><span class="copy-mark" x-show='copy === "duplicate"' x-cloak>{{ _('DUPLICATE COPY') }}</span>{% endif %}</div>
+  </header>
+
+  <section class="pair">
+    <div class="box">
+      <div class="k">{{ _('Patient') }}</div><div class="v" style="font-weight: 700">{{ patient.name }}</div>
+      <div class="k">{{ _('Age / sex') }}</div><div class="v">{{ patient.age_label }} / {{ sex_word }}</div>
+      <div class="k">{{ _('UHID') }}</div><div class="v">{{ patient.uhid }}</div>
+      {% if patient.guardian %}<div class="k">{{ _('Guardian') }}</div><div class="v">{{ patient.guardian }}</div>{% endif %}
+      <div class="k">{{ _('Mobile') }}</div><div class="v">{{ patient.mobile }}</div>
+      {% if sheet.doctor %}<div class="k">{{ _('Doctor') }}</div><div class="v">{{ sheet.doctor }}</div>{% endif %}
+    </div>
+    <div class="box">
+      <div class="k">{{ _('Bill no.') }}</div><div class="v" style="font-weight: 700">{{ b.number }}</div>
+      <div class="k">{{ _('Bill date') }}</div><div class="v">{{ b.bill_date|dmy }}</div>
+      <div class="k">{{ _('Admission no.') }}</div><div class="v">{{ sheet.admission.number }}</div>
+      <div class="k">{{ _('Admitted') }}</div><div class="v">{{ sheet.admitted_at|dmy }}, {{ sheet.admitted_at|hm }}</div>
+      {% if sheet.discharged_at %}<div class="k">{{ _('Discharged') }}</div><div class="v">{{ sheet.discharged_at|dmy }}, {{ sheet.discharged_at|hm }}</div>{% endif %}
+      <div class="k">{{ _('Bed') }}</div><div class="v">{{ sheet.beds|join(', ') }}</div>
+    </div>
+  </section>
+
+  {% set taxed = b.gst_paise != 0 %}
+  <table class="tbl tbl--dense">
+    <thead>
+      <tr><th style="width: 28px">#</th><th style="width: 84px">{{ _('Date') }}</th><th>{{ _('Item') }}</th><th class="r" style="width: 40px">{{ _('Qty') }}</th><th class="r" style="width: 76px">{{ _('Rate ₹') }}</th>{% if taxed %}<th class="r" style="width: 70px">{{ _('GST ₹') }}</th>{% endif %}<th class="r" style="width: 88px">{{ _('Amount ₹') }}</th></tr>
+    </thead>
+    <tbody>
+      {% for line in sheet.lines %}
+      <tr><td>{{ loop.index }}</td><td class="nw">{{ line.charge_date|dmy }}</td><td>{{ line.description }}</td><td class="r">{{ line.qty }}</td><td class="r">{{ line.rate_paise|paise }}</td>{% if taxed %}<td class="r nw">{% if line.gst_paise %}{{ line.gst_paise|paise }} <span class="k">({{ '%g' % (line.gst_rate_bp / 100) }}%)</span>{% endif %}</td>{% endif %}<td class="r">{{ line.amount_paise|paise }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <section class="bill-bottom">
+    <div>
+      <div><div class="k">{{ _('Amount in words') }}</div><div class="v" style="margin-top: 2px">{{ total_words }}</div></div>
+      <div class="k" style="line-height: 1.45">{{ _('Medicines are charged at MRP, which includes GST.') }}{% if taxed %} {{ _('GST is charged on room rent above the daily limit.') }}{% endif %}</div>
+      {% if hospital.tax_note %}<div class="k" style="line-height: 1.45">{{ hospital.tax_note }}</div>{% endif %}
+    </div>
+    <div class="bill-totals">
+      <div class="tot"><span>{{ _('Charges') }}</span><span class="r">{{ b.charges_paise|paise }}</span></div>
+      {% if taxed %}<div class="tot"><span>{{ _('GST') }}</span><span class="r">{{ b.gst_paise|paise }}</span></div>{% endif %}
+      <div class="tot tot--net"><span>{{ _('Total ₹') }}</span><span class="r">{{ b.total_paise|paise }}</span></div>
+      <div class="tot"><span>{{ _('Deposits received') }}</span><span class="r">{{ b.paid_paise|paise }}</span></div>
+      {% if b.balance_paise >= 0 %}<div class="tot"><span>{{ _('Balance due') }}</span><span class="r">{{ b.balance_paise|paise }}</span></div>
+      {% else %}<div class="tot"><span>{{ _('To be refunded') }}</span><span class="r">{{ (-b.balance_paise)|paise }}</span></div>{% endif %}
+    </div>
+  </section>
+
+  <div class="grow"></div>
+
+  <section class="sign-row">
+    <div class="k">{{ _('Patient or attendant') }}</div>
+    <div class="sign k">{{ _('Authorised signatory') }}</div>
+  </section>
+
+  <footer class="foot">
+    <span class="k">{{ _('Computer-generated bill. Corrections are made by void and re-issue.') }}</span>
+    <span class="k">{{ b.number }} · {{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }}</span>
+  </footer>
+</article>
+{% endblock %}

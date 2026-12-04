@@ -273,7 +273,7 @@ def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry)
 # ---- other lines ------------------------------------------------------------------------------
 
 
-def _stay_dates(state: adm.AdmissionState, now: datetime) -> tuple[date, date]:
+def stay_dates(state: adm.AdmissionState, now: datetime) -> tuple[date, date]:
     first = adm.utc(state.admission.admitted_at).astimezone(INDIA).date()
     end = state.ends_at or adm.utc(now)
     return first, end.astimezone(INDIA).date()
@@ -301,7 +301,7 @@ def add_charge(
         raise ChargeError(f"The quantity is between 1 and {MAX_QTY}")
     if not 0 <= rate_paise <= MAX_RATE_PAISE:
         raise ChargeError("The rate looks wrong")
-    first, last = _stay_dates(state, entry.now)
+    first, last = stay_dates(state, entry.now)
     if not first <= charge_date <= last:
         raise ChargeError("The date must be during the stay")
     line = IpdCharge(
@@ -361,6 +361,8 @@ def reverse_charge(session: Session, *, charge_id: str, reason: str, entry: adm.
         raise ChargeError("This line is itself a reversal")
     if line.automatic:
         raise ChargeError("Bed, nursing and visit charges follow the stay: correct the stay")
+    if line.kind == ChargeKind.MEDICINE:
+        raise ChargeError("Medicines are taken back through a pharmacy return")
     _check_open(session, line.admission_id)
     if line not in standing(session, line.admission_id):
         raise ChargeError("This charge has already been reversed")

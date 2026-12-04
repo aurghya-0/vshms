@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 22:17+0530\n"
+"POT-Creation-Date: 2026-12-04 22:56+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,6 +174,12 @@ msgstr ""
 msgid "Administrator"
 msgstr ""
 
+msgid "Admission no."
+msgstr ""
+
+msgid "Admitted"
+msgstr ""
+
 msgid "Against purchase order"
 msgstr ""
 
@@ -293,6 +299,9 @@ msgstr ""
 msgid "Bill another patient"
 msgstr ""
 
+msgid "Bill date"
+msgstr ""
+
 msgid "Bill no."
 msgstr ""
 
@@ -318,6 +327,9 @@ msgid "Bring back into service"
 msgstr ""
 
 msgid "Bring this receipt and your card."
+msgstr ""
+
+msgid "CANCELLED"
 msgstr ""
 
 msgid ""
@@ -352,6 +364,9 @@ msgstr ""
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
+msgstr ""
+
+msgid "Charges"
 msgstr ""
 
 msgid "Check the spelling, or register the patient first."
@@ -451,6 +466,12 @@ msgid "Department"
 msgstr ""
 
 msgid "Department or ward"
+msgstr ""
+
+msgid "Deposits received"
+msgstr ""
+
+msgid "Discharged"
 msgstr ""
 
 msgid "Discount"
@@ -638,7 +659,13 @@ msgstr ""
 msgid "GST"
 msgstr ""
 
+msgid "GST is charged on room rent above the daily limit."
+msgstr ""
+
 msgid "GST rate %"
+msgstr ""
+
+msgid "GST ₹"
 msgstr ""
 
 msgid "GSTIN"
@@ -689,6 +716,15 @@ msgstr ""
 msgid "ICU"
 msgstr ""
 
+msgid "IPD FINAL BILL"
+msgstr ""
+
+msgid "IPD INTERIM BILL"
+msgstr ""
+
+msgid "IPD bill"
+msgstr ""
+
 msgid "If found, please return to the hospital above."
 msgstr ""
 
@@ -710,6 +746,9 @@ msgid "Indent views"
 msgstr ""
 
 msgid "Indents"
+msgstr ""
+
+msgid "Interim bill"
 msgstr ""
 
 msgid "Invoice date"
@@ -841,6 +880,9 @@ msgid "Medicines"
 msgstr ""
 
 msgid "Medicines and suppliers"
+msgstr ""
+
+msgid "Medicines are charged at MRP, which includes GST."
 msgstr ""
 
 msgid "Medicines on this sale"
@@ -1133,6 +1175,9 @@ msgid "Patient category"
 msgstr ""
 
 msgid "Patient name"
+msgstr ""
+
+msgid "Patient or attendant"
 msgstr ""
 
 msgid "Payer"
@@ -1627,6 +1672,9 @@ msgstr ""
 msgid "To"
 msgstr ""
 
+msgid "To be refunded"
+msgstr ""
+
 msgid "To billing"
 msgstr ""
 
@@ -1653,6 +1701,9 @@ msgid "Total"
 msgstr ""
 
 msgid "Total before GST"
+msgstr ""
+
+msgid "Total ₹"
 msgstr ""
 
 msgid "UHID"

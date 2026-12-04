@@ -14,16 +14,29 @@ Both billing modes end here: under "bill at discharge" the final bill posts the 
 charges first; under a running bill most are posted already by ``post_running_bills``.
 """
 
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from vshms.admin.models import Practitioner
 from vshms.core import audit
+from vshms.core.clock import INDIA
 from vshms.core.ids import uuid7
 from vshms.ipd import admissions as adm
 from vshms.ipd import charges, deposits
-from vshms.ipd.models import BedCategory, BillingMode, BillKind, IpdBill, IpdBillLine, IpdVoid
+from vshms.ipd.models import (
+    Admission,
+    Bed,
+    BedCategory,
+    BillingMode,
+    BillKind,
+    IpdBill,
+    IpdBillLine,
+    IpdVoid,
+)
+from vshms.patients.models import Patient
 from vshms.stock.numbers import document_number
 
 LETTERS = {BillKind.INTERIM: "S", BillKind.FINAL: "B"}
@@ -140,3 +153,49 @@ def post_running_bills(session: Session, *, entry: adm.Entry) -> int:
             )
             added += result.added
     return added
+
+
+# ---- the printed bill -------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Sheet:
+    """Everything the printed bill shows."""
+
+    bill: IpdBill
+    cancelled: bool
+    lines: list[IpdBillLine]
+    admission: Admission
+    patient_uhid: str
+    admitted_at: datetime  # Indian time
+    discharged_at: datetime | None
+    beds: list[str]  # 'G-01 (General)', in the order used
+    doctor: str
+
+
+def sheet(session: Session, bill_id: str) -> Sheet | None:
+    bill = session.get(IpdBill, bill_id)
+    if bill is None:
+        return None
+    admission = session.get(Admission, bill.admission_id)
+    patient = session.get(Patient, admission.patient_id) if admission else None
+    if admission is None or patient is None:
+        return None
+    now = adm.state(session, admission)
+    discharge = now.discharge
+    labels: list[str] = []
+    for stay in now.stays:
+        bed = session.get(Bed, stay.bed_id)
+        category = session.get(BedCategory, bed.category_id) if bed else None
+        label = f"{bed.label} ({category.name})" if bed and category else ""
+        if label and label not in labels:
+            labels.append(label)
+    doctor = session.get(Practitioner, admission.doctor_id) if admission.doctor_id else None
+    voided = session.scalars(select(IpdVoid).where(IpdVoid.target_id == bill.id)).first()
+    return Sheet(
+        bill=bill, cancelled=voided is not None, lines=bill_lines(session, bill.id),
+        admission=admission, patient_uhid=patient.uhid,
+        admitted_at=adm.utc(admission.admitted_at).astimezone(INDIA),
+        discharged_at=adm.utc(discharge.discharged_at).astimezone(INDIA) if discharge else None,
+        beds=labels, doctor=doctor.full_name if doctor else "",
+    )  # fmt: skip

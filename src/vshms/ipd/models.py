@@ -165,6 +165,10 @@ class IpdCharge(SyncBase, Base):
     automatic: Mapped[bool] = mapped_column(Boolean, default=False)  # worked out from the stay
     reverses_id: Mapped[str | None] = mapped_column(String(36), nullable=True, unique=True)
     reason: Mapped[str] = mapped_column(Text, default="")  # why it was reversed
+    # Medicines: the pharmacy stock movement (sale, or return) behind the line, and for a return,
+    # the medicine line it gives credit against (a line can be returned in several parts).
+    stock_movement_id: Mapped[str] = mapped_column(String(36), default="")
+    returns_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
     entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     entered_by_id: Mapped[str] = mapped_column(String(36), default="")
 

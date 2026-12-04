@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 22:17+0530\n"
+"POT-Creation-Date: 2026-12-04 22:56+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -186,6 +186,12 @@ msgstr "दवाइयाँ और स्टॉक जोड़ते व स�
 msgid "Administrator"
 msgstr "प्रशासक"
 
+msgid "Admission no."
+msgstr "भर्ती संख्या"
+
+msgid "Admitted"
+msgstr "भर्ती"
+
 msgid "Against purchase order"
 msgstr ""
 
@@ -307,6 +313,9 @@ msgstr "बिल"
 msgid "Bill another patient"
 msgstr "दूसरे मरीज़ का बिल बनाएँ"
 
+msgid "Bill date"
+msgstr "बिल की तारीख"
+
 msgid "Bill no."
 msgstr "बिल सं."
 
@@ -333,6 +342,9 @@ msgstr "फिर चालू करें"
 
 msgid "Bring this receipt and your card."
 msgstr "यह रसीद और अपना कार्ड साथ लाएँ।"
+
+msgid "CANCELLED"
+msgstr "रद्द"
 
 msgid ""
 "Calendar days: the discharge day counts only if the patient leaves after "
@@ -369,6 +381,9 @@ msgid ""
 msgstr ""
 "दर बदलने पर वह अब से लगने वाले शुल्कों पर लागू होगी। बने हुए बिलों में "
 "पुरानी दर रहेगी।"
+
+msgid "Charges"
+msgstr "शुल्क"
 
 msgid "Check the spelling, or register the patient first."
 msgstr "वर्तनी जाँचें, या पहले मरीज़ को पंजीकृत करें।"
@@ -476,6 +491,12 @@ msgstr "विभाग"
 
 msgid "Department or ward"
 msgstr ""
+
+msgid "Deposits received"
+msgstr "जमा राशि प्राप्त"
+
+msgid "Discharged"
+msgstr "छुट्टी"
 
 msgid "Discount"
 msgstr "छूट"
@@ -672,8 +693,14 @@ msgstr "G-01 और 4 बिस्तर देने पर G-01, G-02, G-03 �
 msgid "GST"
 msgstr "GST"
 
+msgid "GST is charged on room rent above the daily limit."
+msgstr "दैनिक सीमा से अधिक कमरे के किराए पर जीएसटी लगता है।"
+
 msgid "GST rate %"
 msgstr "GST दर %"
+
+msgid "GST ₹"
+msgstr "जीएसटी ₹"
 
 msgid "GSTIN"
 msgstr "GSTIN"
@@ -723,6 +750,15 @@ msgstr "उनसे संपर्क कैसे करें"
 msgid "ICU"
 msgstr "ICU"
 
+msgid "IPD FINAL BILL"
+msgstr "आईपीडी अंतिम बिल"
+
+msgid "IPD INTERIM BILL"
+msgstr "आईपीडी अंतरिम बिल"
+
+msgid "IPD bill"
+msgstr "आईपीडी बिल"
+
 msgid "If found, please return to the hospital above."
 msgstr "मिलने पर कृपया ऊपर दिए अस्पताल में लौटा दें।"
 
@@ -747,6 +783,9 @@ msgstr ""
 
 msgid "Indents"
 msgstr "इंडेंट"
+
+msgid "Interim bill"
+msgstr "अंतरिम बिल"
 
 msgid "Invoice date"
 msgstr ""
@@ -777,7 +816,7 @@ msgstr ""
 "तो उसे रद्द करके नया बिल बनाएँ।"
 
 msgid "Item"
-msgstr ""
+msgstr "विवरण"
 
 msgid "Item code"
 msgstr "सामान कोड"
@@ -882,6 +921,9 @@ msgstr ""
 
 msgid "Medicines and suppliers"
 msgstr "दवाएँ और आपूर्तिकर्ता"
+
+msgid "Medicines are charged at MRP, which includes GST."
+msgstr "दवाइयाँ एमआरपी पर ली जाती हैं, जिसमें जीएसटी शामिल है।"
 
 msgid "Medicines on this sale"
 msgstr ""
@@ -1176,6 +1218,9 @@ msgstr "मरीज़ की श्रेणी"
 
 msgid "Patient name"
 msgstr ""
+
+msgid "Patient or attendant"
+msgstr "मरीज़ या परिजन"
 
 msgid "Payer"
 msgstr "भुगतानकर्ता"
@@ -1677,6 +1722,9 @@ msgstr "यह व्यक्ति जो भी काम करता है
 msgid "To"
 msgstr ""
 
+msgid "To be refunded"
+msgstr "वापस देय"
+
 msgid "To billing"
 msgstr "बिलिंग पर"
 
@@ -1704,6 +1752,9 @@ msgstr ""
 
 msgid "Total before GST"
 msgstr ""
+
+msgid "Total ₹"
+msgstr "कुल ₹"
 
 msgid "UHID"
 msgstr "UHID"
