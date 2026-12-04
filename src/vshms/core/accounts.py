@@ -1,0 +1,173 @@
+"""Users, roles and what they may do (PLAN.md section 4, task B2).
+
+A user holds one or more roles; a role holds permission codes from the catalogue in
+``vshms.core.permissions``. Passwords and PINs are stored only as hashes (task B3 sets and
+checks them; the columns live here so one migration covers both). Users are never deleted:
+they are deactivated, so past records keep a name to point at.
+"""
+
+from datetime import datetime
+
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint, select
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from vshms.core.permissions import CATALOGUE, DEFAULT_ROLES, Principal
+from vshms.core.sync_base import SyncBase
+from vshms.db import Base
+
+
+class AccountError(Exception):
+    """A user or role change was refused; the message says why in plain words."""
+
+
+class User(SyncBase, Base):
+    __tablename__ = "core_user"
+
+    username: Mapped[str] = mapped_column(String(40), unique=True)
+    full_name: Mapped[str] = mapped_column(String(120))
+    password_hash: Mapped[str] = mapped_column(String(200), default="")
+    pin_hash: Mapped[str] = mapped_column(String(200), default="")
+    pin_failures: Mapped[int] = mapped_column(Integer, default=0)
+    pin_locked_until: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class Role(SyncBase, Base):
+    __tablename__ = "core_role"
+
+    code: Mapped[str] = mapped_column(String(24), unique=True)
+    name: Mapped[str] = mapped_column(String(60))
+
+
+class RolePermission(SyncBase, Base):
+    __tablename__ = "core_role_permission"
+    __table_args__ = (UniqueConstraint("role_id", "permission", name="uq_role_permission"),)
+
+    role_id: Mapped[str] = mapped_column(ForeignKey("core_role.id"), index=True)
+    permission: Mapped[str] = mapped_column(String(40))
+
+
+class UserRole(SyncBase, Base):
+    __tablename__ = "core_user_role"
+    __table_args__ = (UniqueConstraint("user_id", "role_id", name="uq_user_role"),)
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("core_user.id"), index=True)
+    role_id: Mapped[str] = mapped_column(ForeignKey("core_role.id"), index=True)
+
+
+def seed_default_roles(session: Session) -> list[str]:
+    """Create any default role that does not exist yet. A role that exists is left alone, so a
+    hospital's edits to it survive. Returns the codes created."""
+    existing = set(session.scalars(select(Role.code)))
+    created = []
+    for code, (name, permissions) in DEFAULT_ROLES.items():
+        if code in existing:
+            continue
+        role = Role(code=code, name=name)
+        session.add(role)
+        session.flush()
+        for permission in sorted(permissions):
+            session.add(RolePermission(role_id=role.id, permission=permission))
+        created.append(code)
+    session.flush()
+    return created
+
+
+def create_user(session: Session, *, username: str, full_name: str, role_codes: list[str]) -> User:
+    name = username.strip().lower()
+    if not name or not full_name.strip():
+        raise AccountError("A user needs a username and a full name")
+    if session.scalars(select(User).where(User.username == name)).first() is not None:
+        raise AccountError("That username is taken")
+    user = User(username=name, full_name=full_name.strip())
+    session.add(user)
+    session.flush()
+    for code in role_codes:
+        assign_role(session, user_id=user.id, role_code=code)
+    return user
+
+
+def assign_role(session: Session, *, user_id: str, role_code: str) -> None:
+    role = session.scalars(select(Role).where(Role.code == role_code)).first()
+    if role is None:
+        raise AccountError(f"Unknown role {role_code}")
+    held = session.scalars(
+        select(UserRole).where(UserRole.user_id == user_id, UserRole.role_id == role.id)
+    ).first()
+    if held is None:
+        session.add(UserRole(user_id=user_id, role_id=role.id))
+        session.flush()
+    elif held.deleted:
+        held.deleted = False
+        session.flush()
+
+
+def remove_role(session: Session, *, user_id: str, role_code: str) -> None:
+    """Take a role away from a user (a tombstone, never a hard delete)."""
+    role = session.scalars(select(Role).where(Role.code == role_code)).first()
+    if role is None:
+        raise AccountError(f"Unknown role {role_code}")
+    held = session.scalars(
+        select(UserRole).where(UserRole.user_id == user_id, UserRole.role_id == role.id)
+    ).first()
+    if held is not None:
+        held.deleted = True
+        session.flush()
+
+
+def set_role_permission(
+    session: Session, *, role_code: str, permission: str, granted: bool
+) -> None:
+    if permission not in CATALOGUE:
+        raise AccountError(f"Unknown permission {permission}")
+    role = session.scalars(select(Role).where(Role.code == role_code)).first()
+    if role is None:
+        raise AccountError(f"Unknown role {role_code}")
+    row = session.scalars(
+        select(RolePermission).where(
+            RolePermission.role_id == role.id, RolePermission.permission == permission
+        )
+    ).first()
+    if row is None and granted:
+        session.add(RolePermission(role_id=role.id, permission=permission))
+    elif row is not None:
+        row.deleted = not granted
+    session.flush()
+
+
+def permissions_for(session: Session, user_id: str) -> frozenset[str]:
+    """Everything the user may do: the union of their roles. Inactive users may do nothing."""
+    user = session.get(User, user_id)
+    if user is None or not user.active or user.deleted:
+        return frozenset()
+    rows = session.scalars(
+        select(RolePermission.permission)
+        .join(UserRole, UserRole.role_id == RolePermission.role_id)
+        .where(
+            UserRole.user_id == user_id,
+            UserRole.deleted.is_(False),
+            RolePermission.deleted.is_(False),
+        )
+    )
+    return frozenset(rows)
+
+
+def role_codes_for(session: Session, user_id: str) -> list[str]:
+    return list(
+        session.scalars(
+            select(Role.code)
+            .join(UserRole, UserRole.role_id == Role.id)
+            .where(UserRole.user_id == user_id, UserRole.deleted.is_(False))
+            .order_by(Role.code)
+        )
+    )
+
+
+def principal_for(session: Session, user_id: str) -> Principal | None:
+    """The authorisation view of a user, or ``None`` for an unknown or inactive user."""
+    user = session.get(User, user_id)
+    if user is None or not user.active or user.deleted:
+        return None
+    return Principal(user_id, permissions_for(session, user_id))
