@@ -1,5 +1,9 @@
 name: Windows installer (unverified)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["packaging/**", "desktop/**", ".github/workflows/installer.yml"]
 permissions:
   contents: read
 jobs:
