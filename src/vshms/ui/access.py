@@ -25,8 +25,11 @@ STOCK_PERMISSIONS = frozenset(
     }
 )  # fmt: skip
 
-# Everything the demo user may do: the stock permissions plus switching modules.
-UI_PERMISSIONS = STOCK_PERMISSIONS | {"settings.modules"}
+# Held by the administrator role only (the owner or hospital administrator, PLAN.md section 1).
+# Role assignment arrives with B2; until then ``create_app`` grants these to the demo user only
+# while ``Settings.demo_admin`` is on, so no ordinary stand-in role can switch modules.
+ADMIN_ONLY_PERMISSIONS = frozenset({"settings.modules"})
+UI_PERMISSIONS = STOCK_PERMISSIONS | ADMIN_ONLY_PERMISSIONS
 
 
 def ui_user(request: Request) -> Principal:

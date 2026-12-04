@@ -962,3 +962,32 @@ def test_modules_screen_denied_without_permission(app: FastAPI, ui: TestClient) 
 def test_unmigrated_database_keeps_every_module_on(app: FastAPI) -> None:
     with TestClient(app) as client:  # no tables created
         assert client.get("/patients/new").status_code == 200
+
+
+def test_non_administrator_cannot_see_or_open_modules(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from vshms.config import Settings
+    from vshms.main import create_app
+
+    app = create_app(Settings(data_dir=tmp_path / "d", demo_admin=False))
+    Base.metadata.create_all(app.state.engine)
+    with TestClient(app) as client:
+        page = client.get("/stock")
+        denied = client.get("/settings/modules")
+        refused = client.post("/settings/modules", data={"on": ["opd"]}, follow_redirects=False)
+    app.state.engine.dispose()
+
+    assert page.status_code == 200
+    assert 'href="/settings/modules"' not in page.text
+    assert denied.status_code == 403
+    assert refused.status_code == 403
+
+
+def test_administrator_sees_and_opens_modules(ui: TestClient) -> None:
+    assert 'href="/settings/modules"' in ui.get("/stock").text
+    assert ui.get("/settings/modules").status_code == 200
+
+
+def test_no_stock_permission_includes_the_administrator_only_ones() -> None:
+    from vshms.ui.access import ADMIN_ONLY_PERMISSIONS, STOCK_PERMISSIONS
+
+    assert not ADMIN_ONLY_PERMISSIONS & STOCK_PERMISSIONS
