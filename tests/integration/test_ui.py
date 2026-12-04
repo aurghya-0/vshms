@@ -464,3 +464,23 @@ def test_the_stylesheet_only_references_files_that_exist(ui: TestClient) -> None
 
     for url in re.findall(r'url\("(/static/[^"]+)"\)', css):
         assert ui.get(url).status_code == 200, url
+
+
+def test_a_loaded_pin_directory_is_used_before_the_demo_sample(ui: TestClient) -> None:
+    from sqlalchemy import select
+
+    from vshms.db import Base
+    from vshms.masters.models import PinCode
+
+    app = ui.app
+    Base.metadata.create_all(app.state.engine)  # type: ignore[attr-defined]
+    with app.state.session_factory() as db:  # type: ignore[attr-defined]
+        db.add(
+            PinCode(pin="743203", office="Test", district="Loaded District", state="Loaded State")
+        )
+        db.commit()
+        assert db.scalars(select(PinCode)).one().pin == "743203"
+
+    fragment = ui.get("/patients/pin-lookup", params={"pin": "743203"}).text
+
+    assert "Loaded District" in fragment and "North 24 Parganas" not in fragment

@@ -8,6 +8,7 @@ from alembic import context
 import vshms.core.accounts
 import vshms.core.audit
 import vshms.core.modules
+import vshms.masters.models
 import vshms.pharmacy.models
 import vshms.stock.models
 import vshms.sync.outbox  # noqa: F401

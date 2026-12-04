@@ -13,12 +13,14 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, Request
 from fastapi.datastructures import FormData
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy.exc import OperationalError
 
 from vshms.api.deps import enabled_for, require_module
 from vshms.core import modules
 from vshms.core.auth import csrf_token
 from vshms.core.permissions import Principal
 from vshms.i18n import LANGUAGES, request_language
+from vshms.masters.loader import lookup_pin
 from vshms.ui import billing
 from vshms.ui.access import require_ui
 from vshms.ui.demo import (
@@ -160,8 +162,19 @@ def duplicate_context(store: DemoStore, mobile: str, name: str) -> dict[str, Any
     return {"duplicates": duplicates, "possible_duplicate": same_person}
 
 
+def pin_info_for(request: Request, pin: str) -> tuple[str, str] | None:
+    """District and state for a PIN code: the loaded directory first (offline), then the demo
+    sample. A database that has no directory yet falls back to the sample."""
+    try:
+        with request.app.state.session_factory() as db:
+            found = lookup_pin(db, pin)
+    except OperationalError:
+        found = None
+    return found or PIN_DIRECTORY.get(pin)
+
+
 def registration_context(
-    store: DemoStore, values: dict[str, str], errors: FormErrors
+    request: Request, store: DemoStore, values: dict[str, str], errors: FormErrors
 ) -> dict[str, Any]:
     return {
         "values": values,
@@ -169,7 +182,7 @@ def registration_context(
         "next_uhid": store.next_uhid(),
         "doctors": [d for d in store.doctors if d.available],
         "categories": CATEGORIES,
-        "pin_info": PIN_DIRECTORY.get(values.get("pin", "")),
+        "pin_info": pin_info_for(request, values.get("pin", "")),
         **duplicate_context(store, values.get("mobile", ""), values.get("name", "")),
     }
 
@@ -189,7 +202,9 @@ def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Resp
     }
     values.update({"name": name, "mobile": mobile})
     return render(
-        request, "patients/new.html", registration_context(store_of(request), values, FormErrors())
+        request,
+        "patients/new.html",
+        registration_context(request, store_of(request), values, FormErrors()),
     )
 
 
@@ -219,7 +234,9 @@ async def issue_token_for_patient(request: Request, uhid: str) -> Response:
 )
 def pin_lookup(request: Request, pin: str = "") -> Response:
     pin = pin.strip()
-    return render(request, "patients/_pin.html", {"pin": pin, "pin_info": PIN_DIRECTORY.get(pin)})
+    return render(
+        request, "patients/_pin.html", {"pin": pin, "pin_info": pin_info_for(request, pin)}
+    )
 
 
 @opd.get(
@@ -308,7 +325,7 @@ async def register_patient(request: Request) -> Response:
         return render(
             request,
             "patients/new.html",
-            registration_context(store, values, errors),
+            registration_context(request, store, values, errors),
             status_code=422,
         )
     created = store.register(patient)

@@ -26,6 +26,8 @@ from vshms.config import Settings, get_settings
 from vshms.core import accounts, audit, auth, backup
 from vshms.core.clock import system_clock
 from vshms.db import make_engine, make_session_factory
+from vshms.masters import loader
+from vshms.masters.models import Dataset
 
 
 def audit_verify(session: Session) -> int:
@@ -153,6 +155,46 @@ def restore_backup(settings: Settings, path: str, *, assume_yes: bool) -> int:
     return 0
 
 
+SAMPLE_PINCODES = Path(loader.__file__).with_name("samples") / "pincodes_sample.csv"
+
+
+def masters_load(
+    session: Session, dataset: str, *, file: str | None, source: str, licence: str
+) -> int:
+    try:
+        if dataset == "sample-pincodes":
+            result = loader.load_file(
+                session, "pincodes", SAMPLE_PINCODES, now=system_clock(),
+                source="VSHMS development sample (synthetic)", licence="Not real data",
+            )  # fmt: skip
+        else:
+            if not file:
+                raise loader.MastersError("Give the file to load with --file.")
+            result = loader.load_file(
+                session, dataset, Path(file), source=source, licence=licence, now=system_clock()
+            )
+    except loader.MastersError as error:
+        session.rollback()
+        print(f"Not loaded: {error}", file=sys.stderr)
+        return 1
+    session.commit()
+    print(
+        f"Loaded {dataset}: {result.inserted} added, {result.updated} updated, "
+        f"{result.unchanged} unchanged."
+    )
+    return 0
+
+
+def masters_list(session: Session) -> int:
+    rows = session.scalars(select(Dataset).order_by(Dataset.name)).all()
+    if not rows:
+        print("No reference data is loaded yet.")
+    for row in rows:
+        print(f"{row.name}: {row.row_count} rows, loaded {row.loaded_at:%d-%m-%Y}; "
+              f"source: {row.source}; licence: {row.licence}")  # fmt: skip
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="vshms")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -172,6 +214,14 @@ def main(argv: list[str] | None = None) -> int:
     restore_cmd = commands.add_parser("restore", help="replace the database with a snapshot")
     restore_cmd.add_argument("file")
     restore_cmd.add_argument("--yes", action="store_true", help="do not ask first")
+    masters_cmd = commands.add_parser("masters", help="reference data (PIN codes, drugs, tests)")
+    masters_sub = masters_cmd.add_subparsers(dest="action", required=True)
+    load_cmd = masters_sub.add_parser("load", help="load a dataset from a CSV file")
+    load_cmd.add_argument("dataset", help="pincodes, drugs, labtests or sample-pincodes")
+    load_cmd.add_argument("--file")
+    load_cmd.add_argument("--source", default="")
+    load_cmd.add_argument("--licence", default="")
+    masters_sub.add_parser("list", help="show what is loaded")
     args = parser.parse_args(argv)
 
     # These work on the database file itself, so they must not hold it open through an engine.
@@ -188,6 +238,13 @@ def main(argv: list[str] | None = None) -> int:
             hasher = auth.new_hasher()
             if args.command == "audit":
                 return audit_verify(session)
+            if args.command == "masters":
+                if args.action == "list":
+                    return masters_list(session)
+                return masters_load(
+                    session, args.dataset, file=args.file, source=args.source,
+                    licence=args.licence,
+                )  # fmt: skip
             if args.command == "create-admin":
                 return create_admin(
                     session, hasher, username=args.username, full_name=args.name,
