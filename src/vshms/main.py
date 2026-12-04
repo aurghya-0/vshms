@@ -4,8 +4,6 @@ Run during development with:
     uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 """
 
-from datetime import datetime
-
 from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
@@ -21,7 +19,6 @@ from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
-from vshms.ui.demo import DemoStore
 from vshms.ui.modules_ui import install_module_handler
 from vshms.ui.modules_ui import router as modules_ui_router
 from vshms.ui.orders_routes import router as orders_ui_router
@@ -50,8 +47,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         device_id=settings.device_code,
         clock=app.state.hlc,
     )
-    # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
-    app.state.demo = DemoStore(clock=datetime.now)
     app.state.hasher = auth.new_hasher()
     app.state.translations = i18n.load_translations()
     app.state.authenticate = auth.session_authenticator

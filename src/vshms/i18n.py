@@ -1,9 +1,10 @@
 """Translations (task B5).
 
 Every user-visible string goes through ``_()`` in templates and ``t(request, ...)`` in Python.
-The English text is the message id; Hindi lives in ``locale/hi/LC_MESSAGES/messages.po``. The
-``.po`` files are read directly at start-up (no compile step) into a plain dict kept on
-``app.state.translations``. A string with no translation shows in English, never blank.
+The English text is the message id; Hindi, Bengali and Marathi live in
+``locale/<code>/LC_MESSAGES/messages.po``. The ``.po`` files are read directly at start-up (no
+compile step) into a plain dict kept on ``app.state.translations``. A string with no
+translation shows in English, never blank.
 
 Extract new strings and update the catalogues with the commands in ``babel.cfg``.
 """
@@ -13,7 +14,8 @@ from pathlib import Path
 from babel.messages.pofile import read_po
 from fastapi import Request
 
-LANGUAGES = {"en": "English", "hi": "हिन्दी"}
+# Each language is named in its own script, so a person can find theirs.
+LANGUAGES = {"en": "English", "hi": "हिन्दी", "bn": "বাংলা", "mr": "मराठी"}
 DEFAULT_LANGUAGE = "en"
 LOCALE_DIR = Path(__file__).resolve().parent / "locale"
 

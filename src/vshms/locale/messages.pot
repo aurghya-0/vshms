@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 11:39+0000\n"
+"POT-Creation-Date: 2026-12-04 13:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(n)d days ago"
+msgstr ""
+
+#, python-format
+msgid "%(n)d h ago"
+msgstr ""
+
+#, python-format
+msgid "%(n)d min ago"
+msgstr ""
 
 msgid ""
 "A patient appears here as soon as a token is issued. Register a new "
@@ -156,6 +168,10 @@ msgid "Back to stock"
 msgstr ""
 
 msgid "Back to the queue"
+msgstr ""
+
+#, python-format
+msgid "Backup %(when)s"
 msgstr ""
 
 msgid "Balance"
@@ -525,6 +541,13 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr ""
 
+msgid "Language"
+msgstr ""
+
+#, python-format
+msgid "Last backup %(when)s"
+msgstr ""
+
 msgid "Last visit"
 msgstr ""
 
@@ -609,6 +632,9 @@ msgid "New sale"
 msgstr ""
 
 msgid "Newest first."
+msgstr ""
+
+msgid "No backup yet"
 msgstr ""
 
 msgid "No batches in this view."
@@ -1072,6 +1098,9 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid "Solo · works offline"
+msgstr ""
+
 msgid "Some details need attention."
 msgstr ""
 
@@ -1175,8 +1204,8 @@ msgid "Then reload this page and sign in."
 msgstr ""
 
 msgid ""
-"This PIN code is not in the sample directory. Type the district and state"
-" by hand."
+"This PIN code is not in the PIN directory on this computer. Type the "
+"district and state by hand."
 msgstr ""
 
 msgid "This hospital does not use this part of VSHMS."
@@ -1285,6 +1314,9 @@ msgid "Who is using this computer?"
 msgstr ""
 
 msgid "With doctor"
+msgstr ""
+
+msgid "Works offline"
 msgstr ""
 
 msgid "Write off"

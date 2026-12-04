@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from vshms.colors import contrast_with_white
 from vshms.config import Settings
-from vshms.ui.demo import BillLine, Invoice, Patient
+from vshms.opd.reception import BillLine, Invoice, Patient
 from vshms.ui.printing import hospital_context, receipt_page_height_mm, wrapped_rows
 
 NOW = datetime(2026, 12, 3, 11, 42)
@@ -20,7 +20,7 @@ def invoice(
         BillLine("x", name, "Lab", qty, Decimal("10"), Decimal("10") * qty) for name in names
     )
     return Invoice(
-        1,
+        "1",
         "R1/26-27/00001",
         PATIENT.uhid,
         lines,

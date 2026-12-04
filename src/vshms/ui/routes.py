@@ -1,8 +1,8 @@
 """Pages and HTMX fragments for the reception core: login, home, registration, OPD billing.
 
 Routes stay thin: read the request, validate, call the store or the billing maths, render.
-Sign-in is real (vshms.ui.auth_routes); the patient and billing data is still the in-memory demo
-store until tasks B6 and C6 (see vshms.ui.demo).
+Sign-in is real (vshms.ui.auth_routes). Patients, the queue and bills are in the database, read
+and written through ``vshms.opd.reception.Reception`` (one per request).
 """
 
 from datetime import date
@@ -13,26 +13,29 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, Request
 from fastapi.datastructures import FormData
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
 
 from vshms.api.deps import enabled_for, require_module
+from vshms.billing.services import BillingError
 from vshms.core import modules
 from vshms.core.auth import csrf_token
+from vshms.core.clock import INDIA, now_utc
 from vshms.core.permissions import Principal
-from vshms.i18n import LANGUAGES, request_language
+from vshms.db import get_session
+from vshms.i18n import LANGUAGES, request_language, t
 from vshms.masters.loader import lookup_pin
-from vshms.ui import billing
-from vshms.ui.access import require_ui
-from vshms.ui.demo import (
+from vshms.opd.reception import (
     CATEGORIES,
-    PIN_DIRECTORY,
     BillLine,
-    DemoStore,
     FormErrors,
     NewPatient,
     Patient,
+    Reception,
     Status,
 )
+from vshms.ui import billing
+from vshms.ui.access import require_ui
+from vshms.ui.status import device_status
 from vshms.ui.templating import templates
 
 router = APIRouter()
@@ -49,25 +52,27 @@ STATUS_LABELS: dict[Status, str] = {
 # --- helpers -----------------------------------------------------------------------------
 
 
-def store_of(request: Request) -> DemoStore:
-    store: DemoStore = request.app.state.demo
-    return store
+def get_reception(request: Request, db: Annotated[Session, Depends(get_session)]) -> Reception:
+    return Reception(db, request.app.state.settings, lambda: now_utc(request))
+
+
+Desk = Annotated[Reception, Depends(get_reception)]
 
 
 def render(
     request: Request, name: str, context: dict[str, Any], status_code: int = 200
 ) -> Response:
     """Render a template with the context every page shares (hospital, user, status labels)."""
-    store = store_of(request)
     user = request.app.state.authenticate(request)
+    now = now_utc(request).astimezone(INDIA)
     base = {
         "hospital_name": request.app.state.settings.hospital_name or "Your hospital",
         "user": user,
         "csrf_token": csrf_token(request),
         "lang": request_language(request),
         "languages": LANGUAGES,
-        "today": store.clock(),
-        "device": store.device,
+        "today": now,
+        "device": device_status(request, now),
         "status_labels": STATUS_LABELS,
         "Status": Status,
         "modules": enabled_for(request),
@@ -90,7 +95,7 @@ def shared_mobile(results: list[Patient]) -> tuple[str, int] | None:
     return (top, mobiles.count(top)) if mobiles.count(top) > 1 else None
 
 
-def home_context(store: DemoStore, doctor: str = "", query: str = "") -> dict[str, Any]:
+def home_context(store: Reception, doctor: str = "", query: str = "") -> dict[str, Any]:
     results = store.search(query) if query else []
     return {
         "rows": store.queue_rows(doctor or None),
@@ -114,6 +119,7 @@ def home_context(store: DemoStore, doctor: str = "", query: str = "") -> dict[st
 def home(
     request: Request,
     _: Annotated[Principal, Depends(require_ui("patient.view"))],
+    store: Desk,
     q: str = "",
     doctor: str = "",
     registered: str = "",
@@ -123,7 +129,6 @@ def home(
 ) -> Response:
     if "opd" not in enabled_for(request):
         return RedirectResponse(modules.landing_path(enabled_for(request)), status_code=303)
-    store = store_of(request)
     context = home_context(store, doctor, q.strip())
     uhid = registered or issued
     context["notice"] = (
@@ -136,8 +141,8 @@ def home(
 
 
 @opd.get("/queue", response_class=HTMLResponse, dependencies=[Depends(require_ui("patient.view"))])
-def queue_fragment(request: Request, doctor: str = "") -> Response:
-    return render(request, "partials/_work.html", home_context(store_of(request), doctor))
+def queue_fragment(request: Request, store: Desk, doctor: str = "") -> Response:
+    return render(request, "partials/_work.html", home_context(store, doctor))
 
 
 @opd.get(
@@ -145,16 +150,14 @@ def queue_fragment(request: Request, doctor: str = "") -> Response:
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.view"))],
 )
-def search_fragment(request: Request, q: str = "", doctor: str = "") -> Response:
-    return render(
-        request, "partials/_work.html", home_context(store_of(request), doctor, q.strip())
-    )
+def search_fragment(request: Request, store: Desk, q: str = "", doctor: str = "") -> Response:
+    return render(request, "partials/_work.html", home_context(store, doctor, q.strip()))
 
 
 # --- registration -----------------------------------------------------------------------------
 
 
-def duplicate_context(store: DemoStore, mobile: str, name: str) -> dict[str, Any]:
+def duplicate_context(store: Reception, mobile: str, name: str) -> dict[str, Any]:
     """Patients already on file with this mobile, and the one that looks like the same person."""
     duplicates = store.same_mobile(mobile)
     wanted = " ".join(name.lower().split())
@@ -162,19 +165,14 @@ def duplicate_context(store: DemoStore, mobile: str, name: str) -> dict[str, Any
     return {"duplicates": duplicates, "possible_duplicate": same_person}
 
 
-def pin_info_for(request: Request, pin: str) -> tuple[str, str] | None:
-    """District and state for a PIN code: the loaded directory first (offline), then the demo
-    sample. A database that has no directory yet falls back to the sample."""
-    try:
-        with request.app.state.session_factory() as db:
-            found = lookup_pin(db, pin)
-    except OperationalError:
-        found = None
-    return found or PIN_DIRECTORY.get(pin)
+def pin_info_for(store: Reception, pin: str) -> tuple[str, str] | None:
+    """District and state for a PIN code, from the PIN directory loaded on this computer
+    (``vshms masters load pincodes``). Works offline; ``None`` when the PIN is not in it."""
+    return lookup_pin(store.session, pin)
 
 
 def registration_context(
-    request: Request, store: DemoStore, values: dict[str, str], errors: FormErrors
+    store: Reception, values: dict[str, str], errors: FormErrors
 ) -> dict[str, Any]:
     return {
         "values": values,
@@ -182,7 +180,7 @@ def registration_context(
         "next_uhid": store.next_uhid(),
         "doctors": [d for d in store.doctors if d.available],
         "categories": CATEGORIES,
-        "pin_info": pin_info_for(request, values.get("pin", "")),
+        "pin_info": pin_info_for(store, values.get("pin", "")),
         **duplicate_context(store, values.get("mobile", ""), values.get("name", "")),
     }
 
@@ -192,7 +190,7 @@ def registration_context(
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
 )
-def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Response:
+def new_patient_page(request: Request, store: Desk, name: str = "", mobile: str = "") -> Response:
     values = {
         "sex": "",
         "age_mode": "age",
@@ -201,17 +199,17 @@ def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Resp
         "relation": "S/o",
     }
     values.update({"name": name, "mobile": mobile})
-    return render(
-        request,
-        "patients/new.html",
-        registration_context(request, store_of(request), values, FormErrors()),
-    )
+    return render(request, "patients/new.html", registration_context(store, values, FormErrors()))
 
 
 @opd.post("/patients/{uhid}/token", dependencies=[Depends(require_ui("queue.manage"))])
-async def issue_token_for_patient(request: Request, uhid: str) -> Response:
+async def issue_token_for_patient(
+    request: Request,
+    uhid: str,
+    store: Desk,
+    user: Annotated[Principal, Depends(require_ui("queue.manage"))],
+) -> Response:
     """Put a patient who is already on file into a doctor's queue."""
-    store = store_of(request)
     form = await request.form()
     patient = store.get(uhid)
     doctor = store.doctor(field(form, "doctor"))
@@ -222,7 +220,8 @@ async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     elif existing := store.active_token(uhid):
         problem = f"{patient.name} is already in the queue with token {existing}."
     else:
-        token = store.issue_token(uhid, doctor.name)
+        token = store.issue_token(uhid, doctor.name, actor_id=user.user_id)
+        store.session.commit()
         return RedirectResponse(f"/?issued={uhid}&token={token}", status_code=303)
     return RedirectResponse(f"/?q={uhid}&problem={quote(problem)}", status_code=303)
 
@@ -232,11 +231,9 @@ async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
 )
-def pin_lookup(request: Request, pin: str = "") -> Response:
+def pin_lookup(request: Request, store: Desk, pin: str = "") -> Response:
     pin = pin.strip()
-    return render(
-        request, "patients/_pin.html", {"pin": pin, "pin_info": pin_info_for(request, pin)}
-    )
+    return render(request, "patients/_pin.html", {"pin": pin, "pin_info": pin_info_for(store, pin)})
 
 
 @opd.get(
@@ -244,40 +241,34 @@ def pin_lookup(request: Request, pin: str = "") -> Response:
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
 )
-def duplicate_check(request: Request, mobile: str = "", name: str = "") -> Response:
-    return render(
-        request, "patients/_duplicate.html", duplicate_context(store_of(request), mobile, name)
-    )
+def duplicate_check(request: Request, store: Desk, mobile: str = "", name: str = "") -> Response:
+    return render(request, "patients/_duplicate.html", duplicate_context(store, mobile, name))
 
 
-def age_label(values: dict[str, str], today: date, errors: FormErrors) -> str:
-    """Age as the screen shows it, from a typed age or a date of birth."""
+def parse_age(
+    values: dict[str, str], today: date, errors: FormErrors
+) -> tuple[date | None, int | None, str]:
+    """A date of birth, or a typed age with its unit (Y, M or D)."""
     if values.get("age_mode") == "dob":
-        raw = values.get("dob", "")
         try:
-            born = date.fromisoformat(raw)
+            born = date.fromisoformat(values.get("dob", ""))
         except ValueError:
             errors.messages["dob"] = "Enter the date of birth."
-            return ""
+            return None, None, "Y"
         if born > today:
             errors.messages["dob"] = "Date of birth cannot be in the future."
-            return ""
-        years = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
-        return (
-            f"{years} Y"
-            if years >= 1
-            else f"{(today.year - born.year) * 12 + today.month - born.month} mo"
-        )
+            return None, None, "Y"
+        return born, None, "Y"
     raw = values.get("age_value", "")
-    unit = {"years": "Y", "months": "mo", "days": "d"}.get(values.get("age_unit", "years"), "Y")
+    unit = {"years": "Y", "months": "M", "days": "D"}.get(values.get("age_unit", "years"), "Y")
     if not raw.isdigit() or not 0 <= int(raw) <= (120 if unit == "Y" else 1200):
         errors.messages["age_value"] = "Enter the age as a number."
-        return ""
-    return f"{int(raw)} {unit}"
+        return None, None, unit
+    return None, int(raw), unit
 
 
 def validate_patient(
-    store: DemoStore, values: dict[str, str]
+    store: Reception, values: dict[str, str]
 ) -> tuple[NewPatient | None, FormErrors]:
     errors = FormErrors()
     name = " ".join(values.get("name", "").split())
@@ -285,7 +276,7 @@ def validate_patient(
         errors.messages["name"] = "Enter the full name."
     if values.get("sex") not in {"M", "F", "O"}:
         errors.messages["sex"] = "Choose the sex."
-    label = age_label(values, store.clock().date(), errors)
+    dob, age_value, age_unit = parse_age(values, store.today, errors)
     mobile = "".join(c for c in values.get("mobile", "") if c.isdigit())
     if len(mobile) != 10 or mobile[0] not in "6789":
         errors.messages["mobile"] = "Enter a 10-digit mobile number."
@@ -300,24 +291,35 @@ def validate_patient(
         errors.messages["doctor"] = "Choose a doctor to issue a token."
     if errors:
         return None, errors
-    guardian = values.get("guardian", "")
-    relation = values.get("relation", "")
+    found = lookup_pin(store.session, pin) if pin else None
     return (
         NewPatient(
             name=name,
             sex=values["sex"],
-            age_label=label,
-            mobile=f"{mobile[:5]} {mobile[5:]}",
-            guardian=f"{relation} {guardian}".strip() if guardian else "",
+            mobile=mobile,
             category=values["category"],
+            dob=dob,
+            age_value=age_value,
+            age_unit=age_unit,
+            alt_mobile="".join(c for c in values.get("alt_mobile", "") if c.isdigit())[:10],
+            guardian_relation=values.get("relation", "") if values.get("guardian") else "",
+            guardian_name=values.get("guardian", ""),
+            address=values.get("address", "")[:200],
+            pin=pin,
+            district=values.get("district", "")[:80] or (found[0] if found else ""),
+            state=values.get("state", "")[:60] or (found[1] if found else ""),
+            abha=values.get("abha", "")[:20],
         ),
         errors,
     )
 
 
 @opd.post("/patients", dependencies=[Depends(require_ui("patient.register"))])
-async def register_patient(request: Request) -> Response:
-    store = store_of(request)
+async def register_patient(
+    request: Request,
+    store: Desk,
+    user: Annotated[Principal, Depends(require_ui("patient.register"))],
+) -> Response:
     form = await request.form()
     values = {key: field(form, key) for key in form}
     patient, errors = validate_patient(store, values)
@@ -325,13 +327,16 @@ async def register_patient(request: Request) -> Response:
         return render(
             request,
             "patients/new.html",
-            registration_context(request, store, values, errors),
+            registration_context(store, values, errors),
             status_code=422,
         )
-    created = store.register(patient)
+    created = store.register(patient, actor_id=user.user_id)
     token = (
-        store.issue_token(created.uhid, values["doctor"]) if values.get("action") == "token" else ""
+        store.issue_token(created.uhid, values["doctor"], actor_id=user.user_id)
+        if values.get("action") == "token"
+        else ""
     )
+    store.session.commit()
     return RedirectResponse(f"/?registered={created.uhid}&token={token}", status_code=303)
 
 
@@ -349,7 +354,7 @@ def parse_items(form: FormData) -> list[tuple[str, int]]:
 
 
 def bill_context(
-    store: DemoStore,
+    store: Reception,
     patient: Patient,
     items: list[tuple[str, int]],
     discount_raw: str,
@@ -393,8 +398,9 @@ def bill_context(
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("billing.create"))],
 )
-def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = "") -> Response:
-    store = store_of(request)
+def new_bill_page(
+    request: Request, store: Desk, uhid: str = "", token: str = "", q: str = ""
+) -> Response:
     patient = store.get(uhid)
     if patient is None:
         return render(
@@ -409,11 +415,9 @@ def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = ""
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("billing.create"))],
 )
-def service_suggestions(request: Request, q: str = "") -> Response:
+def service_suggestions(request: Request, store: Desk, q: str = "") -> Response:
     return render(
-        request,
-        "billing/_suggest.html",
-        {"services": store_of(request).search_services(q), "query": q},
+        request, "billing/_suggest.html", {"services": store.search_services(q), "query": q}
     )
 
 
@@ -422,8 +426,9 @@ def service_suggestions(request: Request, q: str = "") -> Response:
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("billing.create"))],
 )
-async def update_bill_lines(request: Request, add: str = "", remove: str = "") -> Response:
-    store = store_of(request)
+async def update_bill_lines(
+    request: Request, store: Desk, add: str = "", remove: str = ""
+) -> Response:
     form = await request.form()
     patient = store.get(field(form, "uhid"))
     if patient is None:
@@ -445,9 +450,10 @@ async def update_bill_lines(request: Request, add: str = "", remove: str = "") -
 
 @opd.post("/billing", dependencies=[Depends(require_ui("billing.create"))])
 async def save_bill(
-    request: Request, user: Annotated[Principal, Depends(require_ui("billing.create"))]
+    request: Request,
+    store: Desk,
+    user: Annotated[Principal, Depends(require_ui("billing.create"))],
 ) -> Response:
-    store = store_of(request)
     form = await request.form()
     patient = store.get(field(form, "uhid"))
     if patient is None:
@@ -466,18 +472,22 @@ async def save_bill(
     elif context["errors"]:
         context["page_error"] = "Fix the highlighted amounts before saving."
     else:
-        invoice = store.add_invoice(
-            patient.uhid,
-            tuple(context["lines"]),
-            context["sums"].subtotal,
-            context["sums"].discount,
-            context["sums"].net,
-            context["mode"],
-            context["received"],
-            token=context["token"],
-            billed_by=user.name,
-        )
-        return RedirectResponse(f"/billing/bills/{invoice.sequence}", status_code=303)
+        try:
+            invoice = store.add_invoice(
+                patient.uhid,
+                parse_items(form),
+                discount=context["sums"].discount,
+                mode=context["mode"],
+                received=context["received"],
+                token=context["token"],
+                billed_by_id=user.user_id,
+                billed_by_name=user.name,
+            )
+        except BillingError as error:
+            context["page_error"] = t(request, str(error))
+        else:
+            store.session.commit()
+            return RedirectResponse(f"/billing/bills/{invoice.sequence}", status_code=303)
     return render(request, "billing/new.html", context, status_code=422)
 
 
@@ -486,10 +496,9 @@ async def save_bill(
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("billing.view"))],
 )
-def saved_bill(request: Request, sequence: int) -> Response:
-    store = store_of(request)
+def saved_bill(request: Request, store: Desk, sequence: str) -> Response:
     invoice = store.invoice(sequence)
-    patient = store.get(invoice.uhid) if invoice else None
+    patient = store.invoice_patient(sequence)
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
     return render(request, "billing/bill.html", {"invoice": invoice, "patient": patient})

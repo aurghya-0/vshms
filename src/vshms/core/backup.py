@@ -165,6 +165,12 @@ def list_snapshots(directory: Path) -> list[Path]:
     return sorted(found, key=lambda p: p.name, reverse=True)
 
 
+def latest_snapshot_time(directory: Path) -> datetime | None:
+    """When the newest snapshot in ``directory`` was taken, or ``None`` if there is none."""
+    newest = list_snapshots(directory)
+    return _taken_at(newest[0]) if newest else None
+
+
 def rotate(directory: Path, *, hourly: int = 24, daily: int = 30) -> list[Path]:
     """Keep the newest snapshot of each of the last ``hourly`` hours and ``daily`` days (hospital
     time) that have one, and delete the rest. Returns the files removed."""

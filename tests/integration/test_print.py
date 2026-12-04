@@ -9,11 +9,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from tests.helpers import signed_in_client
+from tests.helpers import save_bill, seed_opd, signed_in_client
 from vshms.config import Settings
-from vshms.ui.demo import DemoStore
+from vshms.core.clock import INDIA
 
-NOW = datetime(2026, 12, 3, 14, 23)
 FULL_HOSPITAL: dict[str, Any] = {
     "hospital_name": "Kalyani Test Hospital",
     "hospital_address": "12 Sample Road; Kalyani, West Bengal 741235",
@@ -28,25 +27,16 @@ FULL_HOSPITAL: dict[str, Any] = {
 
 @pytest.fixture
 def ui(app: FastAPI) -> Iterator[TestClient]:
-    app.state.demo = DemoStore(clock=lambda: NOW)
+    seed_opd(app, datetime(2026, 12, 3, 14, 23, tzinfo=INDIA))
     with signed_in_client(app) as client:
         yield client
 
 
 @pytest.fixture
-def bill(ui: TestClient) -> int:
-    """A saved three-service bill with a token; returns its sequence number (124)."""
-    ui.post(
-        "/billing",
-        data={
-            "uhid": "KM1-004102",
-            "token": "A-06",
-            "sid": ["consult", "cbc", "dressing"],
-            "qty": ["1", "1", "1"],
-            "mode": "UPI",
-        },
-    )
-    return 124
+def bill(ui: TestClient) -> str:
+    """A saved three-service bill with a token; returns its id (the first invoice: ...00001)."""
+    form = {"uhid": "KM1-004102", "token": "A-06", "mode": "UPI"}
+    return save_bill(ui, sid=["consult", "cbc", "dressing"], qty=["1", "1", "1"], **form)
 
 
 def configure(app: FastAPI, **overrides: Any) -> None:
@@ -61,11 +51,11 @@ def paper(html: str) -> str:
 # --- A4 bill ------------------------------------------------------------------------------
 
 
-def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: int) -> None:
+def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: str) -> None:
     sheet = paper(ui.get(f"/billing/bills/{bill}/print").text)
 
     for expected in (
-        "R1/26-27/00124",
+        "R1/26-27/00001",
         "Bikash Roy",
         "28 Y / Male",
         "KM1-004102",
@@ -83,14 +73,14 @@ def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: 
 
 
 def test_the_a4_page_is_declared_at_its_real_size_with_real_margins(
-    ui: TestClient, bill: int
+    ui: TestClient, bill: str
 ) -> None:
     page = ui.get(f"/billing/bills/{bill}/print").text
 
     assert "@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }" in page
 
 
-def test_the_a4_bill_never_claims_a_page_count(ui: TestClient, bill: int) -> None:
+def test_the_a4_bill_never_claims_a_page_count(ui: TestClient, bill: str) -> None:
     sheet = paper(ui.get(f"/billing/bills/{bill}/print").text)
 
     assert "Page 1 of 1" not in sheet
@@ -98,15 +88,15 @@ def test_the_a4_bill_never_claims_a_page_count(ui: TestClient, bill: int) -> Non
 
 
 def test_the_a4_discount_row_appears_only_when_a_discount_was_given(ui: TestClient) -> None:
-    ui.post("/billing", data={"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"]})
-    ui.post("/billing", data={"uhid": "KM1-004102", "sid": ["cbc"], "qty": ["1"], "discount": "50"})
+    plain = save_bill(ui, uhid="KM1-002871")
+    discounted = save_bill(ui, uhid="KM1-004102", discount="50")
 
-    assert "Discount" not in paper(ui.get("/billing/bills/124/print").text)
-    assert "Discount" in paper(ui.get("/billing/bills/125/print").text)
+    assert "Discount" not in paper(ui.get(f"/billing/bills/{plain}/print").text)
+    assert "Discount" in paper(ui.get(f"/billing/bills/{discounted}/print").text)
 
 
 def test_a_duplicate_is_marked_by_a_distinct_ink_mark_not_just_a_grey_word(
-    ui: TestClient, bill: int
+    ui: TestClient, bill: str
 ) -> None:
     sheet = paper(ui.get(f"/billing/bills/{bill}/print").text)
 
@@ -115,7 +105,7 @@ def test_a_duplicate_is_marked_by_a_distinct_ink_mark_not_just_a_grey_word(
     assert ">Original<" in sheet
 
 
-def test_an_unset_hospital_name_is_left_off_every_document(ui: TestClient, bill: int) -> None:
+def test_an_unset_hospital_name_is_left_off_every_document(ui: TestClient, bill: str) -> None:
     for path in (
         f"/billing/bills/{bill}/print",
         f"/billing/bills/{bill}/receipt",
@@ -131,7 +121,7 @@ def test_the_screens_fall_back_to_a_neutral_name_when_none_is_set(ui: TestClient
     assert "Your hospital" in ui.get("/").text
 
 
-def test_unset_hospital_details_never_print_as_placeholders(ui: TestClient, bill: int) -> None:
+def test_unset_hospital_details_never_print_as_placeholders(ui: TestClient, bill: str) -> None:
     page = ui.get(f"/billing/bills/{bill}/print").text
     sheet = paper(page)
 
@@ -143,7 +133,7 @@ def test_unset_hospital_details_never_print_as_placeholders(ui: TestClient, bill
 
 
 def test_set_hospital_details_print_and_the_warning_goes_away(
-    app: FastAPI, ui: TestClient, bill: int
+    app: FastAPI, ui: TestClient, bill: str
 ) -> None:
     configure(app, **FULL_HOSPITAL)
 
@@ -164,7 +154,7 @@ def test_set_hospital_details_print_and_the_warning_goes_away(
     assert "Hospital details missing" not in page
 
 
-def test_a_hospital_name_with_markup_is_escaped(app: FastAPI, ui: TestClient, bill: int) -> None:
+def test_a_hospital_name_with_markup_is_escaped(app: FastAPI, ui: TestClient, bill: str) -> None:
     configure(app, hospital_name="<script>alert(1)</script>")
 
     page = ui.get(f"/billing/bills/{bill}/print").text
@@ -174,7 +164,7 @@ def test_a_hospital_name_with_markup_is_escaped(app: FastAPI, ui: TestClient, bi
 
 
 def test_the_bill_offers_original_and_duplicate_and_a_letterhead_option(
-    ui: TestClient, bill: int
+    ui: TestClient, bill: str
 ) -> None:
     page = ui.get(f"/billing/bills/{bill}/print").text
 
@@ -185,11 +175,9 @@ def test_the_bill_offers_original_and_duplicate_and_a_letterhead_option(
 
 
 def test_a_part_paid_bill_shows_its_balance(ui: TestClient) -> None:
-    ui.post(
-        "/billing", data={"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"], "received": "100"}
-    )
+    part = save_bill(ui, received="100")
 
-    sheet = paper(ui.get("/billing/bills/124/print").text)
+    sheet = paper(ui.get(f"/billing/bills/{part}/print").text)
 
     assert "Rupees Three Hundred Only" in sheet
     assert "200.00" in sheet  # balance due
@@ -203,20 +191,20 @@ def test_an_unknown_bill_is_a_404_on_every_print_view(ui: TestClient) -> None:
 # --- 80 mm receipt ------------------------------------------------------------------------
 
 
-def test_the_receipt_has_a_scannable_barcode_of_the_bill_number(ui: TestClient, bill: int) -> None:
+def test_the_receipt_has_a_scannable_barcode_of_the_bill_number(ui: TestClient, bill: str) -> None:
     sheet = paper(ui.get(f"/billing/bills/{bill}/receipt").text)
 
     assert 'class="barcode"' in sheet
-    assert 'aria-label="Bill number R1/26-27/00124"' in sheet
+    assert 'aria-label="Bill number R1/26-27/00001"' in sheet
     assert "Paid by UPI" in sheet
     assert "धन्यवाद" in sheet
 
 
-def test_the_receipt_page_is_80_mm_wide_and_as_long_as_its_rows(ui: TestClient, bill: int) -> None:
-    ui.post("/billing", data={"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"]})  # 125: one line
+def test_the_receipt_page_is_80_mm_wide_and_as_long_as_its_rows(ui: TestClient, bill: str) -> None:
+    one_line = save_bill(ui)
 
     long = re.search(r"size: 80mm (\d+)mm", ui.get(f"/billing/bills/{bill}/receipt").text)
-    short = re.search(r"size: 80mm (\d+)mm", ui.get("/billing/bills/125/receipt").text)
+    short = re.search(r"size: 80mm (\d+)mm", ui.get(f"/billing/bills/{one_line}/receipt").text)
 
     assert long and short
     assert int(long.group(1)) > int(short.group(1))
@@ -225,18 +213,18 @@ def test_the_receipt_page_is_80_mm_wide_and_as_long_as_its_rows(ui: TestClient, 
 def test_the_receipt_marks_a_duplicate_and_shows_a_discount_only_when_given(
     ui: TestClient,
 ) -> None:
-    ui.post("/billing", data={"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"], "discount": "50"})
-    ui.post("/billing", data={"uhid": "KM1-004102", "sid": ["cbc"], "qty": ["1"]})
+    first = save_bill(ui, discount="50")
+    second = save_bill(ui, uhid="KM1-004102")
 
-    with_discount = paper(ui.get("/billing/bills/124/receipt").text)
-    without = paper(ui.get("/billing/bills/125/receipt").text)
+    with_discount = paper(ui.get(f"/billing/bills/{first}/receipt").text)
+    without = paper(ui.get(f"/billing/bills/{second}/receipt").text)
 
     assert "Discount" in with_discount
     assert "Discount" not in without
     assert "DUPLICATE" in with_discount  # hidden until chosen, but present for the toggle
 
 
-def test_the_receipt_barcode_is_sized_in_whole_printer_dots(ui: TestClient, bill: int) -> None:
+def test_the_receipt_barcode_is_sized_in_whole_printer_dots(ui: TestClient, bill: str) -> None:
     sheet = paper(ui.get(f"/billing/bills/{bill}/receipt").text)
     modules = re.search(r'style="--modules: (\d+)"', sheet)
 
@@ -244,7 +232,7 @@ def test_the_receipt_barcode_is_sized_in_whole_printer_dots(ui: TestClient, bill
     assert int(modules.group(1)) > 100  # the stylesheet multiplies this by 0.25 mm per bar
 
 
-def test_the_receipt_has_no_letterhead_option(ui: TestClient, bill: int) -> None:
+def test_the_receipt_has_no_letterhead_option(ui: TestClient, bill: str) -> None:
     assert "My paper has a letterhead" not in ui.get(f"/billing/bills/{bill}/receipt").text
 
 
@@ -288,7 +276,7 @@ def test_a_patient_name_with_markup_is_escaped_on_the_card(ui: TestClient) -> No
         },
     )
 
-    card = ui.get("/patients/KM1-004513/card").text
+    card = ui.get("/patients/KM1-004392/card").text
 
     assert "<b>Bold</b>" not in card
     assert "&lt;b&gt;Bold&lt;/b&gt;" in card
@@ -301,7 +289,7 @@ def test_an_unknown_patient_card_is_a_404(ui: TestClient) -> None:
 # --- where the documents are reached from ---------------------------------------------------
 
 
-def test_the_saved_bill_links_to_all_three_documents(ui: TestClient, bill: int) -> None:
+def test_the_saved_bill_links_to_all_three_documents(ui: TestClient, bill: str) -> None:
     page = ui.get(f"/billing/bills/{bill}").text
 
     assert f"/billing/bills/{bill}/print" in page
@@ -323,11 +311,10 @@ def test_registering_a_patient_offers_the_card_but_issuing_a_token_does_not(
 
 
 @pytest.mark.parametrize(
-    "path",
-    ["/billing/bills/124/print", "/billing/bills/124/receipt", "/patients/KM1-003876/card"],
+    "path", ["/billing/bills/{}/print", "/billing/bills/{}/receipt", "/patients/KM1-003876/card"]
 )
-def test_print_views_load_nothing_from_the_internet(ui: TestClient, bill: int, path: str) -> None:
-    html = ui.get(path).text
+def test_print_views_load_nothing_from_the_internet(ui: TestClient, bill: str, path: str) -> None:
+    html = ui.get(path.format(bill)).text
 
     assert re.search(r"""(?:src|href|action)=["']https?://""", html) is None
     assert "@import" not in html

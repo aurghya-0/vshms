@@ -2,22 +2,24 @@
 
 import re
 from collections.abc import Iterator
-from datetime import datetime
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from tests.helpers import signed_in_client
-from vshms.ui.demo import DemoStore
+from tests.helpers import IST_NOW, save_bill, seed_opd, signed_in_client
+from vshms.masters import loader
 
-NOW = datetime(2026, 12, 3, 11, 42)
+
+def loader_sample() -> Path:
+    return Path(loader.__file__).with_name("samples") / "pincodes_sample.csv"
 
 
 @pytest.fixture
 def ui(app: FastAPI) -> Iterator[TestClient]:
-    """A client whose demo store has a frozen clock (03-12-2026, 11:42 AM)."""
-    app.state.demo = DemoStore(clock=lambda: NOW)
+    """A client on a seeded database with a frozen clock (03-12-2026, 11:42 AM)."""
+    seed_opd(app)
     with signed_in_client(app) as client:
         yield client
 
@@ -133,11 +135,11 @@ def test_a_token_for_an_unknown_patient_is_a_404(ui: TestClient) -> None:
 
 
 def test_a_paid_visit_links_to_its_bill_instead_of_offering_another(ui: TestClient) -> None:
-    ui.post("/billing", data={"uhid": "KM1-004102", "sid": ["cbc"], "qty": ["1"]})
+    bill_id = save_bill(ui, uhid="KM1-004102")
 
     queue = ui.get("/queue").text
 
-    assert "/billing/bills/124" in queue
+    assert f"/billing/bills/{bill_id}" in queue
     assert "View bill" in queue
 
 
@@ -149,7 +151,7 @@ def test_registration_form_has_no_sex_chosen_by_default(ui: TestClient) -> None:
 
     assert 'name="sex"' in page
     assert re.search(r'name="sex"[^>]*checked', page) is None
-    assert "KM1-004513" in page
+    assert "KM1-004392" in page
 
 
 def test_registration_rejects_bad_input_with_messages_next_to_the_fields(ui: TestClient) -> None:
@@ -188,16 +190,16 @@ def test_saving_with_a_token_registers_and_shows_the_new_patient_in_the_queue(
     response = ui.post("/patients", data=valid_registration())
 
     assert response.status_code == 303
-    assert response.headers["location"] == "/?registered=KM1-004513&token=A-09"
+    assert response.headers["location"] == "/?registered=KM1-004392&token=A-09"
     home = ui.get(response.headers["location"]).text
-    assert "Registered Kalyani Test · KM1-004513" in home
+    assert "Registered Kalyani Test · KM1-004392" in home
     assert "Token A-09 issued" in home
 
 
 def test_save_only_registers_without_a_token(ui: TestClient) -> None:
     response = ui.post("/patients", data=valid_registration(action="save", doctor=""))
 
-    assert response.headers["location"] == "/?registered=KM1-004513&token="
+    assert response.headers["location"] == "/?registered=KM1-004392&token="
     assert "No token issued yet." in ui.get(response.headers["location"]).text
 
 
@@ -241,7 +243,13 @@ def test_duplicate_check_is_quiet_for_an_unused_mobile(ui: TestClient) -> None:
     assert ui.get("/patients/duplicate-check", params={"mobile": "9000011111"}).text.strip() == ""
 
 
-def test_pin_code_fills_district_and_state(ui: TestClient) -> None:
+def test_pin_code_fills_district_and_state(app: FastAPI, ui: TestClient) -> None:
+    with app.state.session_factory() as db:
+        loader.load_file(
+            db, "pincodes", loader_sample(), source="sample", licence="synthetic", now=IST_NOW
+        )
+        db.commit()
+
     fragment = ui.get("/patients/pin-lookup", params={"pin": "743203"}).text
 
     assert "North 24 Parganas" in fragment
@@ -252,7 +260,7 @@ def test_pin_code_fills_district_and_state(ui: TestClient) -> None:
 def test_an_unknown_pin_code_leaves_district_and_state_editable(ui: TestClient) -> None:
     fragment = ui.get("/patients/pin-lookup", params={"pin": "999999"}).text
 
-    assert "not in the sample directory" in fragment
+    assert "not in the PIN directory on this computer" in fragment
     assert "readonly" not in fragment
 
 
@@ -275,7 +283,7 @@ def test_billing_patient_search_lists_matches(ui: TestClient) -> None:
 def test_a_new_bill_starts_with_the_consultation(ui: TestClient) -> None:
     page = ui.get("/billing/new", params={"uhid": "KM1-004102", "token": "A-06"}).text
 
-    assert "Bill R1/26-27/00124" in page
+    assert "Bill R1/26-27/00001" in page
     assert "OPD consultation" in page
     assert "₹500.00" in page
     assert "Paid in full" in page
@@ -362,9 +370,9 @@ def test_saving_a_bill_stores_it_and_closes_the_queue_entry(ui: TestClient) -> N
     )
 
     assert response.status_code == 303
-    assert response.headers["location"] == "/billing/bills/124"
+    assert response.headers["location"].startswith("/billing/bills/")
     bill = ui.get(response.headers["location"]).text
-    assert "Bill R1/26-27/00124" in bill
+    assert "Bill R1/26-27/00001" in bill
     assert "₹800.00" in bill
     assert "Paid in full" in bill
     assert "कृपया रिपोर्ट के लिए" in bill
@@ -372,10 +380,9 @@ def test_saving_a_bill_stores_it_and_closes_the_queue_entry(ui: TestClient) -> N
 
 
 def test_the_next_bill_gets_the_next_number(ui: TestClient) -> None:
-    data = {"uhid": "KM1-004102", "sid": ["cbc"], "qty": ["1"]}
-    ui.post("/billing", data=data)
+    save_bill(ui, uhid="KM1-004102")
 
-    assert "Bill R1/26-27/00125" in ui.get("/billing/new", params={"uhid": "KM1-004102"}).text
+    assert "Bill R1/26-27/00002" in ui.get("/billing/new", params={"uhid": "KM1-004102"}).text
 
 
 def test_a_bill_with_no_services_is_refused(ui: TestClient) -> None:
@@ -400,8 +407,10 @@ def test_a_missing_bill_is_a_404(ui: TestClient) -> None:
 
 
 def test_the_rail_keeps_readable_names_and_a_short_status_for_narrow_screens(
-    ui: TestClient,
+    app: FastAPI, ui: TestClient
 ) -> None:
+    app.state.settings.backup_dir.mkdir(parents=True)
+    (app.state.settings.backup_dir / "vshms-20261203-041200.db").write_bytes(b"x")  # 2 h ago
     page = ui.get("/").text
 
     assert 'title="Register patient"' in page

@@ -53,6 +53,24 @@ def test_switching_to_hindi_translates_the_shell_and_is_remembered(
     assert user_language(app, two_people[0]) == "hi"
 
 
+@pytest.mark.parametrize(
+    ("code", "signed_out"),
+    [("bn", "সাইন আউট"), ("mr", "साइन आउट")],
+)
+def test_switching_to_bengali_or_marathi_translates_the_shell(
+    app: FastAPI, two_people: tuple[str, str], code: str, signed_out: str
+) -> None:
+    with TestClient(app, follow_redirects=False) as client:
+        sign_in(client, two_people[0])
+
+        client.post("/account/language", data={"lang": code, "next": "/"})
+        page = client.get("/").text
+
+    assert signed_out in page and SHELL_EN not in page
+    assert f'<html lang="{code}">' in page
+    assert user_language(app, two_people[0]) == code
+
+
 def test_one_persons_language_does_not_change_anothers(
     app: FastAPI, two_people: tuple[str, str]
 ) -> None:

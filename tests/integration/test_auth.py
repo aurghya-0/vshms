@@ -7,7 +7,15 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from tests.helpers import GOOD_PHRASE, PIN, fast_hasher, make_user, page_token, sign_in
+from tests.helpers import (
+    GOOD_PHRASE,
+    PIN,
+    fast_hasher,
+    make_user,
+    page_token,
+    seed_opd,
+    sign_in,
+)
 from vshms.config import Settings
 from vshms.core import audit
 from vshms.core.permissions import DEFAULT_ROLES
@@ -15,7 +23,7 @@ from vshms.main import create_app
 
 T0 = datetime(2026, 12, 4, 10, 30, tzinfo=UTC)
 PIN_DIGITS = {"pin1": "4", "pin2": "8", "pin3": "2", "pin4": "1"}
-LINES = {"uhid": "KM1-004102", "sid": ["consult"], "qty": ["1"]}
+LINES = {"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"]}
 WRONG_DIGITS = {"pin1": "0", "pin2": "0", "pin3": "0", "pin4": "0"}
 
 
@@ -320,6 +328,7 @@ def test_the_idle_time_is_a_setting(tmp_path, clock: Clock) -> None:  # type: ig
 
 @pytest.fixture
 def signed_in(app: FastAPI, browser: TestClient) -> TestClient:
+    seed_opd(app)
     sign_in(browser, app.state.user_id)
     browser.headers.pop("X-CSRF-Token")  # tests below choose what to send
     return browser

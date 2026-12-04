@@ -1,14 +1,17 @@
 """Test helpers for signing in. Every sign-in goes through the real login route."""
 
 import re
+from datetime import datetime
 
 from argon2 import PasswordHasher
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from vshms.core import accounts, auth
+from vshms.core.clock import INDIA
 from vshms.core.permissions import CATALOGUE
 from vshms.db import Base
+from vshms.opd import demo_seed
 
 PIN = "4821"  # synthetic
 # Synthetic phrases, kept in constants so no literal sits next to a ``password=`` argument.
@@ -91,3 +94,25 @@ def restrict(app: FastAPI, *codes: str, username: str = "tester") -> None:
                 session, role_code=f"r-{username}"[:24], permission=code, granted=code in codes
             )
         session.commit()
+
+
+# 03-12-2026, 11:42 AM Indian time: the clock the reception tests run on.
+IST_NOW = datetime(2026, 12, 3, 11, 42, tzinfo=INDIA)
+
+
+def seed_opd(app: FastAPI, now: datetime = IST_NOW) -> None:
+    """Fix the app's clock and fill its database with the synthetic OPD demo data."""
+    Base.metadata.create_all(app.state.engine)
+    app.state.clock = lambda: now
+    with app.state.session_factory() as session:
+        demo_seed.seed(session, now, "KM", "1")
+        session.commit()
+
+
+def save_bill(client: TestClient, **form: object) -> str:
+    """Save an OPD bill through the real route and return its id (what its web address holds)."""
+    data: dict[str, object] = {"uhid": "KM1-002871", "sid": ["cbc"], "qty": ["1"]}
+    data.update(form)
+    response = client.post("/billing", data=data)  # type: ignore[arg-type]
+    assert response.status_code == 303, response.text
+    return response.headers["location"].rsplit("/", 1)[1]

@@ -134,11 +134,12 @@ def test_the_template_catalogue_is_up_to_date_with_the_source() -> None:
     assert extracted() == catalogue_ids(POT)
 
 
-def test_every_shell_login_and_error_string_has_a_hindi_translation() -> None:
+@pytest.mark.parametrize("language", ["hi", "bn", "mr"])
+def test_every_shell_login_and_error_string_is_translated(language: str) -> None:
     tables = i18n.load_translations()
 
     shell = extracted(SHELL_AND_LOGIN)
-    untranslated = {m for m in shell if m not in tables["hi"]}
+    untranslated = {m for m in shell if m not in tables[language]}
 
     assert len(shell) > 40, "the extraction found the shell strings"
     assert not untranslated, sorted(untranslated)
@@ -146,8 +147,12 @@ def test_every_shell_login_and_error_string_has_a_hindi_translation() -> None:
 
 def test_translations_keep_the_same_placeholders_as_the_english() -> None:
     placeholder = re.compile(r"%\([a-z_]+\)[sd]")
-    for english, hindi in i18n.load_translations()["hi"].items():
-        assert sorted(placeholder.findall(hindi)) == sorted(placeholder.findall(english)), english
+    for language in ("hi", "bn", "mr"):
+        for english, text in i18n.load_translations()[language].items():
+            assert sorted(placeholder.findall(text)) == sorted(placeholder.findall(english)), (
+                language,
+                english,
+            )
 
 
 def test_an_unknown_text_or_language_falls_back_to_the_english_text() -> None:

@@ -20,6 +20,7 @@ from starlette.requests import Request
 from starlette.responses import RedirectResponse, Response
 
 from vshms.admin.models import Department, Practitioner
+from vshms.billing.models import ServiceRate
 from vshms.core import accounts, audit
 from vshms.core.clock import system_clock
 
@@ -127,6 +128,7 @@ class PractitionerAdmin(_Audited, model=Practitioner):
         Practitioner.full_name,
         Practitioner.registration_number,
         Practitioner.department,
+        Practitioner.token_prefix,
         Practitioner.active,
     ]
     column_searchable_list: ClassVar[list[Any]] = [
@@ -139,7 +141,30 @@ class PractitionerAdmin(_Audited, model=Practitioner):
         Practitioner.council,
         Practitioner.registration_number,
         Practitioner.department,
+        Practitioner.token_prefix,
+        Practitioner.queue_note,
         Practitioner.active,
+    ]
+
+
+class ServiceRateAdmin(_Audited, model=ServiceRate):
+    entity = "service_rate"
+    name, name_plural, icon = "Service rate", "Service rates", "fa-solid fa-indian-rupee-sign"
+    column_list: ClassVar[list[Any]] = [
+        ServiceRate.code,
+        ServiceRate.name,
+        ServiceRate.department,
+        ServiceRate.rate_paise,
+        ServiceRate.active,
+    ]
+    column_labels: ClassVar[dict[Any, str]] = {ServiceRate.rate_paise: "Rate (paise)"}
+    column_searchable_list: ClassVar[list[Any]] = [ServiceRate.code, ServiceRate.name]
+    form_columns: ClassVar[list[Any]] = [
+        ServiceRate.code,
+        ServiceRate.name,
+        ServiceRate.department,
+        ServiceRate.rate_paise,
+        ServiceRate.active,
     ]
 
 
@@ -152,6 +177,6 @@ def mount_admin(app: FastAPI) -> Admin:
         base_url="/admin",
     )
     admin.admin.state = app.state  # the sub-app sees the same settings, sessions and sign-in
-    for view in (UserAdmin, RoleAdmin, DepartmentAdmin, PractitionerAdmin):
+    for view in (UserAdmin, RoleAdmin, DepartmentAdmin, PractitionerAdmin, ServiceRateAdmin):
         admin.add_view(view)
     return admin

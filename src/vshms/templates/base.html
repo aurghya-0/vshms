@@ -69,9 +69,13 @@
       <div class="rail__actions">
         <form method="post" action="/account/language">
           <input type="hidden" name="next" value="{{ request.url.path }}">
-          {% for code, label in languages.items() if code != lang %}
-          <button class="btn btn--ghost btn--sm" type="submit" name="lang" value="{{ code }}" lang="{{ code }}" title="{{ label }}">{{ icon('globe') }}<span>{{ label }}</span></button>
-          {% endfor %}
+          <label class="lang-pick" title="{{ _('Language') }}">
+            {{ icon('globe') }}
+            <select name="lang" aria-label="{{ _('Language') }}" @change="$el.form.requestSubmit()">
+              {% for code, label in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == lang %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </label>
+          <noscript><button class="btn btn--ghost btn--sm" type="submit">{{ _('Change') }}</button></noscript>
         </form>
         <form method="post" action="/logout">
           <button class="btn btn--ghost btn--sm" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>

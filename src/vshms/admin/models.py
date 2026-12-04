@@ -33,6 +33,10 @@ class Practitioner(SyncBase, Base):
     )
     department: Mapped[Department | None] = relationship()
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # The letter on this doctor's OPD tokens ("A" gives A-01, A-02, ...), and a short note shown
+    # in the queue when the doctor is not in ("From 5 pm").
+    token_prefix: Mapped[str] = mapped_column(String(4), default="", server_default="")
+    queue_note: Mapped[str] = mapped_column(String(60), default="", server_default="")
 
     def __str__(self) -> str:
         return self.full_name

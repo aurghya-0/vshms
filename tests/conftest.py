@@ -18,7 +18,7 @@ from vshms.main import create_app
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
     """Settings pointing at a throwaway data directory. Never touches ~/.vshms."""
-    return Settings(data_dir=tmp_path / "data", debug=True)
+    return Settings(data_dir=tmp_path / "data", debug=True, site_code="KM")
 
 
 @pytest.fixture
