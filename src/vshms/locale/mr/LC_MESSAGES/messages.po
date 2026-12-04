@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 21:44+0530\n"
+"POT-Creation-Date: 2026-12-04 22:17+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -29,6 +29,15 @@ msgstr "%(n)d तासांपूर्वी"
 #, python-format
 msgid "%(n)d min ago"
 msgstr "%(n)d मिनिटांपूर्वी"
+
+msgid "12 means leaving after 12 noon counts the discharge day"
+msgstr "12 म्हणजे: दुपारी 12 नंतर गेल्यास डिस्चार्जचा दिवस मोजला जाईल"
+
+msgid "24-hour blocks from the admission time, with a grace period"
+msgstr "दाखल वेळेपासून 24 तासांचे खंड, सवलतीच्या कालावधीसह"
+
+msgid "24-hour blocks only"
+msgstr "फक्त 24 तासांच्या खंडांसाठी"
 
 msgid "A bed category sets the daily charges for every bed in it."
 msgstr "खाटेचा प्रकार त्यातील प्रत्येक खाटेचे दैनिक शुल्क ठरवतो."
@@ -62,6 +71,13 @@ msgid ""
 "A sale cannot be edited. If something was wrong, take the medicine back "
 "below; the original line stays on record."
 msgstr ""
+
+msgid ""
+"A same-day stay is always 1 day. If the patient moved to a dearer bed "
+"during a day, that day is charged at the dearer bed."
+msgstr ""
+"त्याच दिवशीचा मुक्काम नेहमी 1 दिवस. रुग्ण दिवसात महाग खाटेवर गेल्यास तो "
+"दिवस महाग खाटेच्या दराने आकारला जातो."
 
 msgid "A ward or department asks the store for stock with an indent."
 msgstr ""
@@ -318,6 +334,14 @@ msgstr "पुन्हा वापरात आणा"
 msgid "Bring this receipt and your card."
 msgstr "ही पावती आणि तुमचे कार्ड सोबत आणा."
 
+msgid ""
+"Calendar days: the discharge day counts only if the patient leaves after "
+"the cut-off hour"
+msgstr "कॅलेंडर दिवस: रुग्ण ठरलेल्या वेळेनंतर गेल्यासच डिस्चार्जचा दिवस मोजला जातो"
+
+msgid "Can be changed for one admission when the patient is admitted."
+msgstr "दाखल करताना एका दाखल्यासाठी बदलता येते."
+
 msgid "Can sign in"
 msgstr "साइन इन करू शकतात"
 
@@ -426,6 +450,9 @@ msgstr ""
 
 msgid "Create order"
 msgstr ""
+
+msgid "Cut-off hour (0 to 23)"
+msgstr "ठरलेली वेळ (0 ते 23)"
 
 msgid "DUPLICATE"
 msgstr "डुप्लिकेट"
@@ -661,6 +688,9 @@ msgstr "जेनेरिक नाव"
 msgid "Goods received"
 msgstr ""
 
+msgid "Grace period in hours"
+msgstr "सवलतीचा कालावधी (तास)"
+
 msgid "Guardian"
 msgstr "पालक"
 
@@ -675,6 +705,12 @@ msgstr "कागदावर रुग्णालयाची माहित�
 
 msgid "House, street, village or locality"
 msgstr "घर, रस्ता, गाव किंवा परिसर"
+
+msgid "How bed days are counted"
+msgstr "खाटेचे दिवस कसे मोजले जातात"
+
+msgid "How inpatients are billed"
+msgstr "दाखल रुग्णांचे बिल कसे होते"
 
 msgid "How many"
 msgstr "किती"
@@ -847,6 +883,9 @@ msgstr "औषधे आणि पुरवठादार"
 
 msgid "Medicines on this sale"
 msgstr ""
+
+msgid "Midnights: one day for each midnight in a bed"
+msgstr "मध्यरात्री: खाटेवर घालवलेल्या प्रत्येक मध्यरात्रीसाठी एक दिवस"
 
 msgid "Mobile"
 msgstr "मोबाईल"
@@ -1048,6 +1087,9 @@ msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "या संगणकावर VSHMS फोल्डरमध्ये टर्मिनल उघडा आणि चालवा:"
+
+msgid "One bill on the discharge day (common in small hospitals)"
+msgstr "डिस्चार्जच्या दिवशी एकच बिल (लहान रुग्णालयांत सामान्य)"
 
 msgid "Only"
 msgstr ""
@@ -1305,6 +1347,9 @@ msgstr "भूमिका"
 
 msgid "Room"
 msgstr "खोली"
+
+msgid "Running bill: charges every day, deposits and interim bills"
+msgstr "चालू बिल: दररोजचे शुल्क, ठेव आणि अंतरिम बिले"
 
 msgid "Sale"
 msgstr ""
@@ -1676,6 +1721,9 @@ msgstr ""
 
 msgid "Usable now"
 msgstr ""
+
+msgid "Usual billing"
+msgstr "नेहमीचे बिलिंग"
 
 msgid "Value at cost ₹"
 msgstr ""

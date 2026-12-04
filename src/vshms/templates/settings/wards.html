@@ -30,6 +30,22 @@
   </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add category') }}</button></p></form>
 </div></section>
 
+<section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('How inpatients are billed') }}</h2>
+  <form method="post" action="/settings/wards/policy" novalidate><div class="grid">
+    <fieldset class="field c6"><legend class="label">{{ _('Usual billing') }}</legend>
+      {% set mode_names = {'at_discharge': _('One bill on the discharge day (common in small hospitals)'), 'running': _('Running bill: charges every day, deposits and interim bills')} %}
+      {% for m in modes %}<label class="check"><input type="radio" name="billing_mode" value="{{ m.value }}" {{ 'checked' if ipd.billing_mode == m }}> {{ mode_names[m.value] }}</label>{% endfor %}
+      <p class="hint">{{ _('Can be changed for one admission when the patient is admitted.') }}</p></fieldset>
+    <fieldset class="field c6"><legend class="label">{{ _('How bed days are counted') }}</legend>
+      {% set rule_names = {'calendar': _('Calendar days: the discharge day counts only if the patient leaves after the cut-off hour'), 'midnight': _('Midnights: one day for each midnight in a bed'), 'block_24h': _('24-hour blocks from the admission time, with a grace period')} %}
+      {% for r in rules %}<label class="check"><input type="radio" name="rule" value="{{ r.value }}" {{ 'checked' if ipd.policy.rule == r }}> {{ rule_names[r.value] }}</label>{% endfor %}
+    </fieldset>
+    <div class="field c3"><label for="cutoff_hour">{{ _('Cut-off hour (0 to 23)') }}</label><input id="cutoff_hour" class="input input--num" name="cutoff_hour" value="{{ ipd.policy.cutoff_hour }}" inputmode="numeric" autocomplete="off"><p class="hint">{{ _('12 means leaving after 12 noon counts the discharge day') }}</p></div>
+    <div class="field c3"><label for="grace_hours">{{ _('Grace period in hours') }}</label><input id="grace_hours" class="input input--num" name="grace_hours" value="{{ ipd.policy.grace_hours }}" inputmode="numeric" autocomplete="off"><p class="hint">{{ _('24-hour blocks only') }}</p></div>
+  </div><p class="hint">{{ _('A same-day stay is always 1 day. If the patient moved to a dearer bed during a day, that day is charged at the dearer bed.') }}</p>
+  <p><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save') }}</button></p></form>
+</div></section>
+
 <section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Add a ward') }}</h2>
   <form method="post" action="/settings/wards" novalidate><div class="grid">
     <div class="field c8"><label for="ward_name">{{ _('Ward name') }} <span class="req">*</span></label><input id="ward_name" class="input" name="name" autocomplete="off" placeholder="{{ _('Female ward') }}"></div>

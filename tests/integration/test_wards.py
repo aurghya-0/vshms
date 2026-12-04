@@ -127,3 +127,48 @@ def test_the_menu_shows_wards_and_beds_only_to_the_administrator(app: FastAPI) -
 
     assert 'href="/settings/wards"' in admin_page
     assert 'href="/settings/wards"' not in clerk_page
+
+
+def test_the_administrator_chooses_how_bed_days_are_counted(
+    admin: TestClient, app: FastAPI
+) -> None:
+    page = admin.get("/settings/wards").text
+    assert 'value="calendar" checked' in page and 'value="at_discharge" checked' in page
+
+    saved = admin.post(
+        "/settings/wards/policy",
+        data={"rule": "midnight", "billing_mode": "running", "cutoff_hour": "10",
+              "grace_hours": "4"},
+        follow_redirects=True,
+    )  # fmt: skip
+
+    assert "IPD settings saved" in saved.text
+    assert 'value="midnight" checked' in saved.text and 'value="running" checked' in saved.text
+    assert 'name="cutoff_hour" value="10"' in saved.text
+
+
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [
+        ({"rule": "weekly", "billing_mode": "running", "cutoff_hour": "12", "grace_hours": "6"},
+         "Choose how bed days are counted"),
+        ({"rule": "calendar", "billing_mode": "running", "cutoff_hour": "noon",
+          "grace_hours": "6"}, "whole numbers"),
+        ({"rule": "calendar", "billing_mode": "running", "cutoff_hour": "25",
+          "grace_hours": "6"}, "between 0 and 23"),
+    ],
+)  # fmt: skip
+def test_bad_ipd_settings_are_explained(
+    admin: TestClient, data: dict[str, str], message: str
+) -> None:
+    response = admin.post("/settings/wards/policy", data=data, follow_redirects=True)
+
+    assert message in response.text
+
+
+def test_only_someone_with_admin_masters_may_change_ipd_settings(app: FastAPI) -> None:
+    Base.metadata.create_all(app.state.engine)
+    with signed_in_client(app, "ipd.view", "ipd.admit") as client:
+        response = client.post("/settings/wards/policy", data={"rule": "midnight"})
+
+    assert response.status_code == 403

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 21:44+0530\n"
+"POT-Creation-Date: 2026-12-04 22:17+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,15 @@ msgstr ""
 
 #, python-format
 msgid "%(n)d min ago"
+msgstr ""
+
+msgid "12 means leaving after 12 noon counts the discharge day"
+msgstr ""
+
+msgid "24-hour blocks from the admission time, with a grace period"
+msgstr ""
+
+msgid "24-hour blocks only"
 msgstr ""
 
 msgid "A bed category sets the daily charges for every bed in it."
@@ -55,6 +64,11 @@ msgstr ""
 msgid ""
 "A sale cannot be edited. If something was wrong, take the medicine back "
 "below; the original line stays on record."
+msgstr ""
+
+msgid ""
+"A same-day stay is always 1 day. If the patient moved to a dearer bed "
+"during a day, that day is charged at the dearer bed."
 msgstr ""
 
 msgid "A ward or department asks the store for stock with an indent."
@@ -306,6 +320,14 @@ msgstr ""
 msgid "Bring this receipt and your card."
 msgstr ""
 
+msgid ""
+"Calendar days: the discharge day counts only if the patient leaves after "
+"the cut-off hour"
+msgstr ""
+
+msgid "Can be changed for one admission when the patient is admitted."
+msgstr ""
+
 msgid "Can sign in"
 msgstr ""
 
@@ -405,6 +427,9 @@ msgid "Create an order from the low-stock list, or start a blank one."
 msgstr ""
 
 msgid "Create order"
+msgstr ""
+
+msgid "Cut-off hour (0 to 23)"
 msgstr ""
 
 msgid "DUPLICATE"
@@ -631,6 +656,9 @@ msgstr ""
 msgid "Goods received"
 msgstr ""
 
+msgid "Grace period in hours"
+msgstr ""
+
 msgid "Guardian"
 msgstr ""
 
@@ -644,6 +672,12 @@ msgid "Hospital details missing from the paper"
 msgstr ""
 
 msgid "House, street, village or locality"
+msgstr ""
+
+msgid "How bed days are counted"
+msgstr ""
+
+msgid "How inpatients are billed"
 msgstr ""
 
 msgid "How many"
@@ -810,6 +844,9 @@ msgid "Medicines and suppliers"
 msgstr ""
 
 msgid "Medicines on this sale"
+msgstr ""
+
+msgid "Midnights: one day for each midnight in a bed"
 msgstr ""
 
 msgid "Mobile"
@@ -1009,6 +1046,9 @@ msgid "On hand"
 msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
+msgstr ""
+
+msgid "One bill on the discharge day (common in small hospitals)"
 msgstr ""
 
 msgid "Only"
@@ -1266,6 +1306,9 @@ msgid "Roles"
 msgstr ""
 
 msgid "Room"
+msgstr ""
+
+msgid "Running bill: charges every day, deposits and interim bills"
 msgstr ""
 
 msgid "Sale"
@@ -1633,6 +1676,9 @@ msgid "Usable in store"
 msgstr ""
 
 msgid "Usable now"
+msgstr ""
+
+msgid "Usual billing"
 msgstr ""
 
 msgid "Value at cost ₹"

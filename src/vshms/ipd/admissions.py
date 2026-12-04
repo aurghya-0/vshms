@@ -81,8 +81,10 @@ class AdmissionState:
 
 
 def utc(moment: datetime) -> datetime:
-    """SQLite gives times back without a time zone; they were stored in UTC."""
-    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
+    """The same moment in UTC. Every IPD time is stored in UTC because SQLite drops the time zone
+    without converting (21:00 in India would come back as 21:00 UTC). A time read back from
+    SQLite has no zone and is UTC already."""
+    return moment.replace(tzinfo=UTC) if moment.tzinfo is None else moment.astimezone(UTC)
 
 
 # ---- reading ----------------------------------------------------------------------------------
@@ -231,7 +233,7 @@ def _check_patient_free(session: Session, patient_id: str, start: datetime) -> N
 
 def _stamp(entry: Entry, late: str) -> dict[str, Any]:
     """When and by whom a step was typed in, and why late (if it was)."""
-    return {"entered_at": entry.now, "entered_by_id": entry.actor_id, "late_reason": late}
+    return {"entered_at": utc(entry.now), "entered_by_id": entry.actor_id, "late_reason": late}
 
 
 def _record(session: Session, action: str, admission: Admission, entry: Entry, late: str) -> None:
@@ -338,7 +340,7 @@ def _void(
     why = " ".join(reason.split())
     if not why:
         raise AdmissionError("Say why this is being cancelled")
-    row = IpdVoid(target_id=target_id, target_kind=kind, reason=why, voided_at=entry.now,
+    row = IpdVoid(target_id=target_id, target_kind=kind, reason=why, voided_at=utc(entry.now),
                   voided_by_id=entry.actor_id)  # fmt: skip
     session.add(row)
     session.flush()

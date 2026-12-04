@@ -9,10 +9,10 @@ use is taken out of service. A charge copies the rate when it is made, so changi
 never changes a past bill.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
@@ -127,3 +127,54 @@ class IpdVoid(SyncBase, Base):
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+# ---- charges (docs/IPD.md, part 3) ------------------------------------------------------------
+
+
+class ChargeKind(StrEnum):
+    BED = "bed"
+    NURSING = "nursing"
+    VISIT = "visit"  # doctor's daily visit
+    SERVICE = "service"  # from the service rate list: procedures, tests, OT, oxygen ...
+    MEDICINE = "medicine"  # issued by the pharmacy against the admission (part 5)
+    OTHER = "other"
+
+
+DAILY_KINDS = (ChargeKind.BED, ChargeKind.NURSING, ChargeKind.VISIT)
+
+
+@append_only
+class IpdCharge(SyncBase, Base):
+    """One line on an inpatient's account. The rate is copied in when the line is made, so a
+    later rate change never alters it. A wrong line is cancelled by a reversing line (negative
+    quantity and amount) whose ``reverses_id`` names it."""
+
+    __tablename__ = "ipd_charge"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    charge_date: Mapped[date] = mapped_column(Date)  # the day the charge is for
+    description: Mapped[str] = mapped_column(String(120))
+    service_code: Mapped[str] = mapped_column(String(24), default="")
+    category_id: Mapped[str] = mapped_column(String(36), default="")  # daily charges only
+    qty: Mapped[int] = mapped_column(Integer)
+    rate_paise: Mapped[int] = mapped_column(Integer)
+    amount_paise: Mapped[int] = mapped_column(Integer)
+    automatic: Mapped[bool] = mapped_column(Boolean, default=False)  # worked out from the stay
+    reverses_id: Mapped[str | None] = mapped_column(String(36), nullable=True, unique=True)
+    reason: Mapped[str] = mapped_column(Text, default="")  # why it was reversed
+    entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+class IpdPolicy(SyncBase, Base):
+    """The hospital's IPD choices (one row; no row means the defaults in ``vshms.ipd.beddays``).
+    A setting, edited in place and audited, not a clinical or financial record."""
+
+    __tablename__ = "ipd_policy"
+
+    count_rule: Mapped[str] = mapped_column(String(16))
+    cutoff_hour: Mapped[int] = mapped_column(Integer)
+    grace_hours: Mapped[int] = mapped_column(Integer)
+    billing_mode: Mapped[str] = mapped_column(String(16))  # the usual mode for a new admission

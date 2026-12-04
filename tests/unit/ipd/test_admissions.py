@@ -2,7 +2,7 @@
 discharge day (the small-hospital habit). Synthetic data only."""
 
 import json
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from itertools import pairwise
 
 import pytest
@@ -366,3 +366,19 @@ def test_a_bed_never_holds_two_patients_however_stays_are_entered(
     )
     for before, after in pairwise(stays):
         assert before.end is not None and before.end <= after.start
+
+
+def test_an_indian_time_is_stored_as_the_same_moment(
+    session: Session, ward_beds: list[Bed]
+) -> None:
+    """SQLite drops the time zone without converting, so times are stored in UTC."""
+    india = timezone(timedelta(hours=5, minutes=30))
+    nine_pm = datetime(2026, 12, 4, 15, 0, tzinfo=india)  # 09:30 UTC, half an hour before NOW
+    admission = admit(session, 1, ward_beds[0], at=nine_pm)
+    session.commit()
+    session.expire_all()
+
+    stored = session.get(Admission, admission.id)
+
+    assert stored is not None and adm.utc(stored.admitted_at) == nine_pm
+    assert adm.get(session, admission.id).stays[0].start == nine_pm

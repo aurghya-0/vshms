@@ -10,7 +10,9 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from vshms.api.deps import DbSession, Now
 from vshms.core.permissions import Principal
-from vshms.ipd import beds
+from vshms.ipd import beds, charges
+from vshms.ipd.beddays import CountRule, Policy
+from vshms.ipd.models import BillingMode
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
@@ -44,6 +46,7 @@ def wards_page(
     context = {
         "categories": beds.categories(db), "wards": beds.wards(db),
         "in_service": beds.bed_count(db), "done": done, "problem": problem, "nav": "wards",
+        "ipd": charges.settings(db), "rules": list(CountRule), "modes": list(BillingMode),
     }  # fmt: skip
     return render(request, "settings/wards.html", context)
 
@@ -129,3 +132,26 @@ async def bed_service(
         return _back(problem=str(error))
     state = "back in service" if bed.active else "out of service"
     return _back(done=f"Bed {bed.label} is {state}.")
+
+
+@router.post(f"{PAGE}/policy")
+async def change_policy(request: Request, db: DbSession, admin: Admin, now: Now) -> Response:
+    form = await request.form()
+    try:
+        rule = CountRule(formparse.text(form, "rule"))
+        mode = BillingMode(formparse.text(form, "billing_mode"))
+        cutoff, grace = formparse.text(form, "cutoff_hour"), formparse.text(form, "grace_hours")
+        if not (cutoff.isdigit() and grace.isdigit()):
+            raise charges.ChargeError("Enter the hours as whole numbers, like 12")
+        charges.change_settings(
+            db, policy=Policy(rule, int(cutoff), int(grace)), billing_mode=mode,
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except ValueError:
+        db.rollback()
+        return _back(problem="Choose how bed days are counted and the usual billing")
+    except charges.ChargeError as error:
+        db.rollback()
+        return _back(problem=str(error))
+    return _back(done="IPD settings saved. Days already charged are not recounted.")

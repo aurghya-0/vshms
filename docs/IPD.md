@@ -37,7 +37,7 @@ Packages (they come with insurance, TPA and PM-JAY in M12), clinical notes and m
 
 1. **Wards, rooms and beds:** masters, bed categories and rates, admin screen (`/settings/wards`). **Done.** A room is a label on the bed rather than its own record.
 2. **Admit, transfer, discharge:** admission and bed-stay records, late admission entry, discharge types. **Done** (service and permissions; the screens come in part 6). Each step is an append-only row; mistakes are cancelled with a void row.
-3. **Charges:** a charge row against the admission, reversals, and the bed-day calculator for all three counting rules (property tests: no day counted twice, the same-day stay rule, the 31 March to 1 April boundary).
+3. **Charges:** a charge row against the admission, reversals, and the bed-day calculator for all three counting rules (property tests: no day counted twice, the same-day stay rule, the 31 March to 1 April boundary). **Done.** `vshms.ipd.beddays` (pure rules), `vshms.ipd.charges` (`sync_daily_charges` adds missing daily lines and reverses ones that no longer apply; a day already charged keeps its rate), and the setting on Settings → Wards and beds. All IPD times are stored in UTC and counted in Indian dates.
 4. **Deposits and refunds** against an admission.
 5. **Bills:** interim and final IPD bill, IPD bill series, print, GST on room rent; daily auto-posting for running-bill mode.
 6. **Screens:** bed board, admission page with running charges, the discharge-day "enter the whole stay" screen.
