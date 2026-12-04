@@ -1601,6 +1601,14 @@ a.tab[aria-current="page"] {
 .nav--end {
   margin-top: 18px;
 }
+.signout {
+  margin: 0;
+}
+.signout .btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
 @media print {
   .rail,
   .topbar,

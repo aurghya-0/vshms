@@ -12,6 +12,7 @@ from fastapi.responses import HTMLResponse, Response
 
 from vshms.api.deps import require_module
 from vshms.config import Settings
+from vshms.ui.access import require_ui
 from vshms.ui.demo import Invoice, Patient
 from vshms.ui.routes import render, store_of
 
@@ -86,7 +87,11 @@ def context(request: Request, back_url: str, **extra: Any) -> dict[str, Any]:
     }
 
 
-@router.get("/billing/bills/{sequence}/print", response_class=HTMLResponse)
+@router.get(
+    "/billing/bills/{sequence}/print",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.view"))],
+)
 def print_bill(request: Request, sequence: int) -> Response:
     store = store_of(request)
     invoice = store.invoice(sequence)
@@ -103,7 +108,11 @@ def print_bill(request: Request, sequence: int) -> Response:
     return render(request, "print/bill_a4.html", ctx)
 
 
-@router.get("/billing/bills/{sequence}/receipt", response_class=HTMLResponse)
+@router.get(
+    "/billing/bills/{sequence}/receipt",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.view"))],
+)
 def print_receipt(request: Request, sequence: int) -> Response:
     store = store_of(request)
     invoice = store.invoice(sequence)
@@ -115,7 +124,11 @@ def print_receipt(request: Request, sequence: int) -> Response:
     return render(request, "print/receipt_80.html", ctx)
 
 
-@router.get("/patients/{uhid}/card", response_class=HTMLResponse)
+@router.get(
+    "/patients/{uhid}/card",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.view"))],
+)
 def print_card(request: Request, uhid: str) -> Response:
     patient = store_of(request).get(uhid)
     if patient is None:

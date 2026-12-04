@@ -9,6 +9,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from tests.helpers import signed_in_client
 from vshms.config import Settings
 from vshms.ui.demo import DemoStore
 
@@ -28,7 +29,7 @@ FULL_HOSPITAL: dict[str, Any] = {
 @pytest.fixture
 def ui(app: FastAPI) -> Iterator[TestClient]:
     app.state.demo = DemoStore(clock=lambda: NOW)
-    with TestClient(app, follow_redirects=False) as client:
+    with signed_in_client(app) as client:
         yield client
 
 
@@ -75,7 +76,7 @@ def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: 
         "950.00",
         "Rupees Nine Hundred Fifty Only",
         "UPI · 03-12-2026",
-        "Billed by: Priya S.",
+        "Billed by: Test tester",
         "कृपया रिपोर्ट के लिए",
     ):
         assert expected in sheet, expected

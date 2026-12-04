@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
+from tests.helpers import fast_hasher
 from vshms.config import Settings
 from vshms.db import make_engine, make_session_factory
 from vshms.main import create_app
@@ -37,6 +38,7 @@ def session(engine: Engine) -> Iterator[Session]:
 @pytest.fixture
 def app(settings: Settings) -> Iterator[FastAPI]:
     app = create_app(settings)
+    app.state.hasher = fast_hasher()
     yield app
     app.state.engine.dispose()
 

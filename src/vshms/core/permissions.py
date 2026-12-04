@@ -1,9 +1,10 @@
 """``current_user`` and ``require("permission.code")``: the contract routes build against.
 
-Task B2/B3 (roles, login, sessions) will provide the real authenticator. Until then the app has
-none, so every protected route answers 401: closed by default, never open by accident. The
-authenticator is a function stored on ``app.state.authenticate`` (no module-level state, CLAUDE.md
-rule 10); it takes the request and returns a ``Principal`` or ``None``. Tests install their own.
+``create_app`` installs the authenticator that reads the signed-in session (``vshms.core.auth``).
+An app with none answers 401 on every protected route: closed by default, never open by accident.
+The authenticator is a function stored on ``app.state.authenticate`` (no module-level state,
+CLAUDE.md rule 10); it takes the request and returns a ``Principal`` or ``None``. API tests may
+install their own.
 """
 
 from collections.abc import Callable
@@ -18,6 +19,17 @@ class Principal:
 
     user_id: str
     permissions: frozenset[str] = field(default_factory=frozenset)
+    name: str = ""
+    roles: tuple[str, ...] = ()  # role display names, for the header
+
+    @property
+    def initials(self) -> str:
+        parts = self.name.split()
+        return "".join(p[0] for p in parts[:2]).upper() or "?"
+
+    @property
+    def role_label(self) -> str:
+        return ", ".join(self.roles)
 
 
 Authenticator = Callable[[Request], Principal | None]

@@ -170,4 +170,12 @@ def principal_for(session: Session, user_id: str) -> Principal | None:
     user = session.get(User, user_id)
     if user is None or not user.active or user.deleted:
         return None
-    return Principal(user_id, permissions_for(session, user_id))
+    names = session.scalars(
+        select(Role.name)
+        .join(UserRole, UserRole.role_id == Role.id)
+        .where(UserRole.user_id == user_id, UserRole.deleted.is_(False))
+        .order_by(Role.name)
+    )
+    return Principal(
+        user_id, permissions_for(session, user_id), name=user.full_name, roles=tuple(names)
+    )

@@ -1,12 +1,13 @@
 """Pages and HTMX fragments for the reception core: login, home, registration, OPD billing.
 
 Routes stay thin: read the request, validate, call the store or the billing maths, render.
-There is no login, CSRF or database yet (tasks B2/B3, B6, C6); see vshms.ui.demo.
+Sign-in is real (vshms.ui.auth_routes); the patient and billing data is still the in-memory demo
+store until tasks B6 and C6 (see vshms.ui.demo).
 """
 
 from datetime import date
 from decimal import Decimal
-from typing import Any
+from typing import Annotated, Any
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Request
@@ -15,7 +16,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from vshms.api.deps import enabled_for, require_module
 from vshms.core import modules
+from vshms.core.auth import csrf_token
+from vshms.core.permissions import Principal
 from vshms.ui import billing
+from vshms.ui.access import require_ui
 from vshms.ui.demo import (
     CATEGORIES,
     PIN_DIRECTORY,
@@ -25,7 +29,6 @@ from vshms.ui.demo import (
     NewPatient,
     Patient,
     Status,
-    User,
 )
 from vshms.ui.templating import templates
 
@@ -48,24 +51,22 @@ def store_of(request: Request) -> DemoStore:
     return store
 
 
-def current_user(store: DemoStore) -> User:
-    return store.users[0]
-
-
 def render(
     request: Request, name: str, context: dict[str, Any], status_code: int = 200
 ) -> Response:
     """Render a template with the context every page shares (hospital, user, status labels)."""
     store = store_of(request)
+    user = request.app.state.authenticate(request)
     base = {
         "hospital_name": request.app.state.settings.hospital_name or "Your hospital",
-        "user": current_user(store),
+        "user": user,
+        "csrf_token": csrf_token(request),
         "today": store.clock(),
         "device": store.device,
         "status_labels": STATUS_LABELS,
         "Status": Status,
         "modules": enabled_for(request),
-        "can_manage_modules": "settings.modules" in request.app.state.ui_permissions,
+        "can_manage_modules": user is not None and "settings.modules" in user.permissions,
     }
     return templates.TemplateResponse(request, name, {**base, **context}, status_code=status_code)
 
@@ -101,40 +102,13 @@ def home_context(store: DemoStore, doctor: str = "", query: str = "") -> dict[st
     }
 
 
-# --- login -------------------------------------------------------------------------------
-
-
-@router.get("/login", response_class=HTMLResponse)
-def login_page(request: Request) -> Response:
-    store = store_of(request)
-    return render(
-        request, "auth/login.html", {"users": store.users, "chosen": "priya", "error": ""}
-    )
-
-
-@router.post("/login")
-async def login_submit(request: Request) -> Response:
-    store = store_of(request)
-    form = await request.form()
-    user_id = field(form, "user")
-    pin = "".join(field(form, f"pin{i}") for i in range(1, 5))
-    if not any(u.user_id == user_id for u in store.users) or not (pin.isdigit() and len(pin) == 4):
-        context = {
-            "users": store.users,
-            "chosen": user_id or "priya",
-            "error": "Enter all 4 digits of the PIN.",
-        }
-        return render(request, "auth/login.html", context, status_code=422)
-    # Demo build: the PIN is not checked yet. Real sign-in is task B3.
-    return RedirectResponse("/", status_code=303)
-
-
 # --- home: search and OPD queue ------------------------------------------------------------
 
 
 @router.get("/", response_class=HTMLResponse)
 def home(
     request: Request,
+    _: Annotated[Principal, Depends(require_ui("patient.view"))],
     q: str = "",
     doctor: str = "",
     registered: str = "",
@@ -156,12 +130,16 @@ def home(
     return render(request, "home.html", context)
 
 
-@opd.get("/queue", response_class=HTMLResponse)
+@opd.get("/queue", response_class=HTMLResponse, dependencies=[Depends(require_ui("patient.view"))])
 def queue_fragment(request: Request, doctor: str = "") -> Response:
     return render(request, "partials/_work.html", home_context(store_of(request), doctor))
 
 
-@opd.get("/patients/search", response_class=HTMLResponse)
+@opd.get(
+    "/patients/search",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.view"))],
+)
 def search_fragment(request: Request, q: str = "", doctor: str = "") -> Response:
     return render(
         request, "partials/_work.html", home_context(store_of(request), doctor, q.strip())
@@ -193,7 +171,11 @@ def registration_context(
     }
 
 
-@opd.get("/patients/new", response_class=HTMLResponse)
+@opd.get(
+    "/patients/new",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.register"))],
+)
 def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Response:
     values = {
         "sex": "",
@@ -208,7 +190,7 @@ def new_patient_page(request: Request, name: str = "", mobile: str = "") -> Resp
     )
 
 
-@opd.post("/patients/{uhid}/token")
+@opd.post("/patients/{uhid}/token", dependencies=[Depends(require_ui("queue.manage"))])
 async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     """Put a patient who is already on file into a doctor's queue."""
     store = store_of(request)
@@ -227,13 +209,21 @@ async def issue_token_for_patient(request: Request, uhid: str) -> Response:
     return RedirectResponse(f"/?q={uhid}&problem={quote(problem)}", status_code=303)
 
 
-@opd.get("/patients/pin-lookup", response_class=HTMLResponse)
+@opd.get(
+    "/patients/pin-lookup",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.register"))],
+)
 def pin_lookup(request: Request, pin: str = "") -> Response:
     pin = pin.strip()
     return render(request, "patients/_pin.html", {"pin": pin, "pin_info": PIN_DIRECTORY.get(pin)})
 
 
-@opd.get("/patients/duplicate-check", response_class=HTMLResponse)
+@opd.get(
+    "/patients/duplicate-check",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("patient.register"))],
+)
 def duplicate_check(request: Request, mobile: str = "", name: str = "") -> Response:
     return render(
         request, "patients/_duplicate.html", duplicate_context(store_of(request), mobile, name)
@@ -305,7 +295,7 @@ def validate_patient(
     )
 
 
-@opd.post("/patients")
+@opd.post("/patients", dependencies=[Depends(require_ui("patient.register"))])
 async def register_patient(request: Request) -> Response:
     store = store_of(request)
     form = await request.form()
@@ -378,7 +368,11 @@ def bill_context(
     }
 
 
-@opd.get("/billing/new", response_class=HTMLResponse)
+@opd.get(
+    "/billing/new",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.create"))],
+)
 def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = "") -> Response:
     store = store_of(request)
     patient = store.get(uhid)
@@ -390,7 +384,11 @@ def new_bill_page(request: Request, uhid: str = "", token: str = "", q: str = ""
     return render(request, "billing/new.html", {**context, "page_error": ""})
 
 
-@opd.get("/billing/services", response_class=HTMLResponse)
+@opd.get(
+    "/billing/services",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.create"))],
+)
 def service_suggestions(request: Request, q: str = "") -> Response:
     return render(
         request,
@@ -399,7 +397,11 @@ def service_suggestions(request: Request, q: str = "") -> Response:
     )
 
 
-@opd.post("/billing/lines", response_class=HTMLResponse)
+@opd.post(
+    "/billing/lines",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.create"))],
+)
 async def update_bill_lines(request: Request, add: str = "", remove: str = "") -> Response:
     store = store_of(request)
     form = await request.form()
@@ -421,8 +423,10 @@ async def update_bill_lines(request: Request, add: str = "", remove: str = "") -
     return render(request, "billing/_body.html", {**context, "page_error": ""})
 
 
-@opd.post("/billing")
-async def save_bill(request: Request) -> Response:
+@opd.post("/billing", dependencies=[Depends(require_ui("billing.create"))])
+async def save_bill(
+    request: Request, user: Annotated[Principal, Depends(require_ui("billing.create"))]
+) -> Response:
     store = store_of(request)
     form = await request.form()
     patient = store.get(field(form, "uhid"))
@@ -451,13 +455,17 @@ async def save_bill(request: Request) -> Response:
             context["mode"],
             context["received"],
             token=context["token"],
-            billed_by=current_user(store).name,
+            billed_by=user.name,
         )
         return RedirectResponse(f"/billing/bills/{invoice.sequence}", status_code=303)
     return render(request, "billing/new.html", context, status_code=422)
 
 
-@opd.get("/billing/bills/{sequence}", response_class=HTMLResponse)
+@opd.get(
+    "/billing/bills/{sequence}",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_ui("billing.view"))],
+)
 def saved_bill(request: Request, sequence: int) -> Response:
     store = store_of(request)
     invoice = store.invoice(sequence)

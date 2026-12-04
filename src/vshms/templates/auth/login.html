@@ -17,19 +17,48 @@
         <div class="brand__name"><strong style="font-size: var(--text-md)">{{ hospital_name }}</strong><span>VSHMS</span></div>
       </div>
 
+      {% if no_users %}
+      <div class="login__panel">
+        <h1>{{ _('No one has been set up yet') }}</h1>
+        <p class="muted">{{ _('On this computer, open a terminal in the VSHMS folder and run:') }}</p>
+        <p><code>uv run vshms create-admin</code></p>
+        <p class="muted">{{ _('Then reload this page and sign in.') }}</p>
+      </div>
+      {% elif mode == 'password' %}
+      <form class="login__panel" method="post" action="/login/password" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <div><h1>{{ _('Sign in with your password') }}</h1></div>
+        <div class="field">
+          <label class="label" for="username">{{ _('Username') }}</label>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" required autofocus>
+        </div>
+        <div class="field">
+          <label class="label" for="password">{{ _('Password') }}</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required{% if error %} aria-invalid="true"{% endif %}>
+          {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
+        </div>
+        <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Sign in') }}</button>
+        {% if people %}<a href="/login{% if next_url and next_url != '/' %}?next={{ next_url|urlencode }}{% endif %}">{{ _('Use my PIN instead') }}</a>{% endif %}
+      </form>
+      {% else %}
       <form class="login__panel" method="post" action="/login" novalidate x-data>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
         <div>
-          <h1>{{ _('Who is using this computer?') }}</h1>
-          <p class="hi muted" lang="hi" style="margin-top: 2px">यह कंप्यूटर कौन इस्तेमाल कर रहा है?</p>
+          <h1>{% if locked_name %}{{ _('Screen locked') }}{% else %}{{ _('Who is using this computer?') }}{% endif %}</h1>
+          {% if locked_name %}<p class="muted">{{ _('Enter the PIN for') }} {{ locked_name }}{{ _(', or choose someone else.') }}</p>
+          {% else %}<p class="hi muted" lang="hi" style="margin-top: 2px">यह कंप्यूटर कौन इस्तेमाल कर रहा है?</p>{% endif %}
         </div>
 
+        {% if people %}
         <fieldset class="people">
           <legend class="visually-hidden">{{ _('Choose your name') }}</legend>
-          {% for u in users %}
+          {% for u in people %}
           <label>
             <input type="radio" name="user" value="{{ u.user_id }}" {{ 'checked' if chosen == u.user_id }}>
             <span class="avatar" aria-hidden="true">{{ u.initials }}</span>
-            <span><b>{{ u.name }}</b><small>{{ u.role }}</small></span>
+            <span><b>{{ u.name }}</b><small>{{ u.role_label }}</small></span>
           </label>
           {% endfor %}
         </fieldset>
@@ -40,15 +69,19 @@
             {% for i in range(1, 5) %}
             <input class="input" name="pin{{ i }}" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="{{ _('PIN digit') }} {{ i }}"
                    @input="$el.value = $el.value.replace(/\D/g, ''); if ($el.value) $el.nextElementSibling?.focus()"
-                   @keydown.backspace="if (!$el.value) $el.previousElementSibling?.focus()"{% if error %} aria-invalid="true"{% endif %}>
+                   @keydown.backspace="if (!$el.value) $el.previousElementSibling?.focus()"{% if error %} aria-invalid="true"{% endif %}{% if loop.first %} autofocus{% endif %}>
             {% endfor %}
           </div>
           {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
-          <p class="hint">{{ _('The PIN is not checked yet in this build. Sign-in arrives with task B3.') }}</p>
         </div>
 
         <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Continue') }}</button>
+        {% else %}
+        <p class="muted">{{ _('No one has a PIN yet. Sign in with your password.') }}</p>
+        {% endif %}
+        <a href="/login?mode=password{% if next_url and next_url != '/' %}&amp;next={{ next_url|urlencode }}{% endif %}">{{ _('Sign in with a password instead') }}</a>
       </form>
+      {% endif %}
     </div>
   </main>
 </body>

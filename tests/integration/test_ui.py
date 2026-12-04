@@ -8,6 +8,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from tests.helpers import signed_in_client
 from vshms.ui.demo import DemoStore
 
 NOW = datetime(2026, 12, 3, 11, 42)
@@ -17,7 +18,7 @@ NOW = datetime(2026, 12, 3, 11, 42)
 def ui(app: FastAPI) -> Iterator[TestClient]:
     """A client whose demo store has a frozen clock (03-12-2026, 11:42 AM)."""
     app.state.demo = DemoStore(clock=lambda: NOW)
-    with TestClient(app, follow_redirects=False) as client:
+    with signed_in_client(app) as client:
         yield client
 
 
@@ -412,34 +413,11 @@ def test_the_rail_keeps_readable_names_and_a_short_status_for_narrow_screens(
 # --- login ----------------------------------------------------------------------------------
 
 
-def test_login_lists_the_people_who_use_this_computer(ui: TestClient) -> None:
-    page = ui.get("/login").text
-
-    for name in ("Priya S.", "Dr. A. Rao", "Sr. Meena T.", "Ravi K."):
-        assert name in page
-
-
 def test_login_shows_no_error_before_anything_is_entered(ui: TestClient) -> None:
     page = ui.get("/login").text
 
     assert "Macro" not in page
     assert "aria-invalid" not in page
-
-
-def test_login_asks_for_all_four_digits(ui: TestClient) -> None:
-    response = ui.post("/login", data={"user": "priya", "pin1": "1", "pin2": "2"})
-
-    assert response.status_code == 422
-    assert "Enter all 4 digits of the PIN." in response.text
-
-
-def test_login_with_a_full_pin_goes_to_the_home_screen(ui: TestClient) -> None:
-    form = {"user": "priya", "pin1": "1", "pin2": "2", "pin3": "3", "pin4": "4"}
-
-    response = ui.post("/login", data=form)
-
-    assert response.status_code == 303
-    assert response.headers["location"] == "/"
 
 
 # --- offline rules ----------------------------------------------------------------------------

@@ -6,16 +6,19 @@ Run during development with:
 
 from datetime import datetime
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
 
 from vshms import __version__
 from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
+from vshms.core import auth
 from vshms.db import make_engine, make_session_factory
 from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
-from vshms.ui.access import ADMIN_ONLY_PERMISSIONS, STOCK_PERMISSIONS, install_denied_page
+from vshms.ui.access import install_denied_page
+from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.demo import DemoStore
 from vshms.ui.modules_ui import install_module_handler
 from vshms.ui.modules_ui import router as modules_ui_router
@@ -34,15 +37,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
         docs_url="/api/docs" if settings.debug else None,
         redoc_url=None,
+        dependencies=[Depends(auth.csrf_protect)],
     )
     app.state.settings = settings
     app.state.engine = make_engine(settings)
     app.state.session_factory = make_session_factory(app.state.engine)
     # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
     app.state.demo = DemoStore(clock=datetime.now)
-    # Stand-in until real sign-in (B3): the demo user may use every stock screen.
-    app.state.ui_permissions = (
-        STOCK_PERMISSIONS | ADMIN_ONLY_PERMISSIONS if settings.demo_admin else STOCK_PERMISSIONS
+    app.state.hasher = auth.new_hasher()
+    app.state.authenticate = auth.session_authenticator
+    # Session cookies are signed, not encrypted: they hold only an id, a time and a CSRF token.
+    # No max_age, so the browser drops the cookie when it closes; HTTPS-only is off because the
+    # app is served over plain HTTP on the local machine or hospital LAN.
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key=auth.load_session_secret(settings.data_dir),
+        session_cookie=auth.SESSION_COOKIE,
+        max_age=None,
+        same_site="lax",
+        https_only=False,
     )
     app.mount("/static", StaticFiles(directory=PACKAGE_DIR / "static"), name="static")
 
@@ -53,6 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     install_denied_page(app)
     install_module_handler(app)
+    app.include_router(auth_ui_router)
     app.include_router(stock_router)
     app.include_router(stock_ui_router)
     app.include_router(pharmacy_ui_router)

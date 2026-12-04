@@ -40,9 +40,9 @@ class Settings(BaseSettings):
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
     # Letters and digits only, up to 4: part of every document number made on this device.
     device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
-    # Stand-in until roles (B2/B3): the demo user also holds administrator-only permissions such
-    # as switching modules. Set VSHMS_DEMO_ADMIN=false to see the screens as a non-administrator.
-    demo_admin: bool = True
+    # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
+    # default for a shared reception computer, not a legal value; hospitals may change it.
+    idle_lock_minutes: int = Field(default=10, ge=1, le=480)
     host: str = "127.0.0.1"
     port: int = 8710
 

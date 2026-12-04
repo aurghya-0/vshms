@@ -10,7 +10,7 @@
   <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
   <script defer src="{{ static('vendor/htmx.min.js') }}"></script>
 </head>
-<body x-data="shell" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}">
+<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}">
   {% include "partials/_sprite.html" %}
   <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
 
@@ -61,10 +61,15 @@
         <span class="status__short" aria-hidden="true">{{ device.short_backup }}</span>
       </div>
 
+      {% if user %}
       <a class="who" href="/login" title="{{ _('Switch user') }}: {{ user.name }}">
         <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
-        <span><b>{{ user.name }}</b><small>{{ user.role }}</small></span>
+        <span><b>{{ user.name }}</b><small>{{ user.role_label }}</small></span>
       </a>
+      <form class="signout" method="post" action="/logout">
+        <button class="btn btn--ghost" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>
+      </form>
+      {% endif %}
     </aside>
 
     <div class="main">
