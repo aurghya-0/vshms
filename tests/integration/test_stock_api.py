@@ -16,7 +16,7 @@ FIXED_NOW = datetime(2026, 12, 4, 10, 30, tzinfo=UTC)
 ALL_PERMISSIONS = {
     "stock.view", "stock.masters", "stock.receive", "stock.issue", "stock.adjust", "stock.void",
     "purchasing.order", "purchasing.approve", "indent.request", "indent.approve", "indent.issue",
-    "pharmacy.dispense", "pharmacy.return",
+    "pharmacy.dispense", "pharmacy.return", "pharmacy.dispense_scheduled",
 }  # fmt: skip
 
 

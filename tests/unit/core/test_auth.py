@@ -10,7 +10,7 @@ from hypothesis import strategies as st
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from tests.helpers import BAD_PHRASE, GOOD_PHRASE, LONG_PHRASE, SHORT_PHRASE, fast_hasher
+from tests.helpers import BAD_PHRASE, GOOD_PHRASE, fast_hasher
 from vshms import cli
 from vshms.config import Settings
 from vshms.core import accounts, audit, auth
@@ -191,7 +191,7 @@ def test_only_people_with_a_pin_are_offered_on_the_switch_screen(
 ) -> None:
     accounts.create_user(session, username="nopin", full_name="No Pin", role_codes=[])
     gone = accounts.create_user(session, username="gone", full_name="Gone Test", role_codes=[])
-    auth.set_pin(session, hasher, gone, "1111", now=T0)
+    auth.set_pin(session, hasher, gone, "7305", now=T0)
     gone.active = False
     session.commit()
 
@@ -234,9 +234,7 @@ def test_only_the_exact_pin_ever_matches(guess: str) -> None:
 def test_create_admin_seeds_the_roles_and_makes_an_administrator(
     session: Session, hasher: PasswordHasher, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    code = cli.create_admin(
-        session, hasher, username="Owner", full_name="Owner Test", password=LONG_PHRASE
-    )
+    code = cli.create_admin(session, hasher, username="Owner", full_name="Owner Test", pin="4821")
 
     user = session.scalars(select(accounts.User)).one()
     assert code == 0 and user.username == "owner"
@@ -248,9 +246,7 @@ def test_create_admin_seeds_the_roles_and_makes_an_administrator(
 def test_create_admin_refuses_once_anyone_exists(
     session: Session, hasher: PasswordHasher, person: accounts.User
 ) -> None:
-    code = cli.create_admin(
-        session, hasher, username="second", full_name="Second Test", password=LONG_PHRASE
-    )
+    code = cli.create_admin(session, hasher, username="second", full_name="Second Test", pin="4821")
 
     assert code == 1
     assert (
@@ -259,12 +255,11 @@ def test_create_admin_refuses_once_anyone_exists(
     )
 
 
-def test_create_admin_refuses_a_short_password_and_leaves_nothing_behind(
-    session: Session, hasher: PasswordHasher
+@pytest.mark.parametrize("pin", ["12", "1234", "0000"])
+def test_create_admin_refuses_a_bad_pin_and_leaves_nothing_behind(
+    session: Session, hasher: PasswordHasher, pin: str
 ) -> None:
-    code = cli.create_admin(
-        session, hasher, username="owner", full_name="Owner", password=SHORT_PHRASE
-    )
+    code = cli.create_admin(session, hasher, username="owner", full_name="Owner", pin=pin)
 
     assert code == 1
     assert auth.has_users(session) is False
@@ -295,13 +290,14 @@ def test_the_console_commands_run_end_to_end(
     Base.metadata.create_all(engine)
     engine.dispose()
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
-    monkeypatch.setattr(cli.getpass, "getpass", lambda _prompt="": LONG_PHRASE)
+    answers = iter(["4821", "4821", "1234", "1234"])
+    monkeypatch.setattr(cli.getpass, "getpass", lambda _prompt="": next(answers))
 
     created = cli.main(["create-admin", "--username", "owner", "--name", "Owner Test"])
     pin_set = cli.main(["set-pin", "owner"])
     verified = cli.main(["audit", "verify"])
 
-    assert (created, pin_set, verified) == (0, 1, 0)  # a PIN needs four digits, not a phrase
+    assert (created, pin_set, verified) == (0, 1, 0)  # 1234 is refused as too easy to guess
     assert "created" in capsys.readouterr().out
 
 

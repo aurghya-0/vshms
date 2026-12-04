@@ -17,10 +17,12 @@ def test_every_default_permission_is_in_the_catalogue() -> None:
         assert permissions <= set(CATALOGUE), code
 
 
-def test_the_seven_default_roles_exist(seeded: Session) -> None:
+def test_the_eight_default_roles_exist(seeded: Session) -> None:
     codes = set(seeded.scalars(select(accounts.Role.code)))
 
-    assert codes == {"reception", "doctor", "nurse", "pharmacist", "lab", "billing", "admin"}
+    assert codes == {
+        "reception", "doctor", "nurse", "pharmacist", "lab", "billing", "manager", "admin",
+    }  # fmt: skip
 
 
 def test_seeding_twice_creates_nothing_and_keeps_edits(seeded: Session) -> None:

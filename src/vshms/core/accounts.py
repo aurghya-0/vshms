@@ -131,6 +131,19 @@ def remove_role(session: Session, *, user_id: str, role_code: str) -> None:
         session.flush()
 
 
+def set_roles(session: Session, *, user_id: str, role_codes: list[str]) -> None:
+    """Make the user hold exactly ``role_codes``: add the new ones, tombstone the rest."""
+    wanted = set(role_codes)
+    known = set(session.scalars(select(Role.code).where(Role.deleted.is_(False))))
+    unknown = wanted - known
+    if unknown:
+        raise AccountError(f"Unknown role {sorted(unknown)[0]}")
+    for code in sorted(wanted):
+        assign_role(session, user_id=user_id, role_code=code)
+    for code in set(role_codes_for(session, user_id)) - wanted:
+        remove_role(session, user_id=user_id, role_code=code)
+
+
 def set_role_permission(
     session: Session, *, role_code: str, permission: str, granted: bool
 ) -> None:

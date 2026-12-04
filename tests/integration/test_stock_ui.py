@@ -770,6 +770,27 @@ def test_scheduled_drug_needs_prescription_details(app: FastAPI, ui: TestClient)
     assert ok.status_code == 303
 
 
+def test_a_nurse_at_the_counter_dispenses_ordinary_medicines_but_not_scheduled_ones(
+    app: FastAPI, ui: TestClient
+) -> None:
+    restrict(app, "pharmacy.dispense", "stock.view")  # the nurse and reception defaults
+
+    ordinary = ui.post("/pharmacy/dispense", data=counter_form(app))
+    scheduled = ui.post(
+        "/pharmacy/dispense",
+        data=counter_form(
+            app, "AMOX500", "10", patient_name="Test Patient", prescriber_name="Dr Test",
+            prescriber_reg="REG-1", prescription_ref="RX-1",
+        ),
+    )  # fmt: skip
+
+    assert ordinary.status_code == 303
+    assert scheduled.status_code == 422 and "a pharmacist must dispense it" in scheduled.text
+    assert ui.get("/stock").status_code == 200  # sees how much is in stock
+    assert ui.get("/stock/masters").status_code == 403  # but cannot add medicines
+    assert ui.get("/stock/receive").status_code == 403  # nor receive stock
+
+
 def test_narcotic_needs_a_second_signer_field(app: FastAPI, ui: TestClient) -> None:
     lines = ui.post("/pharmacy/lines", data=counter_form(app, "MORPH10", "1"))
 

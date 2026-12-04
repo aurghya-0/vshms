@@ -1,8 +1,7 @@
 """The ``vshms`` command: maintenance commands run from a terminal.
 
 uv run vshms create-admin     first-run setup: the default roles and the first administrator
-uv run vshms set-pin NAME     set (or reset) a person's 4-digit PIN
-uv run vshms set-password NAME  set (or reset) a person's password
+uv run vshms set-pin NAME     set (or reset) a person's 4-digit PIN (for example a locked-out admin)
 uv run vshms audit verify     check the audit log's hash chain
 uv run vshms backup           snapshot into <data folder>/backups (and tidy old ones)
 uv run vshms backup --to F    snapshot into folder F, for example a USB drive
@@ -40,15 +39,15 @@ def audit_verify(session: Session) -> int:
 
 
 def create_admin(
-    session: Session, hasher: PasswordHasher, *, username: str, full_name: str, password: str
+    session: Session, hasher: PasswordHasher, *, username: str, full_name: str, pin: str
 ) -> int:
     if auth.has_users(session):
-        print("Setup has already been done: users exist. Use set-password to reset one.",
+        print("Setup has already been done: users exist. Use set-pin to reset a PIN.",
               file=sys.stderr)  # fmt: skip
         return 1
     try:
         auth.create_admin(
-            session, hasher, username=username, full_name=full_name, password=password,
+            session, hasher, username=username, full_name=full_name, pin=pin,
             now=system_clock(),
         )  # fmt: skip
     except (accounts.AccountError, auth.AuthError) as error:
@@ -56,14 +55,17 @@ def create_admin(
         session.rollback()
         return 1
     session.commit()
-    print(f"Administrator {username.strip().lower()} created. Open the app and sign in.")
+    print(
+        f"Administrator {username.strip().lower()} created. Open the app and sign in with the PIN."
+    )
     return 0
 
 
 def set_secret(
     session: Session, hasher: PasswordHasher, *, username: str, kind: str, value: str
 ) -> int:
-    """Set a person's ``pin`` or ``password`` (audited; done at the console, so no actor)."""
+    """Set a person's ``pin`` (audited; done at the console, so no actor). ``password`` is kept
+    for the cloud relay; the local app signs in with a PIN only."""
     user = session.scalars(
         select(accounts.User).where(accounts.User.username == username.strip().lower())
     ).first()
@@ -210,9 +212,8 @@ def main(argv: list[str] | None = None) -> int:
     admin_cmd = commands.add_parser("create-admin", help="first-run setup")
     admin_cmd.add_argument("--username", required=True)
     admin_cmd.add_argument("--name", required=True, help="full name, as shown on screen")
-    for kind in ("pin", "password"):
-        sub = commands.add_parser(f"set-{kind}", help=f"set a person's {kind}")
-        sub.add_argument("username")
+    pin_cmd = commands.add_parser("set-pin", help="set or reset a person's 4-digit PIN")
+    pin_cmd.add_argument("username")
     backup_cmd = commands.add_parser("backup", help="take a snapshot of the database")
     backup_cmd.add_argument("--to", help="a folder to save into, for example a USB drive")
     verify_cmd = commands.add_parser("verify-backup", help="check a snapshot")
@@ -254,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "create-admin":
                 return create_admin(
                     session, hasher, username=args.username, full_name=args.name,
-                    password=_ask("Choose a password: "),
+                    pin=_ask("Choose a 4-digit PIN: "),
                 )  # fmt: skip
             kind = args.command.removeprefix("set-")
             return set_secret(

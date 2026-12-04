@@ -1,9 +1,10 @@
-"""Sign-in (task B3): password and PIN checks, lockout, the signed-in session and CSRF tokens.
+"""Sign-in (task B3): PIN checks, lockout, the signed-in session and CSRF tokens.
 
-Passwords and PINs are stored only as argon2 hashes. A person signs in with their password, or
-switches in with a 4-digit PIN on a shared computer. Five wrong tries in a row lock the account
-for a while (the lock covers both methods, so guessing a PIN and guessing a password share one
-budget). Every sign-in, failure, lockout and sign-out is written to the audit log.
+On a hospital computer everyone signs in by choosing their name and typing a 4-digit PIN; there
+are no passwords on the local app. (Password hashing and checking stay here for the cloud relay,
+which is reached over the internet and will need more than a PIN.) PINs and passwords are stored
+only as argon2 hashes. Five wrong tries in a row lock the account for a while. Every sign-in,
+failure, lockout and sign-out is written to the audit log.
 
 The service functions here take a ``Session`` and a hasher and never touch the request, so they
 are easy to test. They do **not** commit: a failed attempt changes the failure counter and writes
@@ -16,6 +17,7 @@ import hmac
 import os
 import secrets
 from datetime import UTC, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 from argon2 import PasswordHasher
@@ -101,6 +103,13 @@ def set_password(
     )  # fmt: skip
 
 
+def is_guessable_pin(pin: str) -> bool:
+    """All one digit (0000) or a running sequence up or down (1234, 6543): the first guesses
+    anyone tries. Four digits are already the weak point of a shared computer."""
+    steps = {int(b) - int(a) for a, b in pairwise(pin)}
+    return len(steps) == 1 and steps <= {-1, 0, 1}
+
+
 def set_pin(
     session: Session,
     hasher: PasswordHasher,
@@ -112,6 +121,8 @@ def set_pin(
 ) -> None:
     if not (pin.isascii() and pin.isdigit() and len(pin) == PIN_LENGTH):
         raise AuthError(f"A PIN is exactly {PIN_LENGTH} digits")
+    if is_guessable_pin(pin):
+        raise AuthError("That PIN is too easy to guess. Avoid repeated or running digits")
     user.pin_hash = _hash(hasher, pin)
     audit.record(
         session, action="user.pin_set", now=now, actor_id=actor_id,
@@ -125,15 +136,16 @@ def create_admin(
     *,
     username: str,
     full_name: str,
-    password: str,
+    pin: str,
     now: datetime,
 ) -> accounts.User:
-    """First-run setup: make the default roles and the first administrator."""
+    """First-run setup: make the default roles and the first administrator, who signs in with
+    ``pin`` like everyone else."""
     accounts.seed_default_roles(session)
     user = accounts.create_user(
         session, username=username, full_name=full_name, role_codes=["admin"]
     )
-    set_password(session, hasher, user, password, now=now)
+    set_pin(session, hasher, user, pin, now=now)
     audit.record(
         session, action="user.created", now=now, entity_type="user", entity_id=user.id,
         detail={"role": "admin", "via": "setup"},

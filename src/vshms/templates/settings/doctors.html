@@ -1,28 +1,26 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
+{% from "settings/_staff_fields.html" import doctor_fields %}
 {% block title %}{{ _('Doctors') }}{% endblock %}
 {% block back %}/{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('Doctors') }}</h1><p>{{ _('Doctors shown in the OPD queue and on tokens and bills. A doctor marked not available stays in the queue but gets no new tokens.') }}</p></div>
 {{ flash(done, problem) }}
-<section class="panel rx"><div class="rx__body"><h2>{{ _('Add a doctor') }}</h2>
+<p class="notice" style="margin-bottom: 20px">{{ icon('info') }}<span>{{ _('A doctor who signs in to VSHMS is added under Staff with the Doctor role. Add a visiting consultant who never signs in here.') }} <a href="/settings/staff">{{ _('Open Staff') }}</a></span></p>
+<section class="panel rx"><div class="rx__body"><h2>{{ _('Add a visiting doctor') }}</h2>
   <form method="post" action="/settings/doctors" novalidate><div class="grid">
-    <div class="field c6"><label for="full_name">{{ _('Full name') }} <span class="req">*</span></label><input id="full_name" class="input" name="full_name" required autocomplete="off" placeholder="Dr. "></div>
-    <div class="field c6"><label for="qualification">{{ _('Qualification') }}</label><input id="qualification" class="input" name="qualification" autocomplete="off" placeholder="MBBS, MD"></div>
-    <div class="field c4"><label for="council">{{ _('Medical council') }}</label><input id="council" class="input" name="council" autocomplete="off"></div>
-    <div class="field c4"><label for="registration_number">{{ _('Registration number') }}</label><input id="registration_number" class="input" name="registration_number" autocomplete="off"></div>
-    <div class="field c4"><label for="department_id">{{ _('Department') }}</label><select id="department_id" class="input" name="department_id"><option value="">{{ _('None') }}</option>{% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></div>
-    <div class="field c4"><label for="token_prefix">{{ _('Token letter') }}</label><input id="token_prefix" class="input" name="token_prefix" maxlength="1" autocomplete="off" placeholder="A"><p class="hint">{{ _('Tokens read A-01, A-02 …') }}</p></div>
-    <div class="field c8"><label for="queue_note">{{ _('Note shown in the queue') }} <span class="hint">{{ _('optional') }}</span></label><input id="queue_note" class="input" name="queue_note" autocomplete="off" placeholder="{{ _('From 5 pm') }}"></div>
+    <div class="field c12"><label for="full_name">{{ _('Full name') }} <span class="req">*</span></label><input id="full_name" class="input" name="full_name" required autocomplete="off" placeholder="Dr. "></div>
+    {{ doctor_fields(departments) }}
   </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add doctor') }}</button></p></form>
 </div></section>
 <section class="panel" style="margin-top: 20px">
 {% if doctors %}
-<div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Qualification') }}</th><th scope="col">{{ _('Reg. No.') }}</th><th scope="col">{{ _('Token letter') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col">{{ _('Actions') }}</th></tr></thead>
-<tbody>{% for d in doctors %}<tr><td><b>{{ d.full_name }}</b></td><td>{{ d.qualification }}</td><td>{{ d.registration_number }}</td><td>{{ d.token_prefix }}</td>
+<div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Reg. No.') }}</th><th scope="col">{{ _('Token letter') }}</th><th scope="col">{{ _('Signs in') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+<tbody>{% for d in doctors %}<tr><td><b>{{ d.full_name }}</b>{% if d.qualification %}<br><span class="hint">{{ d.qualification }}</span>{% endif %}</td><td>{{ d.registration_number }}</td><td>{{ d.token_prefix }}</td>
+<td>{% if d.user_id %}<a href="/settings/staff/{{ d.user_id }}">{{ _('Yes') }}</a>{% else %}{{ _('Visiting') }}{% endif %}</td>
 <td>{% if d.active %}<span class="badge badge--ok">{{ _('Taking patients') }}</span>{% else %}<span class="badge badge--warn">{{ _('Not taking patients') }}</span>{% endif %}</td>
-<td><form method="post" action="/settings/doctors/{{ d.id }}/active"><button class="btn btn--sm" type="submit">{{ _('Mark not available') if d.active else _('Mark available') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
-{% else %}<div class="empty"><h2>{{ _('No doctors yet') }}</h2><p>{{ _('Add a doctor above to start issuing OPD tokens.') }}</p></div>{% endif %}
+<td><form method="post" action="/settings/doctors/{{ d.id }}/available"><input type="hidden" name="available" value="{{ '0' if d.active else '1' }}"><button class="btn btn--sm" type="submit">{{ _('Mark not available') if d.active else _('Mark available') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><h2>{{ _('No doctors yet') }}</h2><p>{{ _('Add a doctor above, or a staff member with the Doctor role, to start issuing OPD tokens.') }}</p></div>{% endif %}
 </section>
 {% endblock %}

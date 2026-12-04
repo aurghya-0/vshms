@@ -79,28 +79,39 @@ CATALOGUE: dict[str, str] = {
     "indent.approve": "Approve, reject, cancel or close indents",
     "indent.issue": "Issue stock against an indent",
     "pharmacy.dispense": "Dispense medicines at the pharmacy counter",
+    "pharmacy.dispense_scheduled": "Dispense Schedule H, H1, X and narcotic drugs",
     "pharmacy.return": "Take back medicines from a sale",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
 }
 
-_STOCK_STAFF = {
-    "stock.view", "stock.receive", "stock.issue", "stock.adjust", "purchasing.order",
-    "indent.request", "indent.issue",
+# Who holds what by default. A small hospital gives one person several roles; what they may do
+# is the union. Workflow defaults, not statutory values, except where marked.
+_PHARMACY = {
+    "stock.view", "stock.masters", "stock.receive", "stock.issue", "stock.adjust",
+    "purchasing.order", "indent.request", "indent.issue", "pharmacy.dispense",
+    "pharmacy.return", "pharmacy.dispense_scheduled", "patient.view",
 }  # fmt: skip
+# Nurses and reception may dispense and see stock, but not scheduled drugs.
+# TODO(compliance): verify with the mentor. The Drugs and Cosmetics Rules 1945 and the Pharmacy
+# Act 1948 expect Schedule H, H1, X and narcotic drugs to be dispensed by or under a registered
+# pharmacist; a hospital can grant "pharmacy.dispense_scheduled" to other roles if it decides so.
+_COUNTER = {"pharmacy.dispense", "stock.view"}
 
 # Role code -> (display name, permission codes). One user can hold several roles.
 DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view"}),
+                   "billing.view"} | _COUNTER),
     ),
     "doctor": ("Doctor", frozenset({"patient.view", "queue.manage", "stock.view"})),
-    "nurse": ("Nurse", frozenset({"patient.view", "stock.view", "indent.request"})),
-    "pharmacist": (
-        "Pharmacist",
-        frozenset(_STOCK_STAFF | {"pharmacy.dispense", "pharmacy.return", "patient.view"}),
+    "nurse": ("Nurse", frozenset({"patient.view", "indent.request"} | _COUNTER)),
+    "pharmacist": ("Pharmacist", frozenset(_PHARMACY)),
+    "manager": (
+        "Manager",
+        frozenset({"patient.view", "billing.view", "stock.view", "purchasing.approve",
+                   "indent.approve"}),
     ),
     "lab": ("Laboratory", frozenset({"patient.view"})),
     "billing": (
@@ -109,8 +120,5 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     ),
     "admin": ("Administrator", frozenset(CATALOGUE)),
 }  # fmt: skip
-# Held by the administrator role only, by design: approvals, voids and system settings.
-ADMIN_ONLY = frozenset(
-    {"settings.modules", "admin.masters", "purchasing.approve", "indent.approve", "stock.void",
-     "stock.masters"}
-)  # fmt: skip
+# Held by the administrator role only, by design: staff and system settings, and voiding stock.
+ADMIN_ONLY = frozenset({"settings.modules", "admin.masters", "stock.void"})
