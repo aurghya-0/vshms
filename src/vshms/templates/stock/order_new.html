@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('New purchase order') }}{% endblock %}
+{% block back %}/stock/orders{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('New purchase order') }}</h1><p>{{ _('Quantities are in packs, as the supplier sells them.') }}</p></div>
+{% if f.page_error %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ f.page_error }}</strong></div></div>{% endif %}
+<form id="doc-form" method="post" action="/stock/orders" novalidate>
+  <section class="panel rx"><div class="rx__body"><div class="grid">
+    <div class="field c4"><label for="store">{{ _('Store') }}</label>
+      <select id="store" class="input" name="store" onchange="location = '/stock/orders/new?store=' + this.value">{% for s in f.stores %}<option value="{{ s.id }}" {{ 'selected' if f.store and s.id == f.store.id }}>{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="field c4"><label for="supplier">{{ _('Supplier') }} <span class="req">*</span></label>
+      <select id="supplier" class="input" name="supplier"><option value="">{{ _('Choose…') }}</option>{% for s in f.suppliers %}<option value="{{ s.id }}" {{ 'selected' if s.id == f.supplier_id }}>{{ s.name }}</option>{% endfor %}</select>
+      {% if f.errors.supplier %}<p class="error">{{ _(f.errors.supplier) }}</p>{% endif %}</div>
+    <div class="field c4"><label for="expected">{{ _('Expected by') }} <span class="hint">DD-MM-YYYY</span></label>
+      <input id="expected" class="input" name="expected" value="{{ f.expected }}" autocomplete="off">{% if f.errors.expected %}<p class="error">{{ _(f.errors.expected) }}</p>{% endif %}</div>
+    <div class="field c12"><label for="notes">{{ _('Notes') }}</label><input id="notes" class="input" name="notes" value="{{ f.notes }}" maxlength="200" autocomplete="off"></div>
+  </div></div></section>
+  <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''" style="margin: 20px 0 12px">
+    <label class="visually-hidden" for="svc-q">{{ _('Add an item') }}</label>
+    <div class="search" style="max-width: none">{{ icon('search') }}
+      <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" placeholder="{{ _('Add an item to order') }}"
+             hx-get="/stock/orders/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace"></div>
+    <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Items') }}"></div>
+  </div>
+  {% include "stock/_order_body.html" %}
+</form>
+{% endblock %}

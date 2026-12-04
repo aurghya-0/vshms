@@ -1,0 +1,43 @@
+{#- The services on the bill. Swapped by HTMX whenever a line, quantity or amount changes. -#}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_ui.html" import error %}
+<section id="bill-lines" class="panel" aria-label="{{ _('Services on this bill') }}">
+  {% if lines %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{{ _('Service') }}</th>
+          <th scope="col">{{ _('Department') }}</th>
+          <th scope="col" class="num">{{ _('Qty') }}</th>
+          <th scope="col" class="num">{{ _('Rate ₹') }}</th>
+          <th scope="col" class="num">{{ _('Amount ₹') }}</th>
+          <th scope="col"><span class="visually-hidden">{{ _('Remove') }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in lines %}
+        <tr>
+          <td>
+            <input type="hidden" name="sid" value="{{ line.service_id }}">
+            {{ line.name }}
+          </td>
+          <td class="muted">{{ line.department }}</td>
+          <td class="num"><input class="input input--num qty" name="qty" inputmode="numeric" value="{{ line.qty }}" aria-label="{{ _('Quantity of') }} {{ line.name }}"
+                                 hx-post="/billing/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML"></td>
+          <td class="num">{{ line.rate|inr }}</td>
+          <td class="num"><strong>{{ line.amount|inr }}</strong></td>
+          <td class="actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="{{ _('Remove') }} {{ line.name }}"
+                                       hx-post="/billing/lines?remove={{ line.service_id }}" hx-target="#bill-lines" hx-swap="outerHTML">{{ icon('trash') }}</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <h2>{{ _('No services on this bill yet') }}</h2>
+    <p>{{ _('Search above for a consultation, test or procedure and press Enter to add it.') }}</p>
+  </div>
+  {% endif %}
+</section>

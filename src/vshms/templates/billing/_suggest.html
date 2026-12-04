@@ -1,0 +1,10 @@
+{#- Service suggestions under the search box. Each button adds one line to the bill. -#}
+{% for s in services %}
+<button type="button" role="option" hx-post="/billing/lines?add={{ s.service_id }}" hx-target="#bill-lines" hx-swap="outerHTML"
+        hx-on::after-request="var q = document.getElementById('svc-q'); q.value = ''; document.getElementById('suggest').innerHTML = ''; q.focus();">
+  <span>{{ s.name }} <small>{{ s.department }}</small></span>
+  <span>₹{{ s.rate|inr }}</span>
+</button>
+{% else %}
+<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('No service matches') }} “{{ query }}”.</p>
+{% endfor %}

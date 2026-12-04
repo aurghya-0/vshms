@@ -4,7 +4,10 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from vshms.colors import contrast_with_white
 
 
 class Mode(StrEnum):
@@ -23,8 +26,35 @@ class Settings(BaseSettings):
     data_dir: Path = Path.home() / ".vshms"
     # Leave empty to use an SQLite file inside data_dir.
     database_url: str = ""
+    # Shown in the app header. Set VSHMS_HOSPITAL_NAME; a real settings screen arrives later.
+    hospital_name: str = ""  # left off the paper when empty; the screens show "Your hospital"
+    # Printed on bills, receipts and cards. Anything left empty is left off the paper.
+    hospital_address: str = ""
+    hospital_phone: str = ""
+    hospital_emergency_phone: str = ""
+    hospital_email: str = ""
+    hospital_registration: str = ""  # Clinical Establishment registration number
+    hospital_gstin: str = ""
+    hospital_tax_note: str = ""  # GST wording, as confirmed by the hospital's CA
+    # Hospital accent on printouts. Strictly a #RRGGBB colour: it goes into a stylesheet.
+    hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
+    # Letters and digits only, up to 4: part of every document number made on this device.
+    device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
+    # Stand-in until roles (B2/B3): the demo user also holds administrator-only permissions such
+    # as switching modules. Set VSHMS_DEMO_ADMIN=false to see the screens as a non-administrator.
+    demo_admin: bool = True
     host: str = "127.0.0.1"
     port: int = 8710
+
+    @field_validator("hospital_accent")
+    @classmethod
+    def accent_must_be_readable_on_white(cls, value: str) -> str:
+        if contrast_with_white(value) < 4.5:
+            raise ValueError(
+                "hospital_accent is too light to read on paper (contrast with white is below "
+                "4.5:1). Choose a darker colour, for example #0b5d4b."
+            )
+        return value
 
     @property
     def resolved_database_url(self) -> str:

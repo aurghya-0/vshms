@@ -1,0 +1,26 @@
+{% from "partials/_icon.html" import icon %}
+<section id="doc-lines" class="panel" aria-label="{{ _('Items received') }}">
+{% if f.rows %}
+  <div class="table-wrap"><table class="table lines lines--stack">
+    <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry MM/YY') }}</th><th scope="col" class="num">{{ _('Packs') }}</th>
+      <th scope="col" class="num">{{ _('Free packs') }}</th><th scope="col" class="num">{{ _('MRP ₹') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Remove') }}</span></th></tr></thead>
+    <tbody>{% for r in f.rows %}<tr>
+      <td class="lines__item"><input type="hidden" name="iid" value="{{ r.item.id }}"><div class="cell-name"><b>{{ r.item.name }}</b><span>{{ _('pack of') }} {{ r.item.pack_size }} {{ r.item.unit }}</span></div>
+        {% if r.error %}<p class="error" id="err-{{ r.item.id }}">{{ _(r.error) }}</p>{% endif %}</td>
+      <td data-label="{{ _('Batch') }}"><input class="input" {% if r.error %}aria-invalid="true" aria-describedby="err-{{ r.item.id }}"{% endif %} name="batch" value="{{ r.batch_no }}" aria-label="{{ _('Batch of') }} {{ r.item.name }}" autocomplete="off"></td>
+      <td data-label="{{ _('Expiry MM/YY') }}"><input class="input" name="expiry" value="{{ r.expiry }}" placeholder="03/27" aria-label="{{ _('Expiry of') }} {{ r.item.name }}" autocomplete="off" size="6"></td>
+      <td data-label="{{ _('Packs') }}" class="num"><input class="input input--num qty" name="packs" value="{{ r.packs }}" inputmode="numeric" aria-label="{{ _('Packs of') }} {{ r.item.name }}"
+           hx-post="/stock/receive/lines" hx-include="#doc-form" hx-trigger="change" hx-target="#doc-lines" hx-swap="outerHTML">
+        {% if r.units %}<small class="unit">{{ r.units }} {{ r.item.unit }}</small>{% endif %}</td>
+      <td data-label="{{ _('Free packs') }}" class="num"><input class="input input--num qty" name="free" value="{{ r.free }}" inputmode="numeric" aria-label="{{ _('Free packs of') }} {{ r.item.name }}"></td>
+      <td data-label="{{ _('MRP ₹') }}" class="num"><input class="input input--num" name="mrp" value="{{ r.mrp }}" inputmode="decimal" aria-label="{{ _('MRP of') }} {{ r.item.name }}" size="8"></td>
+      <td data-label="{{ _('Rate ₹') }}" class="num"><input class="input input--num" name="rate" value="{{ r.rate }}" inputmode="decimal" aria-label="{{ _('Rate of') }} {{ r.item.name }}" size="8"
+           hx-post="/stock/receive/lines" hx-include="#doc-form" hx-trigger="change" hx-target="#doc-lines" hx-swap="outerHTML"></td>
+      <td class="num" data-label="{{ _('Amount ₹') }}"><strong>{{ r.amount_paise|paise }}</strong></td>
+      <td class="actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="{{ _('Remove') }} {{ r.item.name }}" hx-post="/stock/receive/lines?remove={{ r.item.id }}" hx-include="#doc-form" hx-target="#doc-lines" hx-swap="outerHTML">{{ icon('trash') }}</button></td></tr>{% endfor %}</tbody></table></div>
+  <div class="doc-foot"><p><strong>{{ _('Invoice total before GST') }} ₹{{ f.total_paise|paise }}</strong></p>
+    <button class="btn btn--primary" type="submit">{{ _('Save goods received') }}</button></div>
+{% else %}
+  <div class="empty"><h2>{{ _('No items yet') }}</h2><p>{{ _('Search above and add each item on the invoice. Choose a purchase order to fill the lines for you.') }}</p></div>
+{% endif %}
+</section>

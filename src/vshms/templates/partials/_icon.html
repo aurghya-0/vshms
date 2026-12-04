@@ -1,0 +1,4 @@
+{#- Drawn icons from the sprite in _sprite.html. One stroke weight, 24 px grid. -#}
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: VSHMS",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Clinical Blue", "canonical": "oklch(50% 0.15 252)", "tonalRamp": ["oklch(20% 0.06 252)", "oklch(30% 0.1 252)", "oklch(40% 0.14 252)", "oklch(50% 0.15 252)", "oklch(62% 0.13 252)", "oklch(76% 0.09 252)", "oklch(88% 0.045 252)", "oklch(96% 0.022 252)"] },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "oklch(97.8% 0.004 255)", "tonalRamp": ["oklch(21% 0.014 258)", "oklch(32% 0.014 258)", "oklch(47% 0.013 258)", "oklch(62% 0.011 257)", "oklch(80% 0.01 255)", "oklch(91% 0.006 255)", "oklch(95.6% 0.007 255)", "oklch(97.8% 0.004 255)"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(21% 0.014 258)", "tonalRamp": ["oklch(15% 0.012 258)", "oklch(21% 0.014 258)", "oklch(30% 0.014 258)", "oklch(40% 0.014 258)", "oklch(47% 0.013 258)", "oklch(62% 0.011 257)", "oklch(80% 0.01 255)", "oklch(95% 0.006 255)"] },
+      "ok": { "role": "state", "displayName": "Paid Green", "canonical": "oklch(42% 0.11 155)", "tonalRamp": ["oklch(20% 0.05 155)", "oklch(30% 0.08 155)", "oklch(42% 0.11 155)", "oklch(54% 0.12 155)", "oklch(68% 0.11 155)", "oklch(84% 0.06 155)", "oklch(92% 0.04 155)", "oklch(95.5% 0.035 155)"] },
+      "warn": { "role": "state", "displayName": "Caution Amber", "canonical": "oklch(44% 0.1 62)", "tonalRamp": ["oklch(22% 0.05 62)", "oklch(32% 0.08 62)", "oklch(44% 0.1 62)", "oklch(56% 0.12 70)", "oklch(70% 0.12 78)", "oklch(82% 0.08 80)", "oklch(91% 0.06 85)", "oklch(95.5% 0.05 85)"] },
+      "danger": { "role": "state", "displayName": "Alert Red", "canonical": "oklch(45% 0.17 25)", "tonalRamp": ["oklch(22% 0.07 25)", "oklch(33% 0.12 25)", "oklch(45% 0.17 25)", "oklch(57% 0.18 25)", "oklch(70% 0.14 25)", "oklch(84% 0.07 25)", "oklch(92% 0.04 25)", "oklch(96% 0.03 25)"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "The single h1 of each page." },
+      "headline": { "displayName": "Headline", "purpose": "Form section headings, patient name, net total." },
+      "body": { "displayName": "Body", "purpose": "All content, buttons and inputs; tabular numerals on." },
+      "label": { "displayName": "Label", "purpose": "Field labels, secondary text, hints." },
+      "caption": { "displayName": "Caption", "purpose": "Table headers, badges, kbd hints. 12px floor." }
+    },
+    "shadows": [
+      { "name": "touch", "value": "0 1px 2px oklch(20% 0.02 255 / 0.1)", "purpose": "Selected nav item, selected tab, login panel." },
+      { "name": "float", "value": "0 1px 2px oklch(20% 0.02 255 / 0.08), 0 8px 24px oklch(20% 0.02 255 / 0.12)", "purpose": "Suggest list and keyboard-help popover only." }
+    ],
+    "motion": [
+      { "name": "duration", "value": "150ms", "purpose": "The only duration, for every state transition." },
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing. Collapsed to 0.01ms under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet-wide", "value": "1100px" },
+      { "name": "rail-collapse", "value": "1024px" },
+      { "name": "stack-forms", "value": "900px" },
+      { "name": "mobile", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view, with an optional shortcut hint.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Save bill <kbd class=\"ds-kbd\">F5</kbd></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid oklch(80% 0.01 255); border-radius: 6px; background: oklch(100% 0 0); color: oklch(21% 0.014 258); font: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1), transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid oklch(50% 0.15 252); outline-offset: 2px; } .ds-btn-primary { background: oklch(50% 0.15 252); border-color: oklch(50% 0.15 252); color: #fff; } .ds-btn-primary:hover { background: oklch(43% 0.15 252); border-color: oklch(43% 0.15 252); } .ds-kbd { display: inline-block; min-width: 22px; padding: 1px 5px; border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 4px; background: transparent; font-size: 0.75rem; line-height: 1.4; text-align: center; opacity: 0.85; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Secondary actions: white fill with a strong hairline.",
+      "html": "<button class=\"ds-btn-default\">Cancel</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid oklch(80% 0.01 255); border-radius: 6px; background: oklch(100% 0 0); color: oklch(21% 0.014 258); font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-default:hover { background: oklch(98.4% 0.004 255); border-color: oklch(47% 0.013 258); } .ds-btn-default:focus-visible { outline: 2px solid oklch(50% 0.15 252); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px field with a label above; blue border and outline on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Patient name</label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Search by mobile, name or UHID\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-field label { font-size: 0.8125rem; font-weight: 600; color: oklch(21% 0.014 258); } .ds-input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid oklch(80% 0.01 255); border-radius: 6px; background: oklch(100% 0 0); color: oklch(21% 0.014 258); font: inherit; font-size: 0.9375rem; transition: border-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color: oklch(47% 0.013 258); } .ds-input:hover { border-color: oklch(47% 0.013 258); } .ds-input:focus-visible { outline: 2px solid oklch(50% 0.15 252); outline-offset: 0; border-color: oklch(50% 0.15 252); }"
+    },
+    {
+      "name": "Segmented Options",
+      "kind": "chip",
+      "refersTo": "seg-option-selected",
+      "description": "Radio choices as 44px labels; the checked one takes the soft blue fill.",
+      "html": "<div class=\"ds-seg\"><label>Male</label><label class=\"ds-on\">Female</label><label>Other</label></div>",
+      "css": ".ds-seg { display: flex; flex-wrap: wrap; gap: 6px; } .ds-seg label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid oklch(80% 0.01 255); border-radius: 6px; background: oklch(100% 0 0); font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-seg label:hover { background: oklch(98.4% 0.004 255); } .ds-seg label.ds-on { border-color: oklch(50% 0.15 252); background: oklch(96% 0.022 252); color: oklch(40% 0.14 252); }"
+    },
+    {
+      "name": "State Badges",
+      "kind": "chip",
+      "refersTo": "badge-ok",
+      "description": "Status pills that always carry an icon and a word.",
+      "html": "<span class=\"ds-badge ds-badge-warn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/></svg>To billing</span> <span class=\"ds-badge ds-badge-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5 9-10\"/></svg>Done</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 8px; border: 1px solid oklch(80% 0.01 255); border-radius: 999px; background: oklch(100% 0 0); color: oklch(40% 0.014 258); font-size: 0.75rem; font-weight: 600; white-space: nowrap; } .ds-badge-ok { background: oklch(95.5% 0.035 155); border-color: oklch(84% 0.06 155); color: oklch(42% 0.11 155); } .ds-badge-warn { background: oklch(95.5% 0.05 85); border-color: oklch(82% 0.08 80); color: oklch(44% 0.1 62); }"
+    },
+    {
+      "name": "Rail Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item-current",
+      "description": "44px rail link with a shortcut hint; the current page is lifted to white with a hairline, no accent bar.",
+      "html": "<ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\">Home</a></li><li><a href=\"#\">Register patient <kbd class=\"ds-kbd\">F2</kbd></a></li></ul>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 220px; margin: 0; padding: 12px; list-style: none; background: oklch(95.6% 0.007 255); } .ds-nav a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; color: oklch(40% 0.014 258); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover { background: oklch(92.5% 0.01 255); color: oklch(21% 0.014 258); } .ds-nav a:focus-visible { outline: 2px solid oklch(50% 0.15 252); outline-offset: 2px; } .ds-nav a[aria-current=\"page\"] { background: oklch(100% 0 0); border-color: oklch(91% 0.006 255); color: oklch(21% 0.014 258); box-shadow: 0 1px 2px oklch(20% 0.02 255 / 0.1); } .ds-nav .ds-kbd { margin-left: auto; display: inline-block; padding: 1px 5px; border: 1px solid oklch(80% 0.01 255); border-bottom-width: 2px; border-radius: 4px; background: oklch(100% 0 0); color: oklch(47% 0.013 258); font-size: 0.75rem; }"
+    },
+    {
+      "name": "Queue Table Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline panel holding the OPD queue: tinted header, 56px rows, token in bold, status badge.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-head\"><h2>OPD queue</h2></div><table class=\"ds-table\"><thead><tr><th>Token</th><th>Patient</th><th>Status</th></tr></thead><tbody><tr><td class=\"ds-token\">A12</td><td>Asha Verma<br><small>34 F</small></td><td><span class=\"ds-badge\">Waiting</span></td></tr></tbody></table></div>",
+      "css": ".ds-panel { background: oklch(100% 0 0); border: 1px solid oklch(91% 0.006 255); border-radius: 8px; overflow: hidden; } .ds-panel-head { display: flex; align-items: center; min-height: 56px; padding: 8px 16px; border-bottom: 1px solid oklch(91% 0.006 255); } .ds-panel-head h2 { margin: 0; font-size: 0.9375rem; font-weight: 600; } .ds-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; } .ds-table th { padding: 9px 16px; background: oklch(98.4% 0.004 255); border-bottom: 1px solid oklch(91% 0.006 255); color: oklch(40% 0.014 258); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-align: left; } .ds-table td { height: 56px; padding: 8px 16px; vertical-align: middle; } .ds-table tbody tr:hover { background: oklch(98.4% 0.004 255); } .ds-table small { color: oklch(40% 0.014 258); font-size: 0.8125rem; } .ds-token { font-weight: 700; letter-spacing: 0.02em; } .ds-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border: 1px solid oklch(80% 0.01 255); border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: oklch(40% 0.014 258); }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Tinted inline message with a state icon and a bold lead word.",
+      "html": "<div class=\"ds-notice\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v4M12 17.5v.5\"/></svg><div><strong>Stock low.</strong> 12 strips left.</div></div>",
+      "css": ".ds-notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid oklch(82% 0.08 80); border-radius: 6px; background: oklch(95.5% 0.05 85); font-size: 0.8125rem; color: oklch(21% 0.014 258); } .ds-notice svg { margin-top: 1px; color: oklch(44% 0.1 62); flex: none; } .ds-notice strong { font-weight: 600; }"
+    },
+    {
+      "name": "Summary Panel",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Sticky bill summary: definition rows and a bold net total under a hairline.",
+      "html": "<div class=\"ds-summary\"><dl><div class=\"ds-row\"><dt>Subtotal</dt><dd>₹1,250.00</dd></div><div class=\"ds-row\"><dt>Discount</dt><dd>₹0.00</dd></div><div class=\"ds-row ds-net\"><dt>Net</dt><dd>₹1,250.00</dd></div></dl></div>",
+      "css": ".ds-summary { display: flex; flex-direction: column; gap: 16px; width: 300px; padding: 16px; border: 1px solid oklch(91% 0.006 255); border-radius: 8px; background: oklch(100% 0 0); font-variant-numeric: tabular-nums; } .ds-summary dl { display: flex; flex-direction: column; gap: 4px; margin: 0; } .ds-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; } .ds-row dt { color: oklch(40% 0.014 258); font-size: 0.9375rem; } .ds-row dd { margin: 0; } .ds-net { margin-top: 6px; padding-top: 10px; border-top: 1px solid oklch(91% 0.006 255); font-size: 1.125rem; font-weight: 700; } .ds-net dt { color: oklch(21% 0.014 258); font-size: 1.125rem; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front Desk Standard",
+    "overview": "The clinical standard, played straight, at a Linear level of craft: a calm, conventional healthcare workspace with no signature quirk and no themed world. Its only job is to get a receptionist from the queue to a saved bill in the fewest keystrokes, on a shared low-end laptop under bright light. The user chose this direction at the decision round, and it is a binding commitment in PRODUCT.md.\n\nIt is an Operate surface in a light theme, chosen from the use scene (bright front desk, 1366x768, sometimes a 10-inch tablet). Neutrals are tinted a hair toward blue. A cool app ground carries white work surfaces, and the rail and toolbar sit a step cooler than the ground. Structure comes from 1px hairlines and tonal layers; shadow appears only on layers that float. One blue accent marks primary action, selection and focus and nothing else. Green, amber and red mean state and always travel with an icon or a word.\n\nThe system is keyboard-first (F2, F3, F4, F5, Ctrl+S, Esc, ?) and shows its shortcuts as kbd hints inside the controls they trigger. All data in the shipped screens is synthetic demo data.",
+    "keyCharacteristics": [
+      "Light, high-contrast, cool-tinted neutrals; white work surfaces on a cool ground.",
+      "One accent (blue); state colours are reserved and never carry meaning alone.",
+      "One family, Noto Sans, with Noto Sans Devanagari for Hindi, on a fixed six-step scale.",
+      "44px minimum for every interactive target.",
+      "Hairline borders and tonal layers instead of shadows; 4, 6 and 8px radii.",
+      "Tabular numerals everywhere (body default), so money and IDs align.",
+      "Vendored fonts and scripts only; nothing loads from a CDN."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Blue is for primary action, selection and focus only. It is never decorative, never a heading colour, never a chart series.", "section": "colors" },
+      { "name": "The Never Alone Rule", "body": "Green, amber and red always sit beside an icon or a word (badges carry an icon, errors carry the alert icon, notices carry an icon). Meaning must survive black-and-white printing and colour-blind readers.", "section": "colors" },
+      { "name": "The Cool Layer Rule", "body": "Depth is tonal: Ground, then Paper for work, with Rail Grey for navigation chrome. Do not add a third background colour for decoration.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Body sets font-variant-numeric: tabular-nums, and money, token numbers, UHIDs and quantities right-align (.num, .input--num). Amounts use lakh/crore grouping and dates DD-MM-YYYY.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "No second typeface, no system display face. Hindi uses the .hi class so Devanagari leads the stack.", "section": "typography" },
+      { "name": "The Floating Only Rule", "body": "A resting panel, card, summary or table never takes a shadow. Float is reserved for layers that overlay content.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every interactive target at least 44px high (buttons, inputs, nav, tabs, segmented options, suggest rows, checkbox rows).",
+      "Do use Clinical Blue only for primary action, selection and focus.",
+      "Do pair every state colour with an icon from the sprite or a word.",
+      "Do use the six-step type scale (12, 13, 15, 18, 22, 26px) and never go below 12px.",
+      "Do right-align money, quantities, token numbers and IDs with tabular numerals.",
+      "Do separate form sections with a hairline and 24px of space instead of boxes.",
+      "Do show shortcuts as kbd hints inside the control they trigger (F2, F3, F5, Esc).",
+      "Do use one 150ms exponential ease-out for every transition, and honour prefers-reduced-motion.",
+      "Do vendor every font, script and style under static/; every screen must work offline.",
+      "Do keep Hindi on the same scale and weights, in Noto Sans Devanagari."
+    ],
+    "donts": [
+      "Don't add eyebrows or kickers above headings.",
+      "Don't use one-sided accent bars (a coloured left or right border stripe) on rows, notices or cards.",
+      "Don't nest a card inside a card; a panel contains rows, sections and tables, not more panels.",
+      "Don't use glyph or emoji icons; use the drawn SVG sprite (partials/_sprite.html, _icon.html) only.",
+      "Don't link to a CDN, web-font service or remote script.",
+      "Don't convey meaning by colour alone, and don't use green, amber or red decoratively.",
+      "Don't put shadows on resting surfaces; shadow is for floating layers.",
+      "Don't introduce a second typeface, a display face or a type size outside the scale.",
+      "Don't use bouncy, elastic or looping motion, or any duration other than 150ms.",
+      "Don't add a gradient, a hero image or a themed illustration world; the clinical standard has no signature quirk.",
+      "Don't shrink a target below 44px to fit more on screen; shrink content or scroll instead."
+    ]
+  }
+}

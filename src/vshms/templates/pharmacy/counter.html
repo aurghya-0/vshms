@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Pharmacy counter') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Pharmacy counter') }}</h1>
+  <p>{% if c.store %}{{ c.store.name }} · {% endif %}{{ today|dmy }}</p>
+</div>
+
+{% if c.page_error %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">
+  {{ icon('alert') }}
+  <div class="notice__body"><strong>{{ c.page_error }}</strong></div>
+</div>
+{% endif %}
+
+{% if not c.store %}
+<section class="panel">
+  <div class="empty">
+    <h2>{{ _('No pharmacy store is set up') }}</h2>
+    <p>{{ _('A pharmacy store holds the medicines you sell. Ask the administrator to add one, or load the sample stock with: uv run python -m vshms.stock.demo_seed') }}</p>
+  </div>
+</section>
+{% else %}
+<form id="bill-form" method="post" action="/pharmacy/dispense" novalidate>
+  <div class="bill">
+    <div>
+      <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
+        <label class="visually-hidden" for="svc-q">{{ _('Add a medicine') }}</label>
+        <div class="search" style="max-width: none">
+          {{ icon('search') }}
+          <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
+                 placeholder="{{ _('Add a medicine: name, generic name or barcode') }}"
+                 hx-get="/pharmacy/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
+          <kbd class="kbd" aria-hidden="true">F4</kbd>
+        </div>
+        <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Medicines') }}"></div>
+      </div>
+
+      {% include "pharmacy/_lines.html" %}
+      {% include "pharmacy/_rx.html" %}
+    </div>
+
+    {% include "pharmacy/_summary.html" %}
+  </div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% set nav = "billing" %}
+{% block title %}{{ _('Bill') }} {{ invoice.number }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Bill') }} {{ invoice.number }}</h1>
+  <p>{{ invoice.created_at|dmy }}, {{ invoice.created_at|hm }}</p>
+</div>
+
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">
+  {{ icon('check-circle') }}
+  <div class="notice__body">
+    <strong>{{ _('Bill saved') }}</strong>
+    <span>{{ _('It is stored on this computer. A saved bill cannot be edited; if it is wrong, void it and issue a new one.') }}</span>
+  </div>
+</div>
+
+<div class="bill">
+  <div>
+    <div class="patient-strip">
+      <b>{{ patient.name }}</b>
+      <span>{{ patient.age_label }} · {{ patient.sex }}</span>
+      <span>{{ patient.uhid }}</span>
+      <span>{{ patient.category }} · {{ _('Self pay') }}</span>
+    </div>
+
+    <section class="panel" aria-label="{{ _('Services on this bill') }}">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{{ _('Service') }}</th>
+              <th scope="col">{{ _('Department') }}</th>
+              <th scope="col" class="num">{{ _('Qty') }}</th>
+              <th scope="col" class="num">{{ _('Rate ₹') }}</th>
+              <th scope="col" class="num">{{ _('Amount ₹') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for line in invoice.lines %}
+            <tr>
+              <td>{{ line.name }}</td>
+              <td class="muted">{{ line.department }}</td>
+              <td class="num">{{ line.qty }}</td>
+              <td class="num">{{ line.rate|inr }}</td>
+              <td class="num"><strong>{{ line.amount|inr }}</strong></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p style="margin-top: 20px; max-width: 60ch">
+      {{ _('Please bring this bill and the patient card for the report.') }}
+      <span class="hi muted" lang="hi" style="display: block">कृपया रिपोर्ट के लिए यह बिल और पेशेंट कार्ड साथ लाएँ।</span>
+    </p>
+  </div>
+
+  <aside class="summary" aria-label="{{ _('Bill summary') }}">
+    <dl>
+      <div class="row"><dt>{{ _('Subtotal') }}</dt><dd>₹{{ invoice.subtotal|inr }}</dd></div>
+      <div class="row"><dt>{{ _('Discount') }}</dt><dd>₹{{ invoice.discount|inr }}</dd></div>
+      <div class="row net"><dt>{{ _('Net amount') }}</dt><dd>₹{{ invoice.net|inr }}</dd></div>
+      <div class="row"><dt>{{ _('Received') }} ({{ invoice.mode }})</dt><dd>₹{{ invoice.received|inr }}</dd></div>
+    </dl>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span class="muted">{{ _('Balance') }}</span>
+      {% if invoice.balance == 0 %}
+        <span class="badge badge--ok">{{ icon('check') }}{{ _('Paid in full') }}</span>
+      {% else %}
+        <span class="badge badge--warn">{{ icon('alert') }}{{ _('Balance due') }} ₹{{ invoice.balance|inr }}</span>
+      {% endif %}
+    </div>
+    <hr class="divider">
+    <div class="stack" style="display: flex; flex-direction: column; gap: 8px">
+      <a class="btn btn--primary" href="/billing/bills/{{ invoice.sequence }}/print">{{ icon('printer') }}{{ _('Print bill (A4)') }}</a>
+      <a class="btn" href="/billing/bills/{{ invoice.sequence }}/receipt">{{ icon('printer') }}{{ _('Print receipt (80 mm)') }}</a>
+      <a class="btn" href="/patients/{{ patient.uhid }}/card">{{ icon('printer') }}{{ _('Print patient card') }}</a>
+    </div>
+    <hr class="divider">
+    <a class="btn" href="/">{{ icon('arrow-right') }}{{ _('Back to the queue') }}<kbd class="kbd">Esc</kbd></a>
+    <a class="btn btn--ghost" href="/billing/new">{{ _('Bill another patient') }}</a>
+  </aside>
+</div>
+{% endblock %}

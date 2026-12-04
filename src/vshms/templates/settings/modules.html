@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Modules') }}{% endblock %}
+{% block back %}/{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Modules') }}</h1><p>{{ _('Choose which parts of VSHMS this hospital uses. Turned-off parts disappear from the menu and cannot be opened.') }}</p></div>
+{{ flash(done, problem) }}
+<form method="post" action="/settings/modules">
+  <section class="panel">
+    <ul class="modules">
+      {% for m in registry %}
+      <li class="modules__row">
+        <label class="check" for="mod-{{ m.code }}">
+          <input id="mod-{{ m.code }}" type="checkbox" name="on" value="{{ m.code }}" {{ 'checked' if m.code in on }} {{ 'disabled' if not m.available }}>
+          <span><b>{{ _(m.name) }}</b>
+            <small>{{ _(m.summary) }}{% if m.requires %} {{ _('Needs') }} {% for r in m.requires %}{{ by_code[r].name }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</small></span>
+        </label>
+        {% if not m.available %}<span class="badge">{{ _('Coming later') }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="doc-foot"><span class="hint">{{ _('Existing records are kept when a part is turned off.') }}</span>
+      <button class="btn btn--primary" type="submit">{{ _('Save') }}</button></div>
+  </section>
+</form>
+{% endblock %}

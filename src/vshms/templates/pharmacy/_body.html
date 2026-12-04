@@ -1,0 +1,5 @@
+{#- HTMX response for any change to the sale: the lines (main target) plus the prescription panel and summary (oob). -#}
+{% set oob = true %}
+{% include "pharmacy/_lines.html" %}
+{% include "pharmacy/_rx.html" %}
+{% include "pharmacy/_summary.html" %}

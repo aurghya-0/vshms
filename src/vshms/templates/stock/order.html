@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "stock/_macros.html" import flash, status_badge, reason_form %}
+{% block title %}{{ _('Order') }} {{ order.number }}{% endblock %}
+{% block back %}/stock/orders{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Order') }} {{ order.number }} {{ status_badge(status.value) }}</h1>
+  <p>{{ supplier.name if supplier }} · {{ store.name if store }} · {{ _('ordered') }} {{ order.ordered_on|dmy }}{% if order.expected_on %} · {{ _('expected') }} {{ order.expected_on|dmy }}{% endif %}</p></div>
+{{ flash(done, problem) }}
+{% if order.notes %}<p class="muted">{{ order.notes }}</p>{% endif %}
+<section class="panel"><div class="table-wrap"><table class="table">
+  <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Ordered') }}</th><th scope="col" class="num">{{ _('Received') }}</th><th scope="col" class="num">{{ _('Still due') }}</th><th scope="col" class="num">{{ _('Rate ₹ per pack') }}</th></tr></thead>
+  <tbody>{% for line, item, st in lines %}<tr><td><b>{{ item.name }}</b></td>
+    <td class="num">{{ line.quantity }} <small class="unit">{{ line.quantity|pack_text(item.pack_size) }}</small></td><td class="num">{{ st.received }}</td><td class="num">{{ st.pending }}</td>
+    <td class="num">{{ line.rate_paise|paise if line.rate_paise else '–' }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% if total_paise %}<p style="margin-top: 12px"><strong>{{ _('Estimated total before GST') }} ₹{{ total_paise|paise }}</strong></p>{% endif %}
+<div class="actions-row">
+  {% if status.value == 'pending_approval' %}<form method="post" action="/stock/orders/{{ order.id }}/approve"><button class="btn btn--primary" type="submit">{{ _('Approve order') }}</button></form>{% endif %}
+  {% if status.value in ('approved', 'part_received') %}<a class="btn btn--primary" href="/stock/receive?order={{ order.id }}">{{ _('Receive goods') }}</a>{% endif %}
+  {% if status.value in ('pending_approval', 'approved') %}{{ reason_form('/stock/orders/' ~ order.id ~ '/cancel', _('Cancel order'), _('Cancel order')) }}{% endif %}
+  {% if status.value == 'part_received' %}{{ reason_form('/stock/orders/' ~ order.id ~ '/close', _('Close order'), _('Close order'), _('Stops waiting for the rest.')) }}{% endif %}
+</div>
+{% endblock %}

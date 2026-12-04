@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Receive goods') }}{% endblock %}
+{% block back %}/stock{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Receive goods') }}</h1><p>{{ _('Enter a delivery as it reads on the supplier invoice.') }}</p></div>
+{% if f.page_error %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ f.page_error }}</strong></div></div>{% endif %}
+<form id="doc-form" method="post" action="/stock/receive" novalidate>
+  <section class="panel rx"><div class="rx__body"><div class="grid">
+    <div class="field c4"><label for="store">{{ _('Store') }}</label>
+      <select id="store" class="input" name="store" onchange="location = '/stock/receive?store=' + this.value">{% for s in f.stores %}<option value="{{ s.id }}" {{ 'selected' if f.store and s.id == f.store.id }}>{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="field c4"><label for="supplier">{{ _('Supplier') }} <span class="req">*</span></label>
+      <select id="supplier" class="input" name="supplier" aria-invalid="{{ 'true' if f.errors.supplier }}"><option value="">{{ _('Choose…') }}</option>{% for s in f.suppliers %}<option value="{{ s.id }}" {{ 'selected' if s.id == f.supplier_id }}>{{ s.name }}</option>{% endfor %}</select>
+      {% if f.errors.supplier %}<p class="error">{{ _(f.errors.supplier) }}</p>{% endif %}</div>
+    <div class="field c4"><label for="order">{{ _('Against purchase order') }} <span class="hint">{{ _('optional') }}</span></label>
+      <select id="order" class="input" name="order" onchange="location = '/stock/receive?order=' + this.value"><option value="">{{ _('None') }}</option>{% for o, st in f.open_orders %}<option value="{{ o.id }}" {{ 'selected' if o.id == f.order_id }}>{{ o.number }}</option>{% endfor %}</select></div>
+    <div class="field c6"><label for="invoice_no">{{ _("Supplier's invoice number") }} <span class="req">*</span></label>
+      <input id="invoice_no" class="input" name="invoice_no" value="{{ f.invoice_no }}" autocomplete="off" aria-invalid="{{ 'true' if f.errors.invoice_no }}">
+      {% if f.errors.invoice_no %}<p class="error">{{ _(f.errors.invoice_no) }}</p>{% endif %}</div>
+    <div class="field c6"><label for="invoice_date">{{ _('Invoice date') }} <span class="hint">DD-MM-YYYY</span></label>
+      <input id="invoice_date" class="input" name="invoice_date" value="{{ f.invoice_date }}" autocomplete="off" aria-invalid="{{ 'true' if f.errors.invoice_date }}">
+      {% if f.errors.invoice_date %}<p class="error">{{ _(f.errors.invoice_date) }}</p>{% endif %}</div>
+  </div></div></section>
+  <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''" style="margin: 20px 0 12px">
+    <label class="visually-hidden" for="svc-q">{{ _('Add an item') }}</label>
+    <div class="search" style="max-width: none">{{ icon('search') }}
+      <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" placeholder="{{ _('Add an item from the delivery') }}"
+             hx-get="/stock/receive/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace"></div>
+    <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Items') }}"></div>
+  </div>
+  {% include "stock/_receive_body.html" %}
+</form>
+{% endblock %}

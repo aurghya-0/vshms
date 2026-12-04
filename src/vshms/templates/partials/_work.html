@@ -1,0 +1,111 @@
+{#- The work area on Home: search results when there is a query, otherwise the OPD queue. -#}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_ui.html" import status_badge %}
+
+{% if query %}
+<section class="panel" id="work-body" aria-label="{{ _('Search results') }}">
+  <div class="panel__head">
+    <h2>{{ results|length }} {{ _('result') if results|length == 1 else _('results') }} {{ _('for') }} “{{ query }}”</h2>
+    <a class="btn btn--ghost btn--sm" href="/">{{ _('Back to queue') }}</a>
+  </div>
+
+  {% if results %}
+    {% if shared %}
+    <div class="family"><span>{{ shared[1] }} {{ _('patients share the mobile') }} {{ shared[0] }}</span></div>
+    {% endif %}
+    <div class="table-wrap">
+      <table class="table results">
+        <thead><tr><th scope="col">{{ _('Patient') }}</th><th scope="col">{{ _('UHID and mobile') }}</th><th scope="col">{{ _('Last visit') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+        <tbody>
+          {% for p in results %}
+          <tr>
+            <td>
+              <div class="cell-name"><b>{{ p.name }}</b><span>{{ p.age_label }} · {{ p.sex }}{% if p.guardian %} · {{ p.guardian }}{% endif %}</span></div>
+              {% if p.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ p.allergy }}</span>{% endif %}
+            </td>
+            <td><div class="cell-name"><b>{{ p.uhid }}</b><span>{{ p.mobile }}</span></div></td>
+            <td class="nowrap">{{ p.last_visit|dmy }}</td>
+            <td class="actions">
+              <div class="row-actions">
+                <form method="post" action="/patients/{{ p.uhid }}/token" class="token-form">
+                  <label class="visually-hidden" for="tok-{{ p.uhid }}">{{ _('Doctor for the token of') }} {{ p.name }}</label>
+                  <select id="tok-{{ p.uhid }}" name="doctor" class="input btn--sm">
+                    <option value="">{{ _('Choose a doctor') }}</option>
+                    {% for d in available_doctors %}<option>{{ d.name }}</option>{% endfor %}
+                  </select>
+                  <button class="btn btn--sm btn--primary" type="submit">{{ _('Issue token') }}</button>
+                </form>
+                <a class="btn btn--sm" href="/billing/new?uhid={{ p.uhid }}">{{ icon('receipt') }}{{ _('Bill') }}</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty">
+      <h2>{{ _('No patient matches') }} “{{ query }}”</h2>
+      <p>{{ _('Check the spelling, or search by the last digits of the mobile number. If this is a new patient, register them now.') }}</p>
+      <a class="btn btn--primary" href="/patients/new?{{ 'mobile' if query_is_number else 'name' }}={{ query|urlencode }}">{{ icon('user-plus') }}{{ _('Register as new patient') }}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% else %}
+<section class="panel" id="work-body" aria-label="{{ _('OPD queue') }}">
+  <div class="panel__head">
+    <h2>{{ _('OPD queue') }}</h2>
+    <div class="tabs" role="tablist" aria-label="{{ _('Filter by doctor') }}">
+      <button class="tab" type="button" role="tab" aria-selected="{{ 'true' if not selected_doctor else 'false' }}" hx-get="/queue" hx-target="#work">{{ _('All doctors') }}</button>
+      {% for d in doctors if d.available %}
+      <button class="tab" type="button" role="tab" aria-selected="{{ 'true' if selected_doctor == d.name else 'false' }}" hx-get="/queue?doctor={{ d.name|urlencode }}" hx-target="#work">{{ d.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="table queue">
+      <thead>
+        <tr>
+          <th scope="col">{{ _('Token') }}</th>
+          <th scope="col">{{ _('Patient') }}</th>
+          <th scope="col">{{ _('Doctor') }}</th>
+          <th scope="col">{{ _('Status') }}</th>
+          <th scope="col" class="num">{{ _('Wait') }}</th>
+          <th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="token c-tok">{{ row.token }}</td>
+          <td class="c-pat">
+            <div class="cell-name"><b>{{ row.patient.name }}</b><span>{{ row.patient.age_label }} · {{ row.patient.sex }} · {{ row.patient.uhid }}</span></div>
+            {% if row.patient.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ row.patient.allergy }}</span>{% endif %}
+          </td>
+          <td class="c-doc">{{ row.doctor }}</td>
+          <td class="c-st">{{ status_badge(row.status) }}</td>
+          <td class="num c-wait">{% if row.status.value in ('waiting', 'to_billing') %}{{ row.waiting_minutes }} {{ _('min') }}{% else %}<span class="faint" aria-label="{{ _('not applicable') }}">–</span>{% endif %}</td>
+          <td class="actions c-act">
+            {% if row.invoice_sequence %}
+            <a class="btn btn--sm" href="/billing/bills/{{ row.invoice_sequence }}">{{ icon('receipt') }}{{ _('View bill') }}</a>
+            {% else %}
+            <a class="btn btn--sm {{ 'btn--primary' if row.status.value == 'to_billing' }}" href="/billing/new?uhid={{ row.patient.uhid }}&amp;token={{ row.token }}">{{ icon('receipt') }}{{ _('Bill') }}</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <h2>{{ _('No patients in') }} {{ selected_doctor or _('the queue') }}</h2>
+    <p>{{ _('A patient appears here as soon as a token is issued. Register a new patient, or search for one who is already on file, to issue the first token.') }}</p>
+    <a class="btn btn--primary" href="/patients/new">{{ icon('user-plus') }}{{ _('Register a patient') }}</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

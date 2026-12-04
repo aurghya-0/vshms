@@ -13,3 +13,5 @@ build/
 dist/
 *.spec.bak
 .ci-data/
+.coverage
+htmlcov/

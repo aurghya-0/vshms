@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% set nav = "billing" %}
+{% block title %}{{ _('OPD billing') }}{% endblock %}
+{% block back %}/{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('OPD billing') }}</h1>
+  <p>{{ _('Bill') }} {{ invoice_number }} · {{ today|dmy }}</p>
+</div>
+
+{% if page_error %}
+<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">
+  {{ icon('alert') }}
+  <div class="notice__body"><strong>{{ page_error }}</strong></div>
+</div>
+{% endif %}
+
+<form id="bill-form" method="post" action="/billing" novalidate>
+  <input type="hidden" name="uhid" value="{{ patient.uhid }}">
+  <input type="hidden" name="token" value="{{ token }}">
+
+  <div class="patient-strip">
+    <b>{{ patient.name }}</b>
+    <span>{{ patient.age_label }} · {{ patient.sex }}</span>
+    <span>{{ patient.uhid }}</span>
+    <span>{{ patient.category }} · {{ _('Self pay') }}</span>
+    {% if patient.allergy %}<span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ patient.allergy }}</span>{% endif %}
+    {% if token %}<span class="badge">{{ _('Token') }} {{ token }}</span>{% endif %}
+  </div>
+
+  <div class="bill">
+    <div>
+      <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
+        <label class="visually-hidden" for="svc-q">{{ _('Add a service or test') }}</label>
+        <div class="search" style="max-width: none">
+          {{ icon('search') }}
+          <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"
+                 placeholder="{{ _('Add a service or test: consultation, CBC, dressing') }}"
+                 hx-get="/billing/services" hx-trigger="focus, input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
+          <kbd class="kbd" aria-hidden="true">F4</kbd>
+        </div>
+        <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Services') }}"></div>
+      </div>
+
+      {% include "billing/_lines.html" %}
+    </div>
+
+    {% include "billing/_summary.html" %}
+  </div>
+</form>
+{% endblock %}

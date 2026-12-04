@@ -4,19 +4,27 @@ Run during development with:
     uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 """
 
-from pathlib import Path
+from datetime import datetime
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from vshms import __version__
+from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
 from vshms.db import make_engine, make_session_factory
-
-PACKAGE_DIR = Path(__file__).parent
-templates = Jinja2Templates(directory=PACKAGE_DIR / "templates")
+from vshms.pharmacy.routes import router as pharmacy_router
+from vshms.stock.routes import router as stock_router
+from vshms.ui.access import ADMIN_ONLY_PERMISSIONS, STOCK_PERMISSIONS, install_denied_page
+from vshms.ui.demo import DemoStore
+from vshms.ui.modules_ui import install_module_handler
+from vshms.ui.modules_ui import router as modules_ui_router
+from vshms.ui.orders_routes import router as orders_ui_router
+from vshms.ui.pharmacy_routes import router as pharmacy_ui_router
+from vshms.ui.printing import router as print_router
+from vshms.ui.routes import router as ui_router
+from vshms.ui.stock_routes import router as stock_ui_router
+from vshms.ui.templating import PACKAGE_DIR
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -30,16 +38,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = make_engine(settings)
     app.state.session_factory = make_session_factory(app.state.engine)
+    # Synthetic data behind the first screens, until the real models land (see vshms.ui.demo).
+    app.state.demo = DemoStore(clock=datetime.now)
+    # Stand-in until real sign-in (B3): the demo user may use every stock screen.
+    app.state.ui_permissions = (
+        STOCK_PERMISSIONS | ADMIN_ONLY_PERMISSIONS if settings.demo_admin else STOCK_PERMISSIONS
+    )
     app.mount("/static", StaticFiles(directory=PACKAGE_DIR / "static"), name="static")
 
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok", "version": __version__, "mode": settings.mode.value}
 
-    @app.get("/", response_class=HTMLResponse)
-    def home(request: Request) -> HTMLResponse:
-        return templates.TemplateResponse(request, "home.html", {"mode": settings.mode.value})
-
-    # Routers and middleware are registered here as modules are built, e.g.:
-    # app.include_router(patients.routes.router, prefix="/patients")
+    install_error_handlers(app)
+    install_denied_page(app)
+    install_module_handler(app)
+    app.include_router(stock_router)
+    app.include_router(stock_ui_router)
+    app.include_router(pharmacy_ui_router)
+    app.include_router(orders_ui_router)
+    app.include_router(pharmacy_router)
+    app.include_router(modules_ui_router)
+    app.include_router(ui_router)
+    app.include_router(print_router)
     return app

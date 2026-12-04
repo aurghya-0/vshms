@@ -1,0 +1,15 @@
+{% from "partials/_icon.html" import icon %}
+<section id="doc-lines" class="panel" aria-label="{{ _('Items on this order') }}">
+{% if f.rows %}
+  <div class="table-wrap"><table class="table lines">
+    <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Packs') }}</th><th scope="col" class="num">{{ _('Expected rate ₹ per pack') }}</th><th scope="col"><span class="visually-hidden">{{ _('Remove') }}</span></th></tr></thead>
+    <tbody>{% for r in f.rows %}<tr>
+      <td><input type="hidden" name="iid" value="{{ r.item.id }}"><div class="cell-name"><b>{{ r.item.name }}</b><span>{{ _('pack of') }} {{ r.item.pack_size }} {{ r.item.unit }}{% if r.on_hand %} · {{ r.on_hand }} {{ _('in stock') }}{% endif %}</span></div>{% if r.error %}<p class="error">{{ _(r.error) }}</p>{% endif %}</td>
+      <td class="num"><input class="input input--num qty" name="qty" value="{{ r.quantity }}" inputmode="numeric" aria-label="{{ _('Packs of') }} {{ r.item.name }}"></td>
+      <td class="num"><input class="input input--num" name="rate" value="{{ r.rate }}" inputmode="decimal" aria-label="{{ _('Rate of') }} {{ r.item.name }}" size="8"></td>
+      <td class="actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="{{ _('Remove') }} {{ r.item.name }}" hx-post="/stock/orders/lines?remove={{ r.item.id }}" hx-include="#doc-form" hx-target="#doc-lines" hx-swap="outerHTML">{{ icon('trash') }}</button></td></tr>{% endfor %}</tbody></table></div>
+  <div class="doc-foot"><button class="btn btn--primary" type="submit">{{ _('Create order') }}</button></div>
+{% else %}
+  <div class="empty"><h2>{{ _('No items yet') }}</h2><p>{{ _('Search above to add items, or start from the low-stock list.') }}</p></div>
+{% endif %}
+</section>

@@ -1,0 +1,4 @@
+{#- HTMX response for any change to the bill: the lines (main target) plus the summary (oob). -#}
+{% set oob = true %}
+{% include "billing/_lines.html" %}
+{% include "billing/_summary.html" %}

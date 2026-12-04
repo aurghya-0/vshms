@@ -1,0 +1,17 @@
+{#- Medicine suggestions under the search box. Each button adds one line to the sale. -#}
+{% from "partials/_icon.html" import icon %}
+{% for item, usable, mrp in rows %}
+<button type="button" role="option" hx-post="/pharmacy/lines?add={{ item.id }}" hx-target="#bill-lines" hx-swap="outerHTML"
+        hx-on::after-request="document.getElementById('svc-q').value = ''; document.getElementById('suggest').innerHTML = '';" hx-on::after-settle="var r = document.querySelectorAll('#bill-lines .qty'); var l = r[r.length - 1]; if (l) { l.focus(); l.select(); }">
+  <span>
+    {{ item.name }}
+    <small>
+      {% if item.schedule != 'none' %}{{ _(schedule_note[item.schedule]) }} · {% endif %}
+      {% if usable > 0 %}{{ usable }} {{ item.unit }} {{ _('usable') }}{% else %}{{ _('Out of stock') }}{% endif %}
+    </small>
+  </span>
+  <span class="suggest__price">{% if mrp is not none %}₹{{ mrp|paise }}{% if item.pack_size > 1 %} <small>{{ _('per') }} {{ item.pack_size }}</small>{% endif %}{% endif %}</span>
+</button>
+{% else %}
+{% if query.strip() %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('No medicine matches') }} “{{ query }}”.</p>{% endif %}
+{% endfor %}
