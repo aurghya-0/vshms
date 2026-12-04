@@ -154,11 +154,21 @@ def _rate(category: BedCategory, kind: ChargeKind) -> int:
     }[kind]
 
 
-def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry) -> SyncResult:
-    """Bring the bed, nursing and visit lines in line with the stay as it stands at
-    ``entry.now``: add days not yet charged, reverse days that no longer apply (a discharge
-    entered earlier, a cancelled admission, a different category after a transfer was undone).
-    Calling it again with nothing changed adds and reverses nothing."""
+@dataclass(frozen=True)
+class DailyPlan:
+    """What ``sync_daily_charges`` would do now: lines to reverse and lines to add."""
+
+    to_reverse: list[IpdCharge]
+    to_add: list[tuple[str, date, BedCategory, int]]  # (kind, date, category, rate)
+
+    @property
+    def pending_paise(self) -> int:
+        """The change to the account if the plan were carried out."""
+        return sum(rate for *_, rate in self.to_add) - sum(c.amount_paise for c in self.to_reverse)
+
+
+def plan_daily(session: Session, *, admission_id: str, as_of: datetime) -> DailyPlan:
+    """Work out, without writing anything, how the daily lines differ from the stay."""
     try:
         state = adm.get(session, admission_id)
     except adm.AdmissionError:
@@ -166,24 +176,37 @@ def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry)
     wanted: dict[tuple[str, date], tuple[BedCategory, int]] = {}
     if state is not None:
         spans, categories = _spans(session, state)
-        for day in bed_days(spans, policy=settings(session).policy, as_of=adm.utc(entry.now)):
+        for day in bed_days(spans, policy=settings(session).policy, as_of=adm.utc(as_of)):
             category = categories[day.category_id]
             for kind in DAILY_KINDS:
                 rate = _rate(category, kind)
                 if rate > 0:
                     wanted[(kind.value, day.on)] = (category, rate)
     standing = {(c.kind, c.charge_date): c for c in _standing(session, admission_id) if c.automatic}
-    reversed_count = 0
-    for key, line in standing.items():
-        target = wanted.get(key)
-        if target is None or target[0].id != line.category_id:
-            _reverse(session, line, "The stay changed", entry)
-            reversed_count += 1
-    added = 0
-    for (code, on), (category, rate) in sorted(wanted.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-        posted = standing.get((code, on))
-        if posted is not None and posted.category_id == category.id:
-            continue  # already charged, at the rate of that day
+    to_reverse = [
+        line
+        for key, line in standing.items()
+        if (target := wanted.get(key)) is None or target[0].id != line.category_id
+    ]
+    to_add = [
+        (code, on, category, rate)
+        for (code, on), (category, rate) in sorted(
+            wanted.items(), key=lambda kv: (kv[0][1], kv[0][0])
+        )
+        if (posted := standing.get((code, on))) is None or posted.category_id != category.id
+    ]  # a day already charged in the same category keeps the rate of that day
+    return DailyPlan(to_reverse, to_add)
+
+
+def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry) -> SyncResult:
+    """Bring the bed, nursing and visit lines in line with the stay as it stands at
+    ``entry.now``: add days not yet charged, reverse days that no longer apply (a discharge
+    entered earlier, a cancelled admission, a different category after a transfer was undone).
+    Calling it again with nothing changed adds and reverses nothing."""
+    plan = plan_daily(session, admission_id=admission_id, as_of=entry.now)
+    for line in plan.to_reverse:
+        _reverse(session, line, "The stay changed", entry)
+    for code, on, category, rate in plan.to_add:
         name = DAILY_NAMES[ChargeKind(code)]
         session.add(IpdCharge(
             admission_id=admission_id, kind=code, charge_date=on,
@@ -191,8 +214,8 @@ def sync_daily_charges(session: Session, *, admission_id: str, entry: adm.Entry)
             rate_paise=rate, amount_paise=rate, automatic=True, entered_at=adm.utc(entry.now),
             entered_by_id=entry.actor_id,
         ))  # fmt: skip
-        added += 1
     session.flush()
+    added, reversed_count = len(plan.to_add), len(plan.to_reverse)
     if added or reversed_count:
         audit.record(session, action="ipd.charges.synced", now=entry.now,
                      actor_id=entry.actor_id, entity_type="admission", entity_id=admission_id,

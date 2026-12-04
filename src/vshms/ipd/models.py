@@ -118,12 +118,14 @@ class Discharge(SyncBase, Base):
 
 @append_only
 class IpdVoid(SyncBase, Base):
-    """Cancels one admission, bed move or discharge that was entered by mistake."""
+    """Cancels one admission, bed move, discharge or receipt that was entered by mistake."""
 
     __tablename__ = "ipd_void"
 
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
-    target_kind: Mapped[str] = mapped_column(String(16))  # admission | bed_move | discharge
+    target_kind: Mapped[str] = mapped_column(
+        String(16)
+    )  # admission | bed_move | discharge | receipt
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")
@@ -178,3 +180,29 @@ class IpdPolicy(SyncBase, Base):
     cutoff_hour: Mapped[int] = mapped_column(Integer)
     grace_hours: Mapped[int] = mapped_column(Integer)
     billing_mode: Mapped[str] = mapped_column(String(16))  # the usual mode for a new admission
+
+
+# ---- deposits and refunds (docs/IPD.md, part 4) -----------------------------------------------
+
+
+class ReceiptKind(StrEnum):
+    DEPOSIT = "deposit"  # money taken from the family: an advance, or a payment towards the bill
+    REFUND = "refund"  # money given back
+
+
+@append_only
+class IpdReceipt(SyncBase, Base):
+    """Money taken or given back against an admission, with its own receipt or voucher number.
+    A receipt made by mistake is cancelled by an ``IpdVoid`` row (``target_kind`` 'receipt')."""
+
+    __tablename__ = "ipd_receipt"
+
+    number: Mapped[str] = mapped_column(String(16), unique=True)  # 'D1/26-27/00004'
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(8))
+    amount_paise: Mapped[int] = mapped_column(Integer)  # always positive; ``kind`` gives the sign
+    mode: Mapped[str] = mapped_column(String(8))  # Cash, UPI, Card
+    reference: Mapped[str] = mapped_column(String(40), default="")  # UPI or card reference
+    note: Mapped[str] = mapped_column(Text, default="")  # a refund's reason
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")

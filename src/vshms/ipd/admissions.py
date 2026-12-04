@@ -30,6 +30,7 @@ from vshms.ipd.models import (
     BillingMode,
     Discharge,
     DischargeKind,
+    IpdReceipt,
     IpdVoid,
 )
 from vshms.ipd.models import Bed as BedRow
@@ -353,6 +354,16 @@ def _void(
 def cancel_admission(session: Session, *, admission_id: str, reason: str, entry: Entry) -> IpdVoid:
     """The patient was admitted by mistake (wrong patient, or never stayed)."""
     now_state = get(session, admission_id)
+    voided = _voided(session)
+    held = sum(
+        r.amount_paise if r.kind == "deposit" else -r.amount_paise
+        for r in session.scalars(select(IpdReceipt).where(IpdReceipt.admission_id == admission_id))
+        if r.id not in voided
+    )
+    if held > 0:
+        raise AdmissionError(
+            "Money was taken against this admission: cancel or refund the receipts first"
+        )
     return _void(session, admission_id, "admission", reason, entry, now_state.admission)
 
 
