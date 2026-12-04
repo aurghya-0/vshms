@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 23:37+0530\n"
+"POT-Creation-Date: 2026-12-04 23:52+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -447,6 +447,9 @@ msgstr "চার্জ"
 msgid "Charges entered"
 msgstr "লেখা চার্জ"
 
+msgid "Check the bed days to be added"
+msgstr "যোগ হওয়া বেডের দিন মিলিয়ে নিন"
+
 msgid "Check the spelling, or register the patient first."
 msgstr "বানান দেখুন, অথবা আগে রোগীকে নিবন্ধন করুন।"
 
@@ -469,6 +472,9 @@ msgstr "ডাক্তার বেছে নিন"
 
 msgid "Choose a free bed"
 msgstr "খালি বেড বাছুন"
+
+msgid "Choose the bed"
+msgstr "বেড বেছে নিন"
 
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
@@ -661,12 +667,18 @@ msgstr "জরুরি, ২৪ ঘণ্টা"
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
 
+msgid "Enter a past stay"
+msgstr "আগের ভর্তি লিখুন"
+
 msgid "Enter all 4 digits of the PIN."
 msgstr "পিনের ৪টি অঙ্কই লিখুন।"
 
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s-এর পিন লিখুন, অথবা অন্য কাউকে বেছে নিন।"
+
+msgid "Enter the stay"
+msgstr "ভর্তি লিখুন"
 
 msgid "Entered after the event"
 msgstr "পরে লেখা হয়েছে"
@@ -779,6 +791,14 @@ msgid ""
 "For a forgotten PIN, or after too many wrong tries. The old PIN stops "
 "working."
 msgstr "PIN ভুলে গেলে, বা অনেকবার ভুল চেষ্টার পরে। পুরোনো PIN আর কাজ করবে না।"
+
+msgid ""
+"For a stay kept on paper: enter it from the ward register on the "
+"discharge day. Charges, medicines and the final bill follow on the next "
+"page."
+msgstr ""
+"কাগজে রাখা ভর্তির জন্য: ছুটির দিনে ওয়ার্ড রেজিস্টার থেকে লিখুন। চার্জ, "
+"ওষুধ ও চূড়ান্ত বিল পরের পাতায়।"
 
 msgid ""
 "For someone who has left. They cannot sign in; their past work keeps "
@@ -1028,6 +1048,9 @@ msgstr "ফাঁকা রাখলে নিজে থেকেই তৈর�
 msgid "Let this person sign in again with their PIN."
 msgstr "এই ব্যক্তিকে তাঁর PIN দিয়ে আবার সাইন ইন করতে দিন।"
 
+msgid "Lines already entered for days that no longer apply are reversed then."
+msgstr "যে দিনগুলো আর প্রযোজ্য নয়, তার আগে লেখা লাইন তখন বাতিল হয়।"
+
 msgid "Lines sold"
 msgstr ""
 
@@ -1128,6 +1151,9 @@ msgstr "অন্য বেডে সরান"
 msgid "Move to another store"
 msgstr ""
 
+msgid "Moved to another bed"
+msgstr "অন্য বেডে সরানো হয়েছিল"
+
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
 "login update."
@@ -1217,6 +1243,9 @@ msgstr "কোনো ওষুধ মেলেনি"
 msgid "No medicines on this sale yet"
 msgstr ""
 
+msgid "No move"
+msgstr "সরানো হয়নি"
+
 msgid "No movements yet."
 msgstr ""
 
@@ -1284,6 +1313,9 @@ msgstr "অনুমতি নেই"
 
 msgid "Not enough stock for"
 msgstr ""
+
+msgid "Not recorded"
+msgstr "লেখা নেই"
 
 msgid "Not set"
 msgstr "নির্ধারিত নয়"
@@ -2151,6 +2183,9 @@ msgstr "রোগী কে"
 
 msgid "Who is using this computer?"
 msgstr "এই কম্পিউটার কে ব্যবহার করছেন?"
+
+msgid "Why it is entered now"
+msgstr "এখন কেন লেখা হচ্ছে"
 
 msgid "Why it was wrong"
 msgstr "ভুলটা কী ছিল"

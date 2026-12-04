@@ -96,7 +96,14 @@
 </div>
 
 <section id="charges" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Charges') }}</h2>
-  {% if acc.pending_paise %}<p class="hint">{{ _('Bed, nursing and visit charges for the days not yet entered are added when a bill is made.') }}</p>{% endif %}
+  {% if o.to_add and not locked %}
+  <details class="act"{% if not o.in_bed %} open{% endif %}><summary class="btn btn--sm btn--ghost">{{ _('Check the bed days to be added') }} ({{ o.to_add|length }})</summary>
+    <p class="hint">{{ _('Bed, nursing and visit charges for the days not yet entered are added when a bill is made.') }}{% if o.to_take_off %} {{ _('Lines already entered for days that no longer apply are reversed then.') }}{% endif %}</p>
+    <div class="table-wrap"><table class="table tbl--dense"><thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th></tr></thead><tbody>
+    {% for d in o.to_add %}<tr><td class="nowrap">{{ d.on|dmy }}</td><td>{{ kind_names[d.kind] }} <span class="hint">· {{ d.category }}</span></td><td class="num">{{ d.rate_paise|paise }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </details>
+  {% endif %}
   {% if o.charges %}
   <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Qty') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead><tbody>
   {% for row in o.charges %}{% set c = row.line %}<tr{% if row.reversed or row.is_reversal %} class="struck"{% endif %}>

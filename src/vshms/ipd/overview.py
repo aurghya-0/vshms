@@ -3,14 +3,14 @@ part 6). Read-only: the page's buttons go to ``admissions``, ``charges``, ``depo
 ``bills``."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy.orm import Session
 
 from vshms.admin.models import Practitioner
 from vshms.core.clock import INDIA
 from vshms.ipd import admissions as adm
-from vshms.ipd import bills, board, charges, deposits
+from vshms.ipd import beds, bills, board, charges, deposits
 from vshms.ipd.models import (
     Bed,
     BedCategory,
@@ -38,6 +38,16 @@ class ChargeRow:
 
 
 @dataclass(frozen=True)
+class DailyRow:
+    """A bed, nursing or visit line the next bill will add, shown for checking."""
+
+    kind: str
+    on: date
+    category: str
+    rate_paise: int
+
+
+@dataclass(frozen=True)
 class Overview:
     state: adm.AdmissionState
     patient: Patient
@@ -50,6 +60,8 @@ class Overview:
     bills: list[tuple[IpdBill, bool]]
     account: deposits.Account
     final_bill: IpdBill | None
+    to_add: list[DailyRow]
+    to_take_off: int  # daily lines already entered that no longer apply
 
     @property
     def in_bed(self) -> bool:
@@ -83,6 +95,7 @@ def overview(
     doctor = (session.get(Practitioner, state.admission.doctor_id)
               if state.admission.doctor_id else None)  # fmt: skip
     every = charges.lines(session, admission_id)
+    plan = charges.plan_daily(session, admission_id=admission_id, as_of=as_of)
     reversed_ids = {c.reverses_id for c in every if c.reverses_id}
     returned: dict[str, int] = {}
     for c in every:
@@ -101,6 +114,8 @@ def overview(
         bills=bills.bills(session, admission_id),
         account=deposits.account(session, admission_id, as_of=as_of, room_gst=room_gst),
         final_bill=adm.final_bill(session, admission_id),
+        to_add=[DailyRow(k, on, c.name, rate) for k, on, c, rate in plan.to_add],
+        to_take_off=len(plan.to_reverse),
     )  # fmt: skip
 
 
@@ -108,3 +123,10 @@ def transfer_beds(session: Session) -> list[tuple[str, str]]:
     """(bed id, label) of the free beds a patient can be moved to."""
     return [(bed.id, f"{bed.label} · {ward.name} · {category.name}")
             for ward, bed, category in board.free_beds(session)]  # fmt: skip
+
+
+def every_bed(session: Session) -> list[tuple[str, str]]:
+    """(bed id, label) of every bed in service, for entering a stay that has ended."""
+    return [(bed.id, f"{bed.label} · {w.ward.name} · {category.name}")
+            for w in beds.wards(session) if w.ward.active
+            for bed, category in w.beds if bed.active]  # fmt: skip

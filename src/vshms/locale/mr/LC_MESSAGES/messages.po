@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 23:37+0530\n"
+"POT-Creation-Date: 2026-12-04 23:52+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -450,6 +450,9 @@ msgstr "शुल्क"
 msgid "Charges entered"
 msgstr "नोंदवलेले शुल्क"
 
+msgid "Check the bed days to be added"
+msgstr "जोडले जाणारे खाट दिवस तपासा"
+
 msgid "Check the spelling, or register the patient first."
 msgstr "स्पेलिंग तपासा, किंवा आधी रुग्णाची नोंदणी करा."
 
@@ -472,6 +475,9 @@ msgstr "डॉक्टर निवडा"
 
 msgid "Choose a free bed"
 msgstr "रिकामी खाट निवडा"
+
+msgid "Choose the bed"
+msgstr "खाट निवडा"
 
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
@@ -664,12 +670,18 @@ msgstr "आपत्कालीन, २४ तास"
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
 
+msgid "Enter a past stay"
+msgstr "मागील मुक्काम नोंदवा"
+
 msgid "Enter all 4 digits of the PIN."
 msgstr "पिनचे सर्व ४ अंक टाका."
 
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s यांचा पिन टाका, किंवा दुसऱ्या कोणाला निवडा."
+
+msgid "Enter the stay"
+msgstr "मुक्काम नोंदवा"
 
 msgid "Entered after the event"
 msgstr "नंतर नोंदवले"
@@ -784,6 +796,14 @@ msgid ""
 msgstr ""
 "PIN विसरल्यास, किंवा खूप वेळा चुकीचा प्रयत्न झाल्यावर. जुना PIN चालणार "
 "नाही."
+
+msgid ""
+"For a stay kept on paper: enter it from the ward register on the "
+"discharge day. Charges, medicines and the final bill follow on the next "
+"page."
+msgstr ""
+"कागदावर ठेवलेल्या मुक्कामासाठी: डिस्चार्जच्या दिवशी वॉर्ड रजिस्टरमधून "
+"नोंदवा. शुल्क, औषधे आणि अंतिम बिल पुढील पानावर."
 
 msgid ""
 "For someone who has left. They cannot sign in; their past work keeps "
@@ -1033,6 +1053,9 @@ msgstr "रिकामे ठेवल्यास आपोआप तयार
 msgid "Let this person sign in again with their PIN."
 msgstr "या व्यक्तीला त्यांच्या PIN ने पुन्हा साइन इन करू द्या."
 
+msgid "Lines already entered for days that no longer apply are reversed then."
+msgstr "आता लागू नसलेल्या दिवसांच्या आधी नोंदवलेल्या ओळी तेव्हा उलटवल्या जातात."
+
 msgid "Lines sold"
 msgstr ""
 
@@ -1133,6 +1156,9 @@ msgstr "दुसऱ्या खाटेवर हलवा"
 msgid "Move to another store"
 msgstr ""
 
+msgid "Moved to another bed"
+msgstr "दुसऱ्या खाटेवर हलवले"
+
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
 "login update."
@@ -1222,6 +1248,9 @@ msgstr "कोणतेही औषध जुळले नाही"
 msgid "No medicines on this sale yet"
 msgstr ""
 
+msgid "No move"
+msgstr "हलवले नाही"
+
 msgid "No movements yet."
 msgstr ""
 
@@ -1287,6 +1316,9 @@ msgstr "परवानगी नाही"
 
 msgid "Not enough stock for"
 msgstr ""
+
+msgid "Not recorded"
+msgstr "नोंद नाही"
 
 msgid "Not set"
 msgstr "निश्चित नाही"
@@ -2152,6 +2184,9 @@ msgstr "रुग्ण कोण आहे"
 
 msgid "Who is using this computer?"
 msgstr "हा संगणक कोण वापरत आहे?"
+
+msgid "Why it is entered now"
+msgstr "आता का नोंदवले जात आहे"
 
 msgid "Why it was wrong"
 msgstr "चूक काय होती"

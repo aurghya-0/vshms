@@ -34,6 +34,7 @@
         <ul class="nav">
           <li><a href="/ipd" title="{{ _('Bed board') }}" {% if nav == 'ipd' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Bed board') }}</span></a></li>
           <li><a href="/ipd/admit" title="{{ _('Admit a patient') }}" {% if nav == 'ipd-admit' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Admit a patient') }}</span></a></li>
+          <li><a href="/ipd/stay" title="{{ _('Enter a past stay') }}" {% if nav == 'ipd-stay' %}aria-current="page"{% endif %}>{{ icon('clock') }}<span>{{ _('Enter a past stay') }}</span></a></li>
         </ul>
         {% endif %}
         {% if 'pharmacy' in modules or 'stock' in modules %}

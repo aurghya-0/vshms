@@ -474,3 +474,71 @@ async def return_medicine(
                             today=today)  # fmt: skip
 
     return _carry_out(db, admission_id, "Medicine taken back", "#medicines", act)
+
+
+# ---- a whole stay entered on the discharge day --------------------------------------------------
+
+Late = Annotated[Principal, Depends(require_ui("ipd.enter_late"))]
+STAY_KEYS = ("uhid", "doctor_id", "bed_id", "admitted_on", "admitted_time", "discharged_on",
+             "discharged_time", "kind", "late_reason")  # fmt: skip
+
+
+def _stay_page(
+    request: Request, db: DbSession, values: dict[str, str], moves: list[tuple[str, str, str]],
+    problem: str = "", status: int = 200,
+) -> Response:  # fmt: skip
+    patient = patients.get_by_uhid(db, values.get("uhid", "")) if values.get("uhid") else None
+    rows = moves + [("", "", "")] * max(0, 2 - len(moves))  # room for two moves
+    return render(request, "ipd/stay.html", {
+        "nav": "ipd-stay", "values": values, "moves": rows, "problem": problem,
+        "patient": patient, "beds": overview.every_bed(db), "doctors": opd.doctors(db),
+        "discharge_kinds": DISCHARGE_KINDS,
+    }, status_code=status)  # fmt: skip
+
+
+@router.get("/ipd/stay", response_class=HTMLResponse)
+def stay_form(request: Request, db: DbSession, _: Late, today: Today) -> Response:
+    values = {"uhid": request.query_params.get("uhid", ""), "admitted_on": "",
+              "discharged_on": today.isoformat(), "kind": "normal"}  # fmt: skip
+    return _stay_page(request, db, values, [])
+
+
+@router.get("/ipd/stay/patients", response_class=HTMLResponse)
+def find_stay_patient(request: Request, db: DbSession, _: Late, q: str = "") -> Response:
+    # A past stay may belong to someone in a bed now; the service checks for overlap.
+    found = [(p, False) for p in patients.search(db, q, limit=8)]
+    return render(request, "ipd/_patients.html", {"found": found, "query": q})
+
+
+@router.post("/ipd/stay")
+async def enter_stay(
+    request: Request, db: DbSession, user: Late, now: Now, today: Today
+) -> Response:
+    form = await request.form()
+    values = {k: formparse.text(form, k) for k in STAY_KEYS}
+    moves = [m for m in zip(formparse.column(form, "move_bed"), formparse.column(form, "move_on"),
+                            formparse.column(form, "move_at"), strict=False) if m[0]]  # fmt: skip
+    try:
+        patient = patients.get_by_uhid(db, values["uhid"])
+        if patient is None:
+            raise adm.AdmissionError("Choose the patient")
+        if not values["bed_id"]:
+            raise adm.AdmissionError("Choose the bed the patient was admitted to")
+        try:
+            kind = DischargeKind(values["kind"])
+        except ValueError as error:
+            raise adm.AdmissionError("Choose how the patient left") from error
+        admission = adm.enter_stay(
+            db, patient_id=patient.id, kind=kind, entry=entry_for(user, now, values["late_reason"]),
+            moves=[adm.Move(values["bed_id"],
+                            parse_moment(values["admitted_on"], values["admitted_time"]))]
+            + [adm.Move(bed, parse_moment(on, at)) for bed, on, at in moves],
+            discharged_at=parse_moment(values["discharged_on"], values["discharged_time"]),
+            device_code=request.app.state.settings.device_code, today=today,
+            doctor_id=values["doctor_id"] or None,
+        )  # fmt: skip
+        db.commit()
+    except adm.AdmissionError as error:
+        db.rollback()
+        return _stay_page(request, db, values, moves, str(error), 422)
+    return _page(admission.id, done=f"Stay entered: {admission.number}", anchor="#charges")

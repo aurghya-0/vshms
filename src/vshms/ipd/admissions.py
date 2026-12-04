@@ -17,6 +17,7 @@ Mistakes are cancelled with a void row: a whole admission, the last bed move, or
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from itertools import pairwise
 from typing import Any
 
 from sqlalchemy import select
@@ -345,6 +346,96 @@ def discharge(
     session.flush()
     _record(session, "ipd.discharged", now_state.admission, entry, late)
     return row
+
+
+# ---- a whole stay entered afterwards ----------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Move:
+    """One bed of a stay entered afterwards, from ``at`` until the next move or the discharge."""
+
+    bed_id: str
+    at: datetime
+
+
+def _check_overlap(session: Session, *, patient_id: str, bed: BedRow, start: datetime,
+                   end: datetime) -> None:  # fmt: skip
+    """Nobody else in ``bed`` between ``start`` and ``end``, and the patient in no other stay."""
+    for s in _live(session):
+        ends = s.ends_at
+        overlaps = utc(s.admission.admitted_at) < end and (ends is None or ends > start)
+        if s.admission.patient_id == patient_id and overlaps:
+            raise AdmissionError(
+                f"This patient was in hospital at that time (admission {s.admission.number})"
+            )
+        for stay in s.stays:
+            if (
+                stay.bed_id == bed.id
+                and stay.start < end
+                and (stay.end is None or stay.end > start)
+            ):
+                raise AdmissionError(
+                    f"Bed {bed.label} was taken at that time (admission {s.admission.number})"
+                )
+
+
+def enter_stay(
+    session: Session, *, patient_id: str, moves: list[Move], discharged_at: datetime,
+    kind: DischargeKind, entry: Entry, device_code: str, today: date,
+    doctor_id: str | None = None, billing_mode: BillingMode = BillingMode.AT_DISCHARGE,
+) -> Admission:  # fmt: skip
+    """Enter a stay that has already ended, all at once (the discharge-day screen, part 6d).
+
+    Unlike ``admit``, a bed only has to be free while this patient was in it, so a stay can be
+    entered after someone else has taken the bed. Every time is checked as late entry."""
+    patient = session.get(Patient, patient_id)
+    if patient is None or patient.deleted:
+        raise AdmissionError("No such patient")
+    if doctor_id is not None:
+        doctor = session.get(Practitioner, doctor_id)
+        if doctor is None or doctor.deleted:
+            raise AdmissionError("No such doctor")
+    if not moves:
+        raise AdmissionError("Choose the bed the patient was admitted to")
+    try:
+        kind_value = DischargeKind(kind).value
+    except ValueError as error:
+        raise AdmissionError("Choose how the patient left") from error
+    times = [utc(m.at) for m in moves] + [utc(discharged_at)]
+    if any(later <= earlier for earlier, later in pairwise(times)):
+        raise AdmissionError("Each bed move must be after the one before, and the discharge last")
+    lates = [_check_time(m.at, entry, "admission" if i == 0 else "transfer")
+             for i, m in enumerate(moves)]  # fmt: skip
+    lates.append(_check_time(discharged_at, entry, "discharge"))
+    beds_used = [_any_bed(session, m.bed_id) for m in moves]
+    for i, bed in enumerate(beds_used):
+        if bed.deleted:
+            raise AdmissionError("No such bed")
+        if i and bed.id == beds_used[i - 1].id:
+            raise AdmissionError(f"The patient is already in bed {bed.label}")
+        _check_overlap(session, patient_id=patient.id, bed=bed, start=times[i], end=times[i + 1])
+    try:
+        number = document_number(session, Admission.number, "A", device_code, today)
+    except ValueError as error:
+        raise AdmissionError(str(error)) from error
+    admission = Admission(
+        number=number, patient_id=patient.id, doctor_id=doctor_id, admitted_at=times[0],
+        billing_mode=BillingMode(billing_mode).value, **_stamp(entry, lates[0]),
+    )  # fmt: skip
+    session.add(admission)
+    session.flush()
+    for i, bed in enumerate(beds_used):
+        session.add(BedMove(admission_id=admission.id, bed_id=bed.id, moved_at=times[i],
+                            **_stamp(entry, lates[i])))  # fmt: skip
+    session.add(Discharge(admission_id=admission.id, discharged_at=times[-1], kind=kind_value,
+                          **_stamp(entry, lates[-1])))  # fmt: skip
+    session.flush()
+    _record(session, "ipd.admitted", admission, entry, lates[0])
+    for late in lates[1:-1]:
+        _record(session, "ipd.transferred", admission, entry, late)
+    _record(session, "ipd.discharged", admission, entry, lates[-1])
+    return admission
 
 
 # ---- corrections ------------------------------------------------------------------------------
