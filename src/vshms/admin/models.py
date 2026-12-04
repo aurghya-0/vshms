@@ -1,0 +1,38 @@
+"""Master data managed through the admin screens (task B4): departments and practitioners."""
+
+from sqlalchemy import Boolean, ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from vshms.core.sync_base import SyncBase
+from vshms.db import Base
+
+
+class Department(SyncBase, Base):
+    __tablename__ = "master_department"
+
+    code: Mapped[str] = mapped_column(String(16), unique=True)
+    name: Mapped[str] = mapped_column(String(80))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Practitioner(SyncBase, Base):
+    """A doctor. The medical council registration number is printed on prescriptions and bills,
+    so it is stored exactly as the council issued it (it is not validated here)."""
+
+    __tablename__ = "master_practitioner"
+
+    full_name: Mapped[str] = mapped_column(String(120))
+    qualification: Mapped[str] = mapped_column(String(120), default="")
+    council: Mapped[str] = mapped_column(String(80), default="")
+    registration_number: Mapped[str] = mapped_column(String(40), default="")
+    department_id: Mapped[str | None] = mapped_column(
+        ForeignKey("master_department.id"), nullable=True, index=True
+    )
+    department: Mapped[Department | None] = relationship()
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    def __str__(self) -> str:
+        return self.full_name

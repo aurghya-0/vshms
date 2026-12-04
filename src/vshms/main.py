@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from vshms import __version__, i18n
+from vshms.admin.setup import mount_admin
 from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
 from vshms.core import auth
@@ -83,4 +84,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(modules_ui_router)
     app.include_router(ui_router)
     app.include_router(print_router)
+    mount_admin(app)
     return app

@@ -26,3 +26,7 @@ uv run vshms set-pin owner                                          # optional 4
 - A failed attempt against an unknown username is recorded with no actor (so a flood of guesses does not lock anyone out, and also does not name anyone).
 - Locking is per account, not per device, so someone can lock a colleague out for 15 minutes by guessing wrongly. On a single-site offline system this trades availability for brute-force safety; an administrator can reset it at the console.
 - The OPD patient and billing screens still run on the in-memory demo store (B6, C6); their *access* is real.
+
+## The admin screens (/admin)
+
+SQLAdmin reuses this session: not signed in goes to `/login`; signed in without `admin.masters` is refused. Its forms carry no CSRF token, so a post whose `Origin` names another site is refused and the cookie is SameSite=Lax. **For the mentor's security review.** Nothing can be deleted there, hashes are never shown, and every create or change is audited (field names only).

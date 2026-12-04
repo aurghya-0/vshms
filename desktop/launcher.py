@@ -8,9 +8,7 @@
 
 NOT yet verified on Windows 10/11 (this was written and tested on Linux without a display).
 The pure parts (port, health wait, single-instance record) are unit-tested; the window itself
-needs a manual check. ``pywebview`` is imported only when the window opens, and is not in
-``pyproject.toml`` yet: it needs the project's approval first (CLAUDE.md: ask before adding a
-dependency), and is installed into the packaging environment by ``packaging/build.ps1``.
+needs a manual check. ``pywebview`` (extra ``desktop``) is imported only when the window opens.
 """
 
 import http.client

@@ -4,6 +4,8 @@ from logging.config import fileConfig
 
 from alembic import context
 
+import vshms.admin.models
+
 # Import every module's models here so autogenerate can see them, e.g.:
 import vshms.core.accounts
 import vshms.core.audit

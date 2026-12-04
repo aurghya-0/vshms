@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     data_dir: Path = Path.home() / ".vshms"
     # Leave empty to use an SQLite file inside data_dir.
     database_url: str = ""
+    # Encrypts the SQLite file with SQLCipher when set: 64 hex characters (a 256-bit key).
+    # Needs the "encrypted" extra (``uv sync --extra encrypted``). Where the key is kept on a
+    # real install is still open: see docs/adr/0005-sqlcipher-spike.md.
+    database_key: str = Field(default="", pattern=r"^([0-9a-fA-F]{64})?$")
     # Shown in the app header. Set VSHMS_HOSPITAL_NAME; a real settings screen arrives later.
     hospital_name: str = ""  # left off the paper when empty; the screens show "Your hospital"
     # Printed on bills, receipts and cards. Anything left empty is left off the paper.

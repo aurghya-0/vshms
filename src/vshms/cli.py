@@ -107,9 +107,13 @@ def backup_now(settings: Settings, *, to: str | None) -> int:
     try:
         db_path = backup.sqlite_path(settings.resolved_database_url)
         if to:
-            snapshot = backup.create_snapshot(db_path, Path(to), now=system_clock())
+            snapshot = backup.create_snapshot(
+                db_path, Path(to), now=system_clock(), key=settings.database_key
+            )
         else:
-            snapshot = backup.create_snapshot(db_path, settings.backup_dir, now=system_clock())
+            snapshot = backup.create_snapshot(
+                db_path, settings.backup_dir, now=system_clock(), key=settings.database_key
+            )
             backup.rotate(
                 settings.backup_dir,
                 hourly=settings.backup_hourly_keep,
@@ -124,9 +128,9 @@ def backup_now(settings: Settings, *, to: str | None) -> int:
     return 0
 
 
-def verify_backup(path: str) -> int:
+def verify_backup(path: str, key: str = "") -> int:
     try:
-        snapshot = backup.verify_snapshot(Path(path))
+        snapshot = backup.verify_snapshot(Path(path), key=key)
     except backup.BackupError as error:
         print(f"NOT SAFE TO RESTORE: {error}", file=sys.stderr)
         return 1
@@ -136,7 +140,7 @@ def verify_backup(path: str) -> int:
 
 def restore_backup(settings: Settings, path: str, *, assume_yes: bool) -> int:
     try:
-        snapshot = backup.verify_snapshot(Path(path))
+        snapshot = backup.verify_snapshot(Path(path), key=settings.database_key)
         db_path = backup.sqlite_path(settings.resolved_database_url)
         if not assume_yes:
             answer = input(
@@ -146,7 +150,9 @@ def restore_backup(settings: Settings, path: str, *, assume_yes: bool) -> int:
             if answer.strip().lower() not in {"y", "yes"}:
                 print("Nothing was changed.")
                 return 1
-        aside = backup.restore(snapshot.path, db_path, now=system_clock())
+        aside = backup.restore(
+            snapshot.path, db_path, now=system_clock(), key=settings.database_key
+        )
     except backup.BackupError as error:
         print(f"Restore refused: {error}", file=sys.stderr)
         return 1
@@ -228,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "backup":
         return backup_now(get_settings(), to=args.to)
     if args.command == "verify-backup":
-        return verify_backup(args.file)
+        return verify_backup(args.file, get_settings().database_key)
     if args.command == "restore":
         return restore_backup(get_settings(), args.file, assume_yes=args.yes)
 
