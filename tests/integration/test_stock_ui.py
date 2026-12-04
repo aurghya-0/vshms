@@ -987,3 +987,84 @@ def test_only_the_administrator_role_holds_the_administrator_only_permissions() 
     for code, (_name, held) in DEFAULT_ROLES.items():
         if code != "admin":
             assert not ADMIN_ONLY & held, code
+
+
+# ---- Medicines and suppliers: adding masters from the screen ---------------------------------
+
+
+def test_the_masters_screen_adds_a_medicine_with_its_gst_and_schedule(
+    ui: TestClient, app: FastAPI
+) -> None:
+    response = ui.post(
+        "/stock/masters/items",
+        data={
+            "name": "Montelukast 10 mg tablet", "unit": "tablet", "pack_size": "10",
+            "gst_rate": "12", "schedule": "H", "reorder_level": "50",
+        },
+        follow_redirects=True,
+    )  # fmt: skip
+
+    assert response.status_code == 200 and "Montelukast 10 mg tablet added" in response.text
+    item = one(app, Item, name="Montelukast 10 mg tablet")
+    assert item.code.startswith("ITM-") and item.gst_rate_bp == 1200 and item.schedule == "H"
+    assert item.store_kind == "pharmacy" and item.pack_size == 10 and item.reorder_level == 50
+
+
+def test_a_medicine_added_on_the_masters_screen_can_be_received(
+    ui: TestClient, app: FastAPI
+) -> None:
+    ui.post("/stock/masters/items", data={"name": "Montelukast 10 mg tablet", "gst_rate": "12"})
+
+    found = ui.get("/stock/receive/items", params={"q": "montelukast"})
+
+    assert "Montelukast 10 mg tablet" in found.text
+
+
+def test_a_blank_gst_rate_is_left_unset_and_a_bad_one_is_refused(
+    ui: TestClient, app: FastAPI
+) -> None:
+    ui.post("/stock/masters/items", data={"name": "Unpriced syrup", "unit": "ml"})
+
+    bad = ui.post(
+        "/stock/masters/items", data={"name": "Bad rate", "gst_rate": "250"},
+        follow_redirects=True,
+    )  # fmt: skip
+
+    assert one(app, Item, name="Unpriced syrup").gst_rate_bp is None
+    assert "GST rate must be between 0% and 100%" in bad.text
+    assert one(app, Item, name="Bad rate") is None
+
+
+def test_a_duplicate_item_code_is_refused_without_a_server_error(
+    ui: TestClient, app: FastAPI
+) -> None:
+    ui.post("/stock/masters/items", data={"name": "First", "code": "dup-1"})
+
+    again = ui.post(
+        "/stock/masters/items", data={"name": "Second", "code": "DUP-1"},
+        follow_redirects=True,
+    )  # fmt: skip
+
+    assert again.status_code == 200 and "already in use" in again.text
+    assert one(app, Item, name="Second") is None
+
+
+def test_the_masters_screen_adds_suppliers_and_stores(ui: TestClient, app: FastAPI) -> None:
+    ui.post("/stock/masters/suppliers", data={"name": "Eastern Distributors", "gstin": "x"})
+    ui.post("/stock/masters/stores", data={"name": "Ward store", "code": "ws1", "kind": "hospital"})
+
+    page = ui.get("/stock/masters").text
+
+    assert one(app, Supplier, name="Eastern Distributors").gstin == "X"
+    assert one(app, Store, code="WS1").kind == "hospital"
+    assert "Eastern Distributors" in page and "Ward store (WS1)" in page
+
+
+def test_only_someone_with_stock_masters_may_use_the_masters_screen(app: FastAPI) -> None:
+    Base.metadata.create_all(app.state.engine)
+    with signed_in_client(app, "stock.view") as client:
+        page = client.get("/stock/masters")
+        post = client.post("/stock/masters/items", data={"name": "Sneaky"})
+
+    assert page.status_code == 403 and post.status_code == 403
+    assert one(app, Item, name="Sneaky") is None

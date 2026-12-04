@@ -37,13 +37,19 @@
           <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
           <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
           <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
+          {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicines and suppliers') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicines and suppliers') }}</span></a></li>{% endif %}
           <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>
           {% endif %}
         </ul>
         {% endif %}
-        {% if can_manage_modules %}
+        {% if can_manage_people or can_manage_modules %}
         <ul class="nav nav--end">
-          <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>
+          {% if can_manage_people %}
+          <li><a href="/settings/users" title="{{ _('Users') }}" {% if nav == 'users' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Users') }}</span></a></li>
+          <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Doctors') }}</span></a></li>
+          {% endif %}
+          {% if can_manage_modules %}
+          <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>{% endif %}
         </ul>
         {% endif %}
       </nav>

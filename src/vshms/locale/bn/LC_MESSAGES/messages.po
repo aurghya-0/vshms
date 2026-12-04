@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 13:28+0000\n"
+"POT-Creation-Date: 2026-12-04 20:51+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -61,8 +61,17 @@ msgstr "ABHA নম্বর বা ঠিকানা"
 msgid "Actions"
 msgstr "কাজ"
 
+msgid "Add a doctor"
+msgstr "ডাক্তার যোগ করুন"
+
+msgid "Add a doctor above to start issuing OPD tokens."
+msgstr "OPD টোকেন দিতে উপরে ডাক্তার যোগ করুন।"
+
 msgid "Add a medicine"
 msgstr ""
+
+msgid "Add a medicine or item"
+msgstr "ওষুধ বা সামগ্রী যোগ করুন"
 
 msgid "Add a medicine: name, generic name or barcode"
 msgstr ""
@@ -76,6 +85,15 @@ msgstr "পরিষেবা বা পরীক্ষা যোগ করু�
 msgid "Add a service to the bill"
 msgstr "বিলে পরিষেবা যোগ করুন"
 
+msgid "Add a store"
+msgstr "স্টোর যোগ করুন"
+
+msgid "Add a supplier"
+msgstr "সরবরাহকারী যোগ করুন"
+
+msgid "Add a user"
+msgstr "ব্যবহারকারী যোগ করুন"
+
 msgid "Add an item"
 msgstr ""
 
@@ -87,6 +105,31 @@ msgstr ""
 
 msgid "Add an item to request"
 msgstr ""
+
+msgid "Add doctor"
+msgstr "ডাক্তার যোগ করুন"
+
+msgid "Add item"
+msgstr "সামগ্রী যোগ করুন"
+
+msgid "Add store"
+msgstr "স্টোর যোগ করুন"
+
+msgid "Add supplier"
+msgstr "সরবরাহকারী যোগ করুন"
+
+msgid ""
+"Add the medicines, supplies, suppliers and stores this hospital uses. Add"
+" an item before you receive it."
+msgstr ""
+"এই হাসপাতালে ব্যবহৃত ওষুধ, সামগ্রী, সরবরাহকারী ও স্টোর যোগ করুন। গ্রহণ "
+"করার আগে সামগ্রী যোগ করুন।"
+
+msgid "Add user"
+msgstr "ব্যবহারকারী যোগ করুন"
+
+msgid "Add your first medicine above."
+msgstr "উপরে আপনার প্রথম ওষুধ যোগ করুন।"
 
 msgid "Address"
 msgstr "ঠিকানা"
@@ -285,6 +328,9 @@ msgstr ""
 msgid "Close order"
 msgstr ""
 
+msgid "Code"
+msgstr "কোড"
+
 msgid "Collected today"
 msgstr "আজ আদায়"
 
@@ -360,11 +406,24 @@ msgstr "যাঁর টোকেন, তাঁর জন্য ডাক্ত�
 msgid "Doctors"
 msgstr "ডাক্তারগণ"
 
+msgid ""
+"Doctors shown in the OPD queue and on tokens and bills. A doctor marked "
+"not available stays in the queue but gets no new tokens."
+msgstr ""
+"OPD সারি, টোকেন ও বিলে দেখানো ডাক্তার। অনুপলব্ধ চিহ্নিত ডাক্তার সারিতে "
+"থাকেন কিন্তু নতুন টোকেন পান না।"
+
 msgid "Done"
 msgstr "সম্পন্ন"
 
 msgid "Dose changed, bought twice"
 msgstr ""
+
+msgid "Drug licence number"
+msgstr "ওষুধ লাইসেন্স নম্বর"
+
+msgid "Drug schedule"
+msgstr "ওষুধের তফসিল"
 
 msgid "Duplicate copy"
 msgstr "ডুপ্লিকেট কপি"
@@ -390,6 +449,9 @@ msgstr ""
 
 msgid "Every item is above its reorder level."
 msgstr ""
+
+msgid "Existing"
+msgstr "বিদ্যমান"
 
 msgid "Existing records are kept when a part is turned off."
 msgstr "কোনো অংশ বন্ধ করলেও আগের তথ্য থেকে যায়।"
@@ -461,17 +523,43 @@ msgstr ""
 msgid "Free packs of"
 msgstr ""
 
+msgid "From 5 pm"
+msgstr "বিকেল ৫টা থেকে"
+
 msgid "Front"
 msgstr "সামনে"
 
 msgid "Full name"
 msgstr "পুরো নাম"
 
+msgid "GST"
+msgstr "GST"
+
+msgid "GST rate %"
+msgstr "GST হার %"
+
+msgid "GSTIN"
+msgstr "GSTIN"
+
+msgid "General store"
+msgstr "সাধারণ স্টোর"
+
+msgid "Generic name"
+msgstr "জেনেরিক নাম"
+
+msgid ""
+"Give a PIN, a password, or both. Only the administrator can change them "
+"later."
+msgstr "PIN, পাসওয়ার্ড বা দুটোই দিন। পরে শুধু প্রশাসক এগুলি বদলাতে পারেন।"
+
 msgid "Goods received"
 msgstr ""
 
 msgid "Guardian"
 msgstr "অভিভাবক"
+
+msgid "HSN code"
+msgstr "HSN কোড"
 
 msgid "Home"
 msgstr "হোম"
@@ -541,6 +629,9 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
+msgid "Item code"
+msgstr "সামগ্রীর কোড"
+
 msgid "Items"
 msgstr ""
 
@@ -553,8 +644,14 @@ msgstr ""
 msgid "Items received"
 msgstr ""
 
+msgid "Kept in"
+msgstr "রাখা হয়"
+
 msgid "Keyboard shortcuts"
 msgstr "কীবোর্ড শর্টকাট"
+
+msgid "Kind"
+msgstr "ধরন"
 
 msgid "Language"
 msgstr "ভাষা"
@@ -565,6 +662,16 @@ msgstr "শেষ ব্যাকআপ %(when)s"
 
 msgid "Last visit"
 msgstr "শেষ ভিজিট"
+
+msgid ""
+"Leave blank if not known yet. A sale will not price the item until it is "
+"set."
+msgstr ""
+"এখনও জানা না থাকলে ফাঁকা রাখুন। হার নির্ধারণ না হওয়া পর্যন্ত বিক্রিতে "
+"দাম ধরা হবে না।"
+
+msgid "Left blank, one is made for you."
+msgstr "ফাঁকা রাখলে নিজে থেকেই তৈরি হবে।"
 
 msgid "Lines sold"
 msgstr ""
@@ -593,11 +700,23 @@ msgstr "মূল"
 msgid "Male"
 msgstr "পুরুষ"
 
+msgid "Mark available"
+msgstr "উপলব্ধ চিহ্নিত করুন"
+
+msgid "Mark not available"
+msgstr "অনুপলব্ধ চিহ্নিত করুন"
+
+msgid "Medical council"
+msgstr "মেডিক্যাল কাউন্সিল"
+
 msgid "Medicine"
 msgstr ""
 
 msgid "Medicines"
 msgstr ""
+
+msgid "Medicines and suppliers"
+msgstr "ওষুধ ও সরবরাহকারী"
 
 msgid "Medicines on this sale"
 msgstr ""
@@ -622,6 +741,9 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr "আমার কাগজে লেটারহেড আছে"
 
+msgid "Name"
+msgstr "নাম"
+
 msgid "Needs"
 msgstr "প্রয়োজন"
 
@@ -630,6 +752,9 @@ msgstr "মোট প্রদেয়"
 
 msgid "Net amount ₹"
 msgstr "মোট প্রদেয় ₹"
+
+msgid "New PIN"
+msgstr "নতুন PIN"
 
 msgid "New indent"
 msgstr ""
@@ -655,6 +780,9 @@ msgstr "এখনও কোনো ব্যাকআপ নেই"
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No doctors yet"
+msgstr "এখনও কোনো ডাক্তার নেই"
+
 msgid "No indents here"
 msgstr ""
 
@@ -662,7 +790,7 @@ msgid "No item matches"
 msgstr ""
 
 msgid "No items yet"
-msgstr ""
+msgstr "এখনও কোনো সামগ্রী নেই"
 
 msgid "No medicine matches"
 msgstr ""
@@ -707,7 +835,7 @@ msgid "No token issued yet."
 msgstr "এখনও কোনো টোকেন দেওয়া হয়নি।"
 
 msgid "None"
-msgstr ""
+msgstr "কোনোটি নয়"
 
 msgid "Not allowed"
 msgstr "অনুমতি নেই"
@@ -715,14 +843,23 @@ msgstr "অনুমতি নেই"
 msgid "Not enough stock for"
 msgstr ""
 
+msgid "Not set"
+msgstr "নির্ধারিত নয়"
+
 msgid "Not set:"
 msgstr "নির্ধারিত নয়:"
+
+msgid "Not taking patients"
+msgstr "রোগী দেখছেন না"
 
 msgid "Not turned on"
 msgstr "চালু নেই"
 
 msgid "Note"
 msgstr ""
+
+msgid "Note shown in the queue"
+msgstr "সারিতে দেখানো মন্তব্য"
 
 msgid "Notes"
 msgstr ""
@@ -757,6 +894,12 @@ msgstr "আজ OPD"
 msgid "OPD token"
 msgstr "OPD টোকেন"
 
+msgid "Off"
+msgstr "বন্ধ"
+
+msgid "On"
+msgstr "চালু"
+
 msgid "On hand"
 msgstr ""
 
@@ -790,11 +933,17 @@ msgstr "অন্যান্য"
 msgid "Out of stock"
 msgstr ""
 
+msgid "PIN (4 digits)"
+msgstr "PIN (৪ অঙ্ক)"
+
 msgid "PIN code"
 msgstr "পিন কোড"
 
 msgid "PIN digit"
 msgstr "পিনের অঙ্ক"
+
+msgid "Pack"
+msgstr "প্যাক"
 
 msgid "Packs"
 msgstr ""
@@ -810,6 +959,9 @@ msgstr "পরিশোধের মাধ্যম"
 
 msgid "Paid in full"
 msgstr "সম্পূর্ণ পরিশোধিত"
+
+msgid "Paracetamol 500 mg tablet"
+msgstr "প্যারাসিটামল ৫০০ mg ট্যাবলেট"
 
 msgid "Password"
 msgstr "পাসওয়ার্ড"
@@ -841,11 +993,17 @@ msgstr "পরিশোধকারী"
 msgid "Payment"
 msgstr "পেমেন্ট"
 
+msgid "Pharmacy"
+msgstr "ফার্মেসি"
+
 msgid "Pharmacy and stock"
 msgstr "ফার্মেসি ও স্টক"
 
 msgid "Pharmacy counter"
 msgstr "ফার্মেসি কাউন্টার"
+
+msgid "Phone"
+msgstr "ফোন"
 
 msgid "Please bring this bill and the patient card for the report."
 msgstr "রিপোর্টের জন্য অনুগ্রহ করে এই বিল ও রোগীর কার্ড সঙ্গে আনুন।"
@@ -891,6 +1049,9 @@ msgstr "ক্রয়ের আদেশ"
 
 msgid "Qty"
 msgstr "পরিমাণ"
+
+msgid "Qualification"
+msgstr "যোগ্যতা"
 
 msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
@@ -956,7 +1117,7 @@ msgid "Registered"
 msgstr "নিবন্ধিত"
 
 msgid "Registration number"
-msgstr ""
+msgstr "নিবন্ধন সংখ্যা"
 
 msgid "Reject"
 msgstr ""
@@ -976,8 +1137,14 @@ msgstr ""
 msgid "Reorder at"
 msgstr ""
 
+msgid "Reorder level (units)"
+msgstr "পুনরায় অর্ডারের স্তর (একক)"
+
 msgid "Requested"
 msgstr ""
+
+msgid "Roles"
+msgstr "ভূমিকা"
 
 msgid "Sale"
 msgstr ""
@@ -1015,6 +1182,9 @@ msgstr "নিবন্ধন সংরক্ষণ করুন"
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
 
+msgid "Schedule"
+msgstr "তফসিল"
+
 msgid ""
 "Schedule H1, X and narcotic sales are entered in the statutory register "
 "automatically."
@@ -1051,11 +1221,20 @@ msgstr "মোবাইল, নাম বা UHID দিয়ে খুঁজ�
 msgid "Search by mobile, name or UHID."
 msgstr "মোবাইল, নাম বা UHID দিয়ে খুঁজুন।"
 
+msgid "Search items"
+msgstr "সামগ্রী খুঁজুন"
+
+msgid "Search items by name, generic name or code"
+msgstr "নাম, জেনেরিক নাম বা কোড দিয়ে সামগ্রী খুঁজুন"
+
 msgid "Search patients"
 msgstr "রোগী খুঁজুন"
 
 msgid "Search results"
 msgstr "খোঁজার ফল"
+
+msgid "Search to narrow the list."
+msgstr "তালিকা ছোট করতে খুঁজুন।"
 
 msgid "Second person signing off"
 msgstr ""
@@ -1078,6 +1257,9 @@ msgstr "পরিষেবাসমূহ"
 msgid "Services on this bill"
 msgstr "এই বিলের পরিষেবা"
 
+msgid "Set PIN"
+msgstr "PIN নির্ধারণ করুন"
+
 msgid ""
 "Set them in the .env file (VSHMS_HOSPITAL_...) and restart. They are left"
 " off the paper until then."
@@ -1099,6 +1281,9 @@ msgstr "শর্টকাট"
 
 msgid "Show or hide this list"
 msgstr "এই তালিকা দেখান বা লুকান"
+
+msgid "Showing the first"
+msgstr "প্রথম দেখানো হচ্ছে"
 
 msgid "Sign in"
 msgstr "সাইন ইন"
@@ -1169,14 +1354,29 @@ msgstr ""
 msgid "Store"
 msgstr ""
 
+msgid "Store code"
+msgstr "স্টোরের কোড"
+
+msgid "Store name"
+msgstr "স্টোরের নাম"
+
 msgid "Subtotal"
 msgstr "উপমোট"
 
 msgid "Supplier"
 msgstr ""
 
+msgid "Supplier name"
+msgstr "সরবরাহকারীর নাম"
+
 msgid "Supplier's invoice number"
 msgstr ""
+
+msgid "Switch off"
+msgstr "বন্ধ করুন"
+
+msgid "Switch on"
+msgstr "চালু করুন"
 
 msgid "Switch user"
 msgstr "ব্যবহারকারী বদলান"
@@ -1189,6 +1389,9 @@ msgstr ""
 
 msgid "Take back into stock"
 msgstr ""
+
+msgid "Taking patients"
+msgstr "রোগী দেখছেন"
 
 msgid "Thank you. Get well soon."
 msgstr "ধন্যবাদ। শীঘ্র সুস্থ হয়ে উঠুন।"
@@ -1215,6 +1418,9 @@ msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
 msgstr "রোগীকে জানানো হয়েছে তাঁর তথ্য কীভাবে ব্যবহার হয় এবং তিনি সম্মত।"
+
+msgid "The people who sign in to VSHMS, and what each may do."
+msgstr "যাঁরা VSHMS-এ সাইন ইন করেন এবং প্রত্যেকে কী করতে পারেন।"
 
 msgid "The ward sees this reason."
 msgstr ""
@@ -1251,6 +1457,12 @@ msgstr "আজ এক নজরে"
 msgid "Token"
 msgstr "টোকেন"
 
+msgid "Token letter"
+msgstr "টোকেনের অক্ষর"
+
+msgid "Tokens read A-01, A-02 …"
+msgstr "টোকেন হবে A-01, A-02 …"
+
 #, python-format
 msgid "Too many wrong tries. This account is locked until %(time)s."
 msgstr "অনেকবার ভুল চেষ্টা হয়েছে। এই অ্যাকাউন্ট %(time)s পর্যন্ত বন্ধ থাকবে।"
@@ -1274,6 +1486,12 @@ msgstr ""
 "এই টাকার UPI QR এখানে দেখা যাবে, রসিদ তৈরির সময় অফলাইনে বানানো হবে (কাজ "
 "C6)।"
 
+msgid "Unit"
+msgstr "একক"
+
+msgid "Units in one pack"
+msgstr "এক প্যাকে একক"
+
 msgid "Usable in store"
 msgstr ""
 
@@ -1285,6 +1503,9 @@ msgstr "এর বদলে আমার পিন ব্যবহার কর�
 
 msgid "Username"
 msgstr "ব্যবহারকারীর নাম"
+
+msgid "Users"
+msgstr "ব্যবহারকারী"
 
 msgid "Value at cost ₹"
 msgstr ""
@@ -1400,8 +1621,11 @@ msgstr "প্রযোজ্য নয়"
 msgid "not priced"
 msgstr ""
 
-msgid "optional"
+msgid "of"
 msgstr ""
+
+msgid "optional"
+msgstr "ঐচ্ছিক"
 
 msgid "order"
 msgstr ""
@@ -1436,6 +1660,9 @@ msgstr "ফল"
 msgid "sold singly"
 msgstr ""
 
+msgid "tablet, ml, piece …"
+msgstr "ট্যাবলেট, ml, পিস …"
+
 msgid "taken back"
 msgstr ""
 
@@ -1453,4 +1680,7 @@ msgstr "অপেক্ষমাণ"
 
 msgid "years"
 msgstr "বছর"
+
+#~ msgid "Doctors shown in the OPD queue and on tokens and bills."
+#~ msgstr "OPD সারি, টোকেন ও বিলে দেখানো ডাক্তার।"
 
