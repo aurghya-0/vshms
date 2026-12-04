@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 21:20+0530\n"
+"POT-Creation-Date: 2026-12-04 21:44+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,9 @@ msgstr ""
 
 #, python-format
 msgid "%(n)d min ago"
+msgstr ""
+
+msgid "A bed category sets the daily charges for every bed in it."
 msgstr ""
 
 msgid ""
@@ -61,6 +64,9 @@ msgid "ABHA number or address"
 msgstr ""
 
 msgid "Actions"
+msgstr ""
+
+msgid "Add a bed category first."
 msgstr ""
 
 msgid ""
@@ -98,6 +104,9 @@ msgstr ""
 msgid "Add a visiting doctor"
 msgstr ""
 
+msgid "Add a ward"
+msgstr ""
+
 msgid "Add an item"
 msgstr ""
 
@@ -108,6 +117,12 @@ msgid "Add an item to order"
 msgstr ""
 
 msgid "Add an item to request"
+msgstr ""
+
+msgid "Add beds"
+msgstr ""
+
+msgid "Add category"
 msgstr ""
 
 msgid "Add doctor"
@@ -128,6 +143,9 @@ msgstr ""
 msgid ""
 "Add the medicines, supplies, suppliers and stores this hospital uses. Add"
 " an item before you receive it."
+msgstr ""
+
+msgid "Add ward"
 msgstr ""
 
 msgid "Add your first medicine above."
@@ -243,6 +261,18 @@ msgstr ""
 msgid "Batch sold from"
 msgstr ""
 
+msgid "Bed"
+msgstr ""
+
+msgid "Bed categories and daily rates"
+msgstr ""
+
+msgid "Bed per day (₹)"
+msgstr ""
+
+msgid "Beds in service"
+msgstr ""
+
 msgid "Bill"
 msgstr ""
 
@@ -270,6 +300,9 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
+msgid "Bring back into service"
+msgstr ""
+
 msgid "Bring this receipt and your card."
 msgstr ""
 
@@ -285,10 +318,18 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Category"
+msgstr ""
+
 msgid "Category, consent and token"
 msgstr ""
 
 msgid "Change"
+msgstr ""
+
+msgid ""
+"Changing a rate applies to charges made from now on. Bills already made "
+"keep the old rate."
 msgstr ""
 
 msgid "Check the spelling, or register the patient first."
@@ -414,6 +455,9 @@ msgstr ""
 msgid "Doctor for the token of"
 msgstr ""
 
+msgid "Doctor's visit per day (₹)"
+msgstr ""
+
 msgid "Doctors"
 msgstr ""
 
@@ -509,6 +553,9 @@ msgstr ""
 msgid "Female"
 msgstr ""
 
+msgid "Female ward"
+msgstr ""
+
 msgid "Filter by doctor"
 msgstr ""
 
@@ -524,6 +571,9 @@ msgid ""
 msgstr ""
 
 msgid "Find this patient"
+msgstr ""
+
+msgid "First bed number"
 msgstr ""
 
 msgid "Fix the highlighted fields and save again."
@@ -557,6 +607,9 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
+msgid "G-01 and 4 beds adds G-01, G-02, G-03 and G-04."
+msgstr ""
+
 msgid "GST"
 msgstr ""
 
@@ -567,6 +620,9 @@ msgid "GSTIN"
 msgstr ""
 
 msgid "General store"
+msgstr ""
+
+msgid "General ward"
 msgstr ""
 
 msgid "Generic name"
@@ -596,10 +652,16 @@ msgstr ""
 msgid "How to reach them"
 msgstr ""
 
+msgid "ICU"
+msgstr ""
+
 msgid "If found, please return to the hospital above."
 msgstr ""
 
 msgid "In packs"
+msgstr ""
+
+msgid "In service"
 msgstr ""
 
 msgid ""
@@ -788,6 +850,9 @@ msgstr ""
 msgid "New PIN"
 msgstr ""
 
+msgid "New category"
+msgstr ""
+
 msgid "New indent"
 msgstr ""
 
@@ -919,6 +984,9 @@ msgstr ""
 msgid "Nurse"
 msgstr ""
 
+msgid "Nursing per day (₹)"
+msgstr ""
+
 msgid "OPD BILL"
 msgstr ""
 
@@ -968,6 +1036,9 @@ msgid "Original"
 msgstr ""
 
 msgid "Other"
+msgstr ""
+
+msgid "Out of service"
 msgstr ""
 
 msgid "Out of stock"
@@ -1194,6 +1265,9 @@ msgstr ""
 msgid "Roles"
 msgstr ""
 
+msgid "Room"
+msgstr ""
+
 msgid "Sale"
 msgstr ""
 
@@ -1222,6 +1296,9 @@ msgid "Save goods received"
 msgstr ""
 
 msgid "Save only"
+msgstr ""
+
+msgid "Save rates"
 msgstr ""
 
 msgid "Save the bill"
@@ -1451,6 +1528,9 @@ msgstr ""
 msgid "Take back into stock"
 msgstr ""
 
+msgid "Take out of service"
+msgstr ""
+
 msgid "Taking patients"
 msgstr ""
 
@@ -1591,6 +1671,12 @@ msgstr ""
 msgid "Waiting for delivery"
 msgstr ""
 
+msgid "Ward name"
+msgstr ""
+
+msgid "Wards and beds"
+msgstr ""
+
 msgid "What happened"
 msgstr ""
 
@@ -1625,6 +1711,9 @@ msgid "Your 4-digit PIN"
 msgstr ""
 
 msgid "Your role does not include this screen."
+msgstr ""
+
+msgid "beds"
 msgstr ""
 
 msgid "days"

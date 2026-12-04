@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:20+0530\n"
+"POT-Creation-Date: 2026-12-04 21:44+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -29,6 +29,9 @@ msgstr "%(n)d घंटे पहले"
 #, python-format
 msgid "%(n)d min ago"
 msgstr "%(n)d मिनट पहले"
+
+msgid "A bed category sets the daily charges for every bed in it."
+msgstr "बिस्तर की श्रेणी उसके हर बिस्तर का रोज़ का शुल्क तय करती है।"
 
 msgid ""
 "A doctor who signs in to VSHMS is added under Staff with the Doctor role."
@@ -69,6 +72,9 @@ msgstr "ABHA नंबर या पता"
 msgid "Actions"
 msgstr "कार्रवाई"
 
+msgid "Add a bed category first."
+msgstr "पहले बिस्तर श्रेणी जोड़ें।"
+
 msgid ""
 "Add a doctor above, or a staff member with the Doctor role, to start "
 "issuing OPD tokens."
@@ -106,6 +112,9 @@ msgstr "आपूर्तिकर्ता जोड़ें"
 msgid "Add a visiting doctor"
 msgstr "विज़िटिंग डॉक्टर जोड़ें"
 
+msgid "Add a ward"
+msgstr "वार्ड जोड़ें"
+
 msgid "Add an item"
 msgstr ""
 
@@ -117,6 +126,12 @@ msgstr ""
 
 msgid "Add an item to request"
 msgstr ""
+
+msgid "Add beds"
+msgstr "बिस्तर जोड़ें"
+
+msgid "Add category"
+msgstr "श्रेणी जोड़ें"
 
 msgid "Add doctor"
 msgstr "डॉक्टर जोड़ें"
@@ -139,6 +154,9 @@ msgid ""
 msgstr ""
 "इस अस्पताल में इस्तेमाल होने वाली दवाएँ, सामान, आपूर्तिकर्ता और भंडार "
 "जोड़ें। सामान प्राप्त करने से पहले उसे जोड़ें।"
+
+msgid "Add ward"
+msgstr "वार्ड जोड़ें"
 
 msgid "Add your first medicine above."
 msgstr "ऊपर अपनी पहली दवा जोड़ें।"
@@ -255,6 +273,18 @@ msgstr ""
 msgid "Batch sold from"
 msgstr ""
 
+msgid "Bed"
+msgstr "बिस्तर"
+
+msgid "Bed categories and daily rates"
+msgstr "बिस्तर श्रेणियाँ और रोज़ की दरें"
+
+msgid "Bed per day (₹)"
+msgstr "बिस्तर प्रति दिन (₹)"
+
+msgid "Beds in service"
+msgstr "चालू बिस्तर"
+
 msgid "Bill"
 msgstr "बिल"
 
@@ -282,6 +312,9 @@ msgstr "बिल बनाने वाले"
 msgid "Billing"
 msgstr "बिलिंग"
 
+msgid "Bring back into service"
+msgstr "फिर चालू करें"
+
 msgid "Bring this receipt and your card."
 msgstr "यह रसीद और अपना कार्ड साथ लाएँ।"
 
@@ -297,11 +330,21 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Category"
+msgstr "श्रेणी"
+
 msgid "Category, consent and token"
 msgstr "श्रेणी, सहमति और टोकन"
 
 msgid "Change"
 msgstr "बदलें"
+
+msgid ""
+"Changing a rate applies to charges made from now on. Bills already made "
+"keep the old rate."
+msgstr ""
+"दर बदलने पर वह अब से लगने वाले शुल्कों पर लागू होगी। बने हुए बिलों में "
+"पुरानी दर रहेगी।"
 
 msgid "Check the spelling, or register the patient first."
 msgstr "वर्तनी जाँचें, या पहले मरीज़ को पंजीकृत करें।"
@@ -434,6 +477,9 @@ msgstr "OPD टोकन के लिए डॉक्टर"
 msgid "Doctor for the token of"
 msgstr "इनके टोकन के लिए डॉक्टर:"
 
+msgid "Doctor's visit per day (₹)"
+msgstr "डॉक्टर विज़िट प्रति दिन (₹)"
+
 msgid "Doctors"
 msgstr "डॉक्टर"
 
@@ -533,6 +579,9 @@ msgstr "पिता, पति या अभिभावक"
 msgid "Female"
 msgstr "महिला"
 
+msgid "Female ward"
+msgstr "महिला वार्ड"
+
 msgid "Filter by doctor"
 msgstr "डॉक्टर के अनुसार छाँटें"
 
@@ -551,6 +600,9 @@ msgstr ""
 
 msgid "Find this patient"
 msgstr "इस मरीज़ को खोजें"
+
+msgid "First bed number"
+msgstr "पहला बिस्तर नंबर"
 
 msgid "Fix the highlighted fields and save again."
 msgstr "चिह्नित खाने ठीक करें और फिर सहेजें।"
@@ -587,6 +639,9 @@ msgstr "सामने"
 msgid "Full name"
 msgstr "पूरा नाम"
 
+msgid "G-01 and 4 beds adds G-01, G-02, G-03 and G-04."
+msgstr "G-01 और 4 बिस्तर देने पर G-01, G-02, G-03 और G-04 जुड़ेंगे।"
+
 msgid "GST"
 msgstr "GST"
 
@@ -598,6 +653,9 @@ msgstr "GSTIN"
 
 msgid "General store"
 msgstr "सामान्य भंडार"
+
+msgid "General ward"
+msgstr "जनरल वार्ड"
 
 msgid "Generic name"
 msgstr "जेनेरिक नाम"
@@ -621,16 +679,22 @@ msgid "House, street, village or locality"
 msgstr "मकान, गली, गाँव या इलाका"
 
 msgid "How many"
-msgstr ""
+msgstr "कितने"
 
 msgid "How to reach them"
 msgstr "उनसे संपर्क कैसे करें"
+
+msgid "ICU"
+msgstr "ICU"
 
 msgid "If found, please return to the hospital above."
 msgstr "मिलने पर कृपया ऊपर दिए अस्पताल में लौटा दें।"
 
 msgid "In packs"
 msgstr ""
+
+msgid "In service"
+msgstr "चालू"
 
 msgid ""
 "In the print dialog choose scale 100% (not \"fit to page\") and turn off "
@@ -824,6 +888,9 @@ msgstr "शुद्ध राशि ₹"
 msgid "New PIN"
 msgstr "नया PIN"
 
+msgid "New category"
+msgstr "नई श्रेणी"
+
 msgid "New indent"
 msgstr ""
 
@@ -957,6 +1024,9 @@ msgstr "कुछ भी सहेजा नहीं गया।"
 msgid "Nurse"
 msgstr "नर्स"
 
+msgid "Nursing per day (₹)"
+msgstr "नर्सिंग प्रति दिन (₹)"
+
 msgid "OPD BILL"
 msgstr "OPD बिल"
 
@@ -1007,6 +1077,9 @@ msgstr "मूल प्रति"
 
 msgid "Other"
 msgstr "अन्य"
+
+msgid "Out of service"
+msgstr "बंद"
 
 msgid "Out of stock"
 msgstr ""
@@ -1232,6 +1305,9 @@ msgstr ""
 msgid "Roles"
 msgstr "भूमिकाएँ"
 
+msgid "Room"
+msgstr "कमरा"
+
 msgid "Sale"
 msgstr ""
 
@@ -1261,6 +1337,9 @@ msgstr ""
 
 msgid "Save only"
 msgstr "केवल सहेजें"
+
+msgid "Save rates"
+msgstr "दरें सहेजें"
 
 msgid "Save the bill"
 msgstr "बिल सहेजें"
@@ -1491,6 +1570,9 @@ msgstr ""
 msgid "Take back into stock"
 msgstr ""
 
+msgid "Take out of service"
+msgstr "बंद करें"
+
 msgid "Taking patients"
 msgstr "मरीज़ देख रहे हैं"
 
@@ -1639,6 +1721,12 @@ msgstr ""
 msgid "Waiting for delivery"
 msgstr ""
 
+msgid "Ward name"
+msgstr "वार्ड का नाम"
+
+msgid "Wards and beds"
+msgstr "वार्ड और बिस्तर"
+
 msgid "What happened"
 msgstr ""
 
@@ -1674,6 +1762,9 @@ msgstr "आपका 4 अंकों का पिन"
 
 msgid "Your role does not include this screen."
 msgstr "आपकी भूमिका में यह स्क्रीन शामिल नहीं है।"
+
+msgid "beds"
+msgstr "बिस्तर"
 
 msgid "days"
 msgstr "दिन"

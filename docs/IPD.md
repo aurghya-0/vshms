@@ -35,7 +35,7 @@ Packages (they come with insurance, TPA and PM-JAY in M12), clinical notes and m
 
 ## Pull requests (each under about 400 lines, with tests)
 
-1. **Wards, rooms and beds:** masters, bed categories and rates, admin screen.
+1. **Wards, rooms and beds:** masters, bed categories and rates, admin screen (`/settings/wards`). **Done.** A room is a label on the bed rather than its own record.
 2. **Admit, transfer, discharge:** admission and bed-stay records, late admission entry, discharge types.
 3. **Charges:** a charge row against the admission, reversals, and the bed-day calculator for all three counting rules (property tests: no day counted twice, the same-day stay rule, the 31 March to 1 April boundary).
 4. **Deposits and refunds** against an admission.
