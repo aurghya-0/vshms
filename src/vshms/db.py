@@ -40,7 +40,7 @@ def sqlite_driver(key: str = "") -> Any:
     if not key:
         return sqlite3
     try:
-        import sqlcipher3  # type: ignore[import-untyped,unused-ignore]
+        import sqlcipher3  # type: ignore[import-untyped,import-not-found,unused-ignore]
     except ImportError as error:
         raise RuntimeError(
             "An encryption key is set but SQLCipher is not installed: uv sync --extra encrypted"
