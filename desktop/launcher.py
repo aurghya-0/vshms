@@ -15,6 +15,7 @@ import http.client
 import json
 import os
 import socket
+import sys
 import threading
 import time
 from collections.abc import Callable
@@ -115,8 +116,27 @@ def open_window(url: str) -> None:  # pragma: no cover - needs a display
     webview.start()  # returns when the last window closes
 
 
-def main() -> int:  # pragma: no cover - needs a display
+def check(result_file: Path, settings: Settings) -> int:
+    """Start the server, wait for /health, record how long that took, stop. No window: used by
+    the installer build to prove the packaged program starts, and to time a cold start."""
+    started = time.monotonic()
+    server = Server(settings, port := free_port())
+    server.start()
+    try:
+        ok = wait_until_healthy(f"http://{HOST}:{port}")
+    finally:
+        server.stop()
+    result_file.write_text(
+        f"{'ok' if ok else 'FAILED'} start_seconds={time.monotonic() - started:.2f}\n", "utf-8"
+    )
+    return 0 if ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a display
+    args = sys.argv[1:] if argv is None else argv
     settings = Settings()
+    if args[:1] == ["--check"] and len(args) == 2:
+        return check(Path(args[1]), settings)
     existing = running_instance(settings.data_dir)
     if existing is not None:
         open_window(existing)  # a second start shows the same hospital data, not a second server

@@ -63,3 +63,12 @@ def test_the_server_starts_answers_health_and_stops_cleanly(tmp_path: Path) -> N
 
     assert not server.thread.is_alive()
     assert not launcher.healthy(f"http://{launcher.HOST}:{port}", timeout=0.3)
+
+
+def test_check_mode_starts_the_server_and_records_the_result(tmp_path: Path) -> None:
+    result = tmp_path / "result.txt"
+
+    code = launcher.check(result, Settings(data_dir=tmp_path / "data"))
+
+    assert code == 0
+    assert result.read_text().startswith("ok start_seconds=")
