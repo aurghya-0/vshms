@@ -1,24 +1,29 @@
 """The ``vshms`` command: maintenance commands run from a terminal.
 
-    uv run vshms create-admin     first-run setup: the default roles and the first administrator
-    uv run vshms set-pin NAME     set (or reset) a person's 4-digit PIN
-    uv run vshms set-password NAME  set (or reset) a person's password
-    uv run vshms audit verify     check the audit log's hash chain
-
-Backup and restore commands are added by their own tasks.
+uv run vshms create-admin     first-run setup: the default roles and the first administrator
+uv run vshms set-pin NAME     set (or reset) a person's 4-digit PIN
+uv run vshms set-password NAME  set (or reset) a person's password
+uv run vshms audit verify     check the audit log's hash chain
+uv run vshms backup           snapshot into <data folder>/backups (and tidy old ones)
+uv run vshms backup --to F    snapshot into folder F, for example a USB drive
+uv run vshms verify-backup X  check a snapshot against its checksum and for damage
+uv run vshms restore X        replace the database with snapshot X (close the app first)
 """
 
 import argparse
+import contextlib
 import getpass
 import sys
 from collections.abc import Callable
+from pathlib import Path
 
 from argon2 import PasswordHasher
 from sqlalchemy import select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
-from vshms.config import get_settings
-from vshms.core import accounts, audit, auth
+from vshms.config import Settings, get_settings
+from vshms.core import accounts, audit, auth, backup
 from vshms.core.clock import system_clock
 from vshms.db import make_engine, make_session_factory
 
@@ -84,6 +89,70 @@ def _ask(prompt: str) -> str:
     return first
 
 
+def _audit_after(settings: Settings, action: str, detail: dict[str, str | int]) -> None:
+    """Record a backup event in the database's audit log, when it has one."""
+    engine = make_engine(settings)
+    try:
+        with make_session_factory(engine)() as session, contextlib.suppress(OperationalError):
+            # OperationalError: a database with no audit table yet (not migrated) has no log.
+            audit.record(session, action=action, now=system_clock(), detail=detail)
+            session.commit()
+    finally:
+        engine.dispose()
+
+
+def backup_now(settings: Settings, *, to: str | None) -> int:
+    try:
+        db_path = backup.sqlite_path(settings.resolved_database_url)
+        if to:
+            snapshot = backup.create_snapshot(db_path, Path(to), now=system_clock())
+        else:
+            snapshot = backup.create_snapshot(db_path, settings.backup_dir, now=system_clock())
+            backup.rotate(
+                settings.backup_dir,
+                hourly=settings.backup_hourly_keep,
+                daily=settings.backup_daily_keep,
+            )
+    except backup.BackupError as error:
+        print(f"Backup failed: {error}", file=sys.stderr)
+        return 1
+    print(f"Backup saved: {snapshot.path} ({snapshot.size_bytes:,} bytes).")
+    if to:
+        _audit_after(settings, "backup.exported", {"file": snapshot.path.name})
+    return 0
+
+
+def verify_backup(path: str) -> int:
+    try:
+        snapshot = backup.verify_snapshot(Path(path))
+    except backup.BackupError as error:
+        print(f"NOT SAFE TO RESTORE: {error}", file=sys.stderr)
+        return 1
+    print(f"Backup OK: made {snapshot.created_at:%d-%m-%Y %H:%M} UTC, checksum matches.")
+    return 0
+
+
+def restore_backup(settings: Settings, path: str, *, assume_yes: bool) -> int:
+    try:
+        snapshot = backup.verify_snapshot(Path(path))
+        db_path = backup.sqlite_path(settings.resolved_database_url)
+        if not assume_yes:
+            answer = input(
+                f"Replace the database at {db_path} with the backup made "
+                f"{snapshot.created_at:%d-%m-%Y %H:%M} UTC? The current one is kept aside. [y/N] "
+            )
+            if answer.strip().lower() not in {"y", "yes"}:
+                print("Nothing was changed.")
+                return 1
+        aside = backup.restore(snapshot.path, db_path, now=system_clock())
+    except backup.BackupError as error:
+        print(f"Restore refused: {error}", file=sys.stderr)
+        return 1
+    print("Restored." + (f" The previous database is kept as {aside}." if aside else ""))
+    _audit_after(settings, "backup.restored", {"file": snapshot.path.name})
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="vshms")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -96,7 +165,22 @@ def main(argv: list[str] | None = None) -> int:
     for kind in ("pin", "password"):
         sub = commands.add_parser(f"set-{kind}", help=f"set a person's {kind}")
         sub.add_argument("username")
+    backup_cmd = commands.add_parser("backup", help="take a snapshot of the database")
+    backup_cmd.add_argument("--to", help="a folder to save into, for example a USB drive")
+    verify_cmd = commands.add_parser("verify-backup", help="check a snapshot")
+    verify_cmd.add_argument("file")
+    restore_cmd = commands.add_parser("restore", help="replace the database with a snapshot")
+    restore_cmd.add_argument("file")
+    restore_cmd.add_argument("--yes", action="store_true", help="do not ask first")
     args = parser.parse_args(argv)
+
+    # These work on the database file itself, so they must not hold it open through an engine.
+    if args.command == "backup":
+        return backup_now(get_settings(), to=args.to)
+    if args.command == "verify-backup":
+        return verify_backup(args.file)
+    if args.command == "restore":
+        return restore_backup(get_settings(), args.file, assume_yes=args.yes)
 
     engine = make_engine(get_settings())
     try:

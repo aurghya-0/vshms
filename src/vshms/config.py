@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
     # default for a shared reception computer, not a legal value; hospitals may change it.
     idle_lock_minutes: int = Field(default=10, ge=1, le=480)
+    # How many automatic snapshots to keep: the newest of each of the last N hours / N days
+    # (docs/TASKS.md A5). Workflow defaults, not legal retention periods.
+    backup_hourly_keep: int = Field(default=24, ge=1)
+    backup_daily_keep: int = Field(default=30, ge=1)
     host: str = "127.0.0.1"
     port: int = 8710
 
@@ -57,6 +61,10 @@ class Settings(BaseSettings):
                 "4.5:1). Choose a darker colour, for example #0b5d4b."
             )
         return value
+
+    @property
+    def backup_dir(self) -> Path:
+        return self.data_dir / "backups"
 
     @property
     def resolved_database_url(self) -> str:
