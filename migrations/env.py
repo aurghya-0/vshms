@@ -11,6 +11,7 @@ import vshms.billing.models
 import vshms.core.accounts
 import vshms.core.audit
 import vshms.core.modules
+import vshms.ipd.models
 import vshms.masters.models
 import vshms.opd.models
 import vshms.patients.models

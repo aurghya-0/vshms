@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 21:20+0530\n"
+"POT-Creation-Date: 2026-12-04 23:52+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,18 @@ msgstr ""
 
 #, python-format
 msgid "%(n)d min ago"
+msgstr ""
+
+msgid "12 means leaving after 12 noon counts the discharge day"
+msgstr ""
+
+msgid "24-hour blocks from the admission time, with a grace period"
+msgstr ""
+
+msgid "24-hour blocks only"
+msgstr ""
+
+msgid "A bed category sets the daily charges for every bed in it."
 msgstr ""
 
 msgid ""
@@ -54,13 +66,30 @@ msgid ""
 "below; the original line stays on record."
 msgstr ""
 
+msgid ""
+"A same-day stay is always 1 day. If the patient moved to a dearer bed "
+"during a day, that day is charged at the dearer bed."
+msgstr ""
+
 msgid "A ward or department asks the store for stock with an indent."
 msgstr ""
 
 msgid "ABHA number or address"
 msgstr ""
 
+msgid "Absconded"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
 msgid "Actions"
+msgstr ""
+
+msgid "Add a bed category first."
+msgstr ""
+
+msgid "Add a charge"
 msgstr ""
 
 msgid ""
@@ -98,6 +127,9 @@ msgstr ""
 msgid "Add a visiting doctor"
 msgstr ""
 
+msgid "Add a ward"
+msgstr ""
+
 msgid "Add an item"
 msgstr ""
 
@@ -108,6 +140,15 @@ msgid "Add an item to order"
 msgstr ""
 
 msgid "Add an item to request"
+msgstr ""
+
+msgid "Add beds"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
+
+msgid "Add charge"
 msgstr ""
 
 msgid "Add doctor"
@@ -130,6 +171,9 @@ msgid ""
 " an item before you receive it."
 msgstr ""
 
+msgid "Add ward"
+msgstr ""
+
 msgid "Add your first medicine above."
 msgstr ""
 
@@ -140,6 +184,21 @@ msgid "Adds and manages medicines and stock; dispenses all medicines"
 msgstr ""
 
 msgid "Administrator"
+msgstr ""
+
+msgid "Admission no."
+msgstr ""
+
+msgid "Admit"
+msgstr ""
+
+msgid "Admit a patient"
+msgstr ""
+
+msgid "Admit here"
+msgstr ""
+
+msgid "Admitted"
 msgstr ""
 
 msgid "Against purchase order"
@@ -172,7 +231,13 @@ msgstr ""
 msgid "Allergy"
 msgstr ""
 
+msgid "Already admitted"
+msgstr ""
+
 msgid "Alternate mobile"
+msgstr ""
+
+msgid "Amount (₹)"
 msgstr ""
 
 msgid "Amount in words"
@@ -182,6 +247,9 @@ msgid "Amount ₹"
 msgstr ""
 
 msgid "An administrator can turn it on under Modules."
+msgstr ""
+
+msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr ""
 
 msgid "Approve"
@@ -234,6 +302,9 @@ msgstr ""
 msgid "Balance due"
 msgstr ""
 
+msgid "Balance ₹"
+msgstr ""
+
 msgid "Batch"
 msgstr ""
 
@@ -243,10 +314,45 @@ msgstr ""
 msgid "Batch sold from"
 msgstr ""
 
+msgid "Bed"
+msgstr ""
+
+msgid "Bed and doctor"
+msgstr ""
+
+msgid "Bed board"
+msgstr ""
+
+msgid "Bed categories and daily rates"
+msgstr ""
+
+msgid "Bed days not yet entered"
+msgstr ""
+
+msgid "Bed per day (₹)"
+msgstr ""
+
+msgid ""
+"Bed, nursing and visit charges for the days not yet entered are added "
+"when a bill is made."
+msgstr ""
+
+msgid "Beds given out twice"
+msgstr ""
+
+msgid "Beds in service"
+msgstr ""
+
 msgid "Bill"
 msgstr ""
 
 msgid "Bill another patient"
+msgstr ""
+
+msgid "Bill at discharge"
+msgstr ""
+
+msgid "Bill date"
 msgstr ""
 
 msgid "Bill no."
@@ -270,7 +376,24 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
+msgid "Bills"
+msgstr ""
+
+msgid "Bring back into service"
+msgstr ""
+
 msgid "Bring this receipt and your card."
+msgstr ""
+
+msgid "CANCELLED"
+msgstr ""
+
+msgid ""
+"Calendar days: the discharge day counts only if the patient leaves after "
+"the cut-off hour"
+msgstr ""
+
+msgid "Can be changed for one admission when the patient is admitted."
 msgstr ""
 
 msgid "Can sign in"
@@ -285,10 +408,33 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Cancel this admission"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
 msgid "Category, consent and token"
 msgstr ""
 
 msgid "Change"
+msgstr ""
+
+msgid ""
+"Changing a rate applies to charges made from now on. Bills already made "
+"keep the old rate."
+msgstr ""
+
+msgid "Charges"
+msgstr ""
+
+msgid "Charges entered"
+msgstr ""
+
+msgid "Check the bed days to be added"
 msgstr ""
 
 msgid "Check the spelling, or register the patient first."
@@ -305,6 +451,12 @@ msgid ""
 msgstr ""
 
 msgid "Choose a doctor"
+msgstr ""
+
+msgid "Choose a free bed"
+msgstr ""
+
+msgid "Choose the bed"
 msgstr ""
 
 msgid ""
@@ -348,6 +500,9 @@ msgstr ""
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
 msgstr ""
 
+msgid "Confirm"
+msgstr ""
+
 msgid "Continue"
 msgstr ""
 
@@ -366,6 +521,9 @@ msgstr ""
 msgid "Create order"
 msgstr ""
 
+msgid "Cut-off hour (0 to 23)"
+msgstr ""
+
 msgid "DUPLICATE"
 msgstr ""
 
@@ -375,16 +533,49 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+msgid "Date given"
+msgstr ""
+
+msgid "Date of admission"
+msgstr ""
+
 msgid "Date of birth"
 msgstr ""
 
 msgid "Date, time"
 msgstr ""
 
+msgid "Day"
+msgstr ""
+
+msgid "Death"
+msgstr ""
+
 msgid "Department"
 msgstr ""
 
 msgid "Department or ward"
+msgstr ""
+
+msgid "Deposit"
+msgstr ""
+
+msgid "Deposits"
+msgstr ""
+
+msgid "Deposits received"
+msgstr ""
+
+msgid "Discharge"
+msgstr ""
+
+msgid "Discharged"
+msgstr ""
+
+msgid "Discharged normally"
+msgstr ""
+
+msgid "Discharged, not billed"
 msgstr ""
 
 msgid "Discount"
@@ -414,6 +605,12 @@ msgstr ""
 msgid "Doctor for the token of"
 msgstr ""
 
+msgid "Doctor's visit"
+msgstr ""
+
+msgid "Doctor's visit per day (₹)"
+msgstr ""
+
 msgid "Doctors"
 msgstr ""
 
@@ -426,6 +623,9 @@ msgid "Done"
 msgstr ""
 
 msgid "Dose changed, bought twice"
+msgstr ""
+
+msgid "Dressing set"
 msgstr ""
 
 msgid "Drug licence number"
@@ -446,11 +646,23 @@ msgstr ""
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
 
+msgid "Enter a past stay"
+msgstr ""
+
 msgid "Enter all 4 digits of the PIN."
 msgstr ""
 
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
+msgstr ""
+
+msgid "Enter the stay"
+msgstr ""
+
+msgid "Entered after the event"
+msgstr ""
+
+msgid "Entered from the ward register on discharge day"
 msgstr ""
 
 msgid "Estimated total before GST"
@@ -465,6 +677,9 @@ msgid ""
 msgstr ""
 
 msgid "Everything, including staff and settings"
+msgstr ""
+
+msgid "Excess deposit"
 msgstr ""
 
 msgid "Existing"
@@ -509,13 +724,28 @@ msgstr ""
 msgid "Female"
 msgstr ""
 
+msgid "Female ward"
+msgstr ""
+
 msgid "Filter by doctor"
+msgstr ""
+
+msgid "Final"
+msgstr ""
+
+msgid "Final bill made"
+msgstr ""
+
+msgid "Find a medicine"
 msgstr ""
 
 msgid "Find an item"
 msgstr ""
 
 msgid "Find an item by name"
+msgstr ""
+
+msgid "Find by name, UHID or mobile"
 msgstr ""
 
 msgid ""
@@ -526,12 +756,21 @@ msgstr ""
 msgid "Find this patient"
 msgstr ""
 
+msgid "First bed number"
+msgstr ""
+
 msgid "Fix the highlighted fields and save again."
 msgstr ""
 
 msgid ""
 "For a forgotten PIN, or after too many wrong tries. The old PIN stops "
 "working."
+msgstr ""
+
+msgid ""
+"For a stay kept on paper: enter it from the ward register on the "
+"discharge day. Charges, medicines and the final bill follow on the next "
+"page."
 msgstr ""
 
 msgid ""
@@ -551,16 +790,31 @@ msgstr ""
 msgid "From 5 pm"
 msgstr ""
 
+msgid "From the rate list"
+msgstr ""
+
 msgid "Front"
 msgstr ""
 
 msgid "Full name"
 msgstr ""
 
+msgid "G-01 and 4 beds adds G-01, G-02, G-03 and G-04."
+msgstr ""
+
 msgid "GST"
 msgstr ""
 
+msgid "GST is charged on room rent above the daily limit."
+msgstr ""
+
+msgid "GST on room rent"
+msgstr ""
+
 msgid "GST rate %"
+msgstr ""
+
+msgid "GST ₹"
 msgstr ""
 
 msgid "GSTIN"
@@ -569,10 +823,22 @@ msgstr ""
 msgid "General store"
 msgstr ""
 
+msgid "General ward"
+msgstr ""
+
 msgid "Generic name"
 msgstr ""
 
+msgid "Give money back"
+msgstr ""
+
+msgid "Given out twice"
+msgstr ""
+
 msgid "Goods received"
+msgstr ""
+
+msgid "Grace period in hours"
 msgstr ""
 
 msgid "Guardian"
@@ -590,16 +856,52 @@ msgstr ""
 msgid "House, street, village or locality"
 msgstr ""
 
+msgid "How bed days are counted"
+msgstr ""
+
+msgid "How inpatients are billed"
+msgstr ""
+
 msgid "How many"
+msgstr ""
+
+msgid "How the patient left"
 msgstr ""
 
 msgid "How to reach them"
 msgstr ""
 
+msgid "ICU"
+msgstr ""
+
+msgid "IPD FINAL BILL"
+msgstr ""
+
+msgid "IPD INTERIM BILL"
+msgstr ""
+
+msgid "IPD bill"
+msgstr ""
+
+msgid "IPD chart"
+msgstr ""
+
 msgid "If found, please return to the hospital above."
 msgstr ""
 
+msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr ""
+
+msgid "In bed"
+msgstr ""
+
+msgid "In credit"
+msgstr ""
+
 msgid "In packs"
+msgstr ""
+
+msgid "In service"
 msgstr ""
 
 msgid ""
@@ -616,10 +918,25 @@ msgstr ""
 msgid "Indents"
 msgstr ""
 
+msgid "Inpatients"
+msgstr ""
+
+msgid "Interim"
+msgstr ""
+
+msgid "Interim bill"
+msgstr ""
+
 msgid "Invoice date"
 msgstr ""
 
 msgid "Invoice total before GST"
+msgstr ""
+
+msgid "Issue"
+msgstr ""
+
+msgid "Issue medicines"
 msgstr ""
 
 msgid "Issue now"
@@ -687,10 +1004,16 @@ msgid ""
 "set."
 msgstr ""
 
+msgid "Left against medical advice (LAMA)"
+msgstr ""
+
 msgid "Left blank, one is made for you."
 msgstr ""
 
 msgid "Let this person sign in again with their PIN."
+msgstr ""
+
+msgid "Lines already entered for days that no longer apply are reversed then."
 msgstr ""
 
 msgid "Lines sold"
@@ -700,6 +1023,9 @@ msgid "Low stock"
 msgstr ""
 
 msgid "Lower the quantity or remove the medicine."
+msgstr ""
+
+msgid "MRP"
 msgstr ""
 
 msgid "MRP of"
@@ -715,6 +1041,12 @@ msgid "MRP, GST included."
 msgstr ""
 
 msgid "Main"
+msgstr ""
+
+msgid "Make an interim bill"
+msgstr ""
+
+msgid "Make the final bill"
 msgstr ""
 
 msgid "Makes bills and refunds"
@@ -747,7 +1079,21 @@ msgstr ""
 msgid "Medicines and suppliers"
 msgstr ""
 
+msgid "Medicines are charged at MRP, which includes GST."
+msgstr ""
+
+msgid "Medicines found"
+msgstr ""
+
+msgid ""
+"Medicines go on the bill at MRP. The earliest-expiring batch is used. "
+"Unused medicines are taken back from the charges list above."
+msgstr ""
+
 msgid "Medicines on this sale"
+msgstr ""
+
+msgid "Midnights: one day for each midnight in a bed"
 msgstr ""
 
 msgid "Mobile"
@@ -759,7 +1105,16 @@ msgstr ""
 msgid "Move"
 msgstr ""
 
+msgid "Move one of the patients to a free bed."
+msgstr ""
+
+msgid "Move to another bed"
+msgstr ""
+
 msgid "Move to another store"
+msgstr ""
+
+msgid "Moved to another bed"
 msgstr ""
 
 msgid ""
@@ -776,6 +1131,12 @@ msgstr ""
 msgid "Name and roles"
 msgstr ""
 
+msgid "Narcotic drugs only."
+msgstr ""
+
+msgid "Needed when the admission was more than 30 minutes ago."
+msgstr ""
+
 msgid "Needs"
 msgstr ""
 
@@ -786,6 +1147,12 @@ msgid "Net amount ₹"
 msgstr ""
 
 msgid "New PIN"
+msgstr ""
+
+msgid "New bed"
+msgstr ""
+
+msgid "New category"
 msgstr ""
 
 msgid "New indent"
@@ -812,7 +1179,16 @@ msgstr ""
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No beds in this ward yet."
+msgstr ""
+
+msgid "No charges entered yet."
+msgstr ""
+
 msgid "No doctors yet"
+msgstr ""
+
+msgid "No free bed."
 msgstr ""
 
 msgid "No indents here"
@@ -830,6 +1206,9 @@ msgstr ""
 msgid "No medicines on this sale yet"
 msgstr ""
 
+msgid "No move"
+msgstr ""
+
 msgid "No movements yet."
 msgstr ""
 
@@ -842,6 +1221,9 @@ msgid "No one has been set up yet"
 msgstr ""
 
 msgid "No orders here"
+msgstr ""
+
+msgid "No patient found. Register the patient first."
 msgstr ""
 
 msgid "No patient matches"
@@ -871,6 +1253,14 @@ msgstr ""
 msgid "No token issued yet."
 msgstr ""
 
+msgid ""
+"No wards yet. An administrator adds wards and beds under Settings, Wards "
+"and beds."
+msgstr ""
+
+msgid "No."
+msgstr ""
+
 msgid "None"
 msgstr ""
 
@@ -883,6 +1273,9 @@ msgstr ""
 msgid "Not enough stock for"
 msgstr ""
 
+msgid "Not recorded"
+msgstr ""
+
 msgid "Not set"
 msgstr ""
 
@@ -893,6 +1286,12 @@ msgid "Not taking patients"
 msgstr ""
 
 msgid "Not turned on"
+msgstr ""
+
+msgid "Not used"
+msgstr ""
+
+msgid "Not yet chosen"
 msgstr ""
 
 msgid "Note"
@@ -919,6 +1318,12 @@ msgstr ""
 msgid "Nurse"
 msgstr ""
 
+msgid "Nursing"
+msgstr ""
+
+msgid "Nursing per day (₹)"
+msgstr ""
+
 msgid "OPD BILL"
 msgstr ""
 
@@ -937,10 +1342,19 @@ msgstr ""
 msgid "OPD token"
 msgstr ""
 
+msgid "Occupied"
+msgstr ""
+
 msgid "On hand"
 msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
+msgstr ""
+
+msgid "One bill on the discharge day"
+msgstr ""
+
+msgid "One bill on the discharge day (common in small hospitals)"
 msgstr ""
 
 msgid "Only"
@@ -953,6 +1367,9 @@ msgid "Open Staff"
 msgstr ""
 
 msgid "Optional"
+msgstr ""
+
+msgid "Or describe it"
 msgstr ""
 
 msgid "Order"
@@ -968,6 +1385,9 @@ msgid "Original"
 msgstr ""
 
 msgid "Other"
+msgstr ""
+
+msgid "Out of service"
 msgstr ""
 
 msgid "Out of stock"
@@ -1024,6 +1444,15 @@ msgstr ""
 msgid "Patient name"
 msgstr ""
 
+msgid "Patient or attendant"
+msgstr ""
+
+msgid "Patients found"
+msgstr ""
+
+msgid "Pay refund"
+msgstr ""
+
 msgid "Payer"
 msgstr ""
 
@@ -1061,6 +1490,9 @@ msgid "Prescription"
 msgstr ""
 
 msgid "Prescription number or date"
+msgstr ""
+
+msgid "Prescription, for scheduled drugs"
 msgstr ""
 
 msgid "Prices are the printed MRP, GST included."
@@ -1108,6 +1540,9 @@ msgstr ""
 msgid "RECEIPT"
 msgstr ""
 
+msgid "Rate (₹)"
+msgstr ""
+
 msgid "Rate of"
 msgstr ""
 
@@ -1118,6 +1553,9 @@ msgid "Rate ₹ per pack"
 msgstr ""
 
 msgid "Reason"
+msgstr ""
+
+msgid "Reason, if entered later"
 msgstr ""
 
 msgid "Receipt"
@@ -1142,6 +1580,15 @@ msgid "Reception"
 msgstr ""
 
 msgid "Record count"
+msgstr ""
+
+msgid "Referred elsewhere"
+msgstr ""
+
+msgid "Refund"
+msgstr ""
+
+msgid "Refunded"
 msgstr ""
 
 msgid "Reg. No."
@@ -1191,7 +1638,25 @@ msgstr ""
 msgid "Requested"
 msgstr ""
 
+msgid "Return"
+msgstr ""
+
+msgid "Reversal"
+msgstr ""
+
+msgid "Reverse"
+msgstr ""
+
 msgid "Roles"
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Running bill"
+msgstr ""
+
+msgid "Running bill: charges every day, deposits and interim bills"
 msgstr ""
 
 msgid "Sale"
@@ -1222,6 +1687,9 @@ msgid "Save goods received"
 msgstr ""
 
 msgid "Save only"
+msgstr ""
+
+msgid "Save rates"
 msgstr ""
 
 msgid "Save the bill"
@@ -1352,6 +1820,9 @@ msgstr ""
 msgid "Signs in"
 msgstr ""
 
+msgid "Since"
+msgstr ""
+
 msgid "Skip to content"
 msgstr ""
 
@@ -1359,6 +1830,9 @@ msgid "Solo · works offline"
 msgstr ""
 
 msgid "Some details need attention."
+msgstr ""
+
+msgid "Something else (type it below)"
 msgstr ""
 
 msgid "Staff"
@@ -1374,6 +1848,9 @@ msgid "State"
 msgstr ""
 
 msgid "Status"
+msgstr ""
+
+msgid "Stay"
 msgstr ""
 
 msgid "Still due"
@@ -1445,10 +1922,22 @@ msgstr ""
 msgid "TOTAL ₹"
 msgstr ""
 
+msgid "Tablets, ml or pieces"
+msgstr ""
+
+msgid "Take a deposit"
+msgstr ""
+
 msgid "Take back"
 msgstr ""
 
 msgid "Take back into stock"
+msgstr ""
+
+msgid "Take deposit"
+msgstr ""
+
+msgid "Take out of service"
 msgstr ""
 
 msgid "Taking patients"
@@ -1465,6 +1954,9 @@ msgid "That PIN is not right. %(left)d tries left."
 msgstr ""
 
 msgid "That PIN is not right. 1 try left."
+msgstr ""
+
+msgid "The final bill is made after the discharge is entered."
 msgstr ""
 
 msgid "The original line stays on record."
@@ -1489,6 +1981,9 @@ msgid ""
 "district and state by hand."
 msgstr ""
 
+msgid "This adds the remaining bed days and locks the stay."
+msgstr ""
+
 msgid "This hospital does not use this part of VSHMS."
 msgstr ""
 
@@ -1501,13 +1996,22 @@ msgstr ""
 msgid "Tick every job this person does."
 msgstr ""
 
+msgid "Time"
+msgstr ""
+
 msgid "To"
+msgstr ""
+
+msgid "To be refunded"
 msgstr ""
 
 msgid "To billing"
 msgstr ""
 
 msgid "To issue"
+msgstr ""
+
+msgid "To pay"
 msgstr ""
 
 msgid "Today at a glance"
@@ -1532,6 +2036,12 @@ msgstr ""
 msgid "Total before GST"
 msgstr ""
 
+msgid "Total ₹"
+msgstr ""
+
+msgid "Two computers gave out the same bed while offline."
+msgstr ""
+
 msgid "UHID"
 msgstr ""
 
@@ -1541,6 +2051,15 @@ msgstr ""
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
+msgstr ""
+
+msgid "UPI or card reference"
+msgstr ""
+
+msgid "Undo the discharge"
+msgstr ""
+
+msgid "Undo the last move"
 msgstr ""
 
 msgid "Unit"
@@ -1553,6 +2072,9 @@ msgid "Usable in store"
 msgstr ""
 
 msgid "Usable now"
+msgstr ""
+
+msgid "Usual billing"
 msgstr ""
 
 msgid "Value at cost ₹"
@@ -1591,7 +2113,16 @@ msgstr ""
 msgid "Waiting for delivery"
 msgstr ""
 
+msgid "Ward name"
+msgstr ""
+
+msgid "Wards and beds"
+msgstr ""
+
 msgid "What happened"
+msgstr ""
+
+msgid "What was wrong"
 msgstr ""
 
 msgid "When"
@@ -1606,6 +2137,12 @@ msgstr ""
 msgid "Who is using this computer?"
 msgstr ""
 
+msgid "Why it is entered now"
+msgstr ""
+
+msgid "Why it was wrong"
+msgstr ""
+
 msgid "With doctor"
 msgstr ""
 
@@ -1613,6 +2150,9 @@ msgid "Works offline"
 msgstr ""
 
 msgid "Write off"
+msgstr ""
+
+msgid "Wrong patient, or never stayed"
 msgstr ""
 
 msgid "Yes"
@@ -1625,6 +2165,9 @@ msgid "Your 4-digit PIN"
 msgstr ""
 
 msgid "Your role does not include this screen."
+msgstr ""
+
+msgid "beds"
 msgstr ""
 
 msgid "days"
@@ -1702,6 +2245,9 @@ msgstr ""
 msgid "per"
 msgstr ""
 
+msgid "per pack of"
+msgstr ""
+
 msgid "printed on tokens, prescriptions and bills"
 msgstr ""
 
@@ -1724,6 +2270,12 @@ msgid "taken back into stock."
 msgstr ""
 
 msgid "the queue"
+msgstr ""
+
+msgid "to"
+msgstr ""
+
+msgid "to now"
 msgstr ""
 
 msgid "usable"

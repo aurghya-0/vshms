@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Enter a past stay') }}{% endblock %}
+{% block back %}/ipd{% endblock %}
+{% block content %}
+{% set kinds = {'normal': _('Discharged normally'), 'lama': _('Left against medical advice (LAMA)'), 'referred': _('Referred elsewhere'), 'absconded': _('Absconded'), 'death': _('Death')} %}
+<div class="page-head"><h1>{{ _('Enter a past stay') }}</h1><p>{{ _('For a stay kept on paper: enter it from the ward register on the discharge day. Charges, medicines and the final bill follow on the next page.') }}</p></div>
+{{ flash('', problem) }}
+<form method="post" action="/ipd/stay" novalidate class="panel rx"><div class="rx__body">
+  <h2>{{ _('Patient') }}</h2>
+  {% if patient %}
+  <p><label class="check pick"><input type="radio" name="uhid" value="{{ patient.uhid }}" checked> <span><b>{{ patient.name }}</b> <span class="hint">{{ patient.uhid }} · {{ patient.mobile }}</span></span></label></p>
+  {% else %}
+  <div class="grid"><div class="field c8"><label for="find">{{ _('Find by name, UHID or mobile') }} <span class="req">*</span></label>
+    <input id="find" class="input" type="search" name="q" autocomplete="off" autofocus
+           hx-get="/ipd/stay/patients" hx-target="#found" hx-trigger="input changed delay:200ms, search" hx-sync="this:replace"></div></div>
+  <div id="found" aria-live="polite"></div>
+  {% endif %}
+
+  <h2 style="margin-top: 20px">{{ _('Admitted') }}</h2>
+  <div class="grid">
+    <div class="field c4"><label for="bed_id">{{ _('Bed') }} <span class="req">*</span></label>
+      <select id="bed_id" class="input" name="bed_id"><option value="">{{ _('Choose the bed') }}</option>
+      {% for id, label in beds %}<option value="{{ id }}" {{ 'selected' if values.bed_id == id }}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field c3"><label for="admitted_on">{{ _('Date of admission') }} <span class="req">*</span></label><input id="admitted_on" class="input" type="date" name="admitted_on" value="{{ values.admitted_on }}"></div>
+    <div class="field c2"><label for="admitted_time">{{ _('Time') }} <span class="req">*</span></label><input id="admitted_time" class="input" type="time" name="admitted_time" value="{{ values.admitted_time }}"></div>
+    <div class="field c3"><label for="doctor_id">{{ _('Doctor') }} <span class="hint">{{ _('optional') }}</span></label>
+      <select id="doctor_id" class="input" name="doctor_id"><option value="">{{ _('Not recorded') }}</option>
+      {% for d in doctors %}<option value="{{ d.id }}" {{ 'selected' if values.doctor_id == d.id }}>{{ d.full_name }}</option>{% endfor %}</select></div>
+  </div>
+
+  <h2 style="margin-top: 20px">{{ _('Moved to another bed') }} <span class="hint">{{ _('optional') }}</span></h2>
+  {% for bed_id, on, at in moves %}
+  <div class="grid">
+    <div class="field c4"><label for="move-bed-{{ loop.index }}">{{ _('Bed') }}</label>
+      <select id="move-bed-{{ loop.index }}" class="input" name="move_bed"><option value="">{{ _('No move') }}</option>
+      {% for id, label in beds %}<option value="{{ id }}" {{ 'selected' if bed_id == id }}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field c3"><label for="move-on-{{ loop.index }}">{{ _('Date') }}</label><input id="move-on-{{ loop.index }}" class="input" type="date" name="move_on" value="{{ on }}"></div>
+    <div class="field c2"><label for="move-at-{{ loop.index }}">{{ _('Time') }}</label><input id="move-at-{{ loop.index }}" class="input" type="time" name="move_at" value="{{ at }}"></div>
+  </div>
+  {% endfor %}
+
+  <h2 style="margin-top: 20px">{{ _('Discharged') }}</h2>
+  <div class="grid">
+    <div class="field c4"><label for="kind">{{ _('How the patient left') }}</label><select id="kind" class="input" name="kind">{% for k in discharge_kinds %}<option value="{{ k }}" {{ 'selected' if values.kind == k }}>{{ kinds[k] }}</option>{% endfor %}</select></div>
+    <div class="field c3"><label for="discharged_on">{{ _('Date') }} <span class="req">*</span></label><input id="discharged_on" class="input" type="date" name="discharged_on" value="{{ values.discharged_on }}"></div>
+    <div class="field c2"><label for="discharged_time">{{ _('Time') }} <span class="req">*</span></label><input id="discharged_time" class="input" type="time" name="discharged_time" value="{{ values.discharged_time }}"></div>
+  </div>
+  <div class="grid">
+    <div class="field c8"><label for="late_reason">{{ _('Why it is entered now') }} <span class="req">*</span></label><input id="late_reason" class="input" name="late_reason" value="{{ values.late_reason }}" autocomplete="off" placeholder="{{ _('Entered from the ward register on discharge day') }}"></div>
+  </div>
+
+  <p style="margin-top: 16px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Enter the stay') }}</button> <a class="btn btn--ghost" href="/ipd">{{ _('Cancel') }}</a></p>
+</div></form>
+{% endblock %}

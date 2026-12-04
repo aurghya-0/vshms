@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 21:20+0530\n"
+"POT-Creation-Date: 2026-12-04 23:52+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -29,6 +29,18 @@ msgstr "%(n)d ঘণ্টা আগে"
 #, python-format
 msgid "%(n)d min ago"
 msgstr "%(n)d মিনিট আগে"
+
+msgid "12 means leaving after 12 noon counts the discharge day"
+msgstr "12 মানে: দুপুর 12টার পরে গেলে ছুটির দিন গোনা হবে"
+
+msgid "24-hour blocks from the admission time, with a grace period"
+msgstr "ভর্তির সময় থেকে ২৪ ঘণ্টার ভাগ, ছাড়ের সময় সহ"
+
+msgid "24-hour blocks only"
+msgstr "শুধু ২৪ ঘণ্টার ভাগের জন্য"
+
+msgid "A bed category sets the daily charges for every bed in it."
+msgstr "বেডের শ্রেণি তার প্রতিটি বেডের দৈনিক চার্জ ঠিক করে।"
 
 msgid ""
 "A doctor who signs in to VSHMS is added under Staff with the Doctor role."
@@ -59,14 +71,33 @@ msgid ""
 "below; the original line stays on record."
 msgstr ""
 
+msgid ""
+"A same-day stay is always 1 day. If the patient moved to a dearer bed "
+"during a day, that day is charged at the dearer bed."
+msgstr ""
+"একই দিনের ভর্তি সবসময় ১ দিন। রোগী দিনের মধ্যে দামি বেডে গেলে সেই দিন "
+"দামি বেডের হারে ধরা হয়।"
+
 msgid "A ward or department asks the store for stock with an indent."
 msgstr ""
 
 msgid "ABHA number or address"
 msgstr "ABHA নম্বর বা ঠিকানা"
 
+msgid "Absconded"
+msgstr "না জানিয়ে চলে গেছেন"
+
+msgid "Account"
+msgstr "হিসাব"
+
 msgid "Actions"
 msgstr "কাজ"
+
+msgid "Add a bed category first."
+msgstr "আগে একটি বেডের শ্রেণি যোগ করুন।"
+
+msgid "Add a charge"
+msgstr "চার্জ যোগ করুন"
 
 msgid ""
 "Add a doctor above, or a staff member with the Doctor role, to start "
@@ -105,6 +136,9 @@ msgstr "সরবরাহকারী যোগ করুন"
 msgid "Add a visiting doctor"
 msgstr "ভিজিটিং ডাক্তার যোগ করুন"
 
+msgid "Add a ward"
+msgstr "ওয়ার্ড যোগ করুন"
+
 msgid "Add an item"
 msgstr ""
 
@@ -116,6 +150,15 @@ msgstr ""
 
 msgid "Add an item to request"
 msgstr ""
+
+msgid "Add beds"
+msgstr "বেড যোগ করুন"
+
+msgid "Add category"
+msgstr "শ্রেণি যোগ করুন"
+
+msgid "Add charge"
+msgstr "চার্জ যোগ করুন"
 
 msgid "Add doctor"
 msgstr "ডাক্তার যোগ করুন"
@@ -139,6 +182,9 @@ msgstr ""
 "এই হাসপাতালে ব্যবহৃত ওষুধ, সামগ্রী, সরবরাহকারী ও স্টোর যোগ করুন। গ্রহণ "
 "করার আগে সামগ্রী যোগ করুন।"
 
+msgid "Add ward"
+msgstr "ওয়ার্ড যোগ করুন"
+
 msgid "Add your first medicine above."
 msgstr "উপরে আপনার প্রথম ওষুধ যোগ করুন।"
 
@@ -150,6 +196,21 @@ msgstr "ওষুধ ও স্টক যোগ ও পরিচালনা ক
 
 msgid "Administrator"
 msgstr "প্রশাসক"
+
+msgid "Admission no."
+msgstr "ভর্তি নং"
+
+msgid "Admit"
+msgstr "ভর্তি করুন"
+
+msgid "Admit a patient"
+msgstr "রোগী ভর্তি করুন"
+
+msgid "Admit here"
+msgstr "এখানে ভর্তি করুন"
+
+msgid "Admitted"
+msgstr "ভর্তি"
 
 msgid "Against purchase order"
 msgstr ""
@@ -181,8 +242,14 @@ msgstr ""
 msgid "Allergy"
 msgstr "অ্যালার্জি"
 
+msgid "Already admitted"
+msgstr "আগে থেকেই ভর্তি"
+
 msgid "Alternate mobile"
 msgstr "বিকল্প মোবাইল"
+
+msgid "Amount (₹)"
+msgstr "পরিমাণ (₹)"
 
 msgid "Amount in words"
 msgstr "কথায় টাকার অঙ্ক"
@@ -192,6 +259,9 @@ msgstr "টাকার পরিমাণ ₹"
 
 msgid "An administrator can turn it on under Modules."
 msgstr "প্রশাসক মডিউল থেকে এটি চালু করতে পারেন।"
+
+msgid "An admission more than 30 minutes ago must be entered by a manager."
+msgstr "৩০ মিনিটের বেশি আগের ভর্তি ম্যানেজারকেই লিখতে হবে।"
 
 msgid "Approve"
 msgstr ""
@@ -243,6 +313,9 @@ msgstr "বাকি"
 msgid "Balance due"
 msgstr "বাকি পাওনা"
 
+msgid "Balance ₹"
+msgstr "বাকি ₹"
+
 msgid "Batch"
 msgstr ""
 
@@ -252,11 +325,48 @@ msgstr ""
 msgid "Batch sold from"
 msgstr ""
 
+msgid "Bed"
+msgstr "বেড"
+
+msgid "Bed and doctor"
+msgstr "বেড ও ডাক্তার"
+
+msgid "Bed board"
+msgstr "বেড বোর্ড"
+
+msgid "Bed categories and daily rates"
+msgstr "বেডের শ্রেণি ও দৈনিক হার"
+
+msgid "Bed days not yet entered"
+msgstr "এখনও না লেখা বেডের দিন"
+
+msgid "Bed per day (₹)"
+msgstr "বেড প্রতি দিন (₹)"
+
+msgid ""
+"Bed, nursing and visit charges for the days not yet entered are added "
+"when a bill is made."
+msgstr ""
+"যে দিনগুলো এখনও লেখা হয়নি, তার বেড, নার্সিং ও ভিজিট চার্জ বিল করার সময় "
+"যোগ হয়।"
+
+msgid "Beds given out twice"
+msgstr "দু'বার দেওয়া বেড"
+
+msgid "Beds in service"
+msgstr "চালু বেড"
+
 msgid "Bill"
 msgstr "বিল"
 
 msgid "Bill another patient"
 msgstr "অন্য রোগীর বিল করুন"
+
+msgid "Bill at discharge"
+msgstr "ছুটির সময় বিল"
+
+msgid "Bill date"
+msgstr "বিলের তারিখ"
 
 msgid "Bill no."
 msgstr "বিল নং"
@@ -279,8 +389,25 @@ msgstr "বিল করেছেন"
 msgid "Billing"
 msgstr "বিলিং"
 
+msgid "Bills"
+msgstr "বিল"
+
+msgid "Bring back into service"
+msgstr "আবার চালু করুন"
+
 msgid "Bring this receipt and your card."
 msgstr "এই রসিদ ও আপনার কার্ড সঙ্গে আনুন।"
+
+msgid "CANCELLED"
+msgstr "বাতিল"
+
+msgid ""
+"Calendar days: the discharge day counts only if the patient leaves after "
+"the cut-off hour"
+msgstr "ক্যালেন্ডার দিন: রোগী নির্দিষ্ট সময়ের পরে গেলে তবেই ছুটির দিন গোনা হয়"
+
+msgid "Can be changed for one admission when the patient is admitted."
+msgstr "ভর্তির সময় একটি ভর্তির জন্য বদলানো যায়।"
 
 msgid "Can sign in"
 msgstr "সাইন ইন করতে পারেন"
@@ -294,11 +421,34 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Cancel this admission"
+msgstr "এই ভর্তি বাতিল করুন"
+
+msgid "Cancelled"
+msgstr "বাতিল"
+
+msgid "Category"
+msgstr "শ্রেণি"
+
 msgid "Category, consent and token"
 msgstr "বিভাগ, সম্মতি ও টোকেন"
 
 msgid "Change"
 msgstr "বদলান"
+
+msgid ""
+"Changing a rate applies to charges made from now on. Bills already made "
+"keep the old rate."
+msgstr "হার বদলালে তা এখন থেকে হওয়া চার্জে লাগবে। আগে তৈরি বিলে পুরোনো হার থাকবে।"
+
+msgid "Charges"
+msgstr "চার্জ"
+
+msgid "Charges entered"
+msgstr "লেখা চার্জ"
+
+msgid "Check the bed days to be added"
+msgstr "যোগ হওয়া বেডের দিন মিলিয়ে নিন"
 
 msgid "Check the spelling, or register the patient first."
 msgstr "বানান দেখুন, অথবা আগে রোগীকে নিবন্ধন করুন।"
@@ -319,6 +469,12 @@ msgstr ""
 
 msgid "Choose a doctor"
 msgstr "ডাক্তার বেছে নিন"
+
+msgid "Choose a free bed"
+msgstr "খালি বেড বাছুন"
+
+msgid "Choose the bed"
+msgstr "বেড বেছে নিন"
 
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
@@ -363,6 +519,9 @@ msgstr "কম্পিউটারে তৈরি"
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
 msgstr "কম্পিউটারে তৈরি বিল। সংশোধন করতে বাতিল করে নতুন বিল দেওয়া হয়।"
 
+msgid "Confirm"
+msgstr "নিশ্চিত করুন"
+
 msgid "Continue"
 msgstr "এগিয়ে যান"
 
@@ -381,6 +540,9 @@ msgstr ""
 msgid "Create order"
 msgstr ""
 
+msgid "Cut-off hour (0 to 23)"
+msgstr "নির্দিষ্ট সময় (0 থেকে 23)"
+
 msgid "DUPLICATE"
 msgstr "ডুপ্লিকেট"
 
@@ -390,17 +552,50 @@ msgstr "ডুপ্লিকেট কপি"
 msgid "Date"
 msgstr "তারিখ"
 
+msgid "Date given"
+msgstr "দেওয়ার তারিখ"
+
+msgid "Date of admission"
+msgstr "ভর্তির তারিখ"
+
 msgid "Date of birth"
 msgstr "জন্ম তারিখ"
 
 msgid "Date, time"
 msgstr "তারিখ, সময়"
 
+msgid "Day"
+msgstr "দিন"
+
+msgid "Death"
+msgstr "মৃত্যু"
+
 msgid "Department"
 msgstr "বিভাগ"
 
 msgid "Department or ward"
 msgstr ""
+
+msgid "Deposit"
+msgstr "জমা"
+
+msgid "Deposits"
+msgstr "জমা"
+
+msgid "Deposits received"
+msgstr "জমা পাওয়া গেছে"
+
+msgid "Discharge"
+msgstr "ছুটি দিন"
+
+msgid "Discharged"
+msgstr "ছুটি"
+
+msgid "Discharged normally"
+msgstr "স্বাভাবিক ছুটি"
+
+msgid "Discharged, not billed"
+msgstr "ছুটি হয়েছে, বিল হয়নি"
 
 msgid "Discount"
 msgstr "ছাড়"
@@ -429,6 +624,12 @@ msgstr "OPD টোকেনের জন্য ডাক্তার"
 msgid "Doctor for the token of"
 msgstr "যাঁর টোকেন, তাঁর জন্য ডাক্তার:"
 
+msgid "Doctor's visit"
+msgstr "ডাক্তারের ভিজিট"
+
+msgid "Doctor's visit per day (₹)"
+msgstr "ডাক্তারের ভিজিট প্রতি দিন (₹)"
+
 msgid "Doctors"
 msgstr "ডাক্তারগণ"
 
@@ -444,6 +645,9 @@ msgstr "সম্পন্ন"
 
 msgid "Dose changed, bought twice"
 msgstr ""
+
+msgid "Dressing set"
+msgstr "ড্রেসিং সেট"
 
 msgid "Drug licence number"
 msgstr "ওষুধ লাইসেন্স নম্বর"
@@ -463,12 +667,24 @@ msgstr "জরুরি, ২৪ ঘণ্টা"
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
 
+msgid "Enter a past stay"
+msgstr "আগের ভর্তি লিখুন"
+
 msgid "Enter all 4 digits of the PIN."
 msgstr "পিনের ৪টি অঙ্কই লিখুন।"
 
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s-এর পিন লিখুন, অথবা অন্য কাউকে বেছে নিন।"
+
+msgid "Enter the stay"
+msgstr "ভর্তি লিখুন"
+
+msgid "Entered after the event"
+msgstr "পরে লেখা হয়েছে"
+
+msgid "Entered from the ward register on discharge day"
+msgstr "ছুটির দিনে ওয়ার্ড রেজিস্টার থেকে লেখা"
 
 msgid "Estimated total before GST"
 msgstr ""
@@ -485,6 +701,9 @@ msgstr ""
 
 msgid "Everything, including staff and settings"
 msgstr "সবকিছু, কর্মী ও সেটিংস সহ"
+
+msgid "Excess deposit"
+msgstr "অতিরিক্ত জমা"
 
 msgid "Existing"
 msgstr "বিদ্যমান"
@@ -528,14 +747,29 @@ msgstr "পিতা, স্বামী বা অভিভাবক"
 msgid "Female"
 msgstr "মহিলা"
 
+msgid "Female ward"
+msgstr "মহিলা ওয়ার্ড"
+
 msgid "Filter by doctor"
 msgstr "ডাক্তার অনুযায়ী ছাঁকুন"
+
+msgid "Final"
+msgstr "চূড়ান্ত"
+
+msgid "Final bill made"
+msgstr "চূড়ান্ত বিল হয়েছে"
+
+msgid "Find a medicine"
+msgstr "ওষুধ খুঁজুন"
 
 msgid "Find an item"
 msgstr ""
 
 msgid "Find an item by name"
 msgstr ""
+
+msgid "Find by name, UHID or mobile"
+msgstr "নাম, UHID বা মোবাইল দিয়ে খুঁজুন"
 
 msgid ""
 "Find the existing patient instead of registering again; you can issue a "
@@ -547,6 +781,9 @@ msgstr ""
 msgid "Find this patient"
 msgstr "এই রোগীকে খুঁজুন"
 
+msgid "First bed number"
+msgstr "প্রথম বেড নম্বর"
+
 msgid "Fix the highlighted fields and save again."
 msgstr "চিহ্নিত ঘরগুলি ঠিক করে আবার সংরক্ষণ করুন।"
 
@@ -556,6 +793,14 @@ msgid ""
 msgstr "PIN ভুলে গেলে, বা অনেকবার ভুল চেষ্টার পরে। পুরোনো PIN আর কাজ করবে না।"
 
 msgid ""
+"For a stay kept on paper: enter it from the ward register on the "
+"discharge day. Charges, medicines and the final bill follow on the next "
+"page."
+msgstr ""
+"কাগজে রাখা ভর্তির জন্য: ছুটির দিনে ওয়ার্ড রেজিস্টার থেকে লিখুন। চার্জ, "
+"ওষুধ ও চূড়ান্ত বিল পরের পাতায়।"
+
+msgid ""
 "For someone who has left. They cannot sign in; their past work keeps "
 "their name. Nothing is deleted."
 msgstr ""
@@ -563,7 +808,7 @@ msgstr ""
 " থাকবে। কিছুই মোছা হয় না।"
 
 msgid "Free"
-msgstr ""
+msgstr "খালি"
 
 msgid "Free packs"
 msgstr ""
@@ -574,17 +819,32 @@ msgstr ""
 msgid "From 5 pm"
 msgstr "বিকেল ৫টা থেকে"
 
+msgid "From the rate list"
+msgstr "রেট তালিকা থেকে"
+
 msgid "Front"
 msgstr "সামনে"
 
 msgid "Full name"
 msgstr "পুরো নাম"
 
+msgid "G-01 and 4 beds adds G-01, G-02, G-03 and G-04."
+msgstr "G-01 ও 4টি বেড দিলে G-01, G-02, G-03 ও G-04 যোগ হবে।"
+
 msgid "GST"
 msgstr "GST"
 
+msgid "GST is charged on room rent above the daily limit."
+msgstr "দৈনিক সীমার বেশি রুম ভাড়ায় জিএসটি লাগে।"
+
+msgid "GST on room rent"
+msgstr "রুম ভাড়ায় জিএসটি"
+
 msgid "GST rate %"
 msgstr "GST হার %"
+
+msgid "GST ₹"
+msgstr "জিএসটি ₹"
 
 msgid "GSTIN"
 msgstr "GSTIN"
@@ -592,11 +852,23 @@ msgstr "GSTIN"
 msgid "General store"
 msgstr "সাধারণ স্টোর"
 
+msgid "General ward"
+msgstr "জেনারেল ওয়ার্ড"
+
 msgid "Generic name"
 msgstr "জেনেরিক নাম"
 
+msgid "Give money back"
+msgstr "টাকা ফেরত দিন"
+
+msgid "Given out twice"
+msgstr "দু'বার দেওয়া"
+
 msgid "Goods received"
 msgstr ""
+
+msgid "Grace period in hours"
+msgstr "ছাড়ের সময় (ঘণ্টা)"
 
 msgid "Guardian"
 msgstr "অভিভাবক"
@@ -613,17 +885,53 @@ msgstr "কাগজে হাসপাতালের তথ্য নেই"
 msgid "House, street, village or locality"
 msgstr "বাড়ি, রাস্তা, গ্রাম বা এলাকা"
 
+msgid "How bed days are counted"
+msgstr "বেডের দিন কীভাবে গোনা হয়"
+
+msgid "How inpatients are billed"
+msgstr "ভর্তি রোগীর বিল কীভাবে হয়"
+
 msgid "How many"
-msgstr ""
+msgstr "কতগুলি"
+
+msgid "How the patient left"
+msgstr "রোগী কীভাবে গেলেন"
 
 msgid "How to reach them"
 msgstr "যোগাযোগের উপায়"
 
+msgid "ICU"
+msgstr "ICU"
+
+msgid "IPD FINAL BILL"
+msgstr "আইপিডি চূড়ান্ত বিল"
+
+msgid "IPD INTERIM BILL"
+msgstr "আইপিডি অন্তর্বর্তী বিল"
+
+msgid "IPD bill"
+msgstr "আইপিডি বিল"
+
+msgid "IPD chart"
+msgstr "আইপিডি চার্ট"
+
 msgid "If found, please return to the hospital above."
 msgstr "পাওয়া গেলে অনুগ্রহ করে উপরের হাসপাতালে ফেরত দিন।"
 
+msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr "রোগী আগে এসে থাকলে ভর্তির আসল তারিখ ও সময় দিন।"
+
+msgid "In bed"
+msgstr "বেডে আছেন"
+
+msgid "In credit"
+msgstr "জমায় বাকি"
+
 msgid "In packs"
 msgstr ""
+
+msgid "In service"
+msgstr "চালু"
 
 msgid ""
 "In the print dialog choose scale 100% (not \"fit to page\") and turn off "
@@ -641,11 +949,26 @@ msgstr ""
 msgid "Indents"
 msgstr "ইন্ডেন্ট"
 
+msgid "Inpatients"
+msgstr "ভর্তি রোগী"
+
+msgid "Interim"
+msgstr "অন্তর্বর্তী"
+
+msgid "Interim bill"
+msgstr "অন্তর্বর্তী বিল"
+
 msgid "Invoice date"
 msgstr ""
 
 msgid "Invoice total before GST"
 msgstr ""
+
+msgid "Issue"
+msgstr "দিন"
+
+msgid "Issue medicines"
+msgstr "ওষুধ দিন"
 
 msgid "Issue now"
 msgstr ""
@@ -670,7 +993,7 @@ msgstr ""
 "করে নতুন বিল করুন।"
 
 msgid "Item"
-msgstr ""
+msgstr "বিবরণ"
 
 msgid "Item code"
 msgstr "সামগ্রীর কোড"
@@ -716,11 +1039,17 @@ msgstr ""
 "এখনও জানা না থাকলে ফাঁকা রাখুন। হার নির্ধারণ না হওয়া পর্যন্ত বিক্রিতে "
 "দাম ধরা হবে না।"
 
+msgid "Left against medical advice (LAMA)"
+msgstr "চিকিৎসকের পরামর্শের বিরুদ্ধে গেছেন (LAMA)"
+
 msgid "Left blank, one is made for you."
 msgstr "ফাঁকা রাখলে নিজে থেকেই তৈরি হবে।"
 
 msgid "Let this person sign in again with their PIN."
 msgstr "এই ব্যক্তিকে তাঁর PIN দিয়ে আবার সাইন ইন করতে দিন।"
+
+msgid "Lines already entered for days that no longer apply are reversed then."
+msgstr "যে দিনগুলো আর প্রযোজ্য নয়, তার আগে লেখা লাইন তখন বাতিল হয়।"
 
 msgid "Lines sold"
 msgstr ""
@@ -730,6 +1059,9 @@ msgstr ""
 
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
+
+msgid "MRP"
+msgstr "এমআরপি"
 
 msgid "MRP of"
 msgstr ""
@@ -745,6 +1077,12 @@ msgstr ""
 
 msgid "Main"
 msgstr "মূল"
+
+msgid "Make an interim bill"
+msgstr "অন্তর্বর্তী বিল করুন"
+
+msgid "Make the final bill"
+msgstr "চূড়ান্ত বিল করুন"
 
 msgid "Makes bills and refunds"
 msgstr "বিল ও ফেরত দেন"
@@ -768,7 +1106,7 @@ msgid "Medical council"
 msgstr "মেডিক্যাল কাউন্সিল"
 
 msgid "Medicine"
-msgstr ""
+msgstr "ওষুধ"
 
 msgid "Medicines"
 msgstr ""
@@ -776,8 +1114,24 @@ msgstr ""
 msgid "Medicines and suppliers"
 msgstr "ওষুধ ও সরবরাহকারী"
 
+msgid "Medicines are charged at MRP, which includes GST."
+msgstr "ওষুধের দাম এমআরপি অনুযায়ী, যাতে জিএসটি ধরা আছে।"
+
+msgid "Medicines found"
+msgstr "পাওয়া ওষুধ"
+
+msgid ""
+"Medicines go on the bill at MRP. The earliest-expiring batch is used. "
+"Unused medicines are taken back from the charges list above."
+msgstr ""
+"ওষুধ এমআরপি-তে বিলে যোগ হয়। যে ব্যাচের মেয়াদ আগে শেষ, সেটি দেওয়া হয়। "
+"অব্যবহৃত ওষুধ উপরের চার্জ তালিকা থেকে ফেরত নেওয়া হয়।"
+
 msgid "Medicines on this sale"
 msgstr ""
+
+msgid "Midnights: one day for each midnight in a bed"
+msgstr "মধ্যরাত: বেডে কাটানো প্রতিটি মধ্যরাতে এক দিন"
 
 msgid "Mobile"
 msgstr "মোবাইল"
@@ -786,10 +1140,19 @@ msgid "Modules"
 msgstr "মডিউল"
 
 msgid "Move"
-msgstr ""
+msgstr "সরান"
+
+msgid "Move one of the patients to a free bed."
+msgstr "একজন রোগীকে খালি বেডে সরান।"
+
+msgid "Move to another bed"
+msgstr "অন্য বেডে সরান"
 
 msgid "Move to another store"
 msgstr ""
+
+msgid "Moved to another bed"
+msgstr "অন্য বেডে সরানো হয়েছিল"
 
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
@@ -805,6 +1168,12 @@ msgstr "নাম"
 msgid "Name and roles"
 msgstr "নাম ও ভূমিকা"
 
+msgid "Narcotic drugs only."
+msgstr "শুধু মাদক (নারকোটিক) ওষুধের জন্য।"
+
+msgid "Needed when the admission was more than 30 minutes ago."
+msgstr "ভর্তি ৩০ মিনিটের বেশি আগে হলে দরকার।"
+
 msgid "Needs"
 msgstr "প্রয়োজন"
 
@@ -816,6 +1185,12 @@ msgstr "মোট প্রদেয় ₹"
 
 msgid "New PIN"
 msgstr "নতুন PIN"
+
+msgid "New bed"
+msgstr "নতুন বেড"
+
+msgid "New category"
+msgstr "নতুন শ্রেণি"
 
 msgid "New indent"
 msgstr ""
@@ -841,8 +1216,17 @@ msgstr "এখনও কোনো ব্যাকআপ নেই"
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No beds in this ward yet."
+msgstr "এই ওয়ার্ডে এখনও কোনো বেড নেই।"
+
+msgid "No charges entered yet."
+msgstr "এখনও কোনো চার্জ লেখা হয়নি।"
+
 msgid "No doctors yet"
 msgstr "এখনও কোনো ডাক্তার নেই"
+
+msgid "No free bed."
+msgstr "কোনো খালি বেড নেই।"
 
 msgid "No indents here"
 msgstr ""
@@ -854,10 +1238,13 @@ msgid "No items yet"
 msgstr "এখনও কোনো সামগ্রী নেই"
 
 msgid "No medicine matches"
-msgstr ""
+msgstr "কোনো ওষুধ মেলেনি"
 
 msgid "No medicines on this sale yet"
 msgstr ""
+
+msgid "No move"
+msgstr "সরানো হয়নি"
 
 msgid "No movements yet."
 msgstr ""
@@ -874,6 +1261,9 @@ msgstr "এখনও কোনো ব্যবহারকারী তৈরি
 
 msgid "No orders here"
 msgstr ""
+
+msgid "No patient found. Register the patient first."
+msgstr "কোনো রোগী পাওয়া যায়নি। আগে রোগীর নিবন্ধন করুন।"
 
 msgid "No patient matches"
 msgstr "কোনো রোগী মেলেনি"
@@ -902,6 +1292,14 @@ msgstr ""
 msgid "No token issued yet."
 msgstr "এখনও কোনো টোকেন দেওয়া হয়নি।"
 
+msgid ""
+"No wards yet. An administrator adds wards and beds under Settings, Wards "
+"and beds."
+msgstr "এখনও কোনো ওয়ার্ড নেই। অ্যাডমিন সেটিংসে 'ওয়ার্ড ও বেড' থেকে যোগ করেন।"
+
+msgid "No."
+msgstr "নং"
+
 msgid "None"
 msgstr "কোনোটি নয়"
 
@@ -916,6 +1314,9 @@ msgstr "অনুমতি নেই"
 msgid "Not enough stock for"
 msgstr ""
 
+msgid "Not recorded"
+msgstr "লেখা নেই"
+
 msgid "Not set"
 msgstr "নির্ধারিত নয়"
 
@@ -927,6 +1328,12 @@ msgstr "রোগী দেখছেন না"
 
 msgid "Not turned on"
 msgstr "চালু নেই"
+
+msgid "Not used"
+msgstr "ব্যবহার হয়নি"
+
+msgid "Not yet chosen"
+msgstr "এখনও বাছা হয়নি"
 
 msgid "Note"
 msgstr ""
@@ -952,6 +1359,12 @@ msgstr "কিছুই সংরক্ষণ করা হয়নি।"
 msgid "Nurse"
 msgstr "নার্স"
 
+msgid "Nursing"
+msgstr "নার্সিং"
+
+msgid "Nursing per day (₹)"
+msgstr "নার্সিং প্রতি দিন (₹)"
+
 msgid "OPD BILL"
 msgstr "OPD বিল"
 
@@ -970,11 +1383,20 @@ msgstr "আজ OPD"
 msgid "OPD token"
 msgstr "OPD টোকেন"
 
+msgid "Occupied"
+msgstr "ভর্তি আছে"
+
 msgid "On hand"
 msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "এই কম্পিউটারে VSHMS ফোল্ডারে টার্মিনাল খুলে চালান:"
+
+msgid "One bill on the discharge day"
+msgstr "ছুটির দিনে একটি বিল"
+
+msgid "One bill on the discharge day (common in small hospitals)"
+msgstr "ছুটির দিনে একটিই বিল (ছোট হাসপাতালে সাধারণ)"
 
 msgid "Only"
 msgstr ""
@@ -987,6 +1409,9 @@ msgstr "কর্মী খুলুন"
 
 msgid "Optional"
 msgstr "ঐচ্ছিক"
+
+msgid "Or describe it"
+msgstr "অথবা বিবরণ লিখুন"
 
 msgid "Order"
 msgstr ""
@@ -1003,8 +1428,11 @@ msgstr "মূল কপি"
 msgid "Other"
 msgstr "অন্যান্য"
 
+msgid "Out of service"
+msgstr "বন্ধ"
+
 msgid "Out of stock"
-msgstr ""
+msgstr "স্টকে নেই"
 
 msgid "PIN (4 digits)"
 msgstr "PIN (৪ অঙ্ক)"
@@ -1057,6 +1485,15 @@ msgstr "রোগীর বিভাগ"
 msgid "Patient name"
 msgstr ""
 
+msgid "Patient or attendant"
+msgstr "রোগী বা সঙ্গী"
+
+msgid "Patients found"
+msgstr "পাওয়া রোগী"
+
+msgid "Pay refund"
+msgstr "ফেরত দিন"
+
 msgid "Payer"
 msgstr "পরিশোধকারী"
 
@@ -1088,13 +1525,16 @@ msgid "Please reload"
 msgstr "অনুগ্রহ করে পেজটি আবার খুলুন"
 
 msgid "Prescriber"
-msgstr ""
+msgstr "প্রেসক্রিপশন লেখা ডাক্তার"
 
 msgid "Prescription"
 msgstr ""
 
 msgid "Prescription number or date"
-msgstr ""
+msgstr "প্রেসক্রিপশনের নম্বর বা তারিখ"
+
+msgid "Prescription, for scheduled drugs"
+msgstr "প্রেসক্রিপশন, শিডিউল ওষুধের জন্য"
 
 msgid "Prices are the printed MRP, GST included."
 msgstr ""
@@ -1130,7 +1570,7 @@ msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
 
 msgid "Quantity"
-msgstr ""
+msgstr "পরিমাণ"
 
 msgid "Quantity of"
 msgstr "পরিমাণ:"
@@ -1140,6 +1580,9 @@ msgstr "সারি"
 
 msgid "RECEIPT"
 msgstr "রসিদ"
+
+msgid "Rate (₹)"
+msgstr "রেট (₹)"
 
 msgid "Rate of"
 msgstr ""
@@ -1151,7 +1594,10 @@ msgid "Rate ₹ per pack"
 msgstr ""
 
 msgid "Reason"
-msgstr ""
+msgstr "কারণ"
+
+msgid "Reason, if entered later"
+msgstr "পরে লিখলে কারণ"
 
 msgid "Receipt"
 msgstr "রসিদ"
@@ -1176,6 +1622,15 @@ msgstr "রিসেপশন"
 
 msgid "Record count"
 msgstr ""
+
+msgid "Referred elsewhere"
+msgstr "অন্যত্র রেফার"
+
+msgid "Refund"
+msgstr "ফেরত"
+
+msgid "Refunded"
+msgstr "ফেরত দেওয়া"
 
 msgid "Reg. No."
 msgstr "নিবন্ধন নং"
@@ -1224,8 +1679,26 @@ msgstr "পুনরায় অর্ডারের স্তর (একক)"
 msgid "Requested"
 msgstr ""
 
+msgid "Return"
+msgstr "ফেরত নিন"
+
+msgid "Reversal"
+msgstr "বিপরীত এন্ট্রি"
+
+msgid "Reverse"
+msgstr "বাতিল করুন"
+
 msgid "Roles"
 msgstr "ভূমিকা"
+
+msgid "Room"
+msgstr "ঘর"
+
+msgid "Running bill"
+msgstr "চলতি বিল"
+
+msgid "Running bill: charges every day, deposits and interim bills"
+msgstr "চলতি বিল: প্রতিদিনের চার্জ, জমা ও অন্তর্বর্তী বিল"
 
 msgid "Sale"
 msgstr ""
@@ -1256,6 +1729,9 @@ msgstr ""
 
 msgid "Save only"
 msgstr "শুধু সংরক্ষণ"
+
+msgid "Save rates"
+msgstr "হার সংরক্ষণ করুন"
 
 msgid "Save the bill"
 msgstr "বিল সংরক্ষণ করুন"
@@ -1321,7 +1797,7 @@ msgid "Search to narrow the list."
 msgstr "তালিকা ছোট করতে খুঁজুন।"
 
 msgid "Second person signing off"
-msgstr ""
+msgstr "দ্বিতীয় স্বাক্ষরকারী"
 
 msgid "Sections"
 msgstr "বিভাগ"
@@ -1387,6 +1863,9 @@ msgstr "সাইন আউট"
 msgid "Signs in"
 msgstr "সাইন ইন করেন"
 
+msgid "Since"
+msgstr "থেকে"
+
 msgid "Skip to content"
 msgstr "বিষয়বস্তুতে যান"
 
@@ -1395,6 +1874,9 @@ msgstr "একক · অফলাইনে চলে"
 
 msgid "Some details need attention."
 msgstr "কিছু তথ্য ঠিক করা দরকার।"
+
+msgid "Something else (type it below)"
+msgstr "অন্য কিছু (নিচে লিখুন)"
 
 msgid "Staff"
 msgstr "কর্মী"
@@ -1410,6 +1892,9 @@ msgstr "রাজ্য"
 
 msgid "Status"
 msgstr "অবস্থা"
+
+msgid "Stay"
+msgstr "ভর্তির সময়কাল"
 
 msgid "Still due"
 msgstr ""
@@ -1445,7 +1930,7 @@ msgid "Stops waiting for the rest."
 msgstr ""
 
 msgid "Store"
-msgstr ""
+msgstr "স্টোর"
 
 msgid "Store code"
 msgstr "স্টোরের কোড"
@@ -1480,11 +1965,23 @@ msgstr "বন্ধ করা হয়েছে"
 msgid "TOTAL ₹"
 msgstr "মোট ₹"
 
+msgid "Tablets, ml or pieces"
+msgstr "ট্যাবলেট, ml বা পিস"
+
+msgid "Take a deposit"
+msgstr "জমা নিন"
+
 msgid "Take back"
-msgstr ""
+msgstr "ফেরত নিন"
 
 msgid "Take back into stock"
 msgstr ""
+
+msgid "Take deposit"
+msgstr "জমা নিন"
+
+msgid "Take out of service"
+msgstr "বন্ধ করুন"
 
 msgid "Taking patients"
 msgstr "রোগী দেখছেন"
@@ -1501,6 +1998,9 @@ msgstr "এই পিনটি সঠিক নয়। আর %(left)d বা�
 
 msgid "That PIN is not right. 1 try left."
 msgstr "এই পিনটি সঠিক নয়। আর ১ বার চেষ্টা করা যাবে।"
+
+msgid "The final bill is made after the discharge is entered."
+msgstr "ছুটি লেখার পরে চূড়ান্ত বিল হয়।"
 
 msgid "The original line stays on record."
 msgstr ""
@@ -1526,6 +2026,9 @@ msgid ""
 "district and state by hand."
 msgstr "এই পিন কোডটি এই কম্পিউটারের পিন তালিকায় নেই। জেলা ও রাজ্য নিজে লিখুন।"
 
+msgid "This adds the remaining bed days and locks the stay."
+msgstr "এতে বাকি বেডের দিন যোগ হয় এবং ভর্তি লক হয়ে যায়।"
+
 msgid "This hospital does not use this part of VSHMS."
 msgstr "এই হাসপাতাল VSHMS-এর এই অংশটি ব্যবহার করে না।"
 
@@ -1538,14 +2041,23 @@ msgstr "এই পেজের মেয়াদ শেষ হয়েছে"
 msgid "Tick every job this person does."
 msgstr "এই ব্যক্তি যে সব কাজ করেন, সবগুলিতে টিক দিন।"
 
+msgid "Time"
+msgstr "সময়"
+
 msgid "To"
 msgstr ""
+
+msgid "To be refunded"
+msgstr "ফেরতযোগ্য"
 
 msgid "To billing"
 msgstr "বিলিংয়ে"
 
 msgid "To issue"
 msgstr ""
+
+msgid "To pay"
+msgstr "দিতে হবে"
 
 msgid "Today at a glance"
 msgstr "আজ এক নজরে"
@@ -1569,6 +2081,12 @@ msgstr ""
 msgid "Total before GST"
 msgstr ""
 
+msgid "Total ₹"
+msgstr "মোট ₹"
+
+msgid "Two computers gave out the same bed while offline."
+msgstr "অফলাইনে থাকার সময় দুটি কম্পিউটার একই বেড দিয়েছে।"
+
 msgid "UHID"
 msgstr "UHID"
 
@@ -1582,6 +2100,15 @@ msgstr ""
 "এই টাকার UPI QR এখানে দেখা যাবে, রসিদ তৈরির সময় অফলাইনে বানানো হবে (কাজ "
 "C6)।"
 
+msgid "UPI or card reference"
+msgstr "UPI বা কার্ড রেফারেন্স"
+
+msgid "Undo the discharge"
+msgstr "ছুটি বাতিল করুন"
+
+msgid "Undo the last move"
+msgstr "শেষ স্থানান্তর বাতিল করুন"
+
 msgid "Unit"
 msgstr "একক"
 
@@ -1593,6 +2120,9 @@ msgstr ""
 
 msgid "Usable now"
 msgstr ""
+
+msgid "Usual billing"
+msgstr "সাধারণ বিলিং"
 
 msgid "Value at cost ₹"
 msgstr ""
@@ -1630,11 +2160,20 @@ msgstr ""
 msgid "Waiting for delivery"
 msgstr ""
 
+msgid "Ward name"
+msgstr "ওয়ার্ডের নাম"
+
+msgid "Wards and beds"
+msgstr "ওয়ার্ড ও বেড"
+
 msgid "What happened"
 msgstr ""
 
+msgid "What was wrong"
+msgstr "কী ভুল ছিল"
+
 msgid "When"
-msgstr ""
+msgstr "কখন"
 
 msgid "Which patient is this bill for?"
 msgstr "এই বিল কোন রোগীর জন্য?"
@@ -1645,6 +2184,12 @@ msgstr "রোগী কে"
 msgid "Who is using this computer?"
 msgstr "এই কম্পিউটার কে ব্যবহার করছেন?"
 
+msgid "Why it is entered now"
+msgstr "এখন কেন লেখা হচ্ছে"
+
+msgid "Why it was wrong"
+msgstr "ভুলটা কী ছিল"
+
 msgid "With doctor"
 msgstr "ডাক্তারের কাছে"
 
@@ -1653,6 +2198,9 @@ msgstr "অফলাইনে চলে"
 
 msgid "Write off"
 msgstr ""
+
+msgid "Wrong patient, or never stayed"
+msgstr "ভুল রোগী, বা ভর্তি থাকেননি"
 
 msgid "Yes"
 msgstr "হ্যাঁ"
@@ -1665,6 +2213,9 @@ msgstr "আপনার ৪ অঙ্কের পিন"
 
 msgid "Your role does not include this screen."
 msgstr "আপনার ভূমিকায় এই স্ক্রিন অন্তর্ভুক্ত নয়।"
+
+msgid "beds"
+msgstr "বেড"
 
 msgid "days"
 msgstr "দিন"
@@ -1741,6 +2292,9 @@ msgstr "রোগীরা একই মোবাইল ভাগ করেন"
 msgid "per"
 msgstr ""
 
+msgid "per pack of"
+msgstr "প্রতি প্যাকে"
+
 msgid "printed on tokens, prescriptions and bills"
 msgstr "টোকেন, প্রেসক্রিপশন ও বিলে ছাপা হয়"
 
@@ -1765,8 +2319,14 @@ msgstr ""
 msgid "the queue"
 msgstr "সারি"
 
+msgid "to"
+msgstr "থেকে"
+
+msgid "to now"
+msgstr "থেকে এখন পর্যন্ত"
+
 msgid "usable"
-msgstr ""
+msgstr "ব্যবহারযোগ্য"
 
 msgid "waiting"
 msgstr "অপেক্ষমাণ"

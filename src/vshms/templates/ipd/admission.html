@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set a = o.state.admission %}
+{% set locked = o.final_bill is not none %}
+{% block title %}{{ a.number }}{% endblock %}
+{% block back %}/ipd{% endblock %}
+{% macro reason_form(action, label, placeholder) -%}
+<details class="act"><summary class="btn btn--sm btn--ghost">{{ label }}</summary>
+  <form method="post" action="{{ action }}" class="row-form" novalidate><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ placeholder }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form>
+</details>
+{%- endmacro %}
+{% block content %}
+{% set kinds = {'normal': _('Discharged normally'), 'lama': _('Left against medical advice (LAMA)'), 'referred': _('Referred elsewhere'), 'absconded': _('Absconded'), 'death': _('Death')} %}
+{% set kind_names = {'bed': _('Bed'), 'nursing': _('Nursing'), 'visit': _("Doctor's visit"), 'service': _('Service'), 'medicine': _('Medicine'), 'other': _('Other')} %}
+<div class="page-head page-head--row">
+  <div><h1>{{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
+  <p>{{ o.patient.uhid }} · {{ _('Day') }} {{ o.days }} · {{ _('Running bill') if a.billing_mode == 'running' else _('Bill at discharge') }}{% if o.doctor %} · {{ o.doctor }}{% endif %}
+    {% if locked %} · <span class="badge badge--ok">{{ _('Final bill made') }}</span>{% elif not o.in_bed %} · <span class="badge badge--warn">{{ _('Discharged, not billed') }}</span>{% else %} · <span class="badge badge--accent">{{ _('In bed') }}</span>{% endif %}</p></div>
+</div>
+{{ flash(done, problem) }}
+
+<div class="ipd-grid">
+<section id="stay" class="panel rx"><div class="rx__body"><h2>{{ _('Stay') }}</h2>
+  <ol class="timeline">
+    {% for s in o.stays %}<li><b>{{ s.bed }}</b><span class="hint">{{ s.start|dmy }} {{ s.start|hm }} {% if s.end %}{{ _('to') }} {{ s.end|dmy }} {{ s.end|hm }}{% else %}{{ _('to now') }}{% endif %}</span></li>{% endfor %}
+    {% if o.discharged_at %}<li><b>{{ _('Discharged') }}</b><span class="hint">{{ o.discharged_at|dmy }} {{ o.discharged_at|hm }} · {{ kinds[o.state.discharge.kind] }}</span></li>{% endif %}
+  </ol>
+  {% if a.late_reason %}<p class="hint">{{ _('Entered after the event') }}: {{ a.late_reason }}</p>{% endif %}
+
+  {% if o.in_bed and 'ipd.transfer' in can %}
+  <details class="act"><summary class="btn btn--sm">{{ icon('arrow-right') }}{{ _('Move to another bed') }}</summary>
+    <form method="post" action="/ipd/admissions/{{ a.id }}/transfer" novalidate class="grid">
+      <div class="field c6"><label for="t-bed">{{ _('New bed') }}</label><select id="t-bed" class="input" name="bed_id">{% for id, label in free_beds %}<option value="{{ id }}">{{ label }}</option>{% endfor %}</select></div>
+      <div class="field c3"><label for="t-on">{{ _('Date') }}</label><input id="t-on" class="input" type="date" name="on" value="{{ today_iso }}"></div>
+      <div class="field c3"><label for="t-at">{{ _('Time') }}</label><input id="t-at" class="input" type="time" name="at" value="{{ time_now }}"></div>
+      {% if 'ipd.enter_late' in can %}<div class="field c12"><label for="t-why">{{ _('Reason, if entered later') }}</label><input id="t-why" class="input" name="late_reason" autocomplete="off"></div>{% endif %}
+      <div class="c12"><button class="btn btn--primary" type="submit">{{ _('Move') }}</button></div>
+    </form></details>
+  {% endif %}
+  {% if o.in_bed and 'ipd.discharge' in can %}
+  <details class="act"><summary class="btn btn--sm">{{ icon('check') }}{{ _('Discharge') }}</summary>
+    <form method="post" action="/ipd/admissions/{{ a.id }}/discharge" novalidate class="grid">
+      <div class="field c6"><label for="d-kind">{{ _('How the patient left') }}</label><select id="d-kind" class="input" name="kind">{% for k in discharge_kinds %}<option value="{{ k }}">{{ kinds[k] }}</option>{% endfor %}</select></div>
+      <div class="field c3"><label for="d-on">{{ _('Date') }}</label><input id="d-on" class="input" type="date" name="on" value="{{ today_iso }}"></div>
+      <div class="field c3"><label for="d-at">{{ _('Time') }}</label><input id="d-at" class="input" type="time" name="at" value="{{ time_now }}"></div>
+      {% if 'ipd.enter_late' in can %}<div class="field c12"><label for="d-why">{{ _('Reason, if entered later') }}</label><input id="d-why" class="input" name="late_reason" autocomplete="off"></div>{% endif %}
+      <div class="c12"><button class="btn btn--primary" type="submit">{{ _('Discharge') }}</button></div>
+    </form></details>
+  {% endif %}
+  {% if not locked %}
+  <div class="corrections">
+    {% if o.in_bed and o.stays|length > 1 and 'ipd.transfer' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/undo-transfer', _('Undo the last move'), _('Why it was wrong')) }}{% endif %}
+    {% if not o.in_bed and 'ipd.discharge' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/undo-discharge', _('Undo the discharge'), _('Why it was wrong')) }}{% endif %}
+    {% if 'ipd.enter_late' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/cancel', _('Cancel this admission'), _('Wrong patient, or never stayed')) }}{% endif %}
+  </div>
+  {% endif %}
+</div></section>
+
+<section id="money" class="panel rx"><div class="rx__body"><h2>{{ _('Account') }}</h2>
+  {% set acc = o.account %}
+  <dl class="sums">
+    <dt>{{ _('Charges entered') }}</dt><dd>₹{{ acc.charged_paise|paise }}</dd>
+    {% if acc.pending_paise %}<dt>{{ _('Bed days not yet entered') }}</dt><dd>₹{{ acc.pending_paise|paise }}</dd>{% endif %}
+    {% if acc.gst_paise %}<dt>{{ _('GST on room rent') }}</dt><dd>₹{{ acc.gst_paise|paise }}</dd>{% endif %}
+    <dt>{{ _('Deposits') }}</dt><dd>₹{{ acc.deposits_paise|paise }}</dd>
+    {% if acc.refunds_paise %}<dt>{{ _('Refunded') }}</dt><dd>₹{{ acc.refunds_paise|paise }}</dd>{% endif %}
+    {% if acc.balance_paise >= 0 %}<dt class="sums__net">{{ _('In credit') }}</dt><dd class="sums__net">₹{{ acc.balance_paise|paise }}</dd>
+    {% else %}<dt class="sums__net">{{ _('To pay') }}</dt><dd class="sums__net">₹{{ (-acc.balance_paise)|paise }}</dd>{% endif %}
+  </dl>
+  {% if o.receipts %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('No.') }}</th><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Paid by') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead><tbody>
+  {% for r, cancelled in o.receipts %}<tr{% if cancelled %} class="struck"{% endif %}><td><span class="nowrap">{{ r.number }}</span>{% if r.kind == 'refund' %} <span class="badge">{{ _('Refund') }}</span>{% endif %}{% if cancelled %} <span class="badge badge--warn">{{ _('Cancelled') }}</span>{% endif %}</td><td class="nowrap">{{ r.received_at|dmy }}</td><td>{{ _(r.mode) }}</td><td class="num">{{ '−' if r.kind == 'refund' }}{{ r.amount_paise|paise }}</td>
+    <td>{% if not cancelled and 'billing.refund' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/receipts/' ~ r.id ~ '/cancel', _('Cancel'), _('Why it was wrong')) }}{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
+  {% if 'ipd.deposit' in can %}
+  <details class="act"><summary class="btn btn--sm">{{ icon('plus') }}{{ _('Take a deposit') }}</summary>
+    <form method="post" action="/ipd/admissions/{{ a.id }}/deposits" novalidate class="grid">
+      <div class="field c4"><label for="dep-amt">{{ _('Amount (₹)') }}</label><input id="dep-amt" class="input input--num" name="amount" inputmode="decimal" autocomplete="off"></div>
+      <div class="field c4"><label for="dep-mode">{{ _('Paid by') }}</label><select id="dep-mode" class="input" name="mode">{% for m in pay_modes %}<option value="{{ m }}">{{ _(m) }}</option>{% endfor %}</select></div>
+      <div class="field c4"><label for="dep-ref">{{ _('UPI or card reference') }}</label><input id="dep-ref" class="input" name="reference" autocomplete="off"></div>
+      <div class="c12"><button class="btn btn--primary" type="submit">{{ _('Take deposit') }}</button></div>
+    </form></details>
+  {% endif %}
+  {% if 'billing.refund' in can and acc.balance_paise > 0 %}
+  <details class="act"><summary class="btn btn--sm">{{ _('Give money back') }}</summary>
+    <form method="post" action="/ipd/admissions/{{ a.id }}/refunds" novalidate class="grid">
+      <div class="field c4"><label for="ref-amt">{{ _('Amount (₹)') }}</label><input id="ref-amt" class="input input--num" name="amount" value="{{ acc.balance_paise|paise|replace(',', '') }}" inputmode="decimal" autocomplete="off"></div>
+      <div class="field c4"><label for="ref-mode">{{ _('Paid by') }}</label><select id="ref-mode" class="input" name="mode">{% for m in pay_modes %}<option value="{{ m }}">{{ _(m) }}</option>{% endfor %}</select></div>
+      <div class="field c4"><label for="ref-why">{{ _('Reason') }}</label><input id="ref-why" class="input" name="reason" value="{{ _('Excess deposit') }}" autocomplete="off"></div>
+      <div class="c12"><button class="btn btn--primary" type="submit">{{ _('Pay refund') }}</button></div>
+    </form></details>
+  {% endif %}
+</div></section>
+</div>
+
+<section id="charges" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Charges') }}</h2>
+  {% if o.to_add and not locked %}
+  <details class="act"{% if not o.in_bed %} open{% endif %}><summary class="btn btn--sm btn--ghost">{{ _('Check the bed days to be added') }} ({{ o.to_add|length }})</summary>
+    <p class="hint">{{ _('Bed, nursing and visit charges for the days not yet entered are added when a bill is made.') }}{% if o.to_take_off %} {{ _('Lines already entered for days that no longer apply are reversed then.') }}{% endif %}</p>
+    <div class="table-wrap"><table class="table tbl--dense"><thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th></tr></thead><tbody>
+    {% for d in o.to_add %}<tr><td class="nowrap">{{ d.on|dmy }}</td><td>{{ kind_names[d.kind] }} <span class="hint">· {{ d.category }}</span></td><td class="num">{{ d.rate_paise|paise }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </details>
+  {% endif %}
+  {% if o.charges %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Qty') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead><tbody>
+  {% for row in o.charges %}{% set c = row.line %}<tr{% if row.reversed or row.is_reversal %} class="struck"{% endif %}>
+    <td class="nowrap">{{ c.charge_date|dmy }}</td><td>{{ c.description }} <span class="hint">· {{ kind_names[c.kind] }}</span>{% if row.is_reversal %} <span class="badge badge--warn">{{ _('Reversal') }}</span> <span class="hint">{{ c.reason }}</span>{% endif %}</td>
+    <td class="num">{{ c.qty }}</td><td class="num">{{ c.rate_paise|paise }}</td><td class="num">{{ c.amount_paise|paise }}</td>
+    <td>{% if not locked and not row.reversed and not row.is_reversal and not c.automatic and c.kind != 'medicine' and 'ipd.charge' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/charges/' ~ c.id ~ '/reverse', _('Reverse'), _('Why it was wrong')) }}
+      {% elif not locked and row.returnable > 0 and 'pharmacy.return' in can %}
+      <details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Return') }}</summary>
+        <form method="post" action="/ipd/admissions/{{ a.id }}/medicines/{{ c.id }}/return" class="row-form" novalidate><input class="input input--num" name="quantity" value="{{ row.returnable }}" inputmode="numeric" aria-label="{{ _('Quantity') }}"><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Not used') }}" autocomplete="off"><button class="btn btn--sm" type="submit">{{ _('Take back') }}</button></form></details>
+      {% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="hint">{{ _('No charges entered yet.') }}</p>{% endif %}
+  {% if not locked and 'ipd.charge' in can %}
+  <details class="act" open><summary class="btn btn--sm">{{ icon('plus') }}{{ _('Add a charge') }}</summary>
+    <form method="post" action="/ipd/admissions/{{ a.id }}/charges" novalidate class="grid">
+      <div class="field c4"><label for="c-svc">{{ _('From the rate list') }}</label><select id="c-svc" class="input" name="service_code"><option value="">{{ _('Something else (type it below)') }}</option>{% for s in services %}<option value="{{ s.code }}">{{ s.name }} · ₹{{ s.rate_paise|paise }}</option>{% endfor %}</select></div>
+      <div class="field c4"><label for="c-desc">{{ _('Or describe it') }}</label><input id="c-desc" class="input" name="description" autocomplete="off" placeholder="{{ _('Dressing set') }}"></div>
+      <div class="field c2"><label for="c-rate">{{ _('Rate (₹)') }}</label><input id="c-rate" class="input input--num" name="rate" inputmode="decimal" autocomplete="off"></div>
+      <div class="field c2"><label for="c-qty">{{ _('Qty') }}</label><input id="c-qty" class="input input--num" name="qty" value="1" inputmode="numeric" autocomplete="off"></div>
+      <div class="field c3"><label for="c-on">{{ _('Date') }}</label><input id="c-on" class="input" type="date" name="charge_date" value="{{ (o.discharged_at.date().isoformat()) if o.discharged_at else today_iso }}"></div>
+      <div class="c12"><button class="btn btn--primary" type="submit">{{ _('Add charge') }}</button></div>
+    </form></details>
+  {% endif %}
+</div></section>
+
+{% if not locked and 'pharmacy.dispense' in can and stores %}
+<section id="medicines" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Issue medicines') }}</h2>
+  <p class="hint">{{ _('Medicines go on the bill at MRP. The earliest-expiring batch is used. Unused medicines are taken back from the charges list above.') }}</p>
+  <form method="post" action="/ipd/admissions/{{ a.id }}/medicines" novalidate>
+    <div class="grid">
+      {% if stores|length > 1 %}<div class="field c4"><label for="m-store">{{ _('Store') }}</label><select id="m-store" class="input" name="store_id">{% for st in stores %}<option value="{{ st.id }}">{{ st.name }}</option>{% endfor %}</select></div>
+      {% else %}<input type="hidden" name="store_id" value="{{ stores[0].id }}">{% endif %}
+      <div class="field c8"><label for="m-find">{{ _('Find a medicine') }}</label>
+        <input id="m-find" class="input" type="search" name="q" autocomplete="off" hx-get="/ipd/medicines/items" hx-target="#m-found" hx-trigger="input changed delay:200ms, search" hx-include="[name='store_id']" hx-sync="this:replace"></div>
+    </div>
+    <div id="m-found" aria-live="polite"></div>
+    <div class="grid">
+      <div class="field c3"><label for="m-qty">{{ _('Quantity') }}</label><input id="m-qty" class="input input--num" name="quantity" inputmode="numeric" autocomplete="off"><p class="hint">{{ _('Tablets, ml or pieces') }}</p></div>
+      <div class="field c3"><label for="m-on">{{ _('Date given') }}</label><input id="m-on" class="input" type="date" name="charge_date" value="{{ (o.discharged_at.date().isoformat()) if o.discharged_at else today_iso }}"></div>
+    </div>
+    {% if 'pharmacy.dispense_scheduled' in can %}
+    <details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Prescription, for scheduled drugs') }}</summary>
+      <div class="grid">
+        <div class="field c4"><label for="m-doc">{{ _('Prescriber') }}</label><input id="m-doc" class="input" name="prescriber_name" value="{{ o.doctor }}" autocomplete="off"></div>
+        <div class="field c4"><label for="m-reg">{{ _('Registration number') }}</label><input id="m-reg" class="input" name="prescriber_reg" autocomplete="off"></div>
+        <div class="field c4"><label for="m-rx">{{ _('Prescription number or date') }}</label><input id="m-rx" class="input" name="prescription_ref" value="{{ _('IPD chart') }} {{ a.number }}" autocomplete="off"></div>
+        <div class="field c6"><label for="m-second">{{ _('Second person signing off') }}</label><input id="m-second" class="input" name="second_signer" autocomplete="off"><p class="hint">{{ _('Narcotic drugs only.') }}</p></div>
+      </div></details>
+    {% endif %}
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('pill') }}{{ _('Issue') }}</button></p>
+  </form>
+</div></section>
+{% endif %}
+
+<section id="bills" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Bills') }}</h2>
+  {% if o.bills %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('No.') }}</th><th scope="col">{{ _('Date') }}</th><th scope="col" class="num">{{ _('Total ₹') }}</th><th scope="col" class="num">{{ _('Balance ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead><tbody>
+  {% for b, cancelled in o.bills %}<tr{% if cancelled %} class="struck"{% endif %}><td><span class="nowrap">{{ b.number }}</span> <span class="badge">{{ _('Final') if b.kind == 'final' else _('Interim') }}</span>{% if cancelled %} <span class="badge badge--warn">{{ _('Cancelled') }}</span>{% endif %}</td><td class="nowrap">{{ b.bill_date|dmy }}</td><td class="num">{{ b.total_paise|paise }}</td><td class="num">{{ b.balance_paise|paise }}</td>
+    <td><div class="cell-actions"><a class="btn btn--sm" href="/ipd/bills/{{ b.id }}/print">{{ icon('printer') }}{{ _('Print') }}</a>{% if not cancelled and 'billing.refund' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/bills/' ~ b.id ~ '/cancel', _('Cancel'), _('What was wrong')) }}{% endif %}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
+  {% if not locked and 'ipd.bill' in can %}
+  <form method="post" action="/ipd/admissions/{{ a.id }}/bills" class="bill-actions">
+    {% if o.in_bed %}<button class="btn" type="submit" name="kind" value="interim">{{ icon('receipt') }}{{ _('Make an interim bill') }}</button><span class="hint">{{ _('The final bill is made after the discharge is entered.') }}</span>
+    {% else %}<button class="btn btn--primary" type="submit" name="kind" value="final">{{ icon('receipt') }}{{ _('Make the final bill') }}</button><span class="hint">{{ _('This adds the remaining bed days and locks the stay.') }}</span>{% endif %}
+  </form>
+  {% endif %}
+</div></section>
+{% endblock %}

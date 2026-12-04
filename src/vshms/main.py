@@ -19,6 +19,7 @@ from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
+from vshms.ui.ipd_routes import router as ipd_ui_router
 from vshms.ui.masters_routes import router as masters_ui_router
 from vshms.ui.modules_ui import install_module_handler
 from vshms.ui.modules_ui import router as modules_ui_router
@@ -29,6 +30,7 @@ from vshms.ui.printing import router as print_router
 from vshms.ui.routes import router as ui_router
 from vshms.ui.stock_routes import router as stock_ui_router
 from vshms.ui.templating import PACKAGE_DIR
+from vshms.ui.ward_routes import router as ward_ui_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -76,6 +78,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(stock_router)
     app.include_router(masters_ui_router)
     app.include_router(people_ui_router)
+    app.include_router(ward_ui_router)
+    app.include_router(ipd_ui_router)
     app.include_router(stock_ui_router)
     app.include_router(pharmacy_ui_router)
     app.include_router(orders_ui_router)

@@ -1,0 +1,8 @@
+{% if found %}
+<fieldset class="field"><legend class="visually-hidden">{{ _('Patients found') }}</legend>
+{% for p, admitted in found %}
+<label class="check pick">{% if admitted %}<input type="radio" disabled>{% else %}<input type="radio" name="uhid" value="{{ p.uhid }}" required>{% endif %}
+  <span><b>{{ p.name }}</b> <span class="hint">{{ p.uhid }} · {{ p.mobile }}</span>{% if admitted %} <span class="badge badge--warn">{{ _('Already admitted') }}</span>{% endif %}</span></label>
+{% endfor %}
+</fieldset>
+{% elif query %}<p class="hint">{{ _('No patient found. Register the patient first.') }} <a href="/patients/new">{{ _('Register patient') }}</a></p>{% endif %}

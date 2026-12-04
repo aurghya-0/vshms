@@ -1,0 +1,10 @@
+{% if rows %}
+<fieldset class="field"><legend class="visually-hidden">{{ _('Medicines found') }}</legend>
+{% for item, usable, mrp in rows %}
+<label class="check pick">{% if usable > 0 %}<input type="radio" name="item_id" value="{{ item.id }}" required>{% else %}<input type="radio" disabled>{% endif %}
+  <span><b>{{ item.name }}</b> <span class="hint">{{ item.code }}{% if mrp %} · {{ _('MRP') }} ₹{{ mrp|paise }} {{ _('per pack of') }} {{ item.pack_size }}{% endif %} · {{ _('usable') }} {{ usable }}</span>
+  {% if item.schedule != 'none' %}<span class="badge badge--warn">{{ _('Schedule') }} {{ item.schedule }}</span>{% endif %}
+  {% if usable <= 0 %}<span class="badge">{{ _('Out of stock') }}</span>{% endif %}</span></label>
+{% endfor %}
+</fieldset>
+{% elif query %}<p class="hint">{{ _('No medicine matches') }}</p>{% endif %}

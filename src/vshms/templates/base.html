@@ -29,6 +29,14 @@
           <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
         </ul>
         {% endif %}
+        {% if 'ipd' in modules %}
+        <p class="nav__group">{{ _('Inpatients') }}</p>
+        <ul class="nav">
+          <li><a href="/ipd" title="{{ _('Bed board') }}" {% if nav == 'ipd' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Bed board') }}</span></a></li>
+          <li><a href="/ipd/admit" title="{{ _('Admit a patient') }}" {% if nav == 'ipd-admit' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Admit a patient') }}</span></a></li>
+          <li><a href="/ipd/stay" title="{{ _('Enter a past stay') }}" {% if nav == 'ipd-stay' %}aria-current="page"{% endif %}>{{ icon('clock') }}<span>{{ _('Enter a past stay') }}</span></a></li>
+        </ul>
+        {% endif %}
         {% if 'pharmacy' in modules or 'stock' in modules %}
         {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
         <ul class="nav">
@@ -47,6 +55,7 @@
           {% if can_manage_people %}
           <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
           <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
+          <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
           {% endif %}
           {% if can_manage_modules %}
           <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>{% endif %}
