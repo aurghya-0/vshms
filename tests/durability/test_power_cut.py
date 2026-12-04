@@ -50,10 +50,12 @@ def run_and_kill(data_dir: Path, device: str, runtime: float) -> list[str]:
     process.kill()  # SIGKILL, or TerminateProcess on Windows: no chance to clean up
     process.join()
     acknowledged = []
-    while inbox.poll():
-        try:
+    while True:
+        try:  # on Windows a pipe whose writer was killed raises instead of reporting no data
+            if not inbox.poll():
+                break
             acknowledged.append(inbox.recv())
-        except EOFError:
+        except (EOFError, OSError):
             break
     inbox.close()
     return acknowledged
