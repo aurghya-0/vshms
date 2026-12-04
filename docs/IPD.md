@@ -1,0 +1,43 @@
+# IPD: admission, beds and billing (M8): plan
+
+Status: **plan agreed with the project owner on 04-12-2026; not built yet.** Items marked `TODO(compliance): verify` go to the mentor.
+
+## The two ways small hospitals bill a stay
+
+Both modes share one set of records: an **admission**, the **bed stays** (which bed, from when to when) and **charges** against the admission. They differ only in when charges are entered and when the bill is made, so reports, GST and the printed bill are the same either way.
+
+| | Running bill (general rule) | Bill at discharge (small hospital) |
+|---|---|---|
+| Admission | Entered when the patient arrives | Entered on arrival **or** later on discharge day, with a past admission time (`ipd.admit_late`: admin and manager; a reason is required and the entry is audited) |
+| Bed, nursing and doctor visit charges | Posted automatically each day | Worked out at discharge from the bed stays, then shown for checking |
+| Medicines, consumables, procedures | Charged to the admission as given | Entered at discharge, often from the ward's paper sheet |
+| Deposits | At admission and later | Optional |
+| Interim bill | Yes | No |
+| Final bill | At discharge: charges minus deposits, excess refunded | At discharge, all in one go |
+
+The hospital chooses its usual mode in settings, and it can be changed for one admission. Moving a hospital from one mode to the other needs no data migration.
+
+## Rules
+
+- **Bed days:** a setting. The default is **calendar days**: the admission day counts; the discharge day counts only if discharge is after a cut-off hour (default 12:00, a commercial choice, not a legal value); admission and discharge on the same day = 1 day. The other choices are midnight census and 24-hour blocks with a grace period. A bed move on a given day charges that day at the higher of the two bed categories (to confirm in review).
+- **Rates** come from the bed category (general, semi-private, private, ICU) and the service rate list. Daily nursing and doctor visit charges are per category.
+- **GST on room rent:** non-ICU rooms above the threshold in PLAN.md (₹5,000 a day, 5%) are taxed. The threshold and rate live in configuration. `TODO(compliance): verify`.
+- **Medicines** are issued from the pharmacy against the admission and appear on the IPD bill; nobody pays at the counter during the stay. The scheduled-drug rules of the pharmacy counter still apply.
+- **Append-only:** a wrong charge is corrected by a reversing charge that references it. A final bill is voided and re-made, as OPD bills are.
+- **Bill numbers:** a separate IPD series per device, e.g. `I1/26-27/00001` (at most 16 characters, restarting each April).
+- **Discharge types:** normal, against medical advice (LAMA/DAMA), referred, absconded, death. For a death, only the type is recorded in this round.
+- **Permissions:** `ipd.admit` (reception, nurse), `ipd.admit_late` (admin, manager), `ipd.transfer` (nurse, reception), `ipd.discharge` (doctor), `ipd.charge` (nurse, billing, pharmacist for medicines), `ipd.deposit` and `ipd.bill` (reception, billing). Admin holds everything.
+- **Beds when offline on several devices:** follow PLAN.md section 5.4 (class D): if two devices give out the same bed, both entries are kept and the bed board shows a conflict.
+
+## Not in this round
+
+Packages (they come with insurance, TPA and PM-JAY in M12), clinical notes and medication charts (M10), the full NABH discharge summary, and death certification. This round ends with a printed final bill and a one-page discharge slip.
+
+## Pull requests (each under about 400 lines, with tests)
+
+1. **Wards, rooms and beds:** masters, bed categories and rates, admin screen.
+2. **Admit, transfer, discharge:** admission and bed-stay records, late admission entry, discharge types.
+3. **Charges:** a charge row against the admission, reversals, and the bed-day calculator for all three counting rules (property tests: no day counted twice, the same-day stay rule, the 31 March to 1 April boundary).
+4. **Deposits and refunds** against an admission.
+5. **Bills:** interim and final IPD bill, IPD bill series, print, GST on room rent; daily auto-posting for running-bill mode.
+6. **Screens:** bed board, admission page with running charges, the discharge-day "enter the whole stay" screen.

@@ -24,23 +24,6 @@
         <p><code>uv run vshms create-admin</code></p>
         <p class="muted">{{ _('Then reload this page and sign in.') }}</p>
       </div>
-      {% elif mode == 'password' %}
-      <form class="login__panel" method="post" action="/login/password" novalidate>
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="next" value="{{ next_url }}">
-        <div><h1>{{ _('Sign in with your password') }}</h1></div>
-        <div class="field">
-          <label class="label" for="username">{{ _('Username') }}</label>
-          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" required autofocus>
-        </div>
-        <div class="field">
-          <label class="label" for="password">{{ _('Password') }}</label>
-          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required{% if error %} aria-invalid="true"{% endif %}>
-          {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
-        </div>
-        <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Sign in') }}</button>
-        {% if people %}<a href="/login{% if next_url and next_url != '/' %}?next={{ next_url|urlencode }}{% endif %}">{{ _('Use my PIN instead') }}</a>{% endif %}
-      </form>
       {% else %}
       <form class="login__panel" method="post" action="/login" novalidate x-data>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -77,9 +60,9 @@
 
         <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Continue') }}</button>
         {% else %}
-        <p class="muted">{{ _('No one has a PIN yet. Sign in with your password.') }}</p>
+        <p class="muted">{{ _('No one has a PIN yet. On this computer, open a terminal in the VSHMS folder and give the administrator one with:') }}</p>
+        <p><code>uv run vshms set-pin &lt;username&gt;</code></p>
         {% endif %}
-        <a href="/login?mode=password{% if next_url and next_url != '/' %}&amp;next={{ next_url|urlencode }}{% endif %}">{{ _('Sign in with a password instead') }}</a>
       </form>
       {% endif %}
     </div>

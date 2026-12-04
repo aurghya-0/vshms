@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 13:28+0000\n"
+"POT-Creation-Date: 2026-12-04 21:20+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,11 @@ msgstr ""
 
 #, python-format
 msgid "%(n)d min ago"
+msgstr ""
+
+msgid ""
+"A doctor who signs in to VSHMS is added under Staff with the Doctor role."
+" Add a visiting consultant who never signs in here."
 msgstr ""
 
 msgid ""
@@ -58,7 +63,15 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
+msgid ""
+"Add a doctor above, or a staff member with the Doctor role, to start "
+"issuing OPD tokens."
+msgstr ""
+
 msgid "Add a medicine"
+msgstr ""
+
+msgid "Add a medicine or item"
 msgstr ""
 
 msgid "Add a medicine: name, generic name or barcode"
@@ -73,6 +86,18 @@ msgstr ""
 msgid "Add a service to the bill"
 msgstr ""
 
+msgid "Add a staff member"
+msgstr ""
+
+msgid "Add a store"
+msgstr ""
+
+msgid "Add a supplier"
+msgstr ""
+
+msgid "Add a visiting doctor"
+msgstr ""
+
 msgid "Add an item"
 msgstr ""
 
@@ -85,7 +110,36 @@ msgstr ""
 msgid "Add an item to request"
 msgstr ""
 
+msgid "Add doctor"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "Add staff member"
+msgstr ""
+
+msgid "Add store"
+msgstr ""
+
+msgid "Add supplier"
+msgstr ""
+
+msgid ""
+"Add the medicines, supplies, suppliers and stores this hospital uses. Add"
+" an item before you receive it."
+msgstr ""
+
+msgid "Add your first medicine above."
+msgstr ""
+
 msgid "Address"
+msgstr ""
+
+msgid "Adds and manages medicines and stock; dispenses all medicines"
+msgstr ""
+
+msgid "Administrator"
 msgstr ""
 
 msgid "Against purchase order"
@@ -219,6 +273,9 @@ msgstr ""
 msgid "Bring this receipt and your card."
 msgstr ""
 
+msgid "Can sign in"
+msgstr ""
+
 msgid "Cancel"
 msgstr ""
 
@@ -274,6 +331,9 @@ msgid "Close indent"
 msgstr ""
 
 msgid "Close order"
+msgstr ""
+
+msgid "Code"
 msgstr ""
 
 msgid "Collected today"
@@ -336,10 +396,16 @@ msgstr ""
 msgid "Dispense"
 msgstr ""
 
+msgid "Dispenses ordinary medicines, sees stock, asks the store for stock"
+msgstr ""
+
 msgid "District"
 msgstr ""
 
 msgid "Doctor"
+msgstr ""
+
+msgid "Doctor details"
 msgstr ""
 
 msgid "Doctor for the OPD token"
@@ -351,10 +417,21 @@ msgstr ""
 msgid "Doctors"
 msgstr ""
 
+msgid ""
+"Doctors shown in the OPD queue and on tokens and bills. A doctor marked "
+"not available stays in the queue but gets no new tokens."
+msgstr ""
+
 msgid "Done"
 msgstr ""
 
 msgid "Dose changed, bought twice"
+msgstr ""
+
+msgid "Drug licence number"
+msgstr ""
+
+msgid "Drug schedule"
 msgstr ""
 
 msgid "Duplicate copy"
@@ -380,6 +457,17 @@ msgid "Estimated total before GST"
 msgstr ""
 
 msgid "Every item is above its reorder level."
+msgstr ""
+
+msgid ""
+"Everyone who uses VSHMS. Each person signs in by choosing their name and "
+"typing their 4-digit PIN."
+msgstr ""
+
+msgid "Everything, including staff and settings"
+msgstr ""
+
+msgid "Existing"
 msgstr ""
 
 msgid "Existing records are kept when a part is turned off."
@@ -441,6 +529,16 @@ msgstr ""
 msgid "Fix the highlighted fields and save again."
 msgstr ""
 
+msgid ""
+"For a forgotten PIN, or after too many wrong tries. The old PIN stops "
+"working."
+msgstr ""
+
+msgid ""
+"For someone who has left. They cannot sign in; their past work keeps "
+"their name. Nothing is deleted."
+msgstr ""
+
 msgid "Free"
 msgstr ""
 
@@ -450,16 +548,37 @@ msgstr ""
 msgid "Free packs of"
 msgstr ""
 
+msgid "From 5 pm"
+msgstr ""
+
 msgid "Front"
 msgstr ""
 
 msgid "Full name"
 msgstr ""
 
+msgid "GST"
+msgstr ""
+
+msgid "GST rate %"
+msgstr ""
+
+msgid "GSTIN"
+msgstr ""
+
+msgid "General store"
+msgstr ""
+
+msgid "Generic name"
+msgstr ""
+
 msgid "Goods received"
 msgstr ""
 
 msgid "Guardian"
+msgstr ""
+
+msgid "HSN code"
 msgstr ""
 
 msgid "Home"
@@ -526,6 +645,9 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
+msgid "Item code"
+msgstr ""
+
 msgid "Items"
 msgstr ""
 
@@ -538,7 +660,16 @@ msgstr ""
 msgid "Items received"
 msgstr ""
 
+msgid "Kept in"
+msgstr ""
+
 msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "Laboratory"
 msgstr ""
 
 msgid "Language"
@@ -549,6 +680,17 @@ msgid "Last backup %(when)s"
 msgstr ""
 
 msgid "Last visit"
+msgstr ""
+
+msgid ""
+"Leave blank if not known yet. A sale will not price the item until it is "
+"set."
+msgstr ""
+
+msgid "Left blank, one is made for you."
+msgstr ""
+
+msgid "Let this person sign in again with their PIN."
 msgstr ""
 
 msgid "Lines sold"
@@ -575,13 +717,34 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
+msgid "Makes bills and refunds"
+msgstr ""
+
 msgid "Male"
+msgstr ""
+
+msgid "Manager"
+msgstr ""
+
+msgid "Mark available"
+msgstr ""
+
+msgid "Mark not available"
+msgstr ""
+
+msgid "May be locked out"
+msgstr ""
+
+msgid "Medical council"
 msgstr ""
 
 msgid "Medicine"
 msgstr ""
 
 msgid "Medicines"
+msgstr ""
+
+msgid "Medicines and suppliers"
 msgstr ""
 
 msgid "Medicines on this sale"
@@ -607,6 +770,12 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr ""
 
+msgid "Name"
+msgstr ""
+
+msgid "Name and roles"
+msgstr ""
+
 msgid "Needs"
 msgstr ""
 
@@ -614,6 +783,9 @@ msgid "Net amount"
 msgstr ""
 
 msgid "Net amount ₹"
+msgstr ""
+
+msgid "New PIN"
 msgstr ""
 
 msgid "New indent"
@@ -640,6 +812,9 @@ msgstr ""
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No doctors yet"
+msgstr ""
+
 msgid "No indents here"
 msgstr ""
 
@@ -658,7 +833,9 @@ msgstr ""
 msgid "No movements yet."
 msgstr ""
 
-msgid "No one has a PIN yet. Sign in with your password."
+msgid ""
+"No one has a PIN yet. On this computer, open a terminal in the VSHMS "
+"folder and give the administrator one with:"
 msgstr ""
 
 msgid "No one has been set up yet"
@@ -682,6 +859,9 @@ msgstr ""
 msgid "No services on this bill yet"
 msgstr ""
 
+msgid "No staff yet"
+msgstr ""
+
 msgid "No stock yet"
 msgstr ""
 
@@ -694,19 +874,31 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+msgid "Not 0000 or 1234. Tell it to the person; they can sign in straight away."
+msgstr ""
+
 msgid "Not allowed"
 msgstr ""
 
 msgid "Not enough stock for"
 msgstr ""
 
+msgid "Not set"
+msgstr ""
+
 msgid "Not set:"
+msgstr ""
+
+msgid "Not taking patients"
 msgstr ""
 
 msgid "Not turned on"
 msgstr ""
 
 msgid "Note"
+msgstr ""
+
+msgid "Note shown in the queue"
 msgstr ""
 
 msgid "Notes"
@@ -722,6 +914,9 @@ msgid "Nothing matches"
 msgstr ""
 
 msgid "Nothing was saved."
+msgstr ""
+
+msgid "Nurse"
 msgstr ""
 
 msgid "OPD BILL"
@@ -754,6 +949,9 @@ msgstr ""
 msgid "Open Modules"
 msgstr ""
 
+msgid "Open Staff"
+msgstr ""
+
 msgid "Optional"
 msgstr ""
 
@@ -775,10 +973,16 @@ msgstr ""
 msgid "Out of stock"
 msgstr ""
 
+msgid "PIN (4 digits)"
+msgstr ""
+
 msgid "PIN code"
 msgstr ""
 
 msgid "PIN digit"
+msgstr ""
+
+msgid "Pack"
 msgstr ""
 
 msgid "Packs"
@@ -796,7 +1000,7 @@ msgstr ""
 msgid "Paid in full"
 msgstr ""
 
-msgid "Password"
+msgid "Paracetamol 500 mg tablet"
 msgstr ""
 
 msgid "Patient"
@@ -826,10 +1030,19 @@ msgstr ""
 msgid "Payment"
 msgstr ""
 
+msgid "Pharmacist"
+msgstr ""
+
+msgid "Pharmacy"
+msgstr ""
+
 msgid "Pharmacy and stock"
 msgstr ""
 
 msgid "Pharmacy counter"
+msgstr ""
+
+msgid "Phone"
 msgstr ""
 
 msgid "Please bring this bill and the patient card for the report."
@@ -877,6 +1090,9 @@ msgstr ""
 msgid "Qty"
 msgstr ""
 
+msgid "Qualification"
+msgstr ""
+
 msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
 
@@ -922,6 +1138,9 @@ msgstr ""
 msgid "Received ₹"
 msgstr ""
 
+msgid "Reception"
+msgstr ""
+
 msgid "Record count"
 msgstr ""
 
@@ -938,6 +1157,11 @@ msgid "Register patient"
 msgstr ""
 
 msgid "Registered"
+msgstr ""
+
+msgid ""
+"Registers patients, issues tokens, makes bills, dispenses ordinary "
+"medicines"
 msgstr ""
 
 msgid "Registration number"
@@ -961,7 +1185,13 @@ msgstr ""
 msgid "Reorder at"
 msgstr ""
 
+msgid "Reorder level (units)"
+msgstr ""
+
 msgid "Requested"
+msgstr ""
+
+msgid "Roles"
 msgstr ""
 
 msgid "Sale"
@@ -985,6 +1215,9 @@ msgstr ""
 msgid "Save bill"
 msgstr ""
 
+msgid "Save changes"
+msgstr ""
+
 msgid "Save goods received"
 msgstr ""
 
@@ -998,6 +1231,9 @@ msgid "Save the registration"
 msgstr ""
 
 msgid "Saved. The stock book now shows these items in"
+msgstr ""
+
+msgid "Schedule"
 msgstr ""
 
 msgid ""
@@ -1036,16 +1272,34 @@ msgstr ""
 msgid "Search by mobile, name or UHID."
 msgstr ""
 
+msgid "Search items"
+msgstr ""
+
+msgid "Search items by name, generic name or code"
+msgstr ""
+
 msgid "Search patients"
 msgstr ""
 
 msgid "Search results"
 msgstr ""
 
+msgid "Search to narrow the list."
+msgstr ""
+
 msgid "Second person signing off"
 msgstr ""
 
 msgid "Sections"
+msgstr ""
+
+msgid "Sees patients"
+msgstr ""
+
+msgid "Sees patients and the OPD queue; appears in the queue"
+msgstr ""
+
+msgid "Sees patients, bills and stock; approves orders and indents"
 msgstr ""
 
 msgid "Self pay"
@@ -1061,6 +1315,9 @@ msgid "Services"
 msgstr ""
 
 msgid "Services on this bill"
+msgstr ""
+
+msgid "Set PIN"
 msgstr ""
 
 msgid ""
@@ -1083,16 +1340,16 @@ msgstr ""
 msgid "Show or hide this list"
 msgstr ""
 
+msgid "Showing the first"
+msgstr ""
+
 msgid "Sign in"
 msgstr ""
 
-msgid "Sign in with a password instead"
-msgstr ""
-
-msgid "Sign in with your password"
-msgstr ""
-
 msgid "Sign out"
+msgstr ""
+
+msgid "Signs in"
 msgstr ""
 
 msgid "Skip to content"
@@ -1102,6 +1359,9 @@ msgid "Solo · works offline"
 msgstr ""
 
 msgid "Some details need attention."
+msgstr ""
+
+msgid "Staff"
 msgstr ""
 
 msgid "Start a purchase order from these"
@@ -1152,16 +1412,34 @@ msgstr ""
 msgid "Store"
 msgstr ""
 
+msgid "Store code"
+msgstr ""
+
+msgid "Store name"
+msgstr ""
+
 msgid "Subtotal"
 msgstr ""
 
 msgid "Supplier"
 msgstr ""
 
+msgid "Supplier name"
+msgstr ""
+
 msgid "Supplier's invoice number"
 msgstr ""
 
+msgid "Switch off"
+msgstr ""
+
+msgid "Switch on"
+msgstr ""
+
 msgid "Switch user"
+msgstr ""
+
+msgid "Switched off"
 msgstr ""
 
 msgid "TOTAL ₹"
@@ -1171,6 +1449,9 @@ msgid "Take back"
 msgstr ""
 
 msgid "Take back into stock"
+msgstr ""
+
+msgid "Taking patients"
 msgstr ""
 
 msgid "Thank you. Get well soon."
@@ -1217,6 +1498,9 @@ msgstr ""
 msgid "This page has expired"
 msgstr ""
 
+msgid "Tick every job this person does."
+msgstr ""
+
 msgid "To"
 msgstr ""
 
@@ -1230,6 +1514,12 @@ msgid "Today at a glance"
 msgstr ""
 
 msgid "Token"
+msgstr ""
+
+msgid "Token letter"
+msgstr ""
+
+msgid "Tokens read A-01, A-02 …"
 msgstr ""
 
 #, python-format
@@ -1253,16 +1543,16 @@ msgid ""
 "built (task C6)."
 msgstr ""
 
+msgid "Unit"
+msgstr ""
+
+msgid "Units in one pack"
+msgstr ""
+
 msgid "Usable in store"
 msgstr ""
 
 msgid "Usable now"
-msgstr ""
-
-msgid "Use my PIN instead"
-msgstr ""
-
-msgid "Username"
 msgstr ""
 
 msgid "Value at cost ₹"
@@ -1275,6 +1565,9 @@ msgid "View stock"
 msgstr ""
 
 msgid "Visit"
+msgstr ""
+
+msgid "Visiting"
 msgstr ""
 
 msgid "Void"
@@ -1322,7 +1615,7 @@ msgstr ""
 msgid "Write off"
 msgstr ""
 
-msgid "Wrong username or password."
+msgid "Yes"
 msgstr ""
 
 msgid "You cannot do this"
@@ -1379,6 +1672,9 @@ msgstr ""
 msgid "not priced"
 msgstr ""
 
+msgid "of"
+msgstr ""
+
 msgid "optional"
 msgstr ""
 
@@ -1406,6 +1702,9 @@ msgstr ""
 msgid "per"
 msgstr ""
 
+msgid "printed on tokens, prescriptions and bills"
+msgstr ""
+
 msgid "result"
 msgstr ""
 
@@ -1413,6 +1712,9 @@ msgid "results"
 msgstr ""
 
 msgid "sold singly"
+msgstr ""
+
+msgid "tablet, ml, piece …"
 msgstr ""
 
 msgid "taken back"

@@ -187,45 +187,21 @@ def test_the_lock_ends_after_fifteen_minutes(
     assert response.status_code == 303
 
 
-# ---- password sign-in and sign-out ------------------------------------------------------------
+# ---- PIN only, and sign-out ------------------------------------------------------------------
 
 
-def test_password_sign_in_works_and_a_wrong_password_does_not(
-    app: FastAPI, browser: TestClient
-) -> None:
-    make_user(app, "patient.view", username="owner", password=GOOD_PHRASE)
-    token = page_token(browser)
-    headers = {"X-CSRF-Token": token}
-
-    bad = browser.post(
-        "/login/password", data={"username": "owner", "password": "wrong"}, headers=headers
-    )
-    good = browser.post(
-        "/login/password", data={"username": "owner", "password": GOOD_PHRASE}, headers=headers
-    )
-
-    assert bad.status_code == 401 and "Wrong username or password." in bad.text
-    assert good.status_code == 303
-    assert browser.get("/queue").status_code == 200
-
-
-def test_an_unknown_username_gets_the_same_message_as_a_wrong_password(
-    app: FastAPI, browser: TestClient
-) -> None:
+def test_there_is_no_password_sign_in_on_this_computer(app: FastAPI, browser: TestClient) -> None:
     make_user(app, "patient.view", username="owner", password=GOOD_PHRASE)
     headers = {"X-CSRF-Token": page_token(browser)}
 
-    ghost = browser.post(
-        "/login/password", data={"username": "ghost", "password": "wrong"}, headers=headers
-    )
-    wrong = browser.post(
-        "/login/password", data={"username": "owner", "password": "wrong"}, headers=headers
+    response = browser.post(
+        "/login/password", data={"username": "owner", "password": GOOD_PHRASE}, headers=headers
     )
 
-    assert ghost.status_code == wrong.status_code == 401
-    assert (
-        "Wrong username or password." in ghost.text and "Wrong username or password." in wrong.text
-    )
+    assert response.status_code in (404, 405)
+    assert browser.get("/queue", follow_redirects=False).status_code in (303, 401)
+    page = browser.get("/login").text
+    assert "/login/password" not in page and "Sign in with a password" not in page
 
 
 def test_sign_out_ends_the_session_and_is_audited(app: FastAPI, browser: TestClient) -> None:

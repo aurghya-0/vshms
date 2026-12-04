@@ -1,0 +1,46 @@
+{# Shared by the staff add and edit screens: role tick-boxes, and the doctor's details. #}
+
+{% macro role_hint(code) -%}
+{%- set hints = {
+  'admin': _('Everything, including staff and settings'),
+  'manager': _('Sees patients, bills and stock; approves orders and indents'),
+  'doctor': _('Sees patients and the OPD queue; appears in the queue'),
+  'nurse': _('Dispenses ordinary medicines, sees stock, asks the store for stock'),
+  'reception': _('Registers patients, issues tokens, makes bills, dispenses ordinary medicines'),
+  'pharmacist': _('Adds and manages medicines and stock; dispenses all medicines'),
+  'billing': _('Makes bills and refunds'),
+  'lab': _('Sees patients'),
+} -%}
+{{ hints.get(code, '') }}
+{%- endmacro %}
+
+{% macro role_name(role) -%}
+{%- set names = {
+  'admin': _('Administrator'), 'manager': _('Manager'), 'doctor': _('Doctor'), 'nurse': _('Nurse'),
+  'reception': _('Reception'), 'pharmacist': _('Pharmacist'), 'billing': _('Billing'),
+  'lab': _('Laboratory'),
+} -%}
+{{ names.get(role.code, role.name) }}
+{%- endmacro %}
+
+{% macro role_boxes(roles, held) %}
+<fieldset class="field c12"><legend class="label">{{ _('Roles') }} <span class="req">*</span> <span class="hint">{{ _('Tick every job this person does.') }}</span></legend>
+  <div class="role-grid">
+  {% for r in roles %}
+  <label class="check role-pick">
+    <input type="checkbox" name="role" value="{{ r.code }}" {{ 'checked' if r.code in held }}{% if r.code == 'doctor' %} @change="doctor = $el.checked"{% endif %}>
+    <span><b>{{ role_name(r) }}</b>{% set hint = role_hint(r.code) %}{% if hint %}<small class="hint">{{ hint }}</small>{% endif %}</span>
+  </label>
+  {% endfor %}
+  </div>
+</fieldset>
+{% endmacro %}
+
+{% macro doctor_fields(departments, d=none) %}
+<div class="field c4"><label for="qualification">{{ _('Qualification') }}</label><input id="qualification" class="input" name="qualification" value="{{ d.qualification if d else '' }}" autocomplete="off" placeholder="MBBS, MD"></div>
+<div class="field c4"><label for="council">{{ _('Medical council') }}</label><input id="council" class="input" name="council" value="{{ d.council if d else '' }}" autocomplete="off"></div>
+<div class="field c4"><label for="registration_number">{{ _('Registration number') }}</label><input id="registration_number" class="input" name="registration_number" value="{{ d.registration_number if d else '' }}" autocomplete="off"></div>
+<div class="field c4"><label for="department_id">{{ _('Department') }}</label><select id="department_id" class="input" name="department_id"><option value="">{{ _('None') }}</option>{% for dep in departments %}<option value="{{ dep.id }}" {{ 'selected' if d and d.department_id == dep.id }}>{{ dep.name }}</option>{% endfor %}</select></div>
+<div class="field c4"><label for="token_prefix">{{ _('Token letter') }}</label><input id="token_prefix" class="input" name="token_prefix" value="{{ d.token_prefix if d else '' }}" maxlength="1" autocomplete="off" placeholder="A"><p class="hint">{{ _('Tokens read A-01, A-02 …') }}</p></div>
+<div class="field c4"><label for="queue_note">{{ _('Note shown in the queue') }} <span class="hint">{{ _('optional') }}</span></label><input id="queue_note" class="input" name="queue_note" value="{{ d.queue_note if d else '' }}" autocomplete="off" placeholder="{{ _('From 5 pm') }}"></div>
+{% endmacro %}

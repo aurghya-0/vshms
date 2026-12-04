@@ -37,6 +37,11 @@ class Practitioner(SyncBase, Base):
     # in the queue when the doctor is not in ("From 5 pm").
     token_prefix: Mapped[str] = mapped_column(String(4), default="", server_default="")
     queue_note: Mapped[str] = mapped_column(String(60), default="", server_default="")
+    # The staff member who signs in as this doctor; empty for a visiting consultant who never
+    # uses the app.
+    user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("core_user.id"), nullable=True, index=True
+    )
 
     def __str__(self) -> str:
         return self.full_name

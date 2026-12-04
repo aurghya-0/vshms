@@ -184,6 +184,7 @@ async def dispense(
             pharmacist_id=user.user_id, today=today, now=now, patient=patient,
             prescriber=prescriber, prescription_ref=values["prescription_ref"],
             second_signer_id=values["second_signer"],
+            may_dispense_scheduled="pharmacy.dispense_scheduled" in user.permissions,
         )  # fmt: skip
         db.commit()
     except StockError as error:

@@ -466,6 +466,15 @@ a:hover {
   background: oklch(94% 0.008 255);
   border-color: transparent;
 }
+.btn--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn--danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
 .btn--sm {
   min-height: 44px;
   padding: 0 14px;
@@ -1653,3 +1662,17 @@ a.tab[aria-current="page"] {
 .lang-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2, inherit); }
 .lang-pick select { font: inherit; background: transparent; color: inherit; border: 1px solid var(--line, currentColor);
   border-radius: 6px; padding: 4px 6px; max-width: 9.5rem; }
+
+/* Staff screen: one tick-box per role, with what the role may do under its name. */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 8px 16px;
+}
+.role-pick {
+  align-items: flex-start;
+}
+.role-pick small {
+  display: block;
+  font-weight: 400;
+}

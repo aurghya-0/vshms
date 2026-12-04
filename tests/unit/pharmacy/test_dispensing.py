@@ -19,6 +19,7 @@ RX = {"patient": PATIENT, "prescriber": DOCTOR, "prescription_ref": "RX-1"}
 
 
 def _sell(session: Session, store: Store, *requests: DispenseRequest, **kwargs):  # type: ignore[no-untyped-def]
+    kwargs.setdefault("may_dispense_scheduled", True)  # a pharmacist, unless a test says not
     return ph.dispense(
         session, store_id=store.id, requests=list(requests), pharmacist_id=USER, today=TODAY,
         now=NOW, **kwargs,
@@ -180,6 +181,33 @@ def test_schedule_h_sale_with_a_prescription_succeeds_without_a_register_line(
     _sell(session, pharmacy, DispenseRequest(item.id, 2), **RX)
 
     assert session.scalars(select(RegisterEntry)).all() == []
+
+
+@pytest.mark.parametrize(
+    "schedule", [DrugSchedule.H, DrugSchedule.H1, DrugSchedule.X, DrugSchedule.NDPS]
+)
+def test_only_someone_allowed_scheduled_drugs_may_dispense_them_even_with_a_prescription(
+    session: Session, pharmacy: Store, supplier: Supplier, schedule: DrugSchedule
+) -> None:
+    item = _scheduled(session, pharmacy, supplier, schedule)
+
+    with pytest.raises(StockError, match="a pharmacist must dispense it"):
+        _sell(session, pharmacy, DispenseRequest(item.id, 1), may_dispense_scheduled=False,
+              second_signer_id="witness", **RX)  # fmt: skip
+
+    assert queries.on_hand(session, pharmacy.id, item.id) == 100
+    assert session.scalars(select(RegisterEntry)).all() == []
+
+
+def test_someone_not_allowed_scheduled_drugs_still_sells_ordinary_medicines(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    item = make_item(session)
+    receive(session, pharmacy, supplier, item, quantity=10)
+
+    sale = _sell(session, pharmacy, DispenseRequest(item.id, 2), may_dispense_scheduled=False)
+
+    assert sale.lines[0].quantity == 2
 
 
 @pytest.mark.parametrize("schedule", [DrugSchedule.H1, DrugSchedule.X])

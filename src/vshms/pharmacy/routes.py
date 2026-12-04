@@ -32,6 +32,7 @@ def dispense(
         store_id=body.store_id,
         requests=[services.DispenseRequest(x.item_id, x.quantity) for x in body.lines],
         pharmacist_id=user.user_id,
+        may_dispense_scheduled="pharmacy.dispense_scheduled" in user.permissions,
         today=today,
         now=now,
         patient=(

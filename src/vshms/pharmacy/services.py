@@ -98,11 +98,14 @@ def dispense(
     prescriber: Prescriber | None = None,
     prescription_ref: str = "",
     second_signer_id: str = "",
+    may_dispense_scheduled: bool,
 ) -> Dispense:
     """Sell or dispense medicines, earliest-expiry batch first.
 
     Over the counter (no patient) is allowed only for unscheduled drugs. Scheduled drugs need a
     patient, a prescriber and a prescription reference; NDPS also needs a second signer.
+    ``may_dispense_scheduled`` says whether the person dispensing may hand out scheduled drugs at
+    all (the ``pharmacy.dispense_scheduled`` permission; pharmacists by default).
     Everything is checked before any stock moves, and a failure rolls nothing back by itself:
     the caller rolls back the session on any ``StockError``.
     """
@@ -121,6 +124,10 @@ def dispense(
             raise StockError(f"{item.name}: quantity must be positive")
         if item.gst_rate_bp is None:
             raise StockError(f"{item.name}: set the GST rate in the item master before selling")
+        if item.schedule != DrugSchedule.NONE and not may_dispense_scheduled:
+            raise StockError(
+                f"{item.name} is a Schedule {item.schedule} drug: a pharmacist must dispense it"
+            )
         _check_schedule_rules(
             item, patient, prescriber, prescription_ref, pharmacist_id, second_signer_id
         )

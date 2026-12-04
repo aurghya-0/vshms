@@ -1,0 +1,202 @@
+"""The staff screens (permission ``admin.masters``): add people with one or more roles and a PIN,
+change their roles, reset a PIN, switch someone off; and the doctors list, including visiting
+consultants who never sign in. Routes stay thin: the rules live in ``vshms.admin.staff``."""
+
+from typing import Annotated, Any
+from urllib.parse import quote
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.datastructures import FormData
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+
+from vshms.admin import staff
+from vshms.admin.models import Department
+from vshms.api.deps import DbSession, Now
+from vshms.core import accounts
+from vshms.core.permissions import Principal
+from vshms.ui import formparse
+from vshms.ui.access import require_ui
+from vshms.ui.routes import render
+
+router = APIRouter()
+Admin = Annotated[Principal, Depends(require_ui("admin.masters"))]
+
+
+def _back(path: str, done: str = "", problem: str = "") -> RedirectResponse:
+    if problem:
+        return RedirectResponse(f"{path}?problem={quote(problem)}", status_code=303)
+    return RedirectResponse(f"{path}?done={quote(done)}" if done else path, status_code=303)
+
+
+def _doctor_details(form: FormData) -> staff.DoctorDetails:
+    return staff.DoctorDetails(
+        qualification=formparse.text(form, "qualification"),
+        council=formparse.text(form, "council"),
+        registration_number=formparse.text(form, "registration_number"),
+        department_id=formparse.text(form, "department_id") or None,
+        token_prefix=formparse.text(form, "token_prefix"),
+        queue_note=formparse.text(form, "queue_note"),
+    )
+
+
+def _choices(db: DbSession) -> dict[str, Any]:
+    return {
+        "roles": list(
+            db.scalars(
+                select(accounts.Role)
+                .where(accounts.Role.deleted.is_(False))
+                .order_by(accounts.Role.name)
+            )
+        ),
+        "departments": list(db.scalars(select(Department).where(Department.active.is_(True)))),
+    }
+
+
+# ---------------------------------------------------------------- staff
+
+
+@router.get("/settings/staff", response_class=HTMLResponse)
+def staff_page(
+    request: Request, db: DbSession, _: Admin, done: str = "", problem: str = ""
+) -> Response:
+    context = {
+        "people": staff.staff(db), "done": done, "problem": problem, "nav": "staff",
+        **_choices(db),
+    }  # fmt: skip
+    return render(request, "settings/staff.html", context)
+
+
+@router.post("/settings/staff")
+async def add_staff(request: Request, db: DbSession, admin: Admin, now: Now) -> Response:
+    form = await request.form()
+    try:
+        user = staff.add_staff(
+            db, request.app.state.hasher, full_name=formparse.text(form, "full_name"),
+            pin=formparse.text(form, "pin"), role_codes=formparse.column(form, "role"),
+            doctor=_doctor_details(form), actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back("/settings/staff", problem=str(error))
+    return _back(
+        "/settings/staff", done=f"{user.full_name} added. They can sign in with their PIN now."
+    )
+
+
+@router.get("/settings/staff/{user_id}", response_class=HTMLResponse)
+def edit_page(
+    request: Request, db: DbSession, _: Admin, user_id: str, done: str = "", problem: str = ""
+) -> Response:
+    try:
+        person = staff.member(db, user_id)
+    except staff.StaffError:
+        return _back("/settings/staff", problem="No such staff member")
+    context = {
+        "person": person, "done": done, "problem": problem, "nav": "staff", **_choices(db),
+    }  # fmt: skip
+    return render(request, "settings/staff_edit.html", context)
+
+
+@router.post("/settings/staff/{user_id}")
+async def save_staff(
+    request: Request, db: DbSession, admin: Admin, now: Now, user_id: str
+) -> Response:
+    form = await request.form()
+    here = f"/settings/staff/{user_id}"
+    try:
+        user = staff.update_staff(
+            db, user_id=user_id, full_name=formparse.text(form, "full_name"),
+            role_codes=formparse.column(form, "role"), doctor=_doctor_details(form),
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back(here, problem=str(error))
+    return _back("/settings/staff", done=f"Changes to {user.full_name} saved.")
+
+
+@router.post("/settings/staff/{user_id}/pin")
+async def reset_pin(
+    request: Request, db: DbSession, admin: Admin, now: Now, user_id: str
+) -> Response:
+    form = await request.form()
+    here = f"/settings/staff/{user_id}"
+    try:
+        user = staff.reset_pin(
+            db, request.app.state.hasher, user_id=user_id, pin=formparse.text(form, "pin"),
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back(here, problem=str(error))
+    return _back(here, done=f"New PIN set for {user.full_name}.")
+
+
+@router.post("/settings/staff/{user_id}/active")
+async def toggle_staff(
+    request: Request, db: DbSession, admin: Admin, now: Now, user_id: str
+) -> Response:
+    form = await request.form()
+    here = f"/settings/staff/{user_id}"
+    try:
+        user = staff.set_active(
+            db, user_id=user_id, active=formparse.text(form, "active") == "1",
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back(here, problem=str(error))
+    state = "can sign in again" if user.active else "is switched off and cannot sign in"
+    return _back(here, done=f"{user.full_name} {state}.")
+
+
+# ---------------------------------------------------------------- doctors
+
+
+@router.get("/settings/doctors", response_class=HTMLResponse)
+def doctors_page(
+    request: Request, db: DbSession, _: Admin, done: str = "", problem: str = ""
+) -> Response:
+    context = {
+        "doctors": staff.doctors(db), "done": done, "problem": problem, "nav": "doctors",
+        **_choices(db),
+    }  # fmt: skip
+    return render(request, "settings/doctors.html", context)
+
+
+@router.post("/settings/doctors")
+async def add_visiting_doctor(request: Request, db: DbSession, admin: Admin, now: Now) -> Response:
+    form = await request.form()
+    try:
+        doctor = staff.add_doctor(
+            db, full_name=formparse.text(form, "full_name"), details=_doctor_details(form),
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back("/settings/doctors", problem=str(error))
+    return _back("/settings/doctors", done=f"{doctor.full_name} added to the OPD queue.")
+
+
+@router.post("/settings/doctors/{doctor_id}/available")
+async def doctor_available(
+    request: Request, db: DbSession, admin: Admin, now: Now, doctor_id: str
+) -> Response:
+    form = await request.form()
+    try:
+        doctor = staff.set_doctor_available(
+            db, doctor_id=doctor_id, available=formparse.text(form, "available") == "1",
+            actor_id=admin.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except staff.StaffError as error:
+        db.rollback()
+        return _back("/settings/doctors", problem=str(error))
+    state = "taking patients" if doctor.active else "not taking patients"
+    return _back("/settings/doctors", done=f"{doctor.full_name} is now {state}.")

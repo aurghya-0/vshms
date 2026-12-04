@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% from "settings/_staff_fields.html" import role_boxes, doctor_fields %}
+{% block title %}{{ person.user.full_name }}{% endblock %}
+{% block back %}/settings/staff{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ person.user.full_name }}</h1><p>{{ person.user.username }} · {% if person.user.active %}{{ _('Can sign in') }}{% else %}{{ _('Switched off') }}{% endif %}</p></div>
+{{ flash(done, problem) }}
+<section class="panel rx"><div class="rx__body" x-data="{ doctor: {{ 'true' if 'doctor' in person.role_codes else 'false' }} }"><h2>{{ _('Name and roles') }}</h2>
+  <form method="post" action="/settings/staff/{{ person.user.id }}" novalidate><div class="grid">
+    <div class="field c8"><label for="full_name">{{ _('Full name') }} <span class="req">*</span></label><input id="full_name" class="input" name="full_name" value="{{ person.user.full_name }}" required autocomplete="off"></div>
+    {{ role_boxes(roles, person.role_codes) }}
+  </div>
+  <fieldset class="grid" x-show="doctor" x-cloak style="margin-top: 12px"><legend class="label c12">{{ _('Doctor details') }} <span class="hint">{{ _('printed on tokens, prescriptions and bills') }}</span></legend>
+    {{ doctor_fields(departments, person.doctor) }}
+  </fieldset>
+  <p><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save changes') }}</button></p></form>
+</div></section>
+<div class="grid" style="margin-top: 20px">
+  <section class="panel rx c6"><div class="rx__body"><h2>{{ _('New PIN') }}</h2>
+    <p class="hint">{{ _('For a forgotten PIN, or after too many wrong tries. The old PIN stops working.') }}</p>
+    <form method="post" action="/settings/staff/{{ person.user.id }}/pin" novalidate>
+      <div class="field"><label for="pin">{{ _('PIN (4 digits)') }}</label><input id="pin" class="input input--num" name="pin" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width: 8rem"></div>
+      <p><button class="btn" type="submit">{{ icon('lock') }}{{ _('Set PIN') }}</button></p></form></div></section>
+  <section class="panel rx c6"><div class="rx__body"><h2>{% if person.user.active %}{{ _('Switch off') }}{% else %}{{ _('Switch on') }}{% endif %}</h2>
+    <p class="hint">{% if person.user.active %}{{ _('For someone who has left. They cannot sign in; their past work keeps their name. Nothing is deleted.') }}{% else %}{{ _('Let this person sign in again with their PIN.') }}{% endif %}</p>
+    <form method="post" action="/settings/staff/{{ person.user.id }}/active">
+      <input type="hidden" name="active" value="{{ '0' if person.user.active else '1' }}">
+      <p><button class="btn {{ 'btn--danger' if person.user.active }}" type="submit">{% if person.user.active %}{{ _('Switch off') }}{% else %}{{ _('Switch on') }}{% endif %}</button></p></form></div></section>
+</div>
+{% endblock %}
