@@ -21,7 +21,15 @@ def test_every_built_module_is_on_by_default(session: Session) -> None:
 
 def test_reserved_modules_cannot_be_turned_on(session: Session) -> None:
     with pytest.raises(modules.ModuleError, match="not available yet"):
-        switch(session, "ipd", True)
+        switch(session, "lab", True)
+
+
+def test_ipd_starts_off_and_can_be_switched_on(session: Session) -> None:
+    assert "ipd" not in modules.enabled_codes(session)
+
+    switch(session, "ipd", True)
+
+    assert "ipd" in modules.enabled_codes(session)
 
 
 def test_unknown_module_is_refused(session: Session) -> None:

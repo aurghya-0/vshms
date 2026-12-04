@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 22:56+0530\n"
+"POT-Creation-Date: 2026-12-04 23:13+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -189,6 +189,15 @@ msgstr "प्रशासक"
 msgid "Admission no."
 msgstr "भर्ती संख्या"
 
+msgid "Admit"
+msgstr "भर्ती करें"
+
+msgid "Admit a patient"
+msgstr "मरीज़ भर्ती करें"
+
+msgid "Admit here"
+msgstr "यहाँ भर्ती करें"
+
 msgid "Admitted"
 msgstr "भर्ती"
 
@@ -222,8 +231,14 @@ msgstr ""
 msgid "Allergy"
 msgstr "एलर्जी"
 
+msgid "Already admitted"
+msgstr "पहले से भर्ती"
+
 msgid "Alternate mobile"
 msgstr "वैकल्पिक मोबाइल"
+
+msgid "Amount (₹)"
+msgstr "राशि (₹)"
 
 msgid "Amount in words"
 msgstr "शब्दों में राशि"
@@ -233,6 +248,9 @@ msgstr "राशि ₹"
 
 msgid "An administrator can turn it on under Modules."
 msgstr "व्यवस्थापक इसे मॉड्यूल में जाकर चालू कर सकता है।"
+
+msgid "An admission more than 30 minutes ago must be entered by a manager."
+msgstr "30 मिनट से पुरानी भर्ती मैनेजर ही दर्ज कर सकते हैं।"
 
 msgid "Approve"
 msgstr ""
@@ -298,11 +316,20 @@ msgstr ""
 msgid "Bed"
 msgstr "बिस्तर"
 
+msgid "Bed and doctor"
+msgstr "बिस्तर और डॉक्टर"
+
+msgid "Bed board"
+msgstr "बिस्तर बोर्ड"
+
 msgid "Bed categories and daily rates"
 msgstr "बिस्तर श्रेणियाँ और रोज़ की दरें"
 
 msgid "Bed per day (₹)"
 msgstr "बिस्तर प्रति दिन (₹)"
+
+msgid "Beds given out twice"
+msgstr "दो बार दिए गए बिस्तर"
 
 msgid "Beds in service"
 msgstr "चालू बिस्तर"
@@ -312,6 +339,9 @@ msgstr "बिल"
 
 msgid "Bill another patient"
 msgstr "दूसरे मरीज़ का बिल बनाएँ"
+
+msgid "Bill at discharge"
+msgstr "छुट्टी पर बिल"
 
 msgid "Bill date"
 msgstr "बिल की तारीख"
@@ -405,6 +435,9 @@ msgstr ""
 msgid "Choose a doctor"
 msgstr "डॉक्टर चुनें"
 
+msgid "Choose a free bed"
+msgstr "खाली बिस्तर चुनें"
+
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
 "disappear from the menu and cannot be opened."
@@ -480,17 +513,26 @@ msgstr "डुप्लिकेट प्रति"
 msgid "Date"
 msgstr "तारीख"
 
+msgid "Date of admission"
+msgstr "भर्ती की तारीख"
+
 msgid "Date of birth"
 msgstr "जन्म तिथि"
 
 msgid "Date, time"
 msgstr "तारीख, समय"
 
+msgid "Day"
+msgstr "दिन"
+
 msgid "Department"
 msgstr "विभाग"
 
 msgid "Department or ward"
 msgstr ""
+
+msgid "Deposit"
+msgstr "जमा राशि"
 
 msgid "Deposits received"
 msgstr "जमा राशि प्राप्त"
@@ -569,6 +611,9 @@ msgstr "पिन के सभी 4 अंक डालें।"
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s का पिन डालें, या किसी और को चुनें।"
 
+msgid "Entered from the ward register on discharge day"
+msgstr "छुट्टी के दिन वार्ड रजिस्टर से दर्ज"
+
 msgid "Estimated total before GST"
 msgstr ""
 
@@ -639,6 +684,9 @@ msgstr ""
 msgid "Find an item by name"
 msgstr ""
 
+msgid "Find by name, UHID or mobile"
+msgstr "नाम, UHID या मोबाइल से खोजें"
+
 msgid ""
 "Find the existing patient instead of registering again; you can issue a "
 "token from the search result."
@@ -670,7 +718,7 @@ msgstr ""
 "पर उनका नाम बना रहता है। कुछ भी मिटाया नहीं जाता।"
 
 msgid "Free"
-msgstr ""
+msgstr "खाली"
 
 msgid "Free packs"
 msgstr ""
@@ -713,6 +761,9 @@ msgstr "जनरल वार्ड"
 
 msgid "Generic name"
 msgstr "जेनेरिक नाम"
+
+msgid "Given out twice"
+msgstr "दो बार दिया गया"
 
 msgid "Goods received"
 msgstr ""
@@ -762,6 +813,9 @@ msgstr "आईपीडी बिल"
 msgid "If found, please return to the hospital above."
 msgstr "मिलने पर कृपया ऊपर दिए अस्पताल में लौटा दें।"
 
+msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr "अगर मरीज़ पहले आया था, तो भर्ती की असली तारीख और समय डालें।"
+
 msgid "In packs"
 msgstr ""
 
@@ -783,6 +837,9 @@ msgstr ""
 
 msgid "Indents"
 msgstr "इंडेंट"
+
+msgid "Inpatients"
+msgstr "भर्ती मरीज़"
 
 msgid "Interim bill"
 msgstr "अंतरिम बिल"
@@ -940,6 +997,9 @@ msgstr "मॉड्यूल"
 msgid "Move"
 msgstr ""
 
+msgid "Move one of the patients to a free bed."
+msgstr "किसी एक मरीज़ को खाली बिस्तर पर ले जाएँ।"
+
 msgid "Move to another store"
 msgstr ""
 
@@ -956,6 +1016,9 @@ msgstr "नाम"
 
 msgid "Name and roles"
 msgstr "नाम और भूमिकाएँ"
+
+msgid "Needed when the admission was more than 30 minutes ago."
+msgstr "जब भर्ती 30 मिनट से पहले हुई हो, तब ज़रूरी।"
 
 msgid "Needs"
 msgstr "ज़रूरत"
@@ -996,8 +1059,14 @@ msgstr "अभी तक कोई बैकअप नहीं"
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No beds in this ward yet."
+msgstr "इस वार्ड में अभी कोई बिस्तर नहीं।"
+
 msgid "No doctors yet"
 msgstr "अभी कोई डॉक्टर नहीं"
+
+msgid "No free bed."
+msgstr "कोई खाली बिस्तर नहीं।"
 
 msgid "No indents here"
 msgstr ""
@@ -1030,6 +1099,9 @@ msgstr "अभी तक कोई उपयोगकर्ता नहीं �
 msgid "No orders here"
 msgstr ""
 
+msgid "No patient found. Register the patient first."
+msgstr "कोई मरीज़ नहीं मिला। पहले मरीज़ का पंजीकरण करें।"
+
 msgid "No patient matches"
 msgstr "कोई मरीज़ नहीं मिला"
 
@@ -1057,6 +1129,11 @@ msgstr ""
 msgid "No token issued yet."
 msgstr "अभी कोई टोकन जारी नहीं हुआ।"
 
+msgid ""
+"No wards yet. An administrator adds wards and beds under Settings, Wards "
+"and beds."
+msgstr "अभी कोई वार्ड नहीं। एडमिन सेटिंग्स में 'वार्ड और बिस्तर' से जोड़ते हैं।"
+
 msgid "None"
 msgstr "कोई नहीं"
 
@@ -1080,6 +1157,9 @@ msgstr "मरीज़ नहीं देख रहे"
 
 msgid "Not turned on"
 msgstr "चालू नहीं है"
+
+msgid "Not yet chosen"
+msgstr "अभी नहीं चुना"
 
 msgid "Note"
 msgstr ""
@@ -1126,11 +1206,17 @@ msgstr "आज OPD"
 msgid "OPD token"
 msgstr "OPD टोकन"
 
+msgid "Occupied"
+msgstr "भरा हुआ"
+
 msgid "On hand"
 msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल खोलें और चलाएँ:"
+
+msgid "One bill on the discharge day"
+msgstr "छुट्टी के दिन एक बिल"
 
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr "छुट्टी के दिन एक ही बिल (छोटे अस्पतालों में आम)"
@@ -1221,6 +1307,9 @@ msgstr ""
 
 msgid "Patient or attendant"
 msgstr "मरीज़ या परिजन"
+
+msgid "Patients found"
+msgstr "मिले मरीज़"
 
 msgid "Payer"
 msgstr "भुगतानकर्ता"
@@ -1318,6 +1407,9 @@ msgstr ""
 msgid "Reason"
 msgstr ""
 
+msgid "Reason, if entered later"
+msgstr "बाद में दर्ज करने का कारण"
+
 msgid "Receipt"
 msgstr "रसीद"
 
@@ -1394,6 +1486,9 @@ msgstr "भूमिकाएँ"
 
 msgid "Room"
 msgstr "कमरा"
+
+msgid "Running bill"
+msgstr "चालू बिल"
 
 msgid "Running bill: charges every day, deposits and interim bills"
 msgstr "चालू बिल: रोज़ के शुल्क, जमा राशि और अंतरिम बिल"
@@ -1561,6 +1656,9 @@ msgstr "साइन आउट"
 msgid "Signs in"
 msgstr "साइन इन करते हैं"
 
+msgid "Since"
+msgstr "से"
+
 msgid "Skip to content"
 msgstr "सामग्री पर जाएँ"
 
@@ -1719,6 +1817,9 @@ msgstr "इस पेज की समय-सीमा समाप्त हो
 msgid "Tick every job this person does."
 msgstr "यह व्यक्ति जो भी काम करता है, सब पर निशान लगाएँ।"
 
+msgid "Time"
+msgstr "समय"
+
 msgid "To"
 msgstr ""
 
@@ -1756,6 +1857,9 @@ msgstr ""
 msgid "Total ₹"
 msgstr "कुल ₹"
 
+msgid "Two computers gave out the same bed while offline."
+msgstr "ऑफ़लाइन रहते दो कंप्यूटरों ने एक ही बिस्तर दे दिया।"
+
 msgid "UHID"
 msgstr "UHID"
 
@@ -1768,6 +1872,9 @@ msgid ""
 msgstr ""
 "इस राशि का UPI QR यहाँ दिखेगा, जो रसीद बनते समय ऑफ़लाइन तैयार होगा (कार्य"
 " C6)।"
+
+msgid "UPI or card reference"
+msgstr "UPI या कार्ड संदर्भ"
 
 msgid "Unit"
 msgstr "इकाई"
@@ -1830,7 +1937,7 @@ msgid "What happened"
 msgstr ""
 
 msgid "When"
-msgstr ""
+msgstr "कब"
 
 msgid "Which patient is this bill for?"
 msgstr "यह बिल किस मरीज़ के लिए है?"

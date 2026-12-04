@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 22:56+0530\n"
+"POT-Creation-Date: 2026-12-04 23:13+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -177,6 +177,15 @@ msgstr ""
 msgid "Admission no."
 msgstr ""
 
+msgid "Admit"
+msgstr ""
+
+msgid "Admit a patient"
+msgstr ""
+
+msgid "Admit here"
+msgstr ""
+
 msgid "Admitted"
 msgstr ""
 
@@ -210,7 +219,13 @@ msgstr ""
 msgid "Allergy"
 msgstr ""
 
+msgid "Already admitted"
+msgstr ""
+
 msgid "Alternate mobile"
+msgstr ""
+
+msgid "Amount (₹)"
 msgstr ""
 
 msgid "Amount in words"
@@ -220,6 +235,9 @@ msgid "Amount ₹"
 msgstr ""
 
 msgid "An administrator can turn it on under Modules."
+msgstr ""
+
+msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr ""
 
 msgid "Approve"
@@ -284,10 +302,19 @@ msgstr ""
 msgid "Bed"
 msgstr ""
 
+msgid "Bed and doctor"
+msgstr ""
+
+msgid "Bed board"
+msgstr ""
+
 msgid "Bed categories and daily rates"
 msgstr ""
 
 msgid "Bed per day (₹)"
+msgstr ""
+
+msgid "Beds given out twice"
 msgstr ""
 
 msgid "Beds in service"
@@ -297,6 +324,9 @@ msgid "Bill"
 msgstr ""
 
 msgid "Bill another patient"
+msgstr ""
+
+msgid "Bill at discharge"
 msgstr ""
 
 msgid "Bill date"
@@ -385,6 +415,9 @@ msgstr ""
 msgid "Choose a doctor"
 msgstr ""
 
+msgid "Choose a free bed"
+msgstr ""
+
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
 "disappear from the menu and cannot be opened."
@@ -456,16 +489,25 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+msgid "Date of admission"
+msgstr ""
+
 msgid "Date of birth"
 msgstr ""
 
 msgid "Date, time"
 msgstr ""
 
+msgid "Day"
+msgstr ""
+
 msgid "Department"
 msgstr ""
 
 msgid "Department or ward"
+msgstr ""
+
+msgid "Deposit"
 msgstr ""
 
 msgid "Deposits received"
@@ -543,6 +585,9 @@ msgstr ""
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr ""
 
+msgid "Entered from the ward register on discharge day"
+msgstr ""
+
 msgid "Estimated total before GST"
 msgstr ""
 
@@ -609,6 +654,9 @@ msgid "Find an item"
 msgstr ""
 
 msgid "Find an item by name"
+msgstr ""
+
+msgid "Find by name, UHID or mobile"
 msgstr ""
 
 msgid ""
@@ -680,6 +728,9 @@ msgstr ""
 msgid "Generic name"
 msgstr ""
 
+msgid "Given out twice"
+msgstr ""
+
 msgid "Goods received"
 msgstr ""
 
@@ -728,6 +779,9 @@ msgstr ""
 msgid "If found, please return to the hospital above."
 msgstr ""
 
+msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr ""
+
 msgid "In packs"
 msgstr ""
 
@@ -746,6 +800,9 @@ msgid "Indent views"
 msgstr ""
 
 msgid "Indents"
+msgstr ""
+
+msgid "Inpatients"
 msgstr ""
 
 msgid "Interim bill"
@@ -900,6 +957,9 @@ msgstr ""
 msgid "Move"
 msgstr ""
 
+msgid "Move one of the patients to a free bed."
+msgstr ""
+
 msgid "Move to another store"
 msgstr ""
 
@@ -915,6 +975,9 @@ msgid "Name"
 msgstr ""
 
 msgid "Name and roles"
+msgstr ""
+
+msgid "Needed when the admission was more than 30 minutes ago."
 msgstr ""
 
 msgid "Needs"
@@ -956,7 +1019,13 @@ msgstr ""
 msgid "No batches in this view."
 msgstr ""
 
+msgid "No beds in this ward yet."
+msgstr ""
+
 msgid "No doctors yet"
+msgstr ""
+
+msgid "No free bed."
 msgstr ""
 
 msgid "No indents here"
@@ -988,6 +1057,9 @@ msgstr ""
 msgid "No orders here"
 msgstr ""
 
+msgid "No patient found. Register the patient first."
+msgstr ""
+
 msgid "No patient matches"
 msgstr ""
 
@@ -1015,6 +1087,11 @@ msgstr ""
 msgid "No token issued yet."
 msgstr ""
 
+msgid ""
+"No wards yet. An administrator adds wards and beds under Settings, Wards "
+"and beds."
+msgstr ""
+
 msgid "None"
 msgstr ""
 
@@ -1037,6 +1114,9 @@ msgid "Not taking patients"
 msgstr ""
 
 msgid "Not turned on"
+msgstr ""
+
+msgid "Not yet chosen"
 msgstr ""
 
 msgid "Note"
@@ -1084,10 +1164,16 @@ msgstr ""
 msgid "OPD token"
 msgstr ""
 
+msgid "Occupied"
+msgstr ""
+
 msgid "On hand"
 msgstr ""
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
+msgstr ""
+
+msgid "One bill on the discharge day"
 msgstr ""
 
 msgid "One bill on the discharge day (common in small hospitals)"
@@ -1178,6 +1264,9 @@ msgid "Patient name"
 msgstr ""
 
 msgid "Patient or attendant"
+msgstr ""
+
+msgid "Patients found"
 msgstr ""
 
 msgid "Payer"
@@ -1276,6 +1365,9 @@ msgstr ""
 msgid "Reason"
 msgstr ""
 
+msgid "Reason, if entered later"
+msgstr ""
+
 msgid "Receipt"
 msgstr ""
 
@@ -1351,6 +1443,9 @@ msgid "Roles"
 msgstr ""
 
 msgid "Room"
+msgstr ""
+
+msgid "Running bill"
 msgstr ""
 
 msgid "Running bill: charges every day, deposits and interim bills"
@@ -1517,6 +1612,9 @@ msgstr ""
 msgid "Signs in"
 msgstr ""
 
+msgid "Since"
+msgstr ""
+
 msgid "Skip to content"
 msgstr ""
 
@@ -1669,6 +1767,9 @@ msgstr ""
 msgid "Tick every job this person does."
 msgstr ""
 
+msgid "Time"
+msgstr ""
+
 msgid "To"
 msgstr ""
 
@@ -1706,6 +1807,9 @@ msgstr ""
 msgid "Total ₹"
 msgstr ""
 
+msgid "Two computers gave out the same bed while offline."
+msgstr ""
+
 msgid "UHID"
 msgstr ""
 
@@ -1715,6 +1819,9 @@ msgstr ""
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
+msgstr ""
+
+msgid "UPI or card reference"
 msgstr ""
 
 msgid "Unit"

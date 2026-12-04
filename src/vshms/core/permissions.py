@@ -86,6 +86,9 @@ CATALOGUE: dict[str, str] = {
     "ipd.transfer": "Move admitted patients between beds",
     "ipd.discharge": "Discharge patients",
     "ipd.enter_late": "Enter admissions, transfers and discharges after the event, with a reason",
+    "ipd.charge": "Add charges to an inpatient's account",
+    "ipd.deposit": "Take deposits from inpatients' families",
+    "ipd.bill": "Make interim and final inpatient bills",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
 }
@@ -106,20 +109,24 @@ _COUNTER = {"pharmacy.dispense", "stock.view"}
 # decision; entering a stay after the event, or cancelling one, can change a bill, so only the
 # manager (and the administrator) may.
 _IPD_DESK = {"ipd.view", "ipd.admit", "ipd.transfer"}
+# Refunds and cancelling inpatient receipts or bills reuse "billing.refund", as for OPD bills.
 
 # Role code -> (display name, permission codes). One user can hold several roles.
 DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view"} | _COUNTER | _IPD_DESK),
+                   "billing.view", "ipd.deposit"} | _COUNTER | _IPD_DESK),
     ),
     "doctor": (
         "Doctor",
         frozenset({"patient.view", "queue.manage", "stock.view", "ipd.view", "ipd.discharge"}),
     ),
-    "nurse": ("Nurse", frozenset({"patient.view", "indent.request"} | _COUNTER | _IPD_DESK)),
-    "pharmacist": ("Pharmacist", frozenset(_PHARMACY)),
+    "nurse": (
+        "Nurse",
+        frozenset({"patient.view", "indent.request", "ipd.charge"} | _COUNTER | _IPD_DESK),
+    ),
+    "pharmacist": ("Pharmacist", frozenset(_PHARMACY | {"ipd.view"})),
     "manager": (
         "Manager",
         frozenset({"patient.view", "billing.view", "stock.view", "purchasing.approve",
@@ -129,7 +136,7 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "billing": (
         "Billing",
         frozenset({"patient.view", "billing.create", "billing.view", "billing.refund",
-                   "ipd.view"}),
+                   "ipd.view", "ipd.charge", "ipd.deposit", "ipd.bill"}),
     ),
     "admin": ("Administrator", frozenset(CATALOGUE)),
 }  # fmt: skip

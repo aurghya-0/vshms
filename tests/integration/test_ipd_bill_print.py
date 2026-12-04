@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 from tests.helpers import signed_in_client
 from tests.unit.ipd.conftest import TODAY, make_patient
+from vshms.core import modules
 from vshms.core.clock import INDIA
 from vshms.db import Base
 from vshms.ipd import admissions as adm
@@ -21,6 +22,7 @@ def make_bill(app: FastAPI, *, rate: int = 80_000, cancel: bool = False) -> str:
     Base.metadata.create_all(app.state.engine)
     entry = adm.Entry("a", NOW, may_enter_late=True, late_reason="Ward register")
     with app.state.session_factory() as session:
+        modules.set_enabled(session, code="ipd", enabled=True, actor_id="a", now=NOW)
         category = beds.add_category(session, name="Deluxe", icu=False, rates=beds.Rates(rate),
                                      actor_id="a", now=NOW)  # fmt: skip
         ward = beds.add_ward(session, name="First floor", actor_id="a", now=NOW)
@@ -92,7 +94,7 @@ def test_printing_an_ipd_bill_needs_ipd_view(app: FastAPI) -> None:
 
 
 def test_an_unknown_bill_is_not_found(app: FastAPI) -> None:
-    Base.metadata.create_all(app.state.engine)
+    make_bill(app)
 
     with signed_in_client(app, "ipd.view") as client:
         response = client.get("/ipd/bills/missing/print")

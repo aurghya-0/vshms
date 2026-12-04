@@ -32,6 +32,9 @@ class Module:
     landing: str  # where a user lands when this is the first module they have
     requires: tuple[str, ...] = ()
     available: bool = True  # False: reserved name, not built yet
+    # Off until someone switches it on: a module that needs setting up first (IPD needs wards
+    # and beds), so turning up in an existing install's menu would only confuse.
+    on_by_default: bool = True
 
 
 REGISTRY: tuple[Module, ...] = (
@@ -48,11 +51,15 @@ REGISTRY: tuple[Module, ...] = (
         "stock", "Stock and purchasing",
         "Stock overview, receiving goods, purchase orders and indents.", "/stock",
     ),
-    Module("ipd", "IPD and wards", "Admissions, beds and ward care.", "/", available=False),
+    Module(
+        "ipd", "IPD and wards",
+        "Admissions, the bed board, inpatient charges, deposits and bills. Set up the wards and "
+        "beds first.", "/ipd", on_by_default=False,
+    ),
     Module("lab", "Laboratory", "Test orders and results.", "/", available=False),
 )  # fmt: skip
 BY_CODE = {m.code: m for m in REGISTRY}
-DEFAULT_ENABLED = frozenset(m.code for m in REGISTRY if m.available)
+DEFAULT_ENABLED = frozenset(m.code for m in REGISTRY if m.available and m.on_by_default)
 
 
 class ModuleSetting(SyncBase, Base):
@@ -87,7 +94,9 @@ def enabled_codes(session: Session) -> frozenset[str]:
         session.rollback()
         return DEFAULT_ENABLED
     chosen = {code: enabled for code, enabled in rows}
-    return frozenset(m.code for m in REGISTRY if m.available and chosen.get(m.code, True))
+    return frozenset(
+        m.code for m in REGISTRY if m.available and chosen.get(m.code, m.on_by_default)
+    )
 
 
 def landing_path(enabled: frozenset[str]) -> str:

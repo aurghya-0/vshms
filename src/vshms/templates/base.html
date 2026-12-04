@@ -29,6 +29,13 @@
           <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
         </ul>
         {% endif %}
+        {% if 'ipd' in modules %}
+        <p class="nav__group">{{ _('Inpatients') }}</p>
+        <ul class="nav">
+          <li><a href="/ipd" title="{{ _('Bed board') }}" {% if nav == 'ipd' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Bed board') }}</span></a></li>
+          <li><a href="/ipd/admit" title="{{ _('Admit a patient') }}" {% if nav == 'ipd-admit' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Admit a patient') }}</span></a></li>
+        </ul>
+        {% endif %}
         {% if 'pharmacy' in modules or 'stock' in modules %}
         {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
         <ul class="nav">
