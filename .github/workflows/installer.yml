@@ -1,0 +1,17 @@
+name: Windows installer (unverified)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: choco install innosetup -y --no-progress
+      - run: ./packaging/build.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VSHMS-Setup
+          path: dist/installer/VSHMS-Setup.exe

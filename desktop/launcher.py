@@ -1,16 +1,143 @@
-"""Desktop launcher: starts the local server and opens it in a native window.
+"""Desktop launcher (task C1): starts the local server and opens it in a native window.
 
-Placeholder. Task C1 in docs/TASKS.md implements it:
-  1. pick a free port and start Uvicorn (vshms.main:create_app) in a background thread,
-  2. wait until /health answers,
-  3. open a pywebview window on http://127.0.0.1:<port>/,
-  4. shut the server down cleanly when the window closes.
+1. Allow one running instance: a second start finds the first one's address in
+   ``<data_dir>/launcher.json`` and opens the existing server in a window instead.
+2. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a thread.
+3. Wait until ``/health`` answers, then open a pywebview window on it.
+4. When the window closes, stop the server and exit, leaving no process behind.
+
+NOT yet verified on Windows 10/11 (this was written and tested on Linux without a display).
+The pure parts (port, health wait, single-instance record) are unit-tested; the window itself
+needs a manual check. ``pywebview`` is imported only when the window opens, and is not in
+``pyproject.toml`` yet: it needs the project's approval first (CLAUDE.md: ask before adding a
+dependency), and is installed into the packaging environment by ``packaging/build.ps1``.
 """
 
+import http.client
+import json
+import os
+import socket
+import threading
+import time
+from collections.abc import Callable
+from pathlib import Path
+from urllib.parse import urlsplit
 
-def main() -> None:
-    raise NotImplementedError("See task C1 in docs/TASKS.md")
+import uvicorn
+
+from vshms.config import Settings
+from vshms.main import create_app
+
+HOST = "127.0.0.1"
+STATE_FILE = "launcher.json"
+START_TIMEOUT = 20.0
+TITLE = "VSHMS"
 
 
-if __name__ == "__main__":
-    main()
+def free_port() -> int:
+    """A port the operating system has just confirmed is free."""
+    with socket.socket() as probe:
+        probe.bind((HOST, 0))
+        return int(probe.getsockname()[1])
+
+
+def healthy(url: str, *, timeout: float = 1.0) -> bool:
+    """True if ``url``'s /health answers 200. ``url`` is always ``http://127.0.0.1:<port>``."""
+    parts = urlsplit(url)
+    try:
+        connection = http.client.HTTPConnection(
+            parts.hostname or HOST, parts.port or 80, timeout=timeout
+        )
+        try:
+            connection.request("GET", "/health")
+            return connection.getresponse().status == 200
+        finally:
+            connection.close()
+    except (OSError, http.client.HTTPException):
+        return False
+
+
+def wait_until_healthy(
+    url: str,
+    *,
+    timeout: float = START_TIMEOUT,
+    probe: Callable[[str], bool] = healthy,
+    wait: Callable[[float], object] = time.sleep,
+) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if probe(url):
+            return True
+        wait(0.1)
+    return False
+
+
+def running_instance(data_dir: Path, *, probe: Callable[[str], bool] = healthy) -> str | None:
+    """The address of a server a previous launch left running, or ``None`` (also when the
+    record is stale because that process is gone)."""
+    path = data_dir / STATE_FILE
+    try:
+        url = json.loads(path.read_text(encoding="utf-8"))["url"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return url if isinstance(url, str) and probe(url) else None
+
+
+def record_instance(data_dir: Path, url: str) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / STATE_FILE).write_text(json.dumps({"url": url, "pid": os.getpid()}), "utf-8")
+
+
+def forget_instance(data_dir: Path) -> None:
+    (data_dir / STATE_FILE).unlink(missing_ok=True)
+
+
+class Server:
+    """Uvicorn in a background thread that can be stopped from outside."""
+
+    def __init__(self, settings: Settings, port: int) -> None:
+        config = uvicorn.Config(
+            create_app(settings), host=HOST, port=port, log_level="warning", lifespan="on"
+        )
+        self.server = uvicorn.Server(config)
+        self.thread = threading.Thread(target=self.server.run, name="vshms-server", daemon=True)
+
+    def start(self) -> None:
+        self.thread.start()
+
+    def stop(self, *, timeout: float = 10.0) -> None:
+        self.server.should_exit = True
+        self.thread.join(timeout)
+
+
+def open_window(url: str) -> None:  # pragma: no cover - needs a display
+    import webview  # type: ignore[import-not-found,unused-ignore]
+
+    webview.create_window(TITLE, url, width=1366, height=768, min_size=(1024, 640))
+    webview.start()  # returns when the last window closes
+
+
+def main() -> int:  # pragma: no cover - needs a display
+    settings = Settings()
+    existing = running_instance(settings.data_dir)
+    if existing is not None:
+        open_window(existing)  # a second start shows the same hospital data, not a second server
+        return 0
+    port = free_port()
+    url = f"http://{HOST}:{port}"
+    server = Server(settings, port)
+    server.start()
+    try:
+        if not wait_until_healthy(url):
+            print("VSHMS could not start its local server.")
+            return 1
+        record_instance(settings.data_dir, url)
+        open_window(url)
+    finally:
+        forget_instance(settings.data_dir)
+        server.stop()
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())
