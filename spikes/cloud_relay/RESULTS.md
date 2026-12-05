@@ -40,6 +40,22 @@ Run from a computer in India over its normal broadband; the same `bench.mjs` as 
   changes uploads in under half a minute; a new computer copies 10,000 changes in about 6 s.
   Signing in online and connecting a computer take well under a second of network time.
 
+### Adding a hospital while requests run (same day)
+
+Two clients asked the Worker in a loop from 36 s before to 135 s after the redeploy: one as
+hospital C (registered, no database yet, so 503 "not ready") and one as hospital A. Hospital C's
+database was created (`d1 create --location apac`) and given its tables, its binding added, then
+`wrangler deploy` run.
+
+- `wrangler deploy` took **13.7 s**. Hospital C changed from 503 to 200 **11.5 s** after it
+  started, and stayed 200 for all 259 requests after that: no mixing of old and new versions.
+- Hospital A: **379 requests, all 200**, no slower during the deploy (0.34 s average against
+  0.37 s before; slowest 0.56 s). Adding a hospital does not disturb the others.
+- So `add-hospital` (create the database, apply the schema, deploy, record the hospital) takes
+  well under a minute, and a hospital can connect its computers as soon as it finishes.
+
+Everything was deleted afterwards (the Worker and the four spike databases).
+
 ## From Cloudflare's documentation (checked 05-12-2026)
 
 - A `db.batch()` counts as **one query** towards the per-request limit (50 on Free, 1,000 on
@@ -52,8 +68,8 @@ Run from a computer in India over its normal broadband; the same `bench.mjs` as 
 
 ## Not yet checked (needs the owner's Cloudflare account; before the first hospital goes live)
 
-- Adding a hospital: create the D1, add the binding, redeploy. Do requests fail during the
-  redeploy? How long does it take?
+- ~~Adding a hospital: do requests fail during the redeploy, and how long does it take?~~ Done,
+  see "Adding a hospital while requests run".
 - ~~Real latency from India~~ and ~~where the databases land~~: done, see "Account run".
 
 TypeScript was used for the Worker; Python Workers were not tried.
