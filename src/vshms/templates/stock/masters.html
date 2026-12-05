@@ -8,12 +8,29 @@
 {{ flash(done, problem) }}
 <section class="panel rx"><div class="rx__body">
   <h2>{{ _('Add a medicine or item') }}</h2>
+  <form id="catalogue-form" method="get" action="/stock/masters" role="search">
+    <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
+      <label for="svc-q">{{ _('Find it in the medicine catalogue') }}</label>
+      <div class="search" style="max-width: none">{{ icon('search') }}
+        <input id="svc-q" class="input" type="search" name="cq" value="{{ cq }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"
+               placeholder="{{ _('Generic name and strength, like amoxicillin 500') }}"
+               hx-get="/stock/masters/catalogue" hx-trigger="input changed delay:150ms" hx-target="#suggest" hx-sync="this:replace"{% if not picked %} autofocus{% endif %}></div>
+      <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Catalogue medicines') }}">{% if cq.strip() and not picked %}{% include "stock/_catalogue.html" %}{% endif %}</div>
+    </div>
+    <p class="hint">{{ _('Government generics from the Jan Aushadhi list and the National List of Essential Medicines 2022. Not listed? Fill in the form below by hand.') }}</p>
+  </form>
+  {% if picked %}<div class="notice notice--ok" role="status"><div class="notice__body">
+    <p><b>{{ _('From the catalogue') }}:</b> {{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/masters">{{ _('Clear') }}</a></p>
+    <p>{{ _('Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received.') }}</p>
+    {% if same %}<p><span class="badge badge--warn">{{ _('Already added') }}</span> {% for i in same %}{{ i.name }} ({{ i.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+  </div></div>{% endif %}
   <form method="post" action="/stock/masters/items" novalidate><div class="grid">
-    <div class="field c6"><label for="name">{{ _('Name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('Paracetamol 500 mg tablet') }}"></div>
-    <div class="field c6"><label for="generic_name">{{ _('Generic name') }} <span class="hint">{{ _('optional') }}</span></label><input id="generic_name" class="input" name="generic_name" autocomplete="off"></div>
+    <input type="hidden" name="catalogue_code" value="{{ picked.key if picked else '' }}">
+    <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ picked.composition if picked else '' }}"{% if picked %} autofocus{% endif %}></div>
+    <div class="field c6"><label for="generic_name">{{ _('Generic composition') }} <span class="hint">{{ _('required for pharmacy medicines') }}</span></label><input id="generic_name" class="input" name="generic_name" autocomplete="off" maxlength="250" value="{{ picked.composition if picked else '' }}"></div>
     <div class="field c4"><label for="store_kind">{{ _('Kept in') }}</label><select id="store_kind" class="input" name="store_kind"><option value="pharmacy">{{ _('Pharmacy') }}</option><option value="hospital">{{ _('General store') }}</option></select></div>
-    <div class="field c4"><label for="unit">{{ _('Unit') }}</label><input id="unit" class="input" name="unit" value="tablet" autocomplete="off"><p class="hint">{{ _('tablet, ml, piece …') }}</p></div>
-    <div class="field c4"><label for="pack_size">{{ _('Units in one pack') }}</label><input id="pack_size" class="input input--num" name="pack_size" inputmode="numeric" value="10"></div>
+    <div class="field c4"><label for="unit">{{ _('Unit') }}</label><input id="unit" class="input" name="unit" value="{{ picked.unit if picked else 'tablet' }}" autocomplete="off"><p class="hint">{{ _('tablet, ml, piece …') }}</p></div>
+    <div class="field c4"><label for="pack_size">{{ _('Units in one pack') }}</label><input id="pack_size" class="input input--num" name="pack_size" inputmode="numeric" value="{{ picked.pack_size if picked else 10 }}"></div>
     <div class="field c4"><label for="schedule">{{ _('Drug schedule') }}</label><select id="schedule" class="input" name="schedule">{% for s in schedules %}<option value="{{ s.value }}">{{ _('None') if s.value == 'none' else s.value }}</option>{% endfor %}</select></div>
     <div class="field c4"><label for="gst_rate">{{ _('GST rate %') }}</label><input id="gst_rate" class="input input--num" name="gst_rate" inputmode="decimal" autocomplete="off"><p class="hint">{{ _('Leave blank if not known yet. A sale will not price the item until it is set.') }}</p></div>
     <div class="field c4"><label for="hsn_code">{{ _('HSN code') }} <span class="hint">{{ _('optional') }}</span></label><input id="hsn_code" class="input" name="hsn_code" autocomplete="off"></div>
@@ -42,7 +59,7 @@
   <form method="get" action="/stock/masters" class="search" role="search" style="padding: 12px"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}"></form>
   {% if items %}
   <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Code') }}</th><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Kept in') }}</th><th scope="col">{{ _('Pack') }}</th><th scope="col">{{ _('Schedule') }}</th><th scope="col">{{ _('GST') }}</th></tr></thead>
-  <tbody>{% for i in items %}<tr><td>{{ i.code }}</td><td><b>{{ i.name }}</b>{% if i.generic_name %}<br><span class="hint">{{ i.generic_name }}</span>{% endif %}</td><td>{{ _('Pharmacy') if i.store_kind == 'pharmacy' else _('General store') }}</td><td class="num">{{ i.pack_size }} {{ i.unit }}</td><td>{{ '–' if i.schedule == 'none' else i.schedule }}</td><td class="num">{% if i.gst_rate_bp is none %}<span class="badge badge--warn">{{ _('Not set') }}</span>{% else %}{{ (i.gst_rate_bp / 100)|round(2) }}%{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  <tbody>{% for i in items %}<tr><td>{{ i.code }}</td><td><b>{{ i.name }}</b>{% if i.generic_name %}<br><span class="hint">{{ i.generic_name }}</span>{% elif i.store_kind == 'pharmacy' %}<br><span class="badge badge--warn">{{ _('Composition missing') }}</span>{% endif %}</td><td>{{ _('Pharmacy') if i.store_kind == 'pharmacy' else _('General store') }}</td><td class="num">{{ i.pack_size }} {{ i.unit }}</td><td>{{ '–' if i.schedule == 'none' else i.schedule }}</td><td class="num">{% if i.gst_rate_bp is none %}<span class="badge badge--warn">{{ _('Not set') }}</span>{% else %}{{ (i.gst_rate_bp / 100)|round(2) }}%{% endif %}</td></tr>{% endfor %}</tbody></table></div>
   {% if total > shown_limit %}<p class="hint" style="padding: 12px">{{ _('Showing the first') }} {{ shown_limit }} {{ _('of') }} {{ total }}. {{ _('Search to narrow the list.') }}</p>{% endif %}
   {% else %}<div class="empty"><h2>{{ _('No items yet') }}</h2><p>{{ _('Add your first medicine above.') }}</p></div>{% endif %}
 </section>

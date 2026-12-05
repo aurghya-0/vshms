@@ -93,6 +93,7 @@ def create_item(
     unit: str = "piece",
     pack_size: int = 1,
     generic_name: str = "",
+    catalogue_code: str = "",
     barcode: str = "",
     hsn_code: str = "",
     gst_rate_bp: int | None = None,
@@ -109,6 +110,10 @@ def create_item(
         raise StockError("GST rate must be between 0% and 100%")
     if schedule != DrugSchedule.NONE and store_kind != StoreKind.PHARMACY:
         raise StockError("Scheduled drugs belong in a pharmacy store")
+    if store_kind == StoreKind.PHARMACY and not generic_name.strip():
+        # Owner's decision (05-12-2026): every new pharmacy medicine names what is in it, so
+        # the same drug under two brand names can be found and substituted.
+        raise StockError("A pharmacy medicine needs its generic composition")
     item = Item(
         code=code.strip().upper(),
         name=name.strip(),
@@ -116,6 +121,7 @@ def create_item(
         unit=unit,
         pack_size=pack_size,
         generic_name=generic_name.strip(),
+        catalogue_code=catalogue_code.strip(),
         barcode=barcode.strip(),
         hsn_code=hsn_code.strip(),
         gst_rate_bp=gst_rate_bp,

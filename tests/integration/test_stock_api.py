@@ -61,9 +61,16 @@ def world(api: TestClient) -> dict[str, str]:
     ).json()["id"]
     ids["sup"] = _post(api, "/api/stock/suppliers", {"name": "Test Distributors"}).json()["id"]
     medicine = {"code": "PARA500", "name": "Paracetamol 500", "store_kind": "pharmacy",
-                "unit": "tablet", "pack_size": 10, "gst_rate_bp": 1200}  # fmt: skip
+                "generic_name": "Paracetamol 500 mg", "unit": "tablet", "pack_size": 10,
+                "gst_rate_bp": 1200}  # fmt: skip
     ids["para"] = _post(api, "/api/stock/items", medicine).json()["id"]
-    h1 = {**medicine, "code": "H1DRUG", "name": "Test H1 drug", "schedule": "H1"}
+    h1 = {
+        **medicine,
+        "code": "H1DRUG",
+        "name": "Test H1 drug",
+        "schedule": "H1",
+        "generic_name": "Test H1 generic",
+    }
     ids["h1"] = _post(api, "/api/stock/items", h1).json()["id"]
     glove = {"code": "GLOVE", "name": "Gloves", "store_kind": "hospital", "unit": "pair"}
     ids["glove"] = _post(api, "/api/stock/items", glove).json()["id"]
@@ -365,7 +372,13 @@ def test_reorder_suggestions_account_for_open_orders(
     low = _post(
         api,
         "/api/stock/items",
-        {"code": "LOW", "name": "Low item", "store_kind": "pharmacy", "reorder_level": 100},
+        {
+            "code": "LOW",
+            "name": "Low item",
+            "store_kind": "pharmacy",
+            "reorder_level": 100,
+            "generic_name": "Low generic",
+        },
     ).json()
     order = _post(
         api,

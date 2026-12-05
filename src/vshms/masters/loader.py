@@ -59,8 +59,15 @@ def _pin(row: dict[str, str]) -> dict[str, Any]:
 
 
 def _drug(row: dict[str, str]) -> dict[str, Any]:
-    return {"name": row["name"], "form": row["form"], "strength": row["strength"],
-            "category": row.get("category", "")}  # fmt: skip
+    pack_size = row.get("pack_size") or "1"
+    if not (pack_size.isdigit() and int(pack_size) >= 1):
+        raise ValueError("pack_size is a whole number, at least 1")
+    return {
+        "name": row["name"], "form": row["form"], "strength": row.get("strength", ""),
+        "category": row.get("category", ""), "source": row.get("source", ""),
+        "code": row.get("code", ""), "unit": row.get("unit", ""), "pack_size": int(pack_size),
+        "pack": row.get("pack", ""),
+    }  # fmt: skip
 
 
 def _lab(row: dict[str, str]) -> dict[str, Any]:
@@ -92,7 +99,10 @@ class Spec:
 
 SPECS: dict[str, Spec] = {
     "pincodes": Spec(PinCode, ("pin", "office", "district", "state"), ("pin", "office"), _pin),
-    "drugs": Spec(GenericDrug, ("name", "form", "strength"), ("name", "form", "strength"), _drug),
+    # Strength may be empty: Jan Aushadhi names carry it ("Paracetamol Tablets IP 500 mg").
+    "drugs": Spec(
+        GenericDrug, ("name", "form"), ("source", "code", "name", "form", "strength"), _drug
+    ),
     "labtests": Spec(
         LabTest,
         ("code", "name"),
