@@ -260,3 +260,55 @@ def test_run_once_pushes_with_the_apps_current_session_and_clock(
     result = SyncRunner(State()).run_once()
 
     assert result.error == "" and result.sent >= 1
+
+
+def test_run_once_does_nothing_before_connecting(session: Session) -> None:
+    bind = session.get_bind()
+
+    class State:
+        hlc = HybridClock("1")
+
+        @staticmethod
+        def session_factory() -> Session:
+            return Session(bind)
+
+    assert SyncRunner(State()).run_once() == push.Pushed(0, "not_connected")
+
+
+def test_run_once_stops_after_a_failed_push(
+    session: Session, relay: FakeRelay, clock: HybridClock
+) -> None:
+    connected(session, relay)
+    add_role(session, "t-ward")
+    relay.offline = True
+    bind = session.get_bind()
+
+    class State:
+        hlc = clock
+        relay_transport = relay.transport()
+
+        @staticmethod
+        def session_factory() -> Session:
+            return Session(bind)
+
+    result = SyncRunner(State()).run_once()
+
+    assert result.error == "offline"
+    assert not [r for r in relay.requests if r[0] == "GET /v1/pull"]
+
+
+def test_waking_the_loop_runs_a_round_and_stop_ends_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    runner = SyncRunner(object(), interval=3600)
+    rounds: list[int] = []
+
+    def once() -> push.Pushed:
+        rounds.append(1)
+        runner._stop.set()  # one round is enough
+        return push.Pushed(0)
+
+    monkeypatch.setattr(runner, "run_once", once)
+    runner.start()
+    runner.wake()
+    runner.stop()
+
+    assert rounds == [1] and runner._thread is not None and not runner._thread.is_alive()

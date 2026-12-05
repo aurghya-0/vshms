@@ -214,3 +214,89 @@ def test_an_interrupted_pull_starts_again_where_it_stopped(
     with b.session() as session:
         enrolment = device.current(session)
         assert enrolment is not None and enrolment.pulled_at is not None
+
+
+# ---- values and refusals ------------------------------------------------------------------------
+
+
+def test_snapshot_values_come_back_as_the_columns_types() -> None:
+    from datetime import date, datetime
+    from decimal import Decimal
+
+    from sqlalchemy import (
+        Boolean,
+        Column,
+        Date,
+        DateTime,
+        Integer,
+        MetaData,
+        Numeric,
+        String,
+        Table,
+    )
+    from sqlalchemy import Enum as SqlEnum
+
+    table = Table("t", MetaData(), Column("on", Date), Column("at", DateTime(timezone=True)),
+                  Column("rate", Numeric(10, 2)), Column("ok", Boolean), Column("n", Integer),
+                  Column("kind", SqlEnum(StoreKind)), Column("name", String(10)))  # fmt: skip
+    raw = {"on": "2026-03-31", "at": "2026-04-01T00:05:00+05:30", "rate": "12.50", "ok": 1,
+           "n": 3, "kind": StoreKind.PHARMACY.value, "name": "Test"}  # fmt: skip
+
+    values = {k: inbox._value(table.c[k], v) for k, v in raw.items()}
+
+    assert values["on"] == date(2026, 3, 31) and isinstance(values["at"], datetime)
+    assert values["rate"] == Decimal("12.50") and values["ok"] is True
+    assert values["kind"] is StoreKind.PHARMACY and values["n"] == 3
+    assert inbox._value(table.c["on"], None) is None
+
+
+def test_a_broken_or_mismatched_row_is_set_aside(a: Computer, relay: FakeRelay) -> None:
+    stamp = HybridClock("9").now().encode()
+    base = {"tbl": "core_role", "hlc": stamp, "op": "insert", "device": "elsewhere", "site": "A"}
+    relay.changes += [
+        {**base, "seq": 1, "outbox_seq": 1, "row_id": "r1", "snapshot": "{not json"},
+        {**base, "seq": 2, "outbox_seq": 2, "row_id": "r2", "snapshot": '{"id": "other"}'},
+        {**base, "seq": 3, "outbox_seq": 3, "row_id": "r3", "snapshot": '{"id": "r3"}', "hlc": "x"},
+    ]
+
+    pulled = a.pull()
+
+    assert pulled.parked == 3
+    with a.session() as session:
+        assert set(session.scalars(select(inbox.Parked.reason))) == {"bad_row"}
+
+
+def test_a_set_aside_change_that_still_fails_stays_with_its_new_reason(
+    a: Computer, b: Computer
+) -> None:
+    add_role(a, "t-ward", "Test ward (a)")
+    add_role(b, "t-ward", "Test ward (b)")
+    a.sync()
+    b.sync()
+
+    again = b.pull()
+
+    assert again.applied == 0
+    with b.session() as session:
+        assert inbox.parked_count(session) == 1
+
+
+def test_a_revoked_or_unconnected_computer_pulls_nothing(a: Computer, relay: FakeRelay) -> None:
+    with a.session() as session:
+        enrolment = device.current(session)
+        assert enrolment is not None
+        enrolment.revoked_at = T0
+        session.commit()
+
+    assert a.pull() == inbox.Pulled(0, 0, "not_connected")
+
+
+def test_a_pull_without_internet_is_noted(a: Computer, relay: FakeRelay) -> None:
+    relay.offline = True
+
+    pulled = a.pull()
+
+    assert pulled.error == "offline"
+    with a.session() as session:
+        enrolment = device.current(session)
+        assert enrolment is not None and enrolment.offline_since is not None
