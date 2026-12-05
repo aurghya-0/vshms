@@ -130,7 +130,7 @@ A Worker can only use the D1 databases bound in its configuration, so each new h
 
 Each part is small, tested, and merged after the full check.
 
-1. **ADR and spike** (no product code):
+1. **ADR and spike** (no product code). **Local half done** (`spikes/cloud_relay/RESULTS.md`); the owner chose on 05-12-2026 to build parts 2–7 first and run the account checks (redeploy timing, latency from India, where the databases land) before the first hospital goes live:
    - a Worker with the D1 control database and two hospital D1 databases;
    - the add-a-hospital script: time it, and check requests during the redeploy don't fail;
    - push and pull of 10,000 changes, and timing for a new device's first pull;

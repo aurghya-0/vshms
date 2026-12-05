@@ -1,0 +1,14 @@
+{
+  "name": "vshms-relay-spike",
+  "private": true,
+  "description": "Throwaway spike for docs/SYNC.md part 1: a Worker with D1, push and pull timings.",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "bench": "node bench.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}
