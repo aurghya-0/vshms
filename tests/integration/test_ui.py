@@ -493,3 +493,12 @@ def test_a_loaded_pin_directory_is_used_before_the_demo_sample(ui: TestClient) -
     fragment = ui.get("/patients/pin-lookup", params={"pin": "743203"}).text
 
     assert "Loaded District" in fragment and "North 24 Parganas" not in fragment
+
+
+def test_stylesheet_and_script_links_carry_a_version_so_updates_are_not_cached(
+    ui: TestClient,
+) -> None:
+    html = ui.get("/login").text
+
+    assert re.search(r'href="/static/css/app\.css\?v=[0-9a-f]+"', html)
+    assert re.search(r'src="/static/vendor/alpine\.min\.js\?v=[0-9a-f]+"', html)
