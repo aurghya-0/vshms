@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 07:58+0530\n"
+"POT-Creation-Date: 2026-12-05 08:27+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1036,6 +1036,9 @@ msgid "In packs"
 msgstr ""
 
 msgid "In service"
+msgstr ""
+
+msgid "In stock"
 msgstr ""
 
 msgid ""

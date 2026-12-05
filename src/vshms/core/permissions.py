@@ -68,6 +68,7 @@ CATALOGUE: dict[str, str] = {
     "billing.view": "Open and reprint bills",
     "billing.refund": "Refund or cancel a bill",
     "stock.view": "See stock, batches and alerts",
+    "stock.quantities": "See stock quantities, prices and values (else status and expiry only)",
     "stock.masters": "Create items, stores and suppliers",
     "stock.receive": "Receive goods against an invoice or order",
     "stock.issue": "Issue and move stock between stores",
@@ -98,8 +99,8 @@ CATALOGUE: dict[str, str] = {
 # Who holds what by default. A small hospital gives one person several roles; what they may do
 # is the union. Workflow defaults, not statutory values, except where marked.
 _PHARMACY = {
-    "stock.view", "stock.masters", "stock.receive", "stock.issue", "stock.adjust",
-    "purchasing.order", "indent.request", "indent.issue", "pharmacy.dispense",
+    "stock.view", "stock.quantities", "stock.masters", "stock.receive", "stock.issue",
+    "stock.adjust", "purchasing.order", "indent.request", "indent.issue", "pharmacy.dispense",
     "pharmacy.return", "pharmacy.dispense_scheduled", "patient.view",
 }  # fmt: skip
 # Nurses and reception may dispense and see stock, but not scheduled drugs.
@@ -107,6 +108,8 @@ _PHARMACY = {
 # Act 1948 expect Schedule H, H1, X and narcotic drugs to be dispensed by or under a registered
 # pharmacist; a hospital can grant "pharmacy.dispense_scheduled" to other roles if it decides so.
 _COUNTER = {"pharmacy.dispense", "stock.view"}
+# Seeing how much stock there is (quantities, prices, values) is for the pharmacy and the
+# manager; others see only whether a medicine is in stock, low or out, and batch expiry.
 # Admitting and moving patients is done at the desk and on the ward; discharging is the doctor's
 # decision; entering a stay after the event, or cancelling one, can change a bill, so only the
 # manager (and the administrator) may.
@@ -134,7 +137,8 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "pharmacist": ("Pharmacist", frozenset(_PHARMACY | {"ipd.view"})),
     "manager": (
         "Manager",
-        frozenset({"patient.view", "billing.view", "stock.view", "purchasing.approve",
+        frozenset({"patient.view", "billing.view", "stock.view", "stock.quantities",
+                   "purchasing.approve",
                    "indent.approve", "ipd.view", "ipd.enter_late"}),
     ),
     "lab": ("Laboratory", frozenset({"patient.view"})),
