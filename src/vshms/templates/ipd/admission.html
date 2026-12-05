@@ -17,7 +17,7 @@
   <div><h1>{{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
   <p>{% if 'patient.view' in can %}<a href="/patients/{{ o.patient.uhid }}">{{ o.patient.uhid }}</a>{% else %}{{ o.patient.uhid }}{% endif %} · {{ _('Day') }} {{ o.days }} · {{ _('Running bill') if a.billing_mode == 'running' else _('Bill at discharge') }}{% if o.doctor %} · {{ o.doctor }}{% endif %}
     {% if locked %} · <span class="badge badge--ok">{{ _('Final bill made') }}</span>{% elif not o.in_bed %} · <span class="badge badge--warn">{{ _('Discharged, not billed') }}</span>{% else %} · <span class="badge badge--accent">{{ _('In bed') }}</span>{% endif %}</p></div>
-  <div class="cell-actions"><a class="btn" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a><a class="btn" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a></div>
+  <div class="cell-actions"><a class="btn" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a><a class="btn" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a><a class="btn" href="/ipd/admissions/{{ a.id }}/drugs">{{ icon('pill') }}{{ _('Drug chart') }}</a></div>
 </div>
 {{ flash(done, problem) }}
 

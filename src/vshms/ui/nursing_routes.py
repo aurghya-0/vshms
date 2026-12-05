@@ -19,7 +19,7 @@ from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
 from vshms.ipd import overview
 from vshms.ipd.charges import RoomGst
-from vshms.nursing import fluids, handover, vitals
+from vshms.nursing import drugs, fluids, handover, vitals
 from vshms.nursing.news2 import Consciousness
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
@@ -243,6 +243,9 @@ def nursing_settings(request: Request, db: DbSession, _: Admin) -> Response:
     return render(request, "settings/nursing.html", {
         "nav": "nursing-settings", "unit": vitals.temp_unit(db), "day_start": fluids.day_start(db),
         "shifts": handover.shifts(db), "clock": clock,
+        "dose_times": {f: ", ".join(clock(m) for m in ms)
+                       for f, ms in drugs.dose_times(db).items()},
+        "dose_window": drugs.window(db), "timed": drugs.TIMED,
         "done": request.query_params.get("done", ""),
         "problem": request.query_params.get("problem", ""),
     })  # fmt: skip

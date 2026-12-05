@@ -44,11 +44,11 @@
   {% set taxed = b.gst_paise != 0 %}
   <table class="tbl tbl--dense">
     <thead>
-      <tr><th style="width: 28px">#</th><th style="width: 84px">{{ _('Date') }}</th><th>{{ _('Item') }}</th><th class="r" style="width: 40px">{{ _('Qty') }}</th><th class="r" style="width: 76px">{{ _('Rate ₹') }}</th>{% if taxed %}<th class="r" style="width: 70px">{{ _('GST ₹') }}</th>{% endif %}<th class="r" style="width: 88px">{{ _('Amount ₹') }}</th></tr>
+      <tr><th style="width: 28px">#</th><th style="width: 92px">{{ _('Date') }}</th><th>{{ _('Item') }}</th><th class="r" style="width: 40px">{{ _('Qty') }}</th><th class="r" style="width: 76px">{{ _('Rate ₹') }}</th>{% if taxed %}<th class="r" style="width: 70px">{{ _('GST ₹') }}</th>{% endif %}<th class="r" style="width: 88px">{{ _('Amount ₹') }}</th></tr>
     </thead>
     <tbody>
-      {% for line in sheet.lines %}
-      <tr><td>{{ loop.index }}</td><td class="nw">{{ line.charge_date|dmy }}</td><td>{{ line.description }}</td><td class="r">{{ line.qty }}</td><td class="r">{{ line.rate_paise|paise }}</td>{% if taxed %}<td class="r nw">{% if line.gst_paise %}{{ line.gst_paise|paise }} <span class="k">({{ '%g' % (line.gst_rate_bp / 100) }}%)</span>{% endif %}</td>{% endif %}<td class="r">{{ line.amount_paise|paise }}</td></tr>
+      {% for line in sheet.groups %}
+      <tr><td>{{ loop.index }}</td><td class="nw">{{ line.first|dmy }}{% if line.last != line.first %}<br><span class="k">{{ _('to') }}</span> {{ line.last|dmy }}{% endif %}</td><td>{{ line.description }}</td><td class="r">{{ line.qty }}</td><td class="r">{{ line.rate_paise|paise }}</td>{% if taxed %}<td class="r nw">{% if line.gst_paise %}{{ line.gst_paise|paise }} <span class="k">({{ '%g' % (line.gst_rate_bp / 100) }}%)</span>{% endif %}</td>{% endif %}<td class="r">{{ line.amount_paise|paise }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -23,6 +23,11 @@ class NursingPolicy(SyncBase, Base):
     temp_unit: Mapped[str] = mapped_column(String(1))  # 'C' or 'F', for entry and display
     # The hour (Indian time) a chart day starts: intake and output are totalled from it.
     day_start_hour: Mapped[int] = mapped_column(Integer, default=8, server_default="8")
+    # Standard dose times for OD, BD, TDS, QID and HS, set by the hospital (drug chart, part 5):
+    # "OD=480;BD=480,1200;..." in minutes after midnight, Indian time. Empty until set.
+    dose_times: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    # Minutes after its time that a dose not yet charted shows as overdue.
+    dose_window_min: Mapped[int] = mapped_column(Integer, default=60, server_default="60")
 
 
 @append_only
@@ -123,6 +128,59 @@ class Handover(SyncBase, Base):
 
 
 @append_only
+class DrugOrder(SyncBase, Base):
+    """One doctor's order transcribed into the drug chart by a nurse (until M10 brings orders
+    entered by the doctor). Changing an order means stopping it and transcribing a new one."""
+
+    __tablename__ = "nursing_drug_order"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    item_id: Mapped[str] = mapped_column(String(36), default="")  # medicine list, if found there
+    drug: Mapped[str] = mapped_column(String(160))  # as charted: name, strength, form
+    dose: Mapped[str] = mapped_column(String(60))  # "500 mg", "1 tablet", "10 units"
+    route: Mapped[str] = mapped_column(String(16))  # drugs.Route
+    frequency: Mapped[str] = mapped_column(String(8))  # drugs.Frequency
+    every_hours: Mapped[int | None] = mapped_column(Integer)  # for "every N hours"
+    # The hospital's dose times when transcribed ("480,1200"), so changing them later does not
+    # move doses already charted.
+    times: Mapped[str] = mapped_column(String(80), default="")
+    start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    end_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # planned last day
+    prescriber: Mapped[str] = mapped_column(String(80))
+    instructions: Mapped[str] = mapped_column(Text, default="")
+    entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
+class DrugOrderStop(SyncBase, Base):
+    """A drug order stopped on the doctor's word: no dose falls due after ``stopped_at``."""
+
+    __tablename__ = "nursing_drug_stop"
+
+    order_id: Mapped[str] = mapped_column(ForeignKey("nursing_drug_order.id"), unique=True)
+    stopped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reason: Mapped[str] = mapped_column(Text)
+    stopped_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
+class DoseRecord(SyncBase, Base):
+    """One dose charted: given, held, refused or missed. ``due_at`` is the scheduled time it
+    answers; it is empty for an SOS dose."""
+
+    __tablename__ = "nursing_dose"
+
+    order_id: Mapped[str] = mapped_column(ForeignKey("nursing_drug_order.id"), index=True)
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    outcome: Mapped[str] = mapped_column(String(8))  # drugs.Outcome
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # when given, or decided
+    reason: Mapped[str] = mapped_column(Text, default="")  # why not given
+    entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
 class NursingVoid(SyncBase, Base):
     """Strikes out one nursing record charted by mistake."""
 
@@ -131,7 +189,7 @@ class NursingVoid(SyncBase, Base):
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
     target_kind: Mapped[str] = mapped_column(
         String(16)
-    )  # vitals | spo2_scale | fluid | note | handover
+    )  # vitals | spo2_scale | fluid | note | handover | drug_order | dose
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")

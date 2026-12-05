@@ -16,7 +16,7 @@
 <div class="page-head page-head--row">
   <div><h1>{{ _('Vitals') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
   <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %} · {{ _('SpO2 scale') }} {{ scale }}</p></div>
-  <div class="cell-actions">{% if latest %}{{ news_badge(latest.score) }}{% endif %}<a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a></div>
+  <div class="cell-actions">{% if latest %}{{ news_badge(latest.score) }}{% endif %}<a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/drugs">{{ icon('pill') }}{{ _('Drug chart') }}</a></div>
 </div>
 {{ flash(done, problem) }}
 

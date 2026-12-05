@@ -286,3 +286,27 @@ def test_daily_posting_covers_running_bills_only_and_is_safe_to_repeat(
     assert (first, again) == (2, 0)  # 9 and 10 December for the running bill
     assert len(charges.lines(session, running.id)) == 2
     assert charges.lines(session, at_discharge.id) == []
+
+
+def test_lines_for_the_same_item_and_rate_are_grouped() -> None:
+    """Grouping keeps every rupee: the groups add up to the lines."""
+    from vshms.ipd.models import IpdBillLine
+
+    def line(day: int, kind: str, text: str, rate: int, gst_bp: int = 0) -> IpdBillLine:
+        return IpdBillLine(charge_date=date(2026, 12, day), kind=kind, description=text, qty=1,
+                           rate_paise=rate, amount_paise=rate, gst_rate_bp=gst_bp,
+                           gst_paise=rate * gst_bp // 10_000)  # fmt: skip
+
+    lines = [line(1, "visit", "Doctor's visit", 80_000), line(1, "bed", "Bed: General", 200_000),
+             line(2, "bed", "Bed: General", 200_000), line(2, "service", "Syringe pump", 70_000),
+             line(3, "bed", "Bed: Private", 350_000, 500), line(3, "bed", "Bed: General", 200_000),
+             line(2, "nursing", "Nursing", 30_000)]  # fmt: skip
+
+    groups = bills.grouped(lines)
+
+    assert [(g.description, g.qty) for g in groups] == [
+        ("Bed: General", 3), ("Bed: Private", 1), ("Nursing", 1), ("Doctor's visit", 1),
+        ("Syringe pump", 1)]  # fmt: skip
+    assert (groups[0].first, groups[0].last) == (date(2026, 12, 1), date(2026, 12, 3))
+    assert sum(g.amount_paise for g in groups) == sum(x.amount_paise for x in lines)
+    assert sum(g.gst_paise for g in groups) == sum(x.gst_paise for x in lines)
