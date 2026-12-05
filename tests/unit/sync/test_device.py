@@ -1,15 +1,16 @@
 """Enrolling this computer with the relay (docs/SYNC.md, part 3), against the fake relay.
 Synthetic data only."""
 
+import json
 from datetime import UTC, datetime
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from tests.fake_relay import HOSPITAL_PHRASE, FakeRelay
 from tests.helpers import BAD_PHRASE
-from vshms.core import accounts
+from vshms.core import accounts, audit
 from vshms.core.audit import AuditEvent
 from vshms.sync import device
 from vshms.sync.relay import RelayClient
@@ -121,3 +122,43 @@ def test_codes_from_the_relay_that_would_break_document_numbers_are_refused(
         connect(session, relay)
 
     assert refused.value.code == "relay_error" and device.current(session) is None
+
+
+def test_only_the_first_computer_of_a_branch_issues_plain_opd_tokens(session: Session) -> None:
+    relay = FakeRelay()
+    relay.enrol({"hospital": "TST", "password": HOSPITAL_PHRASE, "label": "Test first PC"})
+
+    second = connect(session, relay)
+
+    assert isinstance(second, device.Enrolment)
+    assert second.opd_mark == second.device_code == "2"
+
+
+def test_the_first_computer_of_a_branch_has_no_opd_mark(session: Session) -> None:
+    first = connect(session, FakeRelay())
+    session.commit()
+
+    assert isinstance(first, device.Enrolment) and first.opd_mark == ""
+    assert device.opd_mark(session) == ""
+
+
+def test_an_install_joining_with_records_takes_the_branch_code_it_joined(engine: Engine) -> None:
+    from vshms.db import Base, make_session_factory
+    from vshms.sync.outbox import Outbox
+
+    Base.metadata.create_all(engine)
+    with make_session_factory(engine, site_id="KM", device_id="1")() as session:
+        accounts.create_user(session, username="test.admin", full_name="Test Admin",
+                             role_codes=[])  # fmt: skip
+        audit.record(session, action="test.before", now=T0)
+        session.commit()
+
+        enrolment = connect(session, FakeRelay(), current_site_code="KM")
+        session.commit()
+
+        assert isinstance(enrolment, device.Enrolment) and enrolment.site_code == "A"
+        user = session.scalars(select(accounts.User)).one()
+        assert user.site_id == "A"
+        snapshots = [json.loads(e.snapshot) for e in session.scalars(select(Outbox))]
+        assert {s["site_id"] for s in snapshots if "site_id" in s} == {"A"}
+        assert audit.verify_chain(session).ok

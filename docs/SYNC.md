@@ -149,11 +149,11 @@ Tests: the Worker with vitest and Miniflare (local D1). The Python side runs aga
 
 To check and fix before the first hospital goes live:
 
-- **Screens don't filter by branch yet.** Beds, wards and OPD tokens are hospital-wide, so the bed board and the OPD queue show other branches' rows. Two branches issuing OPD token 1 on the same day clash (unique date + token).
+- **Fixed (05-12-2026): screens filter by branch.** The OPD queue, the bed board and ward settings show this branch's rows only. OPD tokens are unique per branch and day; the first computer of a branch issues plain tokens (A-07), the others add their code (A2-07), so tokens never clash even offline (owner's choice).
 - **Codes made on two computers clash.** Roles, usernames, item, store, department and service codes are unique. If two computers make the same code while apart, the second is set aside; there is no screen to resolve it yet (PLAN M14 conflict review).
 - **One-row settings.** IPD and nursing policies are "one row for the hospital"; if two computers each make the first row, both exist and the app reads either.
 - **Seeded rows.** Default roles are made with random ids at first start. Only one computer may join bringing data, which avoids most clashes, but a computer that ran first-start before connecting has its own roles.
-- **Rows made before connecting** keep the old site and device codes in their `site_id` and `device_id`.
+- **Fixed (05-12-2026): rows made before connecting** take the branch code the install joined (rows and unsent outbox copies), so its wards and stock belong to that branch. Their `device_id` keeps the old code; it is informational only.
 - **The relay address is stored at connection.** If the relay's address changes, connected computers keep the old one.
 - **Audit chains:** a database restored onto a second computer would share its chain id with the first. Someone with direct database access could add a whole forged chain; the mentor's security review should look at this.
 - **"Can sign in"** on the staff list shows for someone who has no PIN on this computer yet.

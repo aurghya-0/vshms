@@ -22,9 +22,12 @@ class QueueToken(SyncBase, Base):
     workflow, not a clinical or financial record, so it is updated in place."""
 
     __tablename__ = "opd_queue_token"
-    __table_args__ = (UniqueConstraint("queue_date", "token", name="uq_token_per_day"),)
+    __table_args__ = (
+        UniqueConstraint("site_id", "queue_date", "token", name="uq_token_per_branch_day"),
+    )
 
-    token: Mapped[str] = mapped_column(String(8))  # 'A-07': the doctor's letter, then a number
+    # 'A-07': the doctor's letter, then a number; 'A2-07' from a branch's other computers
+    token: Mapped[str] = mapped_column(String(12))
     queue_date: Mapped[date] = mapped_column(Date, index=True)
     patient_id: Mapped[str] = mapped_column(ForeignKey("patient.id"), index=True)
     practitioner_id: Mapped[str] = mapped_column(ForeignKey("master_practitioner.id"), index=True)

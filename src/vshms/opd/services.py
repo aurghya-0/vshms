@@ -2,12 +2,14 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import Integer, func, select
 from sqlalchemy.orm import Session
 
 from vshms.admin.models import Practitioner
 from vshms.core import audit
+from vshms.db import this_site
 from vshms.opd.models import QueueToken, Status
+from vshms.sync import device
 
 DEFAULT_PREFIX = "T"
 
@@ -31,11 +33,15 @@ def prefix_of(doctor: Practitioner) -> str:
 
 
 def next_token(session: Session, doctor: Practitioner, on: date) -> str:
-    """The next token on ``on``: the doctor's letter and a number that restarts each day."""
-    prefix = prefix_of(doctor)
+    """The next token on ``on``: the doctor's letter, this computer's mark ("" for the first
+    computer of the branch, else its code: A2-07), and a number that restarts each day. Each
+    computer counts its own, within its branch, so tokens never clash even offline."""
+    prefix = prefix_of(doctor) + device.opd_mark(session)
     last = session.scalar(
-        select(func.max(func.substr(QueueToken.token, len(prefix) + 2))).where(
-            QueueToken.queue_date == on, QueueToken.token.like(f"{prefix}-%")
+        select(func.max(func.cast(func.substr(QueueToken.token, len(prefix) + 2), Integer))).where(
+            QueueToken.queue_date == on,
+            QueueToken.site_id == this_site(session),
+            QueueToken.token.like(f"{prefix}-%"),
         )
     )
     return f"{prefix}-{int(last or 0) + 1:02d}"
@@ -84,7 +90,14 @@ def issue_token(
 
 
 def todays_tokens(session: Session, on: date) -> list[QueueToken]:
-    return list(session.scalars(select(QueueToken).where(QueueToken.queue_date == on)))
+    """This branch's tokens for ``on``. Tokens sync hospital-wide (invoices point at them)."""
+    return list(
+        session.scalars(
+            select(QueueToken).where(
+                QueueToken.queue_date == on, QueueToken.site_id == this_site(session)
+            )
+        )
+    )
 
 
 def finish_billing(session: Session, patient_id: str, on: date) -> None:

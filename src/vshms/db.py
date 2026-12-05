@@ -88,10 +88,17 @@ def make_session_factory(
     from vshms.core.hlc import HybridClock
     from vshms.sync.outbox import install_capture
 
-    factory = sessionmaker(bind=engine, expire_on_commit=False)
     clock = clock or HybridClock(device_id or "0")
+    # What every session can ask: which branch and computer it writes for (see this_site).
+    info = {"site_id": site_id, "device_id": device_id or clock.device}
+    factory = sessionmaker(bind=engine, expire_on_commit=False, info=info)
     install_capture(factory, clock=clock, site_id=site_id, device_id=device_id)
     return factory
+
+
+def this_site(session: Session) -> str:
+    """The branch this session's new rows belong to (their ``site_id``)."""
+    return str(session.info.get("site_id", ""))
 
 
 def get_session(request: Request) -> Iterator[Session]:

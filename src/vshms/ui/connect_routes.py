@@ -152,6 +152,7 @@ def connect_answer(
         answer = device.connect(
             db, relay_client(request), hospital=hospital, password=password, label=label,
             site=site, current_device_code=request.app.state.settings.device_code, now=now,
+            current_site_code=request.app.state.settings.site_code,
         )  # fmt: skip
     except device.ConnectError as error:
         db.commit()

@@ -150,9 +150,11 @@ class FakeRelay:
         code = code or str(max((int(c) for c in used), default=0) + 1)
         found = FakeDevice(str(uuid.uuid4()), site, code, body["label"],
                            secrets.token_urlsafe(32), bool(body.get("has_data")))  # fmt: skip
+        first = not any(d.site == site and not d.revoked for d in self.devices)
         self.devices.append(found)
         return httpx.Response(200, json={
             "token": found.token, "device_id": found.id, "device_code": code,
+            "first_at_site": first,
             "site": {"code": site, "name": self.sites[site]},
             "hospital": {"code": self.hospital, "name": self.name},
         })  # fmt: skip

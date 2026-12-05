@@ -38,6 +38,18 @@ describe("enrolling a computer", () => {
     expect(third.body.site.code).toBe("A");
   });
 
+  it("says which computer is the first working one of its branch (plain OPD tokens)", async () => {
+    await env.CONTROL.prepare("INSERT INTO site (hospital, code, name) VALUES ('ONE', 'B', 'Test Branch B')").run();
+
+    const a1 = await call("/v1/enrol", enrolBody({ site: "A" }));
+    const b1 = await call("/v1/enrol", enrolBody({ site: "B" }));
+    const a2 = await call("/v1/enrol", enrolBody({ site: "A" }));
+    await env.CONTROL.prepare("UPDATE device SET revoked_at = '2026-12-05T00:00:00Z' WHERE id = ?").bind(a1.body.device_id).run();
+    const a3 = await call("/v1/enrol", enrolBody({ site: "A" }));
+
+    expect([a1, b1, a2, a3].map((r) => r.body.first_at_site)).toEqual([true, true, false, false]);
+  });
+
   it("asks which branch when the hospital has several and none was given", async () => {
     await env.CONTROL.prepare("INSERT INTO site (hospital, code, name) VALUES ('ONE', 'B', 'Test Branch B')").run();
 
