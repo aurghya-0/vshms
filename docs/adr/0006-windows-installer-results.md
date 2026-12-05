@@ -1,6 +1,6 @@
 # 0006. Windows installer results (C3)
 
-Status: **builds, installs, starts and uninstalls on the developer's Windows 11 PC. Not yet tried on a clean Windows 10 PC or a 4 GB machine.**
+Status: **builds, installs, starts and uninstalls on a GitHub `windows-latest` runner and on the developer's Windows 11 PC. Not yet tried on a clean Windows 10 PC or a 4 GB machine.**
 
 ## Measured in CI (run 47336895838)
 
@@ -38,4 +38,7 @@ the CI workflow file had been emptied, so nothing built it any more. Fixed:
 
 Measured on the developer's Windows 11 PC (Python 3.14 build): installer 34.6 MB, installed
 85 MB; first start (database created) 2.05 s to `/health`, next start 0.84 s; uninstall keeps the
-data.
+data. On the GitHub runner (run 47559884956, Python 3.12): installer 32.3 MB, installed 86.4 MB,
+first start 1.16 s, next 0.75 s.
+
+The window itself (pywebview, which needs Microsoft Edge WebView2) is still only checked by hand.
