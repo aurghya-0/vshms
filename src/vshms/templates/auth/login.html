@@ -17,7 +17,13 @@
         <div class="brand__name"><strong style="font-size: var(--text-md)">{{ hospital_name }}</strong><span>VSHMS</span></div>
       </div>
 
-      {% if no_users %}
+      {% if no_users and first_signin %}
+      <div class="login__panel">
+        <h1>{{ _('No one has signed in on this computer yet') }}</h1>
+        <p class="muted">{{ _('Sign in with the username and password from your hospital administrator or VSHMS provider.') }}</p>
+        <p><a class="btn btn--primary" href="/login/first">{{ icon('lock') }}{{ _('Sign in with your password') }}</a></p>
+      </div>
+      {% elif no_users %}
       <div class="login__panel">
         <h1>{{ _('No one has been set up yet') }}</h1>
         <p class="muted">{{ _('On this computer, open a terminal in the VSHMS folder and run:') }}</p>
@@ -59,6 +65,10 @@
         </div>
 
         <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Continue') }}</button>
+        {% if first_signin %}<p class="hint"><a href="/login/first">{{ _('Not in the list, or forgot your PIN? Sign in with your password.') }}</a></p>{% endif %}
+        {% elif first_signin %}
+        <p class="muted">{{ _('No one has a PIN on this computer yet.') }}</p>
+        <p><a class="btn btn--primary" href="/login/first">{{ icon('lock') }}{{ _('Sign in with your password') }}</a></p>
         {% else %}
         <p class="muted">{{ _('No one has a PIN yet. On this computer, open a terminal in the VSHMS folder and give the administrator one with:') }}</p>
         <p><code>uv run vshms set-pin &lt;username&gt;</code></p>

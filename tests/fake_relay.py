@@ -70,7 +70,7 @@ class FakeRelay:
         if route == "POST /v1/login":
             return self.login(body)
         if route == "POST /v1/password":
-            return self.password(body)
+            return self.change_password(body)
         return httpx.Response(404, json={"error": "not_found"})
 
     def add_login(self, username: str, **options: Any) -> FakeLogin:
@@ -92,7 +92,7 @@ class FakeRelay:
             answer["change_ticket"] = found.ticket
         return httpx.Response(200, json=answer)
 
-    def password(self, body: dict[str, Any]) -> httpx.Response:
+    def change_password(self, body: dict[str, Any]) -> httpx.Response:
         found = self.logins.get(str(body.get("username", "")))
         if found is None or not found.ticket or body.get("change_ticket") != found.ticket:
             return httpx.Response(401, json={"error": "ticket_expired"})

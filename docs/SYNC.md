@@ -138,7 +138,7 @@ Each part is small, tested, and merged after the full check.
    - TypeScript vs Python Workers.
 2. **Done (05-12-2026). Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
 3. **Done (05-12-2026). Relay: control database and enrolment.** The Worker lives in `relay/` (tests: `npm test`, also run by the main gate). Device codes are numbers unique across the hospital, because document numbers carry no branch code; an install that joins with records keeps its code if free. Enrolment locks for 15 minutes after 5 wrong hospital passwords. Also the provider script and the "Connect this computer" screen.
-4. **Online sign-in:** password the first time, then a device PIN; temporary passwords; staff password reset; device revoke.
+4. **First half done (05-12-2026): first sign-in with a password checked by the relay, a temporary password changed at once (with a one-time ticket from the relay, so no password is kept in the browser), then a PIN for this computer; the provider script makes the first administrator. The same steps reset a forgotten PIN. Still to do: staff passwords from the staff screen, and revoking a computer.** Online sign-in: password the first time, then a device PIN; temporary passwords; staff password reset; device revoke.
 5. **Push:** the outbox job, back-fill, and the status in the sidebar.
 6. **Pull:** inbox, merge rules, branch scoping, and setting up a new device from the cloud.
 7. **Sync simulation and durability:** several devices with partitions, clock skew and replays (Hypothesis). They must converge with no lost append-only rows. Also kill the process mid-push and mid-pull.

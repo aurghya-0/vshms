@@ -59,3 +59,13 @@ class RelayClient:
         body = {"hospital": hospital, "password": password, "label": label, "site": site,
                 "has_data": has_data, "device_code": device_code}  # fmt: skip
         return self._call("POST", "/v1/enrol", body)
+
+    def login(self, *, username: str, password: str) -> dict[str, Any]:
+        return self._call("POST", "/v1/login", {"username": username, "password": password})
+
+    def change_password(
+        self, *, username: str, new_password: str, password: str = "", change_ticket: str = ""
+    ) -> dict[str, Any]:
+        body = {"username": username, "new_password": new_password}
+        body |= {"change_ticket": change_ticket} if change_ticket else {"password": password}
+        return self._call("POST", "/v1/password", body)

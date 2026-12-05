@@ -13,6 +13,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
 
 from vshms.api.deps import DbSession, Now
 from vshms.core.hlc import HybridClock
@@ -58,8 +59,18 @@ def load_enrolment(app: FastAPI) -> None:
 
 
 def relay_client(request: Request) -> RelayClient:
+    """For enrolling: no device token yet."""
     state = request.app.state
     return RelayClient(state.settings.cloud_url, transport=getattr(state, "relay_transport", None))
+
+
+def relay_for(request: Request, db: Session) -> RelayClient:
+    """As this enrolled computer: its relay address and device token."""
+    enrolment = device.current(db)
+    if enrolment is None:
+        return relay_client(request)
+    return RelayClient(enrolment.relay_url, token=enrolment.token,
+                       transport=getattr(request.app.state, "relay_transport", None))  # fmt: skip
 
 
 def install_connect(app: FastAPI) -> None:

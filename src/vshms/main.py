@@ -24,6 +24,7 @@ from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.bills_routes import router as bills_ui_router
 from vshms.ui.connect_routes import install_connect
 from vshms.ui.drug_routes import router as drug_ui_router
+from vshms.ui.first_signin_routes import router as first_signin_router
 from vshms.ui.first_start import env_for_this_start, install_first_start
 from vshms.ui.handover_routes import router as handover_ui_router
 from vshms.ui.ipd_routes import router as ipd_ui_router
@@ -91,6 +92,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     install_first_start(app, first_start_env)
     install_connect(app)
     app.include_router(auth_ui_router)
+    app.include_router(first_signin_router)
     app.include_router(stock_router)
     app.include_router(masters_ui_router)
     app.include_router(opening_ui_router)

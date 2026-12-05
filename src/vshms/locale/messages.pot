@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 16:35+0530\n"
+"POT-Creation-Date: 2026-12-05 16:49+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -367,6 +367,9 @@ msgstr ""
 msgid "Authorised signatory"
 msgstr ""
 
+msgid "Avoid repeated or running digits such as 1111 or 1234."
+msgstr ""
+
 msgid "BP"
 msgstr ""
 
@@ -377,6 +380,9 @@ msgid "BP systolic"
 msgstr ""
 
 msgid "Back"
+msgstr ""
+
+msgid "Back to choosing your name"
 msgstr ""
 
 msgid "Back to home"
@@ -630,6 +636,9 @@ msgid ""
 " are never stored."
 msgstr ""
 
+msgid "Choose a PIN for this computer"
+msgstr ""
+
 msgid "Choose a doctor"
 msgstr ""
 
@@ -651,6 +660,9 @@ msgid ""
 msgstr ""
 
 msgid "Choose your name"
+msgstr ""
+
+msgid "Choose your own password"
 msgstr ""
 
 msgid "Choose…"
@@ -1092,6 +1104,9 @@ msgstr ""
 msgid "First bed number"
 msgstr ""
 
+msgid "First sign-in on this computer"
+msgstr ""
+
 msgid "First start"
 msgstr ""
 
@@ -1166,6 +1181,11 @@ msgid "From"
 msgstr ""
 
 msgid "From 5 pm"
+msgstr ""
+
+msgid ""
+"From now on you sign in here by choosing your name and typing this PIN, "
+"even without internet. It works only on this computer."
 msgstr ""
 
 msgid "From the catalogue"
@@ -1756,6 +1776,12 @@ msgstr ""
 msgid "New order"
 msgstr ""
 
+msgid "New password"
+msgstr ""
+
+msgid "New password again"
+msgstr ""
+
 msgid "New patient"
 msgstr ""
 
@@ -1825,12 +1851,18 @@ msgstr ""
 msgid "No notes yet."
 msgstr ""
 
+msgid "No one has a PIN on this computer yet."
+msgstr ""
+
 msgid ""
 "No one has a PIN yet. On this computer, open a terminal in the VSHMS "
 "folder and give the administrator one with:"
 msgstr ""
 
 msgid "No one has been set up yet"
+msgstr ""
+
+msgid "No one has signed in on this computer yet"
 msgstr ""
 
 msgid "No orders here"
@@ -1899,6 +1931,9 @@ msgid "Not enough stock for"
 msgstr ""
 
 msgid "Not in the catalogue"
+msgstr ""
+
+msgid "Not in the list, or forgot your PIN? Sign in with your password."
 msgstr ""
 
 msgid "Not listed: add a new medicine by hand"
@@ -2125,6 +2160,9 @@ msgstr ""
 msgid "PIN (4 digits)"
 msgstr ""
 
+msgid "PIN again"
+msgstr ""
+
 msgid "PIN code"
 msgstr ""
 
@@ -2153,6 +2191,9 @@ msgid "Pain"
 msgstr ""
 
 msgid "Pain (0–10)"
+msgstr ""
+
+msgid "Password"
 msgstr ""
 
 msgid "Patient"
@@ -2468,6 +2509,9 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
+msgid "Save PIN and sign in"
+msgstr ""
+
 msgid "Save and issue token"
 msgstr ""
 
@@ -2487,6 +2531,9 @@ msgid "Save goods received"
 msgstr ""
 
 msgid "Save only"
+msgstr ""
+
+msgid "Save password"
 msgstr ""
 
 msgid "Save rates"
@@ -2662,6 +2709,14 @@ msgid "Showing the first"
 msgstr ""
 
 msgid "Sign in"
+msgstr ""
+
+msgid ""
+"Sign in with the username and password from your hospital administrator "
+"or VSHMS provider."
+msgstr ""
+
+msgid "Sign in with your password"
 msgstr ""
 
 msgid "Sign out"
@@ -2928,6 +2983,9 @@ msgstr ""
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr ""
 
+msgid "The two PINs are not the same."
+msgstr ""
+
 msgid "The ward sees this reason."
 msgstr ""
 
@@ -3059,6 +3117,11 @@ msgstr ""
 msgid ""
 "Type the name printed on the box. Set the GST rate, HSN code and drug "
 "schedule yourself; MRP is entered when stock is received."
+msgstr ""
+
+msgid ""
+"Type your username and password. They are checked online, so this needs "
+"the internet. Then you choose a PIN for this computer."
 msgstr ""
 
 msgid "UHID"
@@ -3253,6 +3316,12 @@ msgid "Yes"
 msgstr ""
 
 msgid "You cannot do this"
+msgstr ""
+
+msgid ""
+"You signed in with a temporary password. Choose your own: at least 8 "
+"characters, which only you know. You need it the first time you use any "
+"other computer."
 msgstr ""
 
 msgid "Your 4-digit PIN"

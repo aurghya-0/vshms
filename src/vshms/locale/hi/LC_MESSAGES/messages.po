@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:35+0530\n"
+"POT-Creation-Date: 2026-12-05 16:49+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -388,6 +388,9 @@ msgstr "आकलन"
 msgid "Authorised signatory"
 msgstr "अधिकृत हस्ताक्षरकर्ता"
 
+msgid "Avoid repeated or running digits such as 1111 or 1234."
+msgstr ""
+
 msgid "BP"
 msgstr "बीपी"
 
@@ -399,6 +402,9 @@ msgstr "बीपी सिस्टोलिक"
 
 msgid "Back"
 msgstr "वापस"
+
+msgid "Back to choosing your name"
+msgstr ""
 
 msgid "Back to home"
 msgstr "होम पर वापस जाएँ"
@@ -659,6 +665,9 @@ msgstr ""
 "ABHA की जाँच के लिए इंटरनेट चाहिए, इसलिए यह बाद में हो सकती है। आधार नंबर"
 " कभी सहेजे नहीं जाते।"
 
+msgid "Choose a PIN for this computer"
+msgstr ""
+
 msgid "Choose a doctor"
 msgstr "डॉक्टर चुनें"
 
@@ -683,6 +692,9 @@ msgstr ""
 
 msgid "Choose your name"
 msgstr "अपना नाम चुनें"
+
+msgid "Choose your own password"
+msgstr ""
 
 msgid "Choose…"
 msgstr ""
@@ -1135,6 +1147,9 @@ msgstr "इस मरीज़ को खोजें"
 msgid "First bed number"
 msgstr "पहला बिस्तर नंबर"
 
+msgid "First sign-in on this computer"
+msgstr ""
+
 msgid "First start"
 msgstr "पहली शुरुआत"
 
@@ -1223,6 +1238,11 @@ msgstr ""
 
 msgid "From 5 pm"
 msgstr "शाम 5 बजे से"
+
+msgid ""
+"From now on you sign in here by choosing your name and typing this PIN, "
+"even without internet. It works only on this computer."
+msgstr ""
 
 msgid "From the catalogue"
 msgstr "सूची से"
@@ -1829,6 +1849,12 @@ msgstr "नई दवाएँ"
 msgid "New order"
 msgstr ""
 
+msgid "New password"
+msgstr ""
+
+msgid "New password again"
+msgstr ""
+
 msgid "New patient"
 msgstr "नया मरीज़"
 
@@ -1898,6 +1924,9 @@ msgstr ""
 msgid "No notes yet."
 msgstr "अभी कोई नोट नहीं।"
 
+msgid "No one has a PIN on this computer yet."
+msgstr "इस कंप्यूटर पर अभी किसी का PIN नहीं है।"
+
 msgid ""
 "No one has a PIN yet. On this computer, open a terminal in the VSHMS "
 "folder and give the administrator one with:"
@@ -1907,6 +1936,9 @@ msgstr ""
 
 msgid "No one has been set up yet"
 msgstr "अभी तक कोई उपयोगकर्ता नहीं बनाया गया है"
+
+msgid "No one has signed in on this computer yet"
+msgstr "इस कंप्यूटर पर अभी तक किसी ने साइन इन नहीं किया है"
 
 msgid "No orders here"
 msgstr ""
@@ -1975,6 +2007,9 @@ msgstr ""
 
 msgid "Not in the catalogue"
 msgstr "सूची में नहीं"
+
+msgid "Not in the list, or forgot your PIN? Sign in with your password."
+msgstr "सूची में नाम नहीं है, या PIN भूल गए? अपने पासवर्ड से साइन इन करें।"
 
 msgid "Not listed: add a new medicine by hand"
 msgstr "सूची में नहीं: नई दवा हाथ से जोड़ें"
@@ -2202,6 +2237,9 @@ msgstr ""
 msgid "PIN (4 digits)"
 msgstr "PIN (4 अंक)"
 
+msgid "PIN again"
+msgstr ""
+
 msgid "PIN code"
 msgstr "पिन कोड"
 
@@ -2231,6 +2269,9 @@ msgstr "दर्द"
 
 msgid "Pain (0–10)"
 msgstr "दर्द (0–10)"
+
+msgid "Password"
+msgstr ""
 
 msgid "Patient"
 msgstr "मरीज़"
@@ -2547,6 +2588,9 @@ msgstr ""
 msgid "Save"
 msgstr "सहेजें"
 
+msgid "Save PIN and sign in"
+msgstr ""
+
 msgid "Save and issue token"
 msgstr "सहेजें और टोकन जारी करें"
 
@@ -2567,6 +2611,9 @@ msgstr ""
 
 msgid "Save only"
 msgstr "केवल सहेजें"
+
+msgid "Save password"
+msgstr ""
 
 msgid "Save rates"
 msgstr "दरें सहेजें"
@@ -2750,6 +2797,16 @@ msgstr "पहले दिखाए गए"
 
 msgid "Sign in"
 msgstr "साइन इन"
+
+msgid ""
+"Sign in with the username and password from your hospital administrator "
+"or VSHMS provider."
+msgstr ""
+"अपने अस्पताल प्रशासक या VSHMS प्रदाता से मिले यूज़रनेम और पासवर्ड से साइन"
+" इन करें।"
+
+msgid "Sign in with your password"
+msgstr "अपने पासवर्ड से साइन इन करें"
 
 msgid "Sign out"
 msgstr "साइन आउट"
@@ -3025,6 +3082,9 @@ msgstr ""
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टी वह सीमा है जिसका NEWS2 में अंक 0 है।"
 
+msgid "The two PINs are not the same."
+msgstr ""
+
 msgid "The ward sees this reason."
 msgstr ""
 
@@ -3163,6 +3223,11 @@ msgid ""
 msgstr ""
 "डिब्बे पर छपा नाम लिखें। GST दर, HSN कोड और दवा शेड्यूल खुद भरें; MRP माल"
 " आने पर डाला जाता है।"
+
+msgid ""
+"Type your username and password. They are checked online, so this needs "
+"the internet. Then you choose a PIN for this computer."
+msgstr ""
 
 msgid "UHID"
 msgstr "UHID"
@@ -3359,6 +3424,12 @@ msgstr "हाँ"
 
 msgid "You cannot do this"
 msgstr "आप यह नहीं कर सकते"
+
+msgid ""
+"You signed in with a temporary password. Choose your own: at least 8 "
+"characters, which only you know. You need it the first time you use any "
+"other computer."
+msgstr ""
 
 msgid "Your 4-digit PIN"
 msgstr "आपका 4 अंकों का पिन"

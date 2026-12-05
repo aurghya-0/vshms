@@ -96,13 +96,19 @@ def seed_default_roles(session: Session) -> list[str]:
     return created
 
 
-def create_user(session: Session, *, username: str, full_name: str, role_codes: list[str]) -> User:
+def create_user(
+    session: Session, *, username: str, full_name: str, role_codes: list[str], user_id: str = ""
+) -> User:
+    """``user_id`` is given only for a person who already exists elsewhere in the hospital (the
+    first administrator, made on the relay); otherwise a new id is made."""
     name = username.strip().lower()
     if not name or not full_name.strip():
         raise AccountError("A user needs a username and a full name")
     if session.scalars(select(User).where(User.username == name)).first() is not None:
         raise AccountError("That username is taken")
     user = User(username=name, full_name=full_name.strip())
+    if user_id:
+        user.id = user_id
     session.add(user)
     session.flush()
     for code in role_codes:
