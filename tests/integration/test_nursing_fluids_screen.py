@@ -59,7 +59,9 @@ def test_striking_out_an_entry(app: FastAPI, page: str) -> None:
     with signed_in_client(app, "ipd.view", "nursing.chart") as client:
         client.post(url, data=entry("iv", "1000"))
         (row,) = stored(app)
-        shown = client.post(f"{url}/{row.id}/strike", data={"reason": "Wrong bag", "day": "x"},
+        # The form sends the entry's own chart day; near the day's start hour "today" differs.
+        day = fluids.chart_day(row.at, fluids.DEFAULT_DAY_START).isoformat()
+        shown = client.post(f"{url}/{row.id}/strike", data={"reason": "Wrong bag", "day": day},
                             follow_redirects=True).text  # fmt: skip
         again = client.post(f"{url}/{row.id}/strike", data={"reason": "x"},
                             follow_redirects=True).text  # fmt: skip
