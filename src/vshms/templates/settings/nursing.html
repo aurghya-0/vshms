@@ -37,4 +37,19 @@
     <button class="btn btn--sm btn--primary" type="submit">{{ icon('plus') }}{{ _('Add shift') }}</button>
   </form>
 </div></section>
+
+<section class="panel rx" style="margin-top: 20px" id="doses" aria-labelledby="doses-title"><div class="rx__body">
+  <h2 id="doses-title">{{ _('Standard dose times') }}</h2>
+  <p class="hint">{{ _('When doses of each frequency fall due on the drug chart. The drug chart is available once every line is set. Orders already transcribed keep the times they were written with.') }}</p>
+  <form method="post" action="/settings/nursing/doses" novalidate>
+    <div class="grid" style="margin-top: 8px">
+      {% for f, count in timed.items() %}
+      <div class="field c4"><label for="times-{{ f.value }}">{{ f.value }} <span class="hint">· {{ count }} {{ _('time') if count == 1 else _('times') }}</span></label>
+        <input id="times-{{ f.value }}" class="input" name="times_{{ f.value }}" autocomplete="off" placeholder="{{ '08:00' if count == 1 else '08:00, 20:00' }}" value="{{ dose_times.get(f, '') }}"></div>
+      {% endfor %}
+      <div class="field c4"><label for="dose-window">{{ _('Overdue after (minutes)') }}</label><input id="dose-window" class="input input--num" name="window" inputmode="numeric" value="{{ dose_window }}"><p class="hint">{{ _('A dose not charted this long after its time shows as overdue.') }}</p></div>
+    </div>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save dose times') }}</button></p>
+  </form>
+</div></section>
 {% endblock %}

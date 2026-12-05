@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 13:01+0530\n"
+"POT-Creation-Date: 2026-12-05 13:48+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,6 +48,9 @@ msgid ""
 "month)."
 msgstr ""
 
+msgid "500 mg, 1 tablet"
+msgstr ""
+
 msgid ""
 "A batch already in the store is refused, so importing the same file twice"
 " adds nothing. To correct a quantity later, count the batch on its stock "
@@ -60,6 +63,12 @@ msgstr ""
 msgid ""
 "A doctor who signs in to VSHMS is added under Staff with the Doctor role."
 " Add a visiting consultant who never signs in here."
+msgstr ""
+
+msgid "A dose not charted this long after its time shows as overdue."
+msgstr ""
+
+msgid "A dose not charted within"
 msgstr ""
 
 msgid ""
@@ -211,6 +220,9 @@ msgstr ""
 msgid ""
 "Add the medicines, supplies, suppliers and stores this hospital uses. Add"
 " an item before you receive it."
+msgstr ""
+
+msgid "Add to drug chart"
 msgstr ""
 
 msgid "Add to stock"
@@ -543,6 +555,9 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
+msgid "Change GST"
+msgstr ""
+
 msgid "Change PIN"
 msgstr ""
 
@@ -569,7 +584,13 @@ msgstr ""
 msgid "Chart a set of vitals"
 msgstr ""
 
+msgid "Chart an SOS dose"
+msgstr ""
+
 msgid "Chart day"
+msgstr ""
+
+msgid "Chart dose"
 msgstr ""
 
 msgid "Chart intake or output"
@@ -692,6 +713,11 @@ msgid "Consciousness (ACVPU)"
 msgstr ""
 
 msgid "Continue"
+msgstr ""
+
+msgid ""
+"Copy the doctor’s written order. To change an order, stop it and "
+"transcribe the new one."
 msgstr ""
 
 msgid "Copy type"
@@ -837,10 +863,22 @@ msgid ""
 "not available stays in the queue but gets no new tokens."
 msgstr ""
 
+msgid "Doctor’s name"
+msgstr ""
+
 msgid "Done"
 msgstr ""
 
+msgid "Dose"
+msgstr ""
+
 msgid "Dose changed, bought twice"
+msgstr ""
+
+msgid "Doses"
+msgstr ""
+
+msgid "Doses struck out"
 msgstr ""
 
 msgid "Download the sample file"
@@ -852,10 +890,19 @@ msgstr ""
 msgid "Dressing set"
 msgstr ""
 
+msgid "Drug"
+msgstr ""
+
+msgid "Drug chart"
+msgstr ""
+
 msgid "Drug licence number"
 msgstr ""
 
 msgid "Drug schedule"
+msgstr ""
+
+msgid "Due"
 msgstr ""
 
 msgid "Duplicate copy"
@@ -916,6 +963,9 @@ msgid "Entered from the ward register on discharge day"
 msgstr ""
 
 msgid "Estimated total before GST"
+msgstr ""
+
+msgid "Every (hours)"
 msgstr ""
 
 msgid "Every item is above its reorder level."
@@ -1031,6 +1081,9 @@ msgid ""
 "Fix these rows in the file and import the whole file again: the rows "
 "already imported are refused as repeats, so only the fixed rows are "
 "added."
+msgstr ""
+
+msgid "For a fixed course, like 5 days of an antibiotic"
 msgstr ""
 
 msgid ""
@@ -1153,6 +1206,9 @@ msgstr ""
 msgid "Guardian"
 msgstr ""
 
+msgid "HSN"
+msgstr ""
+
 msgid "HSN code"
 msgstr ""
 
@@ -1195,6 +1251,9 @@ msgid "How inpatients are billed"
 msgstr ""
 
 msgid "How many"
+msgstr ""
+
+msgid "How often"
 msgstr ""
 
 msgid "How the patient is: vitals, worries"
@@ -1295,6 +1354,9 @@ msgstr ""
 msgid "Inpatients"
 msgstr ""
 
+msgid "Instructions"
+msgstr ""
+
 msgid "Intake"
 msgstr ""
 
@@ -1387,7 +1449,13 @@ msgstr ""
 msgid "Last backup %(when)s"
 msgstr ""
 
+msgid "Last day"
+msgstr ""
+
 msgid "Last visit"
+msgstr ""
+
+msgid "Later"
 msgstr ""
 
 msgid ""
@@ -1586,6 +1654,9 @@ msgstr ""
 msgid "Name and roles"
 msgstr ""
 
+msgid "Name, strength and form, like Ceftriaxone 1 g injection"
+msgstr ""
+
 msgid "Narcotic drugs only."
 msgstr ""
 
@@ -1665,6 +1736,9 @@ msgid "No charges entered yet."
 msgstr ""
 
 msgid "No doctors yet"
+msgstr ""
+
+msgid "No drug orders ran on this day."
 msgstr ""
 
 msgid "No free bed."
@@ -1919,6 +1993,9 @@ msgstr ""
 msgid "Only"
 msgstr ""
 
+msgid "Only new sales use the new rate; past bills keep theirs."
+msgstr ""
+
 msgid "Open Modules"
 msgstr ""
 
@@ -1952,10 +2029,19 @@ msgstr ""
 msgid "Ordered"
 msgstr ""
 
+msgid "Ordered by"
+msgstr ""
+
+msgid "Orders are transcribed by nurses with permission to transcribe."
+msgstr ""
+
 msgid "Original"
 msgstr ""
 
 msgid "Other"
+msgstr ""
+
+msgid "Other orders in this stay"
 msgstr ""
 
 msgid "Other output"
@@ -1973,7 +2059,16 @@ msgstr ""
 msgid "Out of stock"
 msgstr ""
 
+msgid "Outcome"
+msgstr ""
+
 msgid "Output"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Overdue after (minutes)"
 msgstr ""
 
 msgid "PIN (4 digits)"
@@ -2167,6 +2262,9 @@ msgstr ""
 msgid "Reason, if entered later"
 msgstr ""
 
+msgid "Reason, if not given"
+msgstr ""
+
 msgid "Receipt"
 msgstr ""
 
@@ -2289,6 +2387,9 @@ msgstr ""
 msgid "Room air"
 msgstr ""
 
+msgid "Route"
+msgstr ""
+
 msgid "Rows"
 msgstr ""
 
@@ -2323,6 +2424,9 @@ msgid "Save changes"
 msgstr ""
 
 msgid "Save cloud details"
+msgstr ""
+
+msgid "Save dose times"
 msgstr ""
 
 msgid "Save goods received"
@@ -2544,6 +2648,9 @@ msgstr ""
 msgid "Staff"
 msgstr ""
 
+msgid "Standard dose times"
+msgstr ""
+
 msgid "Start a purchase order from these"
 msgstr ""
 
@@ -2554,6 +2661,9 @@ msgid "Start with the default settings"
 msgstr ""
 
 msgid "Starts"
+msgstr ""
+
+msgid "Starts on"
 msgstr ""
 
 msgid "State"
@@ -2598,6 +2708,12 @@ msgstr ""
 msgid "Stool"
 msgstr ""
 
+msgid "Stop"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
 msgid "Stops owing the rest."
 msgstr ""
 
@@ -2623,6 +2739,11 @@ msgid "Subtotal"
 msgstr ""
 
 msgid "Sugar"
+msgstr ""
+
+msgid ""
+"Suggestions come from the hospital’s medicines, then the medicine "
+"catalogue. A drug not listed can be typed."
 msgstr ""
 
 msgid "Supplier"
@@ -2711,6 +2832,11 @@ msgid "The chart day starts at"
 msgstr ""
 
 msgid "The discharge slip can be printed once every item is cleared."
+msgstr ""
+
+msgid ""
+"The drug chart needs the hospital’s standard dose times. An administrator"
+" sets them in Settings → Nursing."
 msgstr ""
 
 msgid "The final bill is made after the discharge is entered."
@@ -2828,6 +2954,9 @@ msgid "Total before GST"
 msgstr ""
 
 msgid "Total ₹"
+msgstr ""
+
+msgid "Transcribe an order"
 msgstr ""
 
 msgid "Trends"
@@ -2989,6 +3118,12 @@ msgstr ""
 msgid "When"
 msgstr ""
 
+msgid ""
+"When doses of each frequency fall due on the drug chart. The drug chart "
+"is available once every line is set. Orders already transcribed keep the "
+"times they were written with."
+msgstr ""
+
 msgid "Which patient is this bill for?"
 msgstr ""
 
@@ -2996,6 +3131,9 @@ msgid "Who is the patient"
 msgstr ""
 
 msgid "Who is using this computer?"
+msgstr ""
+
+msgid "Who stopped it, and why"
 msgstr ""
 
 msgid "Whose decision, and why"
@@ -3043,7 +3181,16 @@ msgstr ""
 msgid "Your role does not include this screen."
 msgstr ""
 
+msgid "after food, check BP first"
+msgstr ""
+
+msgid "at"
+msgstr ""
+
 msgid "beds"
+msgstr ""
+
+msgid "chart day"
 msgstr ""
 
 msgid "days"
@@ -3055,6 +3202,12 @@ msgstr ""
 msgid "e.g. NS 500 ml, RT feed"
 msgstr ""
 
+msgid "e.g. nil by mouth, BP 84/50, patient asleep"
+msgstr ""
+
+msgid "every"
+msgstr ""
+
 msgid "expected"
 msgstr ""
 
@@ -3064,7 +3217,13 @@ msgstr ""
 msgid "for"
 msgstr ""
 
+msgid "from"
+msgstr ""
+
 msgid "given"
+msgstr ""
+
+msgid "hours"
 msgstr ""
 
 msgid "if the patient is registered"
@@ -3092,6 +3251,11 @@ msgid "loose"
 msgstr ""
 
 msgid "min"
+msgstr ""
+
+msgid ""
+"minutes of its time shows as overdue. Charting records the dose only: "
+"medicines reach the bill through the pharmacy."
 msgstr ""
 
 msgid "months"
@@ -3179,6 +3343,12 @@ msgid "taken back into stock."
 msgstr ""
 
 msgid "the queue"
+msgstr ""
+
+msgid "time"
+msgstr ""
+
+msgid "times"
 msgstr ""
 
 msgid "to"

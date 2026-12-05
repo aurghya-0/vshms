@@ -2092,3 +2092,116 @@ td .take-back form {
   margin-top: 2px;
   color: var(--ok);
 }
+
+/* Drug chart (nursing part 5): orders, each with its doses for the chart day. A dose's state is
+   always shown as an icon and a word; colour only backs it up. */
+.orders {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.order {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.order.struck .order__head strong {
+  text-decoration: line-through;
+}
+.order__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+.order__dose {
+  color: var(--ink-2);
+}
+.doses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+}
+p.dose {
+  margin: 8px 0 0;
+}
+.dose__time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dose__state,
+.dose__outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dose--due {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.dose--overdue {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.dose--given {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.dose--held,
+.dose--refused,
+.dose--missed {
+  background: var(--surface-2, var(--accent-soft));
+}
+.dose.struck {
+  text-decoration: line-through;
+}
+.dose__form {
+  display: grid;
+  gap: 10px;
+  width: min(360px, 80vw);
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+}
+.dose__when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dose__form label {
+  display: grid;
+  gap: 4px;
+}
+/* A dose's charting form drops down over the page instead of stretching its row. */
+.dose,
+.order > .act {
+  position: relative;
+}
+.dose .act[open] > .dose__form,
+.order > .act[open] > .dose__form {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  box-shadow: var(--shadow-pop);
+}

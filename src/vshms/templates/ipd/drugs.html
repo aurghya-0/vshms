@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set a = o.state.admission %}
+{% set may_chart = 'nursing.chart' in can and o.state.ends_at is none %}
+{% set may_transcribe = 'nursing.transcribe' in can and o.state.ends_at is none %}
+{% macro reason_box(action, button, placeholder, extra='') -%}
+<details class="act"><summary class="btn btn--sm btn--ghost">{{ button }}</summary>
+  <form method="post" action="{{ action }}" class="row-form" novalidate>{{ extra|safe }}<input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ placeholder }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form></details>
+{%- endmacro %}
+{% macro outcome_text(c) -%}
+{% set r = c.row %}<span class="dose__outcome dose__outcome--{{ r.outcome }}">{{ icon('check-circle' if r.outcome == 'given' else 'x') }}{{ _(outcomes[r.outcome]) }}</span> {{ local(r.at)|hm }}{% if r.reason %} · {{ r.reason }}{% endif %}
+{%- endmacro %}
+{% macro dose_form(order_id, due='') -%}
+<form method="post" action="/ipd/admissions/{{ a.id }}/drugs/{{ order_id }}/doses" class="dose__form" novalidate>
+  <input type="hidden" name="due" value="{{ due }}"><input type="hidden" name="day" value="{{ day.isoformat() }}">
+  <fieldset class="field"><legend class="label">{{ _('Outcome') }}</legend><div class="seg" role="radiogroup">
+    {% for value, name in outcomes.items() %}<label><input type="radio" name="outcome" value="{{ value }}" {{ 'checked' if value == 'given' }}>{{ _(name) }}</label>{% endfor %}
+  </div></fieldset>
+  <div class="dose__when">
+    <div class="field"><label>{{ _('Date') }}<input class="input" type="date" name="on" value="{{ on }}"></label></div>
+    <div class="field"><label>{{ _('Time') }}<input class="input" type="time" name="at" value="{{ at }}"></label></div>
+  </div>
+  <div class="field"><label>{{ _('Reason, if not given') }}<input class="input" name="reason" autocomplete="off" placeholder="{{ _('e.g. nil by mouth, BP 84/50, patient asleep') }}"></label></div>
+  <p><button class="btn btn--primary btn--sm" type="submit">{{ icon('check') }}{{ _('Chart dose') }}</button></p>
+</form>
+{%- endmacro %}
+{% macro order_head(order) -%}
+{% set r = order.row %}
+<div class="order__head">
+  <div><strong>{{ r.drug }}</strong> <span class="order__dose">{{ r.dose }} · {{ _(routes[r.route]) }} · {% if r.frequency == 'QH' %}{{ _('every') }} {{ r.every_hours }} {{ _('hours') }}{% else %}{{ r.frequency }}{% endif %}</span>
+    {% if order.struck %}<span class="badge">{{ _('Struck out') }}</span>{% elif order.stop %}<span class="badge">{{ _('Stopped') }}</span>{% endif %}
+    <p class="hint">{{ r.prescriber }} · {{ _('from') }} {{ local(r.start_at)|dmy }} {{ local(r.start_at)|hm }}{% if r.end_at %} {{ _('to') }} {{ local(r.end_at)|dmy }}{% endif %}{% if r.instructions %} · {{ r.instructions }}{% endif %}
+    {% if order.stop %}<br>{{ _('Stopped') }} {{ local(order.stop.stopped_at)|dmy }} {{ local(order.stop.stopped_at)|hm }}: {{ order.stop.reason }}{% endif %}
+    {% if order.struck %}<br>{{ _('Struck out') }}: {{ order.struck.reason }}{% endif %}</p></div>
+  {% if may_transcribe and not order.struck %}<div class="cell-actions">
+    {% if not order.stop %}{{ reason_box('/ipd/admissions/' ~ a.id ~ '/drugs/' ~ r.id ~ '/stop', _('Stop'), _('Who stopped it, and why')) }}{% endif %}
+    {{ reason_box('/ipd/admissions/' ~ a.id ~ '/drugs/' ~ r.id ~ '/strike', _('Strike out'), _('Why it was wrong')) }}
+  </div>{% endif %}
+</div>
+{%- endmacro %}
+{% block title %}{{ _('Drug chart') }} · {{ a.number }}{% endblock %}
+{% block back %}/ipd/admissions/{{ a.id }}{% endblock %}
+{% block content %}
+<div class="page-head page-head--row">
+  <div><h1>{{ _('Drug chart') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
+  <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %}</p></div>
+  <div class="cell-actions"><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a></div>
+</div>
+{{ flash(done, problem) }}
+
+{% if not ready %}
+<div class="notice" role="status"><div class="notice__body"><p>{{ _('The drug chart needs the hospital’s standard dose times. An administrator sets them in Settings → Nursing.') }}</p></div></div>
+{% endif %}
+
+<section class="panel panel--open rx" id="mar" aria-labelledby="mar-title"><div class="rx__body">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+    <h2 id="mar-title">{{ _('Doses') }} · {{ _('chart day') }} {{ day|dmy }} <span class="hint">· {{ _('from') }} {{ starts|hm }}</span></h2>
+    <div class="cell-actions">
+      <a class="btn btn--sm" href="?day={{ before.isoformat() }}">{{ icon('arrow-left') }}{{ _('Day before') }}</a>
+      {% if day < today %}<a class="btn btn--sm" href="?day={{ after.isoformat() }}">{{ _('Day after') }}{{ icon('arrow-right') }}</a>{% endif %}
+      {% if day != today %}<a class="btn btn--sm" href="?day={{ today.isoformat() }}">{{ _('Today') }}</a>{% endif %}
+    </div>
+  </div>
+  <p class="hint">{{ _('A dose not charted within') }} {{ window }} {{ _('minutes of its time shows as overdue. Charting records the dose only: medicines reach the bill through the pharmacy.') }}</p>
+  {% if rows %}
+  <ul class="orders">
+    {% for r in rows %}{% set order = r.order %}
+    <li class="order{% if order.struck %} struck{% endif %}">
+      {{ order_head(order) }}
+      {% if r.slots %}<ul class="doses">
+        {% for s in r.slots %}
+        <li class="dose dose--{{ s.charted.row.outcome if s.charted else s.state }}">
+          <span class="dose__time">{{ local(s.due)|hm }}{% if local(s.due).date() != day %} <span class="hint">{{ local(s.due)|dmy }}</span>{% endif %}</span>
+          {% if s.charted %}
+            <span>{{ outcome_text(s.charted) }}</span>
+            {% if may_chart %}{{ reason_box('/ipd/admissions/' ~ a.id ~ '/doses/' ~ s.charted.row.id ~ '/strike', _('Strike out'), _('Why it was wrong'), '<input type="hidden" name="day" value="' ~ day.isoformat() ~ '">') }}{% endif %}
+          {% else %}
+            <span class="dose__state">{% if s.state == 'overdue' %}{{ icon('alert') }}{{ _('Overdue') }}{% elif s.state == 'due' %}{{ icon('clock') }}{{ _('Due') }}{% else %}{{ _('Later') }}{% endif %}</span>
+            {% if may_chart and not order.struck and s.state != 'later' %}<details class="act"><summary class="btn btn--sm">{{ _('Chart') }}</summary>{{ dose_form(order.row.id, s.due.isoformat()) }}</details>{% endif %}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>{% endif %}
+      {% if order.row.frequency == 'SOS' %}
+        {% for c in r.other %}<p class="dose dose--{{ c.row.outcome }}{% if c.struck %} struck{% endif %}">{{ outcome_text(c) }}{% if c.struck %} · {{ _('Struck out') }}: {{ c.struck.reason }}{% elif may_chart %} {{ reason_box('/ipd/admissions/' ~ a.id ~ '/doses/' ~ c.row.id ~ '/strike', _('Strike out'), _('Why it was wrong'), '<input type="hidden" name="day" value="' ~ day.isoformat() ~ '">') }}{% endif %}</p>{% endfor %}
+        {% if may_chart and order.active(now_utc) %}<details class="act"><summary class="btn btn--sm">{{ icon('plus') }}{{ _('Chart an SOS dose') }}</summary>{{ dose_form(order.row.id) }}</details>{% endif %}
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="hint">{{ _('No drug orders ran on this day.') }}</p>{% endif %}
+  {% if struck_doses %}
+  <details style="margin-top: 12px"><summary class="hint">{{ _('Doses struck out') }} ({{ struck_doses|length }})</summary>
+    <ul class="written">{% for c in struck_doses %}<li class="struck">{{ outcome_text(c) }} · {{ local(c.row.at)|dmy }} · {{ _('Struck out') }}: {{ c.struck.reason }}</li>{% endfor %}</ul></details>
+  {% endif %}
+</div></section>
+
+<section class="panel panel--open rx" style="margin-top: 20px" id="orders" aria-labelledby="orders-title"><div class="rx__body">
+  <h2 id="orders-title">{{ _('Transcribe an order') }}</h2>
+  {% if may_transcribe and ready %}
+  <p class="hint">{{ _('Copy the doctor’s written order. To change an order, stop it and transcribe the new one.') }}</p>
+  <form method="post" action="/ipd/admissions/{{ a.id }}/drugs" novalidate x-data="{ often: 'BD' }">
+    <div class="grid">
+      <div class="field c6"><label for="d-drug">{{ _('Drug') }} <span class="req">*</span></label>
+        <input id="d-drug" class="input" name="drug" list="drug-names" autocomplete="off" maxlength="160" placeholder="{{ _('Name, strength and form, like Ceftriaxone 1 g injection') }}"
+               hx-get="/ipd/drug-names" hx-trigger="input changed delay:200ms" hx-target="#drug-names" hx-swap="innerHTML">
+        <datalist id="drug-names"></datalist>
+        <p class="hint">{{ _('Suggestions come from the hospital’s medicines, then the medicine catalogue. A drug not listed can be typed.') }}</p></div>
+      <div class="field c3"><label for="d-dose">{{ _('Dose') }} <span class="req">*</span></label><input id="d-dose" class="input" name="dose" autocomplete="off" maxlength="60" placeholder="{{ _('500 mg, 1 tablet') }}"></div>
+      <div class="field c3"><label for="d-route">{{ _('Route') }}</label><select id="d-route" class="input" name="route">{% for value, name in routes.items() %}<option value="{{ value }}">{{ _(name) }}</option>{% endfor %}</select></div>
+      <div class="field c4"><label for="d-often">{{ _('How often') }}</label><select id="d-often" class="input" name="frequency" x-model="often">{% for value, name in frequencies.items() %}<option value="{{ value }}" {{ 'selected' if value == 'BD' }}>{{ _(name) }}</option>{% endfor %}</select></div>
+      <div class="field c2" x-show="often === 'QH'"><label for="d-every">{{ _('Every (hours)') }}</label><input id="d-every" class="input input--num" name="every" inputmode="numeric" autocomplete="off"></div>
+      <div class="field c3"><label for="d-on">{{ _('Starts on') }}</label><input id="d-on" class="input" type="date" name="on" value="{{ on }}"></div>
+      <div class="field c3"><label for="d-at">{{ _('at') }}</label><input id="d-at" class="input" type="time" name="at" value="{{ at }}"></div>
+      <div class="field c4"><label for="d-end">{{ _('Last day') }} <span class="hint">{{ _('optional') }}</span></label><input id="d-end" class="input" type="date" name="end_on"><p class="hint">{{ _('For a fixed course, like 5 days of an antibiotic') }}</p></div>
+      <div class="field c4"><label for="d-doctor">{{ _('Ordered by') }} <span class="req">*</span></label><input id="d-doctor" class="input" name="prescriber" autocomplete="off" maxlength="80" placeholder="{{ _('Doctor’s name') }}"></div>
+      <div class="field c4"><label for="d-notes">{{ _('Instructions') }} <span class="hint">{{ _('optional') }}</span></label><input id="d-notes" class="input" name="instructions" autocomplete="off" placeholder="{{ _('after food, check BP first') }}"></div>
+    </div>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add to drug chart') }}</button></p>
+  </form>
+  {% elif not may_transcribe %}<p class="hint">{{ _('Orders are transcribed by nurses with permission to transcribe.') }}</p>{% endif %}
+  {% if others %}
+  <h3 style="margin-top: 20px">{{ _('Other orders in this stay') }}</h3>
+  <ul class="orders">{% for order in others %}<li class="order{% if order.struck %} struck{% endif %}">{{ order_head(order) }}</li>{% endfor %}</ul>
+  {% endif %}
+</div></section>
+{% endblock %}
