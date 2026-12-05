@@ -84,7 +84,7 @@ def catalogue_suggestions(
 def masters_page(
     request: Request,
     db: DbSession,
-    _: Masters,
+    user: Masters,
     now: Now,
     q: str = "",
     done: str = "",
@@ -119,6 +119,7 @@ def masters_page(
         "done": done,
         "problem": problem,
         "nav": "masters",
+        "can_import": "stock.adjust" in user.permissions,
     }
     return render(request, "stock/masters.html", context)
 

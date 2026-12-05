@@ -44,6 +44,7 @@
           {% if 'stock' in modules %}
           <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
           <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
+          {% if can_enter_opening %}<li><a href="/stock/opening/enter" title="{{ _('Opening stock') }}" {% if nav == 'opening' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Opening stock') }}</span></a></li>{% endif %}
           <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
           {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicines and suppliers') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicines and suppliers') }}</span></a></li>{% endif %}
           <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>

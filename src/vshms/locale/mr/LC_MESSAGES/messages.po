@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:43+0530\n"
+"POT-Creation-Date: 2026-12-05 13:01+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -41,6 +41,12 @@ msgstr "दाखल वेळेपासून 24 तासांचे खं
 
 msgid "24-hour blocks only"
 msgstr "फक्त 24 तासांच्या खंडांसाठी"
+
+msgid "31-03-2028, or a month such as 03/2028 (read as the last day of the month)."
+msgstr "31-03-2028, किंवा 03/2028 सारखा महिना (महिन्याचा शेवटचा दिवस धरला जातो)."
+
+msgid "A batch already in the store is refused, so importing the same file twice adds nothing. To correct a quantity later, count the batch on its stock card."
+msgstr "स्टोअरमध्ये आधीच असलेली बॅच नाकारली जाते, म्हणून तीच फाइल दोनदा इम्पोर्ट केल्यास काहीही जोडले जात नाही. नंतर प्रमाण दुरुस्त करण्यासाठी बॅचच्या स्टॉक कार्डवर मोजणी करा."
 
 msgid "A bed category sets the daily charges for every bed in it."
 msgstr "खाटेचा प्रकार त्यातील प्रत्येक खाटेचे दैनिक शुल्क ठरवतो."
@@ -129,6 +135,9 @@ msgstr "कर्मचारी जोडा"
 msgid "Add a store"
 msgstr "भांडार जोडा"
 
+msgid "Add a store first, on the Medicines and suppliers screen."
+msgstr "आधी 'औषधे आणि पुरवठादार' स्क्रीनवर एक स्टोअर जोडा."
+
 msgid "Add a supplier"
 msgstr "पुरवठादार जोडा"
 
@@ -179,6 +188,9 @@ msgstr "पुरवठादार जोडा"
 
 msgid "Add the medicines, supplies, suppliers and stores this hospital uses. Add an item before you receive it."
 msgstr "या रुग्णालयात वापरली जाणारी औषधे, वस्तू, पुरवठादार आणि भांडारे जोडा. वस्तू स्वीकारण्यापूर्वी ती जोडा."
+
+msgid "Add to stock"
+msgstr "स्टॉकमध्ये जोडा"
 
 msgid "Add ward"
 msgstr "वॉर्ड जोडा"
@@ -258,6 +270,9 @@ msgstr "आधीच जोडलेले"
 msgid "Already admitted"
 msgstr "आधीच दाखल"
 
+msgid "Already in VSHMS"
+msgstr "VSHMS मध्ये आधीच"
+
 msgid "Alternate mobile"
 msgstr "पर्यायी मोबाईल"
 
@@ -290,6 +305,9 @@ msgstr ""
 
 msgid "As printed on the box, like Crocin 500"
 msgstr "खोक्यावर छापलेले नाव, जसे Crocin 500"
+
+msgid "As printed: 03/2028 or 31-03-2028"
+msgstr "छापल्याप्रमाणे: 03/2028 किंवा 31-03-2028"
 
 msgid "Ask the administrator to add a store, or load the sample stock with: uv run python -m vshms.stock.demo_seed"
 msgstr ""
@@ -353,7 +371,10 @@ msgid "Balance ₹"
 msgstr "शिल्लक ₹"
 
 msgid "Batch"
-msgstr ""
+msgstr "बॅच"
+
+msgid "Batch number"
+msgstr "बॅच क्रमांक"
 
 msgid "Batch of"
 msgstr ""
@@ -433,6 +454,9 @@ msgstr "रक्तदाब mmHg"
 msgid "Blood sugar mg/dL"
 msgstr "रक्तशर्करा mg/dL"
 
+msgid "Brand or generic name, like Paracip or paracetamol 500"
+msgstr "ब्रँड किंवा जेनेरिक नाव, जसे Paracip किंवा paracetamol 500"
+
 msgid "Breathing"
 msgstr "श्वास"
 
@@ -447,6 +471,9 @@ msgstr "कोणी, केव्हा"
 
 msgid "CANCELLED"
 msgstr "रद्द"
+
+msgid "CSV file"
+msgstr "CSV फाइल"
 
 msgid "Calendar days: the discharge day counts only if the patient leaves after the cut-off hour"
 msgstr "कॅलेंडर दिवस: रुग्ण ठरलेल्या वेळेनंतर गेल्यासच डिस्चार्जचा दिवस मोजला जातो"
@@ -490,6 +517,9 @@ msgstr "पिन बदला"
 msgid "Change my PIN"
 msgstr "माझा पिन बदला"
 
+msgid "Change store"
+msgstr "स्टोअर बदला"
+
 msgid "Changing a rate applies to charges made from now on. Bills already made keep the old rate."
 msgstr "दर बदलल्यास तो आतापासूनच्या शुल्कांना लागू होतो. आधी केलेल्या बिलांत जुना दर राहतो."
 
@@ -517,11 +547,17 @@ msgstr "व्हायटल्स नोंदवा"
 msgid "Check the bed days to be added"
 msgstr "जोडले जाणारे खाट दिवस तपासा"
 
+msgid "Check the file"
+msgstr "फाइल तपासा"
+
 msgid "Check the spelling, or register the patient first."
 msgstr "स्पेलिंग तपासा, किंवा आधी रुग्णाची नोंदणी करा."
 
 msgid "Check the spelling, or search by the last digits of the mobile number. If this is a new patient, register them now."
 msgstr "स्पेलिंग तपासा, किंवा मोबाईल क्रमांकाच्या शेवटच्या अंकांनी शोधा. हा नवीन रुग्ण असल्यास आता नोंदवा."
+
+msgid "Checked. Nothing has been imported yet."
+msgstr "तपासणी झाली. अजून काहीही इम्पोर्ट झालेले नाही."
 
 msgid "Checking an ABHA needs internet, so it can be done later. Aadhaar numbers are never stored."
 msgstr "ABHA तपासण्यासाठी इंटरनेट लागते, म्हणून ते नंतर करता येईल. आधार क्रमांक कधीही जतन केले जात नाहीत."
@@ -531,6 +567,9 @@ msgstr "डॉक्टर निवडा"
 
 msgid "Choose a free bed"
 msgstr "रिकामी खाट निवडा"
+
+msgid "Choose another file"
+msgstr "दुसरी फाइल निवडा"
 
 msgid "Choose one of the languages in the list."
 msgstr "यादीतील एक भाषा निवडा."
@@ -586,6 +625,12 @@ msgstr "या संगणकाचा कोड"
 msgid "Collected today"
 msgstr "आज जमा"
 
+msgid "Column"
+msgstr "कॉलम"
+
+msgid "Columns not used"
+msgstr "न वापरलेले कॉलम"
+
 msgid "Coming later"
 msgstr "नंतर येणार"
 
@@ -612,6 +657,9 @@ msgstr "प्रतीचा प्रकार"
 
 msgid "Correct"
 msgstr ""
+
+msgid "Cost ₹ per pack"
+msgstr "किंमत ₹ प्रति पॅक"
 
 msgid "Counted on the shelf"
 msgstr ""
@@ -751,6 +799,9 @@ msgstr "पूर्ण"
 msgid "Dose changed, bought twice"
 msgstr ""
 
+msgid "Download the sample file"
+msgstr "नमुना फाइल डाउनलोड करा"
+
 msgid "Drain"
 msgstr "ड्रेन"
 
@@ -793,12 +844,24 @@ msgstr "मागील मुक्काम नोंदवा"
 msgid "Enter all 4 digits of the PIN."
 msgstr "पिनचे सर्व ४ अंक टाका."
 
+msgid "Enter one batch at a time instead"
+msgstr "त्याऐवजी एकेक बॅच लिहा"
+
+msgid "Enter opening stock"
+msgstr "सुरुवातीचा स्टॉक लिहा"
+
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s यांचा पिन टाका, किंवा दुसऱ्या कोणाला निवडा."
 
 msgid "Enter the stay"
 msgstr "मुक्काम नोंदवा"
+
+msgid "Enter the stock already on the shelves, one batch at a time. A medicine picked from the catalogue is added to VSHMS at the same time."
+msgstr "शेल्फवर आधीच असलेला स्टॉक एकेक बॅच करून लिहा. कॅटलॉगमधून निवडलेले औषध त्याच वेळी VSHMS मध्ये जोडले जाते."
+
+msgid "Entered"
+msgstr "नोंदवले"
 
 msgid "Entered after the event"
 msgstr "नंतर नोंदवले"
@@ -846,7 +909,7 @@ msgid "Expiring within 90 days"
 msgstr ""
 
 msgid "Expiry"
-msgstr ""
+msgstr "मुदत"
 
 msgid "Expiry MM/YY"
 msgstr ""
@@ -899,6 +962,9 @@ msgstr "औषध यादीत शोधा"
 msgid "Find the existing patient instead of registering again; you can issue a token from the search result."
 msgstr "पुन्हा नोंदणी करण्याऐवजी आधीच्या रुग्णाला शोधा; शोध निकालातून टोकन देता येईल."
 
+msgid "Find the medicine"
+msgstr "औषध शोधा"
+
 msgid "Find this patient"
 msgstr "या रुग्णाला शोधा"
 
@@ -911,8 +977,20 @@ msgstr "पहिली सुरुवात"
 msgid "Fix the highlighted fields and save again."
 msgstr "चिन्हांकित रकाने दुरुस्त करा आणि पुन्हा जतन करा."
 
+msgid "Fix these rows in the file and import the whole file again: the rows already imported are refused as repeats, so only the fixed rows are added."
+msgstr "फाइलमध्ये या ओळी दुरुस्त करा आणि संपूर्ण फाइल पुन्हा इम्पोर्ट करा: आधी इम्पोर्ट झालेल्या ओळी पुनरावृत्ती म्हणून नाकारल्या जातील, म्हणून फक्त दुरुस्त केलेल्या ओळी जोडल्या जातील."
+
 msgid "For a forgotten PIN, or after too many wrong tries. The old PIN stops working."
 msgstr "PIN विसरल्यास, किंवा खूप वेळा चुकीचा प्रयत्न झाल्यावर. जुना PIN चालणार नाही."
+
+msgid "For a new medicine, if known: GST rate, HSN code, and schedule (H, H1, X or NDPS). Left empty, they can be set later."
+msgstr "नवीन औषधासाठी, माहीत असल्यास: GST दर, HSN कोड आणि शेड्यूल (H, H1, X किंवा NDPS). रिकामे ठेवल्यास नंतर भरता येतात."
+
+msgid "For a new medicine: the loose unit (tablet, ml, piece) and how many are in one pack."
+msgstr "नवीन औषधासाठी: सुटे एकक (टॅब्लेट, ml, नग) आणि एका पॅकमध्ये किती आहेत."
+
+msgid "For a new medicine: what is in it, such as Paracetamol 500 mg. Needed for a new pharmacy medicine."
+msgstr "नवीन औषधासाठी: त्यात काय आहे, जसे Paracetamol 500 mg. नवीन फार्मसी औषधासाठी आवश्यक."
 
 msgid "For a stay kept on paper: enter it from the ward register on the discharge day. Charges, medicines and the final bill follow on the next page."
 msgstr "कागदावर ठेवलेल्या मुक्कामासाठी: डिस्चार्जच्या दिवशी वॉर्ड रजिस्टरमधून नोंदवा. शुल्क, औषधे आणि अंतिम बिल पुढील पानावर."
@@ -937,6 +1015,9 @@ msgstr "संध्याकाळी ५ पासून"
 
 msgid "From the catalogue"
 msgstr "यादीतून"
+
+msgid "From the medicine catalogue (adds a new medicine)"
+msgstr "औषध कॅटलॉगमधून (नवीन औषध जोडते)"
 
 msgid "From the rate list"
 msgstr "दर यादीतून"
@@ -1085,6 +1166,24 @@ msgstr "सापडल्यास कृपया वरील रुग्ण
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "रुग्ण आधी आला असल्यास दाखल होण्याची खरी तारीख व वेळ टाका."
 
+msgid "Import a CSV file instead"
+msgstr "त्याऐवजी CSV फाइल इम्पोर्ट करा"
+
+msgid "Import another file"
+msgstr "दुसरी फाइल इम्पोर्ट करा"
+
+msgid "Import opening stock"
+msgstr "सुरुवातीचा स्टॉक इम्पोर्ट करा"
+
+msgid "Import opening stock from a CSV file"
+msgstr "CSV फाइलमधून सुरुवातीचा स्टॉक इम्पोर्ट करा"
+
+msgid "Import these rows"
+msgstr "या ओळी इम्पोर्ट करा"
+
+msgid "Imported"
+msgstr "इम्पोर्ट झाल्या"
+
 msgid "In"
 msgstr "सेवन"
 
@@ -1138,6 +1237,9 @@ msgstr "अंतरिम"
 
 msgid "Interim bill"
 msgstr "अंतरिम बिल"
+
+msgid "Into which store"
+msgstr "कोणत्या स्टोअरमध्ये"
 
 msgid "Invoice date"
 msgstr ""
@@ -1236,11 +1338,23 @@ msgstr "तरीही सूट द्या"
 msgid "Let this person sign in again with their PIN."
 msgstr "या व्यक्तीला त्यांच्या PIN ने पुन्हा साइन इन करू द्या."
 
+msgid "Line"
+msgstr "ओळ"
+
 msgid "Lines already entered for days that no longer apply are reversed then."
 msgstr "आता लागू नसलेल्या दिवसांच्या आधी नोंदवलेल्या ओळी तेव्हा उलटवल्या जातात."
 
 msgid "Lines sold"
 msgstr ""
+
+msgid "Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file."
+msgstr "शेल्फवर आधीच असलेला स्टॉक CSV फाइलमधून लोड करा, जी Excel किंवा तुमच्या जुन्या सॉफ्टवेअरमधून सेव्ह केली आहे. VSHMS मध्ये अजून नसलेली औषधे फाइलमधून जोडली जातात."
+
+msgid "Loose units"
+msgstr "सुटी एकके"
+
+msgid "Loose units on the shelf: tablets, ml or pieces. Two strips of 10 is 20."
+msgstr "शेल्फवरील सुटी एकके: टॅब्लेट, ml किंवा नग. 10 च्या दोन स्ट्रिप = 20."
 
 msgid "Low"
 msgstr "कमी"
@@ -1260,6 +1374,9 @@ msgstr "कमी–मध्यम: एका लक्षणात 3"
 msgid "MRP"
 msgstr "एमआरपी"
 
+msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
+msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
+
 msgid "MRP of"
 msgstr ""
 
@@ -1267,7 +1384,7 @@ msgid "MRP ₹"
 msgstr ""
 
 msgid "MRP ₹ per pack"
-msgstr ""
+msgstr "MRP ₹ प्रति पॅक"
 
 msgid "MRP, GST included."
 msgstr ""
@@ -1312,7 +1429,10 @@ msgid "Medicine name"
 msgstr "औषधाचे नाव"
 
 msgid "Medicines"
-msgstr ""
+msgstr "औषधे"
+
+msgid "Medicines already in VSHMS are listed first, then the medicine catalogue (Jan Aushadhi and the National List of Essential Medicines 2022)."
+msgstr "आधी VSHMS मधील औषधे दिसतात, मग औषध कॅटलॉग (जन औषधी आणि राष्ट्रीय अत्यावश्यक औषध यादी 2022)."
 
 msgid "Medicines and suppliers"
 msgstr "औषधे आणि पुरवठादार"
@@ -1398,6 +1518,9 @@ msgstr "निव्वळ रक्कम ₹"
 msgid "Never admitted."
 msgstr "कधीही दाखल झाले नाहीत."
 
+msgid "New"
+msgstr "नवीन"
+
 msgid "New PIN"
 msgstr "नवीन PIN"
 
@@ -1415,6 +1538,12 @@ msgstr "नवीन गोंधळ"
 
 msgid "New indent"
 msgstr ""
+
+msgid "New medicine"
+msgstr "नवीन औषध"
+
+msgid "New medicines"
+msgstr "नवीन औषधे"
 
 msgid "New order"
 msgstr ""
@@ -1554,6 +1683,9 @@ msgstr ""
 msgid "Not in the catalogue"
 msgstr "यादीत नाही"
 
+msgid "Not listed: add a new medicine by hand"
+msgstr "यादीत नाही: नवीन औषध हाताने जोडा"
+
 msgid "Not recorded"
 msgstr "नोंद नाही"
 
@@ -1593,8 +1725,14 @@ msgstr "नोंदी आणि हँडओव्हर"
 msgid "Nothing charted on this day."
 msgstr "या दिवशी काहीही नोंदवलेले नाही."
 
+msgid "Nothing entered yet."
+msgstr "अजून काहीही नोंदवले नाही."
+
 msgid "Nothing here"
 msgstr ""
+
+msgid "Nothing is imported until you have seen the check."
+msgstr "तपासणी पाहण्यापूर्वी काहीही इम्पोर्ट होत नाही."
 
 msgid "Nothing is running low"
 msgstr ""
@@ -1674,6 +1812,9 @@ msgstr "डिस्चार्जच्या दिवशी एक बिल
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr "डिस्चार्जच्या दिवशी एकच बिल (लहान रुग्णालयांत सामान्य)"
 
+msgid "One row per batch. The first line names the columns. Start from the sample file:"
+msgstr "प्रत्येक बॅचची एक ओळ. पहिल्या ओळीत कॉलमची नावे. नमुना फाइलपासून सुरुवात करा:"
+
 msgid "Online sync"
 msgstr "ऑनलाइन सिंक"
 
@@ -1688,6 +1829,15 @@ msgstr "मॉड्यूल उघडा"
 
 msgid "Open Staff"
 msgstr "कर्मचारी उघडा"
+
+msgid "Opening stock"
+msgstr "सुरुवातीचा स्टॉक"
+
+msgid "Opening stock imported"
+msgstr "सुरुवातीचा स्टॉक इम्पोर्ट झाला"
+
+msgid "Opening stock in this store"
+msgstr "या स्टोअरचा सुरुवातीचा स्टॉक"
 
 msgid "Optional"
 msgstr "ऐच्छिक"
@@ -1956,6 +2106,9 @@ msgstr "परतावा"
 msgid "Refunded"
 msgstr "परत केले"
 
+msgid "Refused"
+msgstr "नाकारल्या"
+
 msgid "Reg. No."
 msgstr "नोंदणी क्र."
 
@@ -2036,6 +2189,9 @@ msgstr "खोली"
 
 msgid "Room air"
 msgstr "खोलीतील हवा"
+
+msgid "Rows"
+msgstr "ओळी"
 
 msgid "Running bill"
 msgstr "चालू बिल"
@@ -2121,6 +2277,9 @@ msgstr ""
 msgid "Search above, press Enter to add the first match, then type the quantity in tablets, ml or pieces. The earliest-expiring batch is used automatically."
 msgstr ""
 
+msgid "Search again"
+msgstr "पुन्हा शोधा"
+
 msgid "Search by mobile, name or UHID"
 msgstr "मोबाईल, नाव किंवा UHID ने शोधा"
 
@@ -2147,6 +2306,9 @@ msgstr "दुसरे स्वाक्षरीकर्ते"
 
 msgid "Sections"
 msgstr "विभाग"
+
+msgid "See the stock"
+msgstr "स्टॉक पहा"
 
 msgid "Sees patients"
 msgstr "रुग्ण पाहतात"
@@ -2304,6 +2466,9 @@ msgstr ""
 msgid "Stock has been updated."
 msgstr ""
 
+msgid "Stock on the shelf"
+msgstr "शेल्फवरील स्टॉक"
+
 msgid "Stock value at cost"
 msgstr ""
 
@@ -2422,6 +2587,9 @@ msgstr "हा पिन बरोबर नाही. अजून १ प्�
 msgid "The address must start with https:// and have no spaces."
 msgstr "पत्ता https:// ने सुरू व्हायला हवा आणि त्यात रिकामी जागा नसावी."
 
+msgid "The batch number printed on the strip."
+msgstr "स्ट्रिपवर छापलेला बॅच क्रमांक."
+
 msgid "The chart day starts at"
 msgstr "चार्ट दिवस सुरू होतो"
 
@@ -2430,6 +2598,12 @@ msgstr "सर्व बाबी क्लिअर झाल्यावर �
 
 msgid "The final bill is made after the discharge is entered."
 msgstr "डिस्चार्ज नोंदवल्यानंतर अंतिम बिल होते."
+
+msgid "The item code in VSHMS, if the medicine is already there. Optional; it is matched before the name."
+msgstr "VSHMS मधील आयटम कोड, औषध आधीच असल्यास. ऐच्छिक; नावाआधी याने जुळवले जाते."
+
+msgid "The name on the box, such as Paracip 500. A medicine already in VSHMS is matched by this name."
+msgstr "खोक्यावरील नाव, जसे Paracip 500. VSHMS मध्ये आधीच असलेले औषध या नावाने जुळवले जाते."
 
 msgid "The original line stays on record."
 msgstr ""
@@ -2491,6 +2665,12 @@ msgstr "बिलिंगकडे"
 msgid "To change anything later, edit it with a text editor and restart VSHMS."
 msgstr "नंतर काही बदलायचे असल्यास ती टेक्स्ट एडिटरमध्ये बदला आणि VSHMS पुन्हा सुरू करा."
 
+msgid "To correct a line, open the batch and void it, then enter it again."
+msgstr "एखादी ओळ दुरुस्त करण्यासाठी बॅच उघडून ती रद्द करा, मग पुन्हा लिहा."
+
+msgid "To import"
+msgstr "इम्पोर्ट होतील"
+
 msgid "To issue"
 msgstr ""
 
@@ -2536,6 +2716,9 @@ msgstr "ऑफलाइन असताना दोन संगणकांन
 
 msgid "Type a whole number of minutes from 1 to 480."
 msgstr "1 ते 480 मधील मिनिटांची पूर्ण संख्या लिहा."
+
+msgid "Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself."
+msgstr "खोक्यावर छापलेले नाव लिहा. GST दर, HSN कोड आणि ड्रग शेड्यूल स्वतः भरा."
 
 msgid "Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received."
 msgstr "खोक्यावर छापलेले नाव लिहा. GST दर, HSN कोड आणि औषध शेड्यूल स्वतः भरा; MRP माल आल्यावर भरला जातो."
@@ -2657,8 +2840,17 @@ msgstr ""
 msgid "What is going on now"
 msgstr "आता काय चालू आहे"
 
+msgid "What one pack cost, before GST. Optional."
+msgstr "एका पॅकची खरेदी किंमत, GST आधी. ऐच्छिक."
+
+msgid "What the file needs"
+msgstr "फाइलमध्ये काय हवे"
+
 msgid "What the next shift should do or watch"
 msgstr "पुढच्या शिफ्टने काय करावे किंवा कशावर लक्ष ठेवावे"
+
+msgid "What to put in it"
+msgstr "यात काय लिहावे"
 
 msgid "What was wrong"
 msgstr "काय चुकले"
@@ -2678,6 +2870,9 @@ msgstr "हा संगणक कोण वापरत आहे?"
 msgid "Whose decision, and why"
 msgstr "कोणाचा निर्णय, आणि का"
 
+msgid "Why"
+msgstr "कारण"
+
 msgid "Why it is entered now"
 msgstr "आता का नोंदवले जात आहे"
 
@@ -2686,6 +2881,9 @@ msgstr "चूक काय होती"
 
 msgid "Why the patient may leave without this"
 msgstr "याशिवाय रुग्ण का जाऊ शकतो"
+
+msgid "Will be refused"
+msgstr "नाकारल्या जातील"
 
 msgid "With doctor"
 msgstr "डॉक्टरांकडे"
@@ -2778,10 +2976,13 @@ msgid "not priced"
 msgstr ""
 
 msgid "of"
-msgstr ""
+msgstr "पैकी"
 
 msgid "optional"
 msgstr "ऐच्छिक"
+
+msgid "optional, before GST"
+msgstr "ऐच्छिक, GST आधी"
 
 msgid "order"
 msgstr ""
@@ -2806,6 +3007,9 @@ msgstr "रुग्ण एकच मोबाईल वापरतात"
 
 msgid "per"
 msgstr ""
+
+msgid "per pack"
+msgstr "प्रति पॅक"
 
 msgid "per pack of"
 msgstr "प्रति पॅक, ज्यात"
@@ -2833,6 +3037,9 @@ msgstr "अजून भरायचे"
 
 msgid "tablet, ml, piece …"
 msgstr "गोळी, ml, नग …"
+
+msgid "tablets, ml or pieces"
+msgstr "टॅब्लेट, ml किंवा नग"
 
 msgid "taken back"
 msgstr ""

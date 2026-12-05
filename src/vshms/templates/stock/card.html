@@ -9,7 +9,7 @@
   <p>{{ _('Batch') }} {{ batch.batch_no }} · {{ _('Expiry') }} {{ expiry_badge(batch.expiry, on) }} · {{ store.name }}</p>
 </div>
 {{ flash(done, problem) }}
-<div class="bill">
+<div class="bill bill--stack">
   <section class="panel">
     <div class="panel__head"><h2>{{ _('Stock card') }}</h2></div>
     <div class="table-wrap"><table class="table">

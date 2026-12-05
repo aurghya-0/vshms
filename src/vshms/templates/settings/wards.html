@@ -21,12 +21,12 @@
       <button class="btn btn--sm" type="submit">{{ icon('check') }}{{ _('Save rates') }}</button></form></td>
   </tr>{% endfor %}</tbody></table></div>
   {% endif %}
-  <form method="post" action="/settings/wards/categories" novalidate style="margin-top: 16px"><div class="grid">
+  <form method="post" action="/settings/wards/categories" novalidate style="margin-top: 16px"><div class="grid" style="align-items: end">
     <div class="field c4"><label for="cat_name">{{ _('New category') }} <span class="req">*</span></label><input id="cat_name" class="input" name="name" autocomplete="off" placeholder="{{ _('General ward') }}"></div>
     <div class="field c2"><label for="bed_rate">{{ _('Bed per day (₹)') }} <span class="req">*</span></label><input id="bed_rate" class="input input--num" name="bed_rate" inputmode="decimal" autocomplete="off"></div>
     <div class="field c2"><label for="nursing_rate">{{ _('Nursing per day (₹)') }}</label><input id="nursing_rate" class="input input--num" name="nursing_rate" inputmode="decimal" autocomplete="off"></div>
     <div class="field c2"><label for="visit_rate">{{ _("Doctor's visit per day (₹)") }}</label><input id="visit_rate" class="input input--num" name="visit_rate" inputmode="decimal" autocomplete="off"></div>
-    <div class="field c2"><label class="check" style="margin-top: 28px"><input type="checkbox" name="icu" value="1"> {{ _('ICU') }}</label></div>
+    <div class="field c2"><label class="check" style="align-items: center"><input type="checkbox" name="icu" value="1"> {{ _('ICU') }}</label></div>
   </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add category') }}</button></p></form>
 </div></section>
 

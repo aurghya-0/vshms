@@ -55,6 +55,7 @@ KIND_LABELS = {
     MovementKind.ADJUSTMENT: "Stock count",
     MovementKind.WRITE_OFF: "Written off",
     MovementKind.VOID: "Voided",
+    MovementKind.OPENING: "Opening stock",
 }
 
 

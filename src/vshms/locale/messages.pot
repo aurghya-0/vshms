@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:43+0530\n"
+"POT-Creation-Date: 2026-12-05 13:01+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,6 +41,17 @@ msgid "24-hour blocks from the admission time, with a grace period"
 msgstr ""
 
 msgid "24-hour blocks only"
+msgstr ""
+
+msgid ""
+"31-03-2028, or a month such as 03/2028 (read as the last day of the "
+"month)."
+msgstr ""
+
+msgid ""
+"A batch already in the store is refused, so importing the same file twice"
+" adds nothing. To correct a quantity later, count the batch on its stock "
+"card."
 msgstr ""
 
 msgid "A bed category sets the daily charges for every bed in it."
@@ -146,6 +157,9 @@ msgstr ""
 msgid "Add a store"
 msgstr ""
 
+msgid "Add a store first, on the Medicines and suppliers screen."
+msgstr ""
+
 msgid "Add a supplier"
 msgstr ""
 
@@ -197,6 +211,9 @@ msgstr ""
 msgid ""
 "Add the medicines, supplies, suppliers and stores this hospital uses. Add"
 " an item before you receive it."
+msgstr ""
+
+msgid "Add to stock"
 msgstr ""
 
 msgid "Add ward"
@@ -277,6 +294,9 @@ msgstr ""
 msgid "Already admitted"
 msgstr ""
 
+msgid "Already in VSHMS"
+msgstr ""
+
 msgid "Alternate mobile"
 msgstr ""
 
@@ -308,6 +328,9 @@ msgid "Approve order"
 msgstr ""
 
 msgid "As printed on the box, like Crocin 500"
+msgstr ""
+
+msgid "As printed: 03/2028 or 31-03-2028"
 msgstr ""
 
 msgid ""
@@ -376,6 +399,9 @@ msgid "Balance ₹"
 msgstr ""
 
 msgid "Batch"
+msgstr ""
+
+msgid "Batch number"
 msgstr ""
 
 msgid "Batch of"
@@ -458,6 +484,9 @@ msgstr ""
 msgid "Blood sugar mg/dL"
 msgstr ""
 
+msgid "Brand or generic name, like Paracip or paracetamol 500"
+msgstr ""
+
 msgid "Breathing"
 msgstr ""
 
@@ -471,6 +500,9 @@ msgid "By, when"
 msgstr ""
 
 msgid "CANCELLED"
+msgstr ""
+
+msgid "CSV file"
 msgstr ""
 
 msgid ""
@@ -517,6 +549,9 @@ msgstr ""
 msgid "Change my PIN"
 msgstr ""
 
+msgid "Change store"
+msgstr ""
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
@@ -546,12 +581,18 @@ msgstr ""
 msgid "Check the bed days to be added"
 msgstr ""
 
+msgid "Check the file"
+msgstr ""
+
 msgid "Check the spelling, or register the patient first."
 msgstr ""
 
 msgid ""
 "Check the spelling, or search by the last digits of the mobile number. If"
 " this is a new patient, register them now."
+msgstr ""
+
+msgid "Checked. Nothing has been imported yet."
 msgstr ""
 
 msgid ""
@@ -563,6 +604,9 @@ msgid "Choose a doctor"
 msgstr ""
 
 msgid "Choose a free bed"
+msgstr ""
+
+msgid "Choose another file"
 msgstr ""
 
 msgid "Choose one of the languages in the list."
@@ -623,6 +667,12 @@ msgstr ""
 msgid "Collected today"
 msgstr ""
 
+msgid "Column"
+msgstr ""
+
+msgid "Columns not used"
+msgstr ""
+
 msgid "Coming later"
 msgstr ""
 
@@ -648,6 +698,9 @@ msgid "Copy type"
 msgstr ""
 
 msgid "Correct"
+msgstr ""
+
+msgid "Cost ₹ per pack"
 msgstr ""
 
 msgid "Counted on the shelf"
@@ -790,6 +843,9 @@ msgstr ""
 msgid "Dose changed, bought twice"
 msgstr ""
 
+msgid "Download the sample file"
+msgstr ""
+
 msgid "Drain"
 msgstr ""
 
@@ -832,11 +888,25 @@ msgstr ""
 msgid "Enter all 4 digits of the PIN."
 msgstr ""
 
+msgid "Enter one batch at a time instead"
+msgstr ""
+
+msgid "Enter opening stock"
+msgstr ""
+
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr ""
 
 msgid "Enter the stay"
+msgstr ""
+
+msgid ""
+"Enter the stock already on the shelves, one batch at a time. A medicine "
+"picked from the catalogue is added to VSHMS at the same time."
+msgstr ""
+
+msgid "Entered"
 msgstr ""
 
 msgid "Entered after the event"
@@ -942,6 +1012,9 @@ msgid ""
 "token from the search result."
 msgstr ""
 
+msgid "Find the medicine"
+msgstr ""
+
 msgid "Find this patient"
 msgstr ""
 
@@ -955,8 +1028,29 @@ msgid "Fix the highlighted fields and save again."
 msgstr ""
 
 msgid ""
+"Fix these rows in the file and import the whole file again: the rows "
+"already imported are refused as repeats, so only the fixed rows are "
+"added."
+msgstr ""
+
+msgid ""
 "For a forgotten PIN, or after too many wrong tries. The old PIN stops "
 "working."
+msgstr ""
+
+msgid ""
+"For a new medicine, if known: GST rate, HSN code, and schedule (H, H1, X "
+"or NDPS). Left empty, they can be set later."
+msgstr ""
+
+msgid ""
+"For a new medicine: the loose unit (tablet, ml, piece) and how many are "
+"in one pack."
+msgstr ""
+
+msgid ""
+"For a new medicine: what is in it, such as Paracetamol 500 mg. Needed for"
+" a new pharmacy medicine."
 msgstr ""
 
 msgid ""
@@ -986,6 +1080,9 @@ msgid "From 5 pm"
 msgstr ""
 
 msgid "From the catalogue"
+msgstr ""
+
+msgid "From the medicine catalogue (adds a new medicine)"
 msgstr ""
 
 msgid "From the rate list"
@@ -1139,6 +1236,24 @@ msgstr ""
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr ""
 
+msgid "Import a CSV file instead"
+msgstr ""
+
+msgid "Import another file"
+msgstr ""
+
+msgid "Import opening stock"
+msgstr ""
+
+msgid "Import opening stock from a CSV file"
+msgstr ""
+
+msgid "Import these rows"
+msgstr ""
+
+msgid "Imported"
+msgstr ""
+
 msgid "In"
 msgstr ""
 
@@ -1195,6 +1310,9 @@ msgid "Interim"
 msgstr ""
 
 msgid "Interim bill"
+msgstr ""
+
+msgid "Into which store"
 msgstr ""
 
 msgid "Invoice date"
@@ -1298,10 +1416,24 @@ msgstr ""
 msgid "Let this person sign in again with their PIN."
 msgstr ""
 
+msgid "Line"
+msgstr ""
+
 msgid "Lines already entered for days that no longer apply are reversed then."
 msgstr ""
 
 msgid "Lines sold"
+msgstr ""
+
+msgid ""
+"Load the stock already on your shelves from a CSV file, saved from Excel "
+"or your old software. Medicines not yet in VSHMS are added from the file."
+msgstr ""
+
+msgid "Loose units"
+msgstr ""
+
+msgid "Loose units on the shelf: tablets, ml or pieces. Two strips of 10 is 20."
 msgstr ""
 
 msgid "Low"
@@ -1320,6 +1452,9 @@ msgid "Low–medium: a 3 in one sign"
 msgstr ""
 
 msgid "MRP"
+msgstr ""
+
+msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
 msgstr ""
 
 msgid "MRP of"
@@ -1374,6 +1509,11 @@ msgid "Medicine name"
 msgstr ""
 
 msgid "Medicines"
+msgstr ""
+
+msgid ""
+"Medicines already in VSHMS are listed first, then the medicine catalogue "
+"(Jan Aushadhi and the National List of Essential Medicines 2022)."
 msgstr ""
 
 msgid "Medicines and suppliers"
@@ -1464,6 +1604,9 @@ msgstr ""
 msgid "Never admitted."
 msgstr ""
 
+msgid "New"
+msgstr ""
+
 msgid "New PIN"
 msgstr ""
 
@@ -1480,6 +1623,12 @@ msgid "New confusion"
 msgstr ""
 
 msgid "New indent"
+msgstr ""
+
+msgid "New medicine"
+msgstr ""
+
+msgid "New medicines"
 msgstr ""
 
 msgid "New order"
@@ -1624,6 +1773,9 @@ msgstr ""
 msgid "Not in the catalogue"
 msgstr ""
 
+msgid "Not listed: add a new medicine by hand"
+msgstr ""
+
 msgid "Not recorded"
 msgstr ""
 
@@ -1663,7 +1815,13 @@ msgstr ""
 msgid "Nothing charted on this day."
 msgstr ""
 
+msgid "Nothing entered yet."
+msgstr ""
+
 msgid "Nothing here"
+msgstr ""
+
+msgid "Nothing is imported until you have seen the check."
 msgstr ""
 
 msgid "Nothing is running low"
@@ -1744,6 +1902,11 @@ msgstr ""
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr ""
 
+msgid ""
+"One row per batch. The first line names the columns. Start from the "
+"sample file:"
+msgstr ""
+
 msgid "Online sync"
 msgstr ""
 
@@ -1760,6 +1923,15 @@ msgid "Open Modules"
 msgstr ""
 
 msgid "Open Staff"
+msgstr ""
+
+msgid "Opening stock"
+msgstr ""
+
+msgid "Opening stock imported"
+msgstr ""
+
+msgid "Opening stock in this store"
 msgstr ""
 
 msgid "Optional"
@@ -2031,6 +2203,9 @@ msgstr ""
 msgid "Refunded"
 msgstr ""
 
+msgid "Refused"
+msgstr ""
+
 msgid "Reg. No."
 msgstr ""
 
@@ -2112,6 +2287,9 @@ msgid "Room"
 msgstr ""
 
 msgid "Room air"
+msgstr ""
+
+msgid "Rows"
 msgstr ""
 
 msgid "Running bill"
@@ -2210,6 +2388,9 @@ msgid ""
 "automatically."
 msgstr ""
 
+msgid "Search again"
+msgstr ""
+
 msgid "Search by mobile, name or UHID"
 msgstr ""
 
@@ -2235,6 +2416,9 @@ msgid "Second person signing off"
 msgstr ""
 
 msgid "Sections"
+msgstr ""
+
+msgid "See the stock"
 msgstr ""
 
 msgid "Sees patients"
@@ -2399,6 +2583,9 @@ msgstr ""
 msgid "Stock has been updated."
 msgstr ""
 
+msgid "Stock on the shelf"
+msgstr ""
+
 msgid "Stock value at cost"
 msgstr ""
 
@@ -2517,6 +2704,9 @@ msgstr ""
 msgid "The address must start with https:// and have no spaces."
 msgstr ""
 
+msgid "The batch number printed on the strip."
+msgstr ""
+
 msgid "The chart day starts at"
 msgstr ""
 
@@ -2524,6 +2714,16 @@ msgid "The discharge slip can be printed once every item is cleared."
 msgstr ""
 
 msgid "The final bill is made after the discharge is entered."
+msgstr ""
+
+msgid ""
+"The item code in VSHMS, if the medicine is already there. Optional; it is"
+" matched before the name."
+msgstr ""
+
+msgid ""
+"The name on the box, such as Paracip 500. A medicine already in VSHMS is "
+"matched by this name."
 msgstr ""
 
 msgid "The original line stays on record."
@@ -2590,6 +2790,12 @@ msgstr ""
 msgid "To change anything later, edit it with a text editor and restart VSHMS."
 msgstr ""
 
+msgid "To correct a line, open the batch and void it, then enter it again."
+msgstr ""
+
+msgid "To import"
+msgstr ""
+
 msgid "To issue"
 msgstr ""
 
@@ -2634,6 +2840,11 @@ msgid "Two computers gave out the same bed while offline."
 msgstr ""
 
 msgid "Type a whole number of minutes from 1 to 480."
+msgstr ""
+
+msgid ""
+"Type the name printed on the box. Set the GST rate, HSN code and drug "
+"schedule yourself."
 msgstr ""
 
 msgid ""
@@ -2760,7 +2971,16 @@ msgstr ""
 msgid "What is going on now"
 msgstr ""
 
+msgid "What one pack cost, before GST. Optional."
+msgstr ""
+
+msgid "What the file needs"
+msgstr ""
+
 msgid "What the next shift should do or watch"
+msgstr ""
+
+msgid "What to put in it"
 msgstr ""
 
 msgid "What was wrong"
@@ -2781,6 +3001,9 @@ msgstr ""
 msgid "Whose decision, and why"
 msgstr ""
 
+msgid "Why"
+msgstr ""
+
 msgid "Why it is entered now"
 msgstr ""
 
@@ -2788,6 +3011,9 @@ msgid "Why it was wrong"
 msgstr ""
 
 msgid "Why the patient may leave without this"
+msgstr ""
+
+msgid "Will be refused"
 msgstr ""
 
 msgid "With doctor"
@@ -2886,6 +3112,9 @@ msgstr ""
 msgid "optional"
 msgstr ""
 
+msgid "optional, before GST"
+msgstr ""
+
 msgid "order"
 msgstr ""
 
@@ -2908,6 +3137,9 @@ msgid "patients share the mobile"
 msgstr ""
 
 msgid "per"
+msgstr ""
+
+msgid "per pack"
 msgstr ""
 
 msgid "per pack of"
@@ -2935,6 +3167,9 @@ msgid "still to pay"
 msgstr ""
 
 msgid "tablet, ml, piece …"
+msgstr ""
+
+msgid "tablets, ml or pieces"
 msgstr ""
 
 msgid "taken back"

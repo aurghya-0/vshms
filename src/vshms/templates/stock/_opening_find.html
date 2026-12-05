@@ -1,0 +1,20 @@
+{#- Matches under the search box on the opening stock screen. Each is a submit button of the find
+    form, so a pick works with or without htmx: the page reloads ready for the batch. -#}
+{% from "partials/_icon.html" import icon %}
+{% if items %}<p class="suggest__group">{{ _('Already in VSHMS') }}</p>{% endif %}
+{% for i in items %}
+<button type="submit" role="option" form="find-form" name="item" value="{{ i.id }}">
+  <span><b>{{ i.name }}</b> <small>{{ i.code }}{% if i.generic_name %} · {{ i.generic_name }}{% endif %} · {{ i.pack_size }} {{ i.unit }}</small></span>
+</button>
+{% endfor %}
+{% if entries %}<p class="suggest__group">{{ _('From the medicine catalogue (adds a new medicine)') }}</p>{% endif %}
+{% for e in entries %}
+<button type="submit" role="option" form="find-form" name="pick" value="{{ e.id }}">
+  <span>{{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %} · {{ e.source }}</small></span>
+</button>
+{% endfor %}
+{% if q.strip() %}
+<button type="submit" role="option" form="find-form" name="new" value="1">
+  <span>{{ icon('plus') }}{{ _('Not listed: add a new medicine by hand') }}</span>
+</button>
+{% endif %}

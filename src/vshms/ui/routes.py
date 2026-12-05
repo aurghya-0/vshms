@@ -80,6 +80,9 @@ def render(
         "can_manage_modules": user is not None and "settings.modules" in user.permissions,
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
         "can_manage_masters": user is not None and "stock.masters" in user.permissions,
+        # Opening stock may add a medicine and adds stock without an invoice: both are needed.
+        "can_enter_opening": user is not None
+        and {"stock.masters", "stock.adjust"} <= user.permissions,
     }
     return templates.TemplateResponse(request, name, {**base, **context}, status_code=status_code)
 

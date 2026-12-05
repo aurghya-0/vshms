@@ -13,6 +13,7 @@ follow in Phase 1.
 | Questions | `src/vshms/stock/queries.py` | On hand, per-batch stock, near expiry, expired, reorder, valuation, stock card |
 | Purchase orders | `src/vshms/stock/purchasing.py` | Raise, approve, cancel, close; receive goods against an order; on-order and reorder suggestions |
 | Indents | `src/vshms/stock/indents.py` | A department requests stock; approve, reject, cancel, close; FEFO issue against the indent |
+| Opening stock | `src/vshms/stock/opening.py` | Load the stock already on the shelves from a CSV file: new medicines from the file, one `OPENING` movement per batch |
 | Dispensing and registers | `src/vshms/pharmacy/` | Sales against a prescription or over the counter, returns, H1/X/NDPS registers |
 | Append-only guard | `src/vshms/core/append_only.py` | A flush that edits or deletes a protected row raises `AppendOnlyError` |
 
@@ -54,9 +55,13 @@ Server-rendered pages (Jinja2 + HTMX) in `src/vshms/ui/{pharmacy,stock,orders}_r
 | Receive goods (optionally against an order) | `/stock/receive`, `/stock/grns/{id}` | `stock.receive` |
 | Purchase orders | `/stock/orders`, `/stock/orders/new`, `/stock/orders/{id}` | `purchasing.order`, `purchasing.approve` |
 | Indents and issuing | `/stock/indents`, `/stock/indents/new`, `/stock/indents/{id}` | `indent.request`, `indent.approve`, `indent.issue` |
+| Opening stock, one batch at a time (sidebar: Opening stock) | `/stock/opening/enter` | `stock.masters` and `stock.adjust` (pharmacist and administrator by default) |
+| Import opening stock from a CSV file | `/stock/opening` (linked from Medicines and suppliers) | `stock.masters` and `stock.adjust` |
 
 - **Typing conventions:** deliveries and orders are typed in packs, indents and the counter in loose units; expiry is typed as printed on the pack (`03/27` is the last day of March 2027). Amounts take rupees (`1,250.50`).
 - **Permissions are a stand-in until B3.** `create_app` gives the signed-in demo user every stock permission (`app.state.ui_permissions`). Tests set a smaller set to check the "not allowed" page. The JSON API stays closed.
+- **Opening stock** (owner's decisions, 05-12-2026): one CSV row per batch; the file is checked first (the import runs and is rolled back, so the check shows exactly what will happen), then imported. A medicine not in VSHMS is created from the row, matched by item code, then by exact name. `quantity` is loose units. Every row is an `OPENING` movement (not a receipt or a stock count) with reference `opening:<id>` and one `stock.opening_imported` audit entry. A batch that already has any movement in the store is refused, so importing the same file again adds only rows that were refused before. A wrong opening line is voided like any other movement. The sample file is at `/stock/opening/sample.csv`.
+- **Opening stock typed in** (`/stock/opening/enter`): search finds medicines already in VSHMS (names starting with what was typed first), then the medicine catalogue. A catalogue pick fills the new medicine's composition, unit and pack size, and the medicine and its stock are saved in one step (`opening.enter_line`, one `stock.opening_entered` audit entry each). Same rules as a file row, including the refusal of a batch already in the store.
 - **Try it with sample stock:** `uv run alembic upgrade head`, then `uv run python -m vshms.stock.demo_seed`. It creates a pharmacy, a general store, two suppliers and 22 invented items that show every alert. It does nothing if stores already exist. Prices are illustrative, not a price list.
 - **Not on screen yet:** a printed pharmacy invoice, a register report (needs the audit log), barcode scanning by camera (a scanner that types works in the search box).
 
