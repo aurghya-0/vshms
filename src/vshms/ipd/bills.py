@@ -32,6 +32,7 @@ from vshms.ipd.models import (
     BedCategory,
     BillingMode,
     BillKind,
+    ChargeKind,
     IpdBill,
     IpdBillLine,
     IpdVoid,
@@ -158,6 +159,50 @@ def post_running_bills(session: Session, *, entry: adm.Entry) -> int:
 # ---- the printed bill -------------------------------------------------------------------------
 
 
+@dataclass
+class Group:
+    """Bill lines for the same item at the same rate and GST, shown as one printed line."""
+
+    kind: str
+    description: str
+    first: date
+    last: date
+    qty: int
+    rate_paise: int
+    gst_rate_bp: int
+    amount_paise: int
+    gst_paise: int
+
+
+# The order groups are printed in: the daily charges first, then everything else.
+KIND_ORDER = [k.value for k in ChargeKind]
+
+
+def grouped(lines: list[IpdBillLine]) -> list[Group]:
+    """Combine lines for the same item, rate and GST (five days of "Bed charges: General" become
+    one line of quantity 5 from the first day to the last). Presentation only: the bill's lines
+    and totals are unchanged, and the amounts add up to the same total."""
+    found: dict[tuple[str, str, int, int], Group] = {}
+    for line in sorted(lines, key=lambda x: x.charge_date):
+        key = (line.kind, line.description, line.rate_paise, line.gst_rate_bp)
+        group = found.get(key)
+        if group is None:
+            found[key] = Group(line.kind, line.description, line.charge_date, line.charge_date,
+                               line.qty, line.rate_paise, line.gst_rate_bp, line.amount_paise,
+                               line.gst_paise)  # fmt: skip
+            continue
+        group.last = line.charge_date
+        group.qty += line.qty
+        group.amount_paise += line.amount_paise
+        group.gst_paise += line.gst_paise
+
+    def order(g: Group) -> tuple[int, date, str]:
+        rank = KIND_ORDER.index(g.kind) if g.kind in KIND_ORDER else len(KIND_ORDER)
+        return rank, g.first, g.description
+
+    return sorted(found.values(), key=order)
+
+
 @dataclass(frozen=True)
 class Sheet:
     """Everything the printed bill shows."""
@@ -171,6 +216,10 @@ class Sheet:
     discharged_at: datetime | None
     beds: list[str]  # 'G-01 (General)', in the order used
     doctor: str
+
+    @property
+    def groups(self) -> list[Group]:
+        return grouped(self.lines)
 
 
 def sheet(session: Session, bill_id: str) -> Sheet | None:

@@ -100,3 +100,17 @@ def test_an_unknown_bill_is_not_found(app: FastAPI) -> None:
         response = client.get("/ipd/bills/missing/print")
 
     assert response.status_code == 404
+
+
+def test_the_same_charge_on_several_days_prints_as_one_line(app: FastAPI) -> None:
+    bill_id = make_bill(app)
+
+    with signed_in_client(app, "ipd.view") as client:
+        page = client.get(f"/ipd/bills/{bill_id}/print").text
+
+    rows = page.split("<tbody>")[1].split("</tbody>")[0].split("<tr>")[1:]
+    bed = [r for r in rows if "Bed charges" in r]
+    assert len(bed) == 1
+    assert "08-12-2026" in bed[0] and "09-12-2026" in bed[0] and ">2<" in bed[0]
+    assert "1,600.00" in bed[0]  # two days at 800
+    assert rows[0] == bed[0]  # daily charges print first, bed before the rest
