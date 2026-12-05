@@ -7,7 +7,14 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from vshms.core.hlc import ENCODED_LENGTH, MAX_COUNTER, Hlc, HlcError, HybridClock
+from vshms.core.hlc import (
+    ENCODED_LENGTH,
+    LATEST_ACCEPTED_WALL_MS,
+    MAX_COUNTER,
+    Hlc,
+    HlcError,
+    HybridClock,
+)
 
 walls = st.integers(min_value=0, max_value=10**13 - 1)
 devices = st.text(alphabet="ABCDEFabcdef0123456789", min_size=1, max_size=16)
@@ -50,13 +57,18 @@ def test_receiving_a_remote_stamp_never_moves_the_clock_backwards(
     steps: list[tuple[str, int, Hlc]],
 ) -> None:
     """Invariant: after any mix of local changes and received stamps, every stamp the clock
-    issues is greater than the previous one and greater than any remote stamp just received."""
+    issues is greater than the previous one and greater than any remote stamp just received.
+    A remote stamp from after the year 2200 is refused and changes nothing."""
     wall = FakeWall()
     clock = HybridClock("DEV1", wall)
     previous = clock.now()
 
     for action, reading, remote in steps:
         wall.ms = reading
+        if action == "receive" and remote.wall_ms > LATEST_ACCEPTED_WALL_MS:
+            with pytest.raises(HlcError):
+                clock.receive(remote)  # refused, and the clock is unchanged
+            continue
         issued = clock.now() if action == "now" else clock.receive(remote)
         assert issued > previous
         if action == "receive":
@@ -159,3 +171,21 @@ def test_out_of_range_parts_are_refused(args: tuple[int, int]) -> None:
 
 def test_the_system_clock_is_the_default_source() -> None:
     assert HybridClock("DEV1").now().wall_ms > 1_700_000_000_000
+
+
+def test_a_stamp_from_after_2200_is_refused_and_changes_nothing() -> None:
+    clock = HybridClock("DEV1", FakeWall())
+    before = clock.now()
+
+    with pytest.raises(HlcError, match="2200"):
+        clock.receive(Hlc(9_999_999_999_999, 99_998, "DEV2"))
+
+    after = clock.now()
+    assert after > before and after.wall_ms == before.wall_ms  # not pushed to the year 2286
+
+
+def test_a_stamp_just_before_the_limit_is_still_followed() -> None:
+    clock = HybridClock("DEV1", FakeWall())
+    edge = Hlc(LATEST_ACCEPTED_WALL_MS, MAX_COUNTER, "DEV2")
+
+    assert clock.receive(edge) > edge

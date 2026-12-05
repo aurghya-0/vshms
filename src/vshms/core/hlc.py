@@ -25,6 +25,10 @@ WALL_DIGITS = 13  # milliseconds since 1970 stay 13 digits until the year 2286
 COUNTER_DIGITS = 5
 DEVICE_WIDTH = 16  # the width of SyncBase.device_id
 MAX_COUNTER = 10**COUNTER_DIGITS - 1
+# A remote stamp later than this (1 January 2200) is refused, not followed. A real device cannot
+# be that far ahead, and following it would leave no room in the 13 wall digits for a later
+# stamp. Anything before it is followed, however far ahead of this PC's own clock.
+LATEST_ACCEPTED_WALL_MS = 7_258_118_400_000
 ENCODED_LENGTH = WALL_DIGITS + 1 + COUNTER_DIGITS + 1 + DEVICE_WIDTH
 
 _DEVICE = re.compile(rf"[A-Za-z0-9]{{1,{DEVICE_WIDTH}}}")
@@ -121,9 +125,12 @@ class HybridClock:
         """Merge a timestamp from another device and return a new one after both.
 
         The clock then never issues anything at or below ``remote``, so a change made after
-        seeing another device's change always sorts after it.
+        seeing another device's change always sorts after it. A stamp from after
+        ``LATEST_ACCEPTED_WALL_MS`` is refused with ``HlcError`` and the clock is unchanged.
         """
         seen = Hlc.parse(remote) if isinstance(remote, str) else remote
+        if seen.wall_ms > LATEST_ACCEPTED_WALL_MS:
+            raise HlcError("a timestamp from after the year 2200 cannot be real")
         with self._lock:
             physical = self._wall_source()
             wall = max(self._wall, seen.wall_ms, physical)
