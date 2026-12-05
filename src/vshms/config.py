@@ -54,8 +54,8 @@ class Settings(BaseSettings):
     # Names this hospital in synced data (up to 16 letters/digits); empty until sites are paired.
     site_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
-    # Online sync (docs/SYNC.md). The relay's address switches an install to online mode once
-    # sync is built; until then these are only kept. Empty means a fully offline install.
+    # Online sync (docs/SYNC.md). The relay's address switches an install to online mode (see
+    # ``online``). Empty means a fully offline install that signs in with PINs only (ADR 0007).
     cloud_url: str = Field(default="", pattern=r"^(https://[^\s]+)?$")
     hospital_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
@@ -79,6 +79,11 @@ class Settings(BaseSettings):
                 "4.5:1). Choose a darker colour, for example #0b5d4b."
             )
         return value
+
+    @property
+    def online(self) -> bool:
+        """Syncs through the cloud relay. Offline installs behave exactly as before sync."""
+        return bool(self.cloud_url)
 
     @property
     def backup_dir(self) -> Path:

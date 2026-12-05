@@ -312,6 +312,4 @@ def reset_pin(
         auth.set_pin(session, hasher, user, pin, now=now, actor_id=actor_id)
     except auth.AuthError as error:
         raise StaffError(str(error)) from error
-    user.pin_failures = 0
-    user.pin_locked_until = None
     return user

@@ -81,8 +81,9 @@ def set_secret(
         print(f"Not changed: {error}.", file=sys.stderr)
         session.rollback()
         return 1
-    user.pin_failures = 0
-    user.pin_locked_until = None  # a reset also lifts a lockout
+    pin_row = accounts.device_pin(session, user.id)
+    pin_row.failures = 0
+    pin_row.locked_until = None  # a reset also lifts a lockout on this computer
     session.commit()
     print(f"The {kind} for {user.username} is set.")
     return 0

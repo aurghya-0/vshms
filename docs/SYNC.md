@@ -66,7 +66,7 @@ Unchanged: choose your name and type your PIN. The administrator is created with
 
 ### Code change this needs
 
-PIN data (`pin_hash`, `pin_failures`, `pin_locked_until`) lives on `core_user`, which syncs. It moves to a new local table, `core_device_pin` (user, PIN hash, failures, locked until). That table is not a `SyncBase` table, so it never syncs. A migration copies the existing PINs across. `core_user.password_hash` is left unused in online mode.
+PIN data (`pin_hash`, `pin_failures`, `pin_locked_until`) lives on `core_user`, which syncs. It moves to a new local table, `core_device_pin` (user, PIN hash, failures, locked until). That table is not a `SyncBase` table, so it never syncs. A migration copies the existing PINs across and removes PIN hashes from outbox snapshots not yet pushed. Wrong tries and the lockout are counted per computer, for passwords too. `core_user.password_hash` is left unused in online mode.
 
 ## The relay (Cloudflare Worker)
 
@@ -136,7 +136,7 @@ Each part is small, tested, and merged after the full check.
    - push and pull of 10,000 changes, and timing for a new device's first pull;
    - confirm D1 limits: size per database, how many D1 bindings one Worker may have, the Asia-Pacific location hint, and point-in-time restore (Time Travel);
    - TypeScript vs Python Workers.
-2. **Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
+2. **Done (05-12-2026). Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
 3. **Relay: control database and enrolment.** Also the provider script and the "Connect this computer" screen.
 4. **Online sign-in:** password the first time, then a device PIN; temporary passwords; staff password reset; device revoke.
 5. **Push:** the outbox job, back-fill, and the status in the sidebar.

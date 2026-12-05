@@ -61,9 +61,10 @@ def test_the_administrator_adds_a_nurse_who_also_runs_reception(
 
     assert response.status_code == 200 and "Test Rina Das added" in response.text
     user = staff_named(app, "Test Rina Das")
-    assert user.username == "test" and user.pin_hash and not user.password_hash
+    assert user.username == "test" and not user.password_hash
     assert roles_of(app, user.id) == ["nurse", "reception"]
     with app.state.session_factory() as session:
+        assert accounts.device_pin(session, user.id).pin_hash
         actions = {e.action for e in session.scalars(select(audit.AuditEvent))}
     assert "user.created" in actions
 
@@ -178,7 +179,7 @@ def test_a_new_pin_replaces_the_old_one_and_switching_off_stops_sign_in(
     with app.state.session_factory() as session:
         stored = session.get(accounts.User, user.id)
         assert stored is not None and stored.active is False
-        assert app.state.hasher.verify(stored.pin_hash, "9753")
+        assert app.state.hasher.verify(accounts.device_pin(session, user.id).pin_hash, "9753")
 
 
 def test_the_administrator_cannot_switch_themselves_off(admin: TestClient, app: FastAPI) -> None:

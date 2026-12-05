@@ -2,7 +2,8 @@
 
 A user holds one or more roles; a role holds permission codes from the catalogue in
 ``vshms.core.permissions``. Passwords and PINs are stored only as hashes (task B3 sets and
-checks them; the columns live here so one migration covers both). Users are never deleted:
+checks them). A PIN belongs to one computer and lives in ``core_device_pin``, which never
+syncs. Users are never deleted:
 they are deactivated, so past records keep a name to point at.
 """
 
@@ -26,14 +27,32 @@ class User(SyncBase, Base):
     username: Mapped[str] = mapped_column(String(40), unique=True)
     full_name: Mapped[str] = mapped_column(String(120))
     password_hash: Mapped[str] = mapped_column(String(200), default="")
-    pin_hash: Mapped[str] = mapped_column(String(200), default="")
-    pin_failures: Mapped[int] = mapped_column(Integer, default=0)
-    pin_locked_until: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     # Language of the screens for this person ("en", "hi"); empty means the hospital default.
     language: Mapped[str] = mapped_column(String(8), default="", server_default="")
+
+
+class DevicePin(Base):
+    """A person's PIN on this computer, with its wrong-try count and lockout (docs/SYNC.md,
+    part 2). Local only: not a ``SyncBase`` table, so it never reaches the outbox or the
+    relay. A PIN exists only on the device where it was chosen; with online sync the same
+    person picks a PIN on each computer, after their first sign-in with a password."""
+
+    __tablename__ = "core_device_pin"
+
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("core_user.id"), primary_key=True)
+    pin_hash: Mapped[str] = mapped_column(String(200), default="")
+    failures: Mapped[int] = mapped_column(Integer, default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+def device_pin(session: Session, user_id: str) -> DevicePin:
+    """This computer's PIN record for a person, made (empty) the first time it is needed."""
+    found = session.get(DevicePin, user_id)
+    if found is None:
+        found = DevicePin(user_id=user_id, pin_hash="", failures=0)
+        session.add(found)
+    return found
 
 
 class Role(SyncBase, Base):
