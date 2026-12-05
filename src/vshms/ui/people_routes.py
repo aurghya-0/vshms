@@ -2,6 +2,7 @@
 change their roles, reset a PIN, switch someone off; and the doctors list, including visiting
 consultants who never sign in. Routes stay thin: the rules live in ``vshms.admin.staff``."""
 
+from datetime import datetime
 from typing import Annotated, Any
 from urllib.parse import quote
 
@@ -15,8 +16,10 @@ from vshms.admin.models import Department
 from vshms.api.deps import DbSession, Now
 from vshms.core import accounts
 from vshms.core.permissions import Principal
-from vshms.ui import formparse
+from vshms.sync import logins
+from vshms.ui import formparse, relay_words
 from vshms.ui.access import require_ui
+from vshms.ui.connect_routes import relay_for
 from vshms.ui.routes import render
 
 router = APIRouter()
@@ -67,22 +70,81 @@ def staff_page(
     return render(request, "settings/staff.html", context)
 
 
+def _online(request: Request) -> bool:
+    state = request.app.state
+    return bool(state.settings.online and getattr(state, "enrolled", False))
+
+
 @router.post("/settings/staff")
 async def add_staff(request: Request, db: DbSession, admin: Admin, now: Now) -> Response:
     form = await request.form()
+    online = _online(request)
     try:
         user = staff.add_staff(
             db, request.app.state.hasher, full_name=formparse.text(form, "full_name"),
-            pin=formparse.text(form, "pin"), role_codes=formparse.column(form, "role"),
-            doctor=_doctor_details(form), actor_id=admin.user_id, now=now,
+            pin=None if online else formparse.text(form, "pin"),
+            role_codes=formparse.column(form, "role"), doctor=_doctor_details(form),
+            actor_id=admin.user_id, now=now,
         )  # fmt: skip
+        if online:  # the relay first: if it refuses, nothing is saved here either
+            _temporary_password(request, db, admin, user, form, now)
         db.commit()
     except staff.StaffError as error:
         db.rollback()
         return _back("/settings/staff", problem=str(error))
+    except logins.LoginError as error:
+        _refused(db, error, now)
+        return _back(
+            "/settings/staff", problem=relay_words.message(request, error.code, error.until)
+        )
+    if online:
+        done = f"{user.full_name} added. They sign in the first time with the temporary password."
+        return _back("/settings/staff", done=done)
     return _back(
         "/settings/staff", done=f"{user.full_name} added. They can sign in with their PIN now."
     )
+
+
+def _temporary_password(
+    request: Request, db: DbSession, admin: Principal, user: accounts.User, form: FormData,
+    now: datetime,
+) -> None:  # fmt: skip
+    actor = db.get(accounts.User, admin.user_id)
+    if actor is None:
+        raise logins.LoginError("bad_request")
+    logins.set_temporary_password(
+        db, relay_for(request, db), actor=actor,
+        actor_password=formparse.text(form, "my_password"), user=user,
+        temporary=formparse.text(form, "temporary"), now=now,
+    )  # fmt: skip
+
+
+def _refused(db: DbSession, error: logins.LoginError, now: datetime) -> None:
+    """Nothing is saved, except a note that the relay no longer accepts this computer."""
+    db.rollback()
+    if error.code == "device_revoked":
+        logins.mark_revoked(db, now)
+        db.commit()
+
+
+@router.post("/settings/staff/{user_id}/password")
+async def temporary_password(
+    request: Request, db: DbSession, admin: Admin, now: Now, user_id: str
+) -> Response:
+    form = await request.form()
+    here = f"/settings/staff/{user_id}"
+    if not _online(request):
+        return _back(here)
+    try:
+        user = staff.member(db, user_id).user
+        _temporary_password(request, db, admin, user, form, now)
+        db.commit()
+    except staff.StaffError as error:
+        return _back(here, problem=str(error))
+    except logins.LoginError as error:
+        _refused(db, error, now)
+        return _back(here, problem=relay_words.message(request, error.code, error.until))
+    return _back(here, done=f"Temporary password set for {user.full_name}.")
 
 
 @router.get("/settings/staff/{user_id}", response_class=HTMLResponse)

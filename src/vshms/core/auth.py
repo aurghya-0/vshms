@@ -125,7 +125,10 @@ def set_pin(
         raise AuthError(f"A PIN is exactly {PIN_LENGTH} digits")
     if is_guessable_pin(pin):
         raise AuthError("That PIN is too easy to guess. Avoid repeated or running digits")
-    user.pin_hash = _hash(hasher, pin)
+    pin_row = accounts.device_pin(session, user.id)
+    pin_row.pin_hash = _hash(hasher, pin)
+    pin_row.failures = 0
+    pin_row.locked_until = None  # a new PIN also lifts a lockout
     audit.record(
         session, action="user.pin_set", now=now, actor_id=actor_id,
         entity_type="user", entity_id=user.id,
@@ -178,24 +181,26 @@ def _attempt(
         hasher.hash(secret)  # an unknown name takes as long to refuse as a wrong password
         fail("unknown")
         raise SignInError("unknown")
-    if user.pin_locked_until is not None and _aware(user.pin_locked_until) > now:
+    # Wrong tries and the lockout are counted per computer, for PINs and passwords alike.
+    pin_row = accounts.device_pin(session, user.id)
+    if pin_row.locked_until is not None and _aware(pin_row.locked_until) > now:
         fail("locked", user.id)
-        raise SignInError("locked", locked_until=_aware(user.pin_locked_until))
-    stored = user.pin_hash if method == "pin" else user.password_hash
+        raise SignInError("locked", locked_until=_aware(pin_row.locked_until))
+    stored = pin_row.pin_hash if method == "pin" else user.password_hash
     if not _matches(hasher, stored, secret):
-        user.pin_failures += 1
-        if user.pin_failures >= MAX_FAILURES:
-            user.pin_failures = 0
-            user.pin_locked_until = now + LOCKOUT
+        pin_row.failures = (pin_row.failures or 0) + 1
+        if pin_row.failures >= MAX_FAILURES:
+            pin_row.failures = 0
+            pin_row.locked_until = now + LOCKOUT
             audit.record(
                 session, action="login.locked", now=now, actor_id=user.id, entity_type="user",
                 entity_id=user.id, detail={"method": method},
             )  # fmt: skip
-            raise SignInError("locked", locked_until=user.pin_locked_until)
+            raise SignInError("locked", locked_until=pin_row.locked_until)
         fail("wrong", user.id)
-        raise SignInError("wrong", attempts_left=MAX_FAILURES - user.pin_failures)
-    user.pin_failures = 0
-    user.pin_locked_until = None
+        raise SignInError("wrong", attempts_left=MAX_FAILURES - pin_row.failures)
+    pin_row.failures = 0
+    pin_row.locked_until = None
     audit.record(
         session, action=success_action, now=now, actor_id=user.id, entity_type="user",
         entity_id=user.id, detail={"method": method},
@@ -249,10 +254,11 @@ def people_with_pin(session: Session) -> list[Principal]:
     """The people the quick-switch screen offers: active users who have a PIN."""
     ids = session.scalars(
         select(accounts.User.id)
+        .join(accounts.DevicePin, accounts.DevicePin.user_id == accounts.User.id)
         .where(
             accounts.User.active.is_(True),
             accounts.User.deleted.is_(False),
-            accounts.User.pin_hash != "",
+            accounts.DevicePin.pin_hash != "",
         )
         .order_by(accounts.User.full_name)
     )

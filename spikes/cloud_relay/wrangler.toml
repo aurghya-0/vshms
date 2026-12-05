@@ -1,0 +1,20 @@
+# Spike only (docs/SYNC.md part 1). database_id values are placeholders for local runs; the
+# account run fills them in from `wrangler d1 create`.
+name = "vshms-relay-spike"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "CONTROL"
+database_name = "vshms-spike-control"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+[[d1_databases]]
+binding = "H_A"
+database_name = "vshms-spike-h-a"
+database_id = "00000000-0000-0000-0000-000000000002"
+
+[[d1_databases]]
+binding = "H_B"
+database_name = "vshms-spike-h-b"
+database_id = "00000000-0000-0000-0000-000000000003"

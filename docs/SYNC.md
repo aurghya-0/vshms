@@ -66,7 +66,7 @@ Unchanged: choose your name and type your PIN. The administrator is created with
 
 ### Code change this needs
 
-PIN data (`pin_hash`, `pin_failures`, `pin_locked_until`) lives on `core_user`, which syncs. It moves to a new local table, `core_device_pin` (user, PIN hash, failures, locked until). That table is not a `SyncBase` table, so it never syncs. A migration copies the existing PINs across. `core_user.password_hash` is left unused in online mode.
+PIN data (`pin_hash`, `pin_failures`, `pin_locked_until`) lives on `core_user`, which syncs. It moves to a new local table, `core_device_pin` (user, PIN hash, failures, locked until). That table is not a `SyncBase` table, so it never syncs. A migration copies the existing PINs across and removes PIN hashes from outbox snapshots not yet pushed. Wrong tries and the lockout are counted per computer, for passwords too. `core_user.password_hash` is left unused in online mode.
 
 ## The relay (Cloudflare Worker)
 
@@ -114,7 +114,7 @@ A Worker can only use the D1 databases bound in its configuration, so each new h
 
 ## The sync protocol
 
-- **Push:** a background job (Huey) sends unpushed outbox entries in batches and marks them `pushed_at` when the relay confirms. Rows created before the outbox existed are back-filled into it once, at enrolment (ADR 0003, consequences).
+- **Push:** a background thread sends unpushed outbox entries in batches and marks them `pushed_at` when the relay confirms. Rows created before the outbox existed are back-filled into it once, at enrolment (ADR 0003, consequences).
 - **Pull:** the device asks for changes after the last server sequence it saw. It applies them through an **inbox**, which skips outbox capture so they aren't re-queued. Then the HLC follows each received stamp.
 - **Merge rules:**
   - **Append-only tables** (clinical, financial, stock movements, audit): the row is inserted if it's missing. Rows never conflict, because ids are UUIDv7.
@@ -130,20 +130,33 @@ A Worker can only use the D1 databases bound in its configuration, so each new h
 
 Each part is small, tested, and merged after the full check.
 
-1. **ADR and spike** (no product code):
+1. **ADR and spike** (no product code). **Local half done** (`spikes/cloud_relay/RESULTS.md`); the owner chose on 05-12-2026 to build parts 2–7 first and run the account checks (redeploy timing, latency from India, where the databases land) before the first hospital goes live:
    - a Worker with the D1 control database and two hospital D1 databases;
    - the add-a-hospital script: time it, and check requests during the redeploy don't fail;
    - push and pull of 10,000 changes, and timing for a new device's first pull;
    - confirm D1 limits: size per database, how many D1 bindings one Worker may have, the Asia-Pacific location hint, and point-in-time restore (Time Travel);
    - TypeScript vs Python Workers.
-2. **Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
-3. **Relay: control database and enrolment.** Also the provider script and the "Connect this computer" screen.
-4. **Online sign-in:** password the first time, then a device PIN; temporary passwords; staff password reset; device revoke.
-5. **Push:** the outbox job, back-fill, and the status in the sidebar.
-6. **Pull:** inbox, merge rules, branch scoping, and setting up a new device from the cloud.
-7. **Sync simulation and durability:** several devices with partitions, clock skew and replays (Hypothesis). They must converge with no lost append-only rows. Also kill the process mid-push and mid-pull.
+2. **Done (05-12-2026). Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
+3. **Done (05-12-2026). Relay: control database and enrolment.** The Worker lives in `relay/` (tests: `npm test`, also run by the main gate). Device codes are numbers unique across the hospital, because document numbers carry no branch code; an install that joins with records keeps its code if free. Enrolment locks for 15 minutes after 5 wrong hospital passwords. Also the provider script and the "Connect this computer" screen.
+4. **Done (05-12-2026). Online sign-in.** The first time on a computer a person signs in with a password the relay checks; a temporary password is changed at once (with a one-time ticket from the relay, so no password is kept in the browser); then they choose a PIN for this computer. The same steps reset a forgotten PIN. The provider script makes the first administrator. On an online install the staff screen gives new people a temporary password instead of a PIN, and resets a forgotten password; the administrator confirms each change with their own password, and nothing is saved if the relay refuses or can't be reached. Settings → Computers lists the hospital's computers and revokes one; a revoked computer keeps working but stops syncing.
+5. **Done (05-12-2026). Push.** A background thread in the app (not Huey: a desktop install is one process, and the outbox is already the queue) pushes unsent outbox entries in batches of 500 every minute, waiting up to 30 minutes between tries while offline. The relay ignores an entry it already holds, so a lost answer just means sending again. Before the first push every row without an outbox entry gets one (back-fill). The sidebar shows "Synced 3 min ago", "Offline since 10:42", "Not synced yet" or "Computer revoked".
+6. **Done (05-12-2026). Pull.** After each push the background thread pulls the hospital's other changes page by page (1,000 at a time) and applies them without re-queuing them: append-only rows are inserted if missing, other rows take the higher HLC. Branch-only tables (`src/vshms/sync/scope.py`, with a test that every syncable table is listed) are skipped for other branches; beds, wards and OPD tokens stay hospital-wide because hospital-wide rows point at them. A change that can't be applied (a code both computers used, a table from a newer version) is set aside in `sync_parked`, retried at every pull, and counted on Settings → Computers. The audit log now has one hash chain per database, so every computer's log can be checked anywhere. On a later computer the first administrator arrives by sync; they are created locally only after a first pull finds the hospital empty. A new computer replays the whole change log; starting from `latest` instead is an optimisation left for later.
+7. **Done (05-12-2026). Sync simulation and durability.** `tests/sync_sim/test_convergence.py`: three computers make, rename and audit with partitions, skewed clocks (up to two hours) and lost push answers; after a quiet round all hold the same rows, every audit event is everywhere, and the relay holds every outbox entry once (Hypothesis). `tests/durability/test_sync_kill.py` kills a computer mid-pull and mid-push: the database stays intact, a pull keeps only whole pages, nothing is marked sent that the relay doesn't have, and finishing afterwards leaves everything exactly once.
 
 Tests: the Worker with vitest and Miniflare (local D1). The Python side runs against an in-process fake relay, mocking only the HTTP boundary (CLAUDE.md testing rules).
+
+## Known gaps (found while building parts 2–6)
+
+To check and fix before the first hospital goes live:
+
+- **Screens don't filter by branch yet.** Beds, wards and OPD tokens are hospital-wide, so the bed board and the OPD queue show other branches' rows. Two branches issuing OPD token 1 on the same day clash (unique date + token).
+- **Codes made on two computers clash.** Roles, usernames, item, store, department and service codes are unique. If two computers make the same code while apart, the second is set aside; there is no screen to resolve it yet (PLAN M14 conflict review).
+- **One-row settings.** IPD and nursing policies are "one row for the hospital"; if two computers each make the first row, both exist and the app reads either.
+- **Seeded rows.** Default roles are made with random ids at first start. Only one computer may join bringing data, which avoids most clashes, but a computer that ran first-start before connecting has its own roles.
+- **Rows made before connecting** keep the old site and device codes in their `site_id` and `device_id`.
+- **The relay address is stored at connection.** If the relay's address changes, connected computers keep the old one.
+- **Audit chains:** a database restored onto a second computer would share its chain id with the first. Someone with direct database access could add a whole forged chain; the mentor's security review should look at this.
+- **"Can sign in"** on the staff list shows for someone who has no PIN on this computer yet.
 
 ## Still to decide
 

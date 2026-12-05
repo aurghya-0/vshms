@@ -80,6 +80,10 @@ def render(
         "can_manage_modules": user is not None and "settings.modules" in user.permissions,
         "can_view_bills": user is not None and "billing.view" in user.permissions,
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
+        # Connected to the hospital's cloud sync: staff get passwords, and computers are listed.
+        "online": bool(
+            request.app.state.settings.online and getattr(request.app.state, "enrolled", False)
+        ),
         "can_manage_masters": user is not None and "stock.masters" in user.permissions,
         # Opening stock may add a medicine and adds stock without an invoice: both are needed.
         "can_enter_opening": user is not None

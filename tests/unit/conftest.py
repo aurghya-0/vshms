@@ -12,6 +12,8 @@ import vshms.opd.models
 import vshms.patients.models
 import vshms.pharmacy.models
 import vshms.stock.models
+import vshms.sync.device
+import vshms.sync.inbox
 import vshms.sync.outbox  # noqa: F401
 from tests.helpers import IST_NOW
 from vshms.config import Settings

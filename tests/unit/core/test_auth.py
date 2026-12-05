@@ -40,10 +40,15 @@ def actions(session: Session) -> list[str]:
     return [e.action for e in events]
 
 
-def test_secrets_are_stored_only_as_argon2_hashes(person: accounts.User) -> None:
-    assert person.pin_hash.startswith("$argon2id$")
+def pin_of(session: Session, person: accounts.User) -> accounts.DevicePin:
+    return accounts.device_pin(session, person.id)
+
+
+def test_secrets_are_stored_only_as_argon2_hashes(session: Session, person: accounts.User) -> None:
+    pin_hash = pin_of(session, person).pin_hash
+    assert pin_hash.startswith("$argon2id$")
     assert person.password_hash.startswith("$argon2id$")
-    assert "4821" not in person.pin_hash
+    assert "4821" not in pin_hash
     assert "correct horse" not in person.password_hash
 
 
@@ -87,7 +92,7 @@ def test_a_wrong_pin_counts_down_the_tries_left_and_is_audited(
 
     assert (error.value.reason, error.value.attempts_left) == ("wrong", 4)
     assert actions(session)[-1] == "login.failed"
-    assert person.pin_failures == 1
+    assert pin_of(session, person).failures == 1
 
 
 def test_five_wrong_pins_lock_the_account_and_even_the_right_pin_is_then_refused(
@@ -119,7 +124,7 @@ def test_the_lock_lifts_after_the_lockout_time(
     user = auth.sign_in_pin(session, hasher, user_id=person.id, pin="4821", now=later)
 
     assert user.id == person.id
-    assert person.pin_failures == 0 and person.pin_locked_until is None
+    assert pin_of(session, person).failures == 0 and pin_of(session, person).locked_until is None
 
 
 def test_a_right_pin_resets_the_count_of_wrong_ones(
@@ -146,7 +151,7 @@ def test_wrong_passwords_use_the_same_lockout_budget_as_pins(
         with pytest.raises(auth.SignInError):
             auth.sign_in_pin(session, hasher, user_id=person.id, pin="0000", now=T0)
 
-    assert person.pin_locked_until is not None
+    assert pin_of(session, person).locked_until is not None
 
 
 def test_an_unknown_or_inactive_user_is_refused_without_saying_which(

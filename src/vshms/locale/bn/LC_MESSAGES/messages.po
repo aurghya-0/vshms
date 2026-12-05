@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 14:21+0530\n"
+"POT-Creation-Date: 2026-12-05 17:56+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -17,6 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid ""
+"%(n)d changes from the hospital's other computers could not be saved on "
+"this computer yet. They are tried again at every sync."
+msgstr ""
 
 #, python-format
 msgid "%(n)d days ago"
@@ -381,8 +387,16 @@ msgstr ""
 msgid "Assessment"
 msgstr "মূল্যায়ন"
 
+msgid ""
+"At least 8 characters. Tell it to the person: they sign in with it the "
+"first time, then choose their own password and a PIN."
+msgstr ""
+
 msgid "Authorised signatory"
 msgstr "অনুমোদিত স্বাক্ষরকারী"
+
+msgid "Avoid repeated or running digits such as 1111 or 1234."
+msgstr ""
 
 msgid "BP"
 msgstr "বিপি"
@@ -395,6 +409,9 @@ msgstr "বিপি সিস্টোলিক"
 
 msgid "Back"
 msgstr "পিছনে"
+
+msgid "Back to choosing your name"
+msgstr ""
 
 msgid "Back to home"
 msgstr "হোমে ফিরে যান"
@@ -520,6 +537,9 @@ msgstr "রক্তচাপ mmHg"
 
 msgid "Blood sugar mg/dL"
 msgstr "রক্তে শর্করা mg/dL"
+
+msgid "Branch"
+msgstr ""
 
 msgid "Brand or generic name, like Paracip or paracetamol 500"
 msgstr "ব্র্যান্ড বা জেনেরিক নাম, যেমন Paracip বা paracetamol 500"
@@ -650,6 +670,9 @@ msgstr ""
 "ABHA যাচাইয়ে ইন্টারনেট লাগে, তাই এটি পরে করা যাবে। আধার নম্বর কখনও "
 "সংরক্ষণ করা হয় না।"
 
+msgid "Choose a PIN for this computer"
+msgstr ""
+
 msgid "Choose a doctor"
 msgstr "ডাক্তার বেছে নিন"
 
@@ -674,6 +697,9 @@ msgstr ""
 
 msgid "Choose your name"
 msgstr "আপনার নাম বেছে নিন"
+
+msgid "Choose your own password"
+msgstr ""
 
 msgid "Choose…"
 msgstr ""
@@ -733,14 +759,32 @@ msgstr "পরে আসছে"
 msgid "Composition missing"
 msgstr "উপাদান লেখা নেই"
 
+msgid "Computer"
+msgstr ""
+
 msgid "Computer generated"
 msgstr "কম্পিউটারে তৈরি"
+
+msgid "Computer revoked · not syncing"
+msgstr "কম্পিউটার বাতিল · সিঙ্ক হচ্ছে না"
 
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
 msgstr "কম্পিউটারে তৈরি বিল। সংশোধন করতে বাতিল করে নতুন বিল দেওয়া হয়।"
 
+msgid "Computers"
+msgstr "কম্পিউটার"
+
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
+
+msgid "Connect"
+msgstr ""
+
+msgid "Connect this computer"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
 
 msgid "Consciousness (ACVPU)"
 msgstr "চেতনা (ACVPU)"
@@ -1008,6 +1052,13 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
+#, python-format
+msgid ""
+"Every computer connected to %(hospital)s. Revoke one that is lost, stolen"
+" or no longer used: it stops syncing at once. Records already on it stay "
+"there, so keep its disk encrypted."
+msgstr ""
+
 msgid "Every item is above its reorder level."
 msgstr ""
 
@@ -1115,6 +1166,9 @@ msgstr "এই রোগীকে খুঁজুন"
 msgid "First bed number"
 msgstr "প্রথম বেড নম্বর"
 
+msgid "First sign-in on this computer"
+msgstr ""
+
 msgid "First start"
 msgstr "প্রথম চালু"
 
@@ -1136,6 +1190,11 @@ msgid ""
 "For a forgotten PIN, or after too many wrong tries. The old PIN stops "
 "working."
 msgstr "PIN ভুলে গেলে, বা অনেকবার ভুল চেষ্টার পরে। পুরোনো PIN আর কাজ করবে না।"
+
+msgid ""
+"For a forgotten password. The person signs in with it the next time they "
+"use a new computer, then chooses their own. This needs the internet."
+msgstr ""
 
 msgid ""
 "For a new medicine, if known: GST rate, HSN code, and schedule (H, H1, X "
@@ -1165,6 +1224,18 @@ msgstr ""
 "ওষুধ ও চূড়ান্ত বিল পরের পাতায়।"
 
 msgid ""
+"For example \"Reception PC\" or \"Ward 2 nurses\". The administrator sees"
+" it in the list of computers."
+msgstr ""
+
+msgid ""
+"For online sync through the VSHMS cloud. If your provider has given you "
+"an address and a hospital code, save them here. After VSHMS starts again,"
+" a hospital administrator connects this computer with the hospital "
+"password."
+msgstr ""
+
+msgid ""
 "For someone who has left. They cannot sign in; their past work keeps "
 "their name. Nothing is deleted."
 msgstr ""
@@ -1188,6 +1259,11 @@ msgstr ""
 
 msgid "From 5 pm"
 msgstr "বিকেল ৫টা থেকে"
+
+msgid ""
+"From now on you sign in here by choosing your name and typing this PIN, "
+"even without internet. It works only on this computer."
+msgstr ""
 
 msgid "From the catalogue"
 msgstr "তালিকা থেকে"
@@ -1293,6 +1369,9 @@ msgstr "উচ্চ"
 msgid "Home"
 msgstr "হোম"
 
+msgid "Hospital"
+msgstr ""
+
 msgid "Hospital code"
 msgstr "হাসপাতাল কোড"
 
@@ -1301,6 +1380,9 @@ msgstr "কাগজে হাসপাতালের তথ্য নেই"
 
 msgid "Hospital name"
 msgstr "হাসপাতালের নাম"
+
+msgid "Hospital password"
+msgstr ""
 
 msgid "House, street, village or locality"
 msgstr "বাড়ি, রাস্তা, গ্রাম বা এলাকা"
@@ -1468,6 +1550,11 @@ msgid "Issued"
 msgstr ""
 
 msgid ""
+"It cannot be undone; the computer must be connected again with the "
+"hospital password."
+msgstr ""
+
+msgid ""
 "It is stored on this computer. A saved bill cannot be edited; if it is "
 "wrong, void it and issue a new one."
 msgstr ""
@@ -1517,6 +1604,9 @@ msgid "Last backup %(when)s"
 msgstr "শেষ ব্যাকআপ %(when)s"
 
 msgid "Last day"
+msgstr ""
+
+msgid "Last seen"
 msgstr ""
 
 msgid "Last visit"
@@ -1733,11 +1823,17 @@ msgstr "নাম"
 msgid "Name and roles"
 msgstr "নাম ও ভূমিকা"
 
+msgid "Name for this computer"
+msgstr ""
+
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
 
 msgid "Narcotic drugs only."
 msgstr "শুধু মাদক (নারকোটিক) ওষুধের জন্য।"
+
+msgid "Needed to add staff on an online hospital. This needs the internet."
+msgstr ""
 
 msgid "Needed when the admission was more than 30 minutes ago."
 msgstr "ভর্তি ৩০ মিনিটের বেশি আগে হলে দরকার।"
@@ -1763,6 +1859,12 @@ msgstr "নতুন PIN"
 msgid "New PIN again"
 msgstr "নতুন পিন আবার"
 
+msgid "New PIN on this computer"
+msgstr ""
+
+msgid "New UHIDs and bill numbers made here start with these codes."
+msgstr ""
+
 msgid "New bed"
 msgstr "নতুন বেড"
 
@@ -1782,6 +1884,12 @@ msgid "New medicines"
 msgstr "নতুন ওষুধ"
 
 msgid "New order"
+msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "New password again"
 msgstr ""
 
 msgid "New patient"
@@ -1816,6 +1924,9 @@ msgstr ""
 
 msgid "No charges entered yet."
 msgstr "এখনও কোনো চার্জ লেখা হয়নি।"
+
+msgid "No computers yet"
+msgstr ""
 
 msgid "No doctors yet"
 msgstr "এখনও কোনো ডাক্তার নেই"
@@ -1853,6 +1964,9 @@ msgstr ""
 msgid "No notes yet."
 msgstr "এখনও কোনো নোট নেই।"
 
+msgid "No one has a PIN on this computer yet."
+msgstr "এই কম্পিউটারে এখনও কারও PIN নেই।"
+
 msgid ""
 "No one has a PIN yet. On this computer, open a terminal in the VSHMS "
 "folder and give the administrator one with:"
@@ -1862,6 +1976,9 @@ msgstr ""
 
 msgid "No one has been set up yet"
 msgstr "এখনও কোনো ব্যবহারকারী তৈরি করা হয়নি"
+
+msgid "No one has signed in on this computer yet"
+msgstr "এই কম্পিউটারে এখনও কেউ সাইন ইন করেননি"
 
 msgid "No orders here"
 msgstr ""
@@ -1927,11 +2044,17 @@ msgstr ""
 msgid "Not allowed"
 msgstr "অনুমতি নেই"
 
+msgid "Not connected"
+msgstr "সংযুক্ত নয়"
+
 msgid "Not enough stock for"
 msgstr ""
 
 msgid "Not in the catalogue"
 msgstr "তালিকায় নেই"
+
+msgid "Not in the list, or forgot your PIN? Sign in with your password."
+msgstr "তালিকায় নাম নেই, বা PIN ভুলে গেছেন? আপনার পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
 
 msgid "Not listed: add a new medicine by hand"
 msgstr "তালিকায় নেই: নতুন ওষুধ হাতে যোগ করুন"
@@ -1944,6 +2067,12 @@ msgstr "নির্ধারিত নয়"
 
 msgid "Not set:"
 msgstr "নির্ধারিত নয়:"
+
+msgid "Not synced"
+msgstr "সিঙ্ক হয়নি"
+
+msgid "Not synced yet"
+msgstr "এখনও সিঙ্ক হয়নি"
 
 msgid "Not taking patients"
 msgstr "রোগী দেখছেন না"
@@ -2047,6 +2176,13 @@ msgstr "ওপিডি ভিজিট"
 msgid "Occupied"
 msgstr "ভর্তি আছে"
 
+msgid "Offline"
+msgstr "অফলাইন"
+
+#, python-format
+msgid "Offline since %(when)s"
+msgstr "%(when)s থেকে অফলাইন"
+
 msgid "On hand"
 msgstr ""
 
@@ -2069,14 +2205,6 @@ msgstr "প্রতি ব্যাচে একটি সারি। প্�
 
 msgid "Online sync"
 msgstr "অনলাইন সিঙ্ক"
-
-msgid ""
-"Online sync through the VSHMS cloud is not available yet. If your "
-"provider has given you an address and a hospital code, they can be saved "
-"now for when it is."
-msgstr ""
-"VSHMS ক্লাউডের মাধ্যমে অনলাইন সিঙ্ক এখনও চালু হয়নি। আপনার প্রদানকারী "
-"ঠিকানা ও হাসপাতাল কোড দিয়ে থাকলে এখনই সেগুলি রাখা যায়।"
 
 msgid "Only"
 msgstr ""
@@ -2165,6 +2293,9 @@ msgstr ""
 msgid "PIN (4 digits)"
 msgstr "PIN (৪ অঙ্ক)"
 
+msgid "PIN again"
+msgstr ""
+
 msgid "PIN code"
 msgstr "পিন কোড"
 
@@ -2194,6 +2325,9 @@ msgstr "ব্যথা"
 
 msgid "Pain (0–10)"
 msgstr "ব্যথা (0–10)"
+
+msgid "Password"
+msgstr ""
 
 msgid "Patient"
 msgstr "রোগী"
@@ -2430,6 +2564,9 @@ msgstr ""
 msgid "Relation"
 msgstr "সম্পর্ক"
 
+msgid "Relay"
+msgstr ""
+
 msgid "Remove"
 msgstr "সরান"
 
@@ -2465,6 +2602,15 @@ msgstr "বিপরীত এন্ট্রি"
 
 msgid "Reverse"
 msgstr "বাতিল করুন"
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke this computer"
+msgstr ""
+
+msgid "Revoked"
+msgstr "বাতিল"
 
 msgid "Roles"
 msgstr "ভূমিকা"
@@ -2505,6 +2651,9 @@ msgstr ""
 msgid "Save"
 msgstr "সংরক্ষণ"
 
+msgid "Save PIN and sign in"
+msgstr ""
+
 msgid "Save and issue token"
 msgstr "সংরক্ষণ করে টোকেন দিন"
 
@@ -2525,6 +2674,9 @@ msgstr ""
 
 msgid "Save only"
 msgstr "শুধু সংরক্ষণ"
+
+msgid "Save password"
+msgstr ""
 
 msgid "Save rates"
 msgstr "হার সংরক্ষণ করুন"
@@ -2646,6 +2798,9 @@ msgstr "এই বিলের পরিষেবা"
 msgid "Set PIN"
 msgstr "PIN নির্ধারণ করুন"
 
+msgid "Set temporary password"
+msgstr ""
+
 msgid ""
 "Set the shifts your nurses work. Shifts may not overlap; a shift may run "
 "past midnight. Handover is available once at least one shift is set."
@@ -2709,6 +2864,16 @@ msgstr "প্রথম দেখানো হচ্ছে"
 msgid "Sign in"
 msgstr "সাইন ইন"
 
+msgid ""
+"Sign in with the username and password from your hospital administrator "
+"or VSHMS provider."
+msgstr ""
+"আপনার হাসপাতালের অ্যাডমিনিস্ট্রেটর বা VSHMS প্রদানকারীর দেওয়া ইউজারনেম ও"
+" পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
+
+msgid "Sign in with your password"
+msgstr "আপনার পাসওয়ার্ড দিয়ে সাইন ইন করুন"
+
 msgid "Sign out"
 msgstr "সাইন আউট"
 
@@ -2737,8 +2902,16 @@ msgstr "একক · অফলাইনে চলে"
 msgid "Some answers were not accepted. Check the lines marked below."
 msgstr "কিছু উত্তর গ্রহণ করা হয়নি। নিচে চিহ্নিত লাইনগুলি দেখুন।"
 
+msgid "Some come from a newer version of VSHMS; update this computer."
+msgstr ""
+
 msgid "Some details need attention."
 msgstr "কিছু তথ্য ঠিক করা দরকার।"
+
+msgid ""
+"Some use a code or number this computer also used (for example the same "
+"role code or username); change one of them."
+msgstr ""
 
 msgid "Something else (type it below)"
 msgstr "অন্য কিছু (নিচে লিখুন)"
@@ -2877,6 +3050,16 @@ msgstr "ব্যবহারকারী বদলান"
 msgid "Switched off"
 msgstr "বন্ধ করা হয়েছে"
 
+msgid "Synced"
+msgstr "সিঙ্ক হয়েছে"
+
+#, python-format
+msgid "Synced %(when)s"
+msgstr "সিঙ্ক হয়েছে %(when)s"
+
+msgid "Syncing"
+msgstr ""
+
 msgid "TOTAL ₹"
 msgstr "মোট ₹"
 
@@ -2913,6 +3096,9 @@ msgstr "তাপমাত্রা"
 msgid "Temperature is entered and shown in"
 msgstr "তাপমাত্রা লেখা ও দেখানো হয়"
 
+msgid "Temporary password"
+msgstr ""
+
 msgid "Thank you. Get well soon."
 msgstr "ধন্যবাদ। শীঘ্র সুস্থ হয়ে উঠুন।"
 
@@ -2935,6 +3121,9 @@ msgstr "স্ট্রিপে ছাপা ব্যাচ নম্বর।
 msgid "The chart day starts at"
 msgstr "চার্ট দিন শুরু হয়"
 
+msgid "The computer is revoked."
+msgstr ""
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "সব বিষয় ক্লিয়ার হলে ছুটির স্লিপ ছাপা যাবে।"
 
@@ -2945,6 +3134,11 @@ msgstr ""
 
 msgid "The final bill is made after the discharge is entered."
 msgstr "ছুটি লেখার পরে চূড়ান্ত বিল হয়।"
+
+msgid ""
+"The hospital has several branches. Choose the one this computer is in, "
+"and type the password again."
+msgstr ""
 
 msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"
@@ -2976,6 +3170,9 @@ msgstr "রোগীকে জানানো হয়েছে তাঁর �
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
 
+msgid "The two PINs are not the same."
+msgstr ""
+
 msgid "The ward sees this reason."
 msgstr ""
 
@@ -2990,8 +3187,34 @@ msgstr "এই পিন কোডটি এই কম্পিউটারে�
 msgid "This adds the remaining bed days and locks the stay."
 msgstr "এতে বাকি বেডের দিন যোগ হয় এবং ভর্তি লক হয়ে যায়।"
 
+msgid "This computer"
+msgstr ""
+
+msgid ""
+"This computer already has records. It can join only as the first computer"
+" of its branch, and its records will be uploaded to the hospital."
+msgstr ""
+
+msgid "This computer is connected"
+msgstr ""
+
+msgid ""
+"This computer is revoked. It keeps working, but no longer syncs with the "
+"hospital."
+msgstr ""
+
+msgid ""
+"This computer is set up for online sync, so it must be connected to the "
+"hospital once before it is used. A hospital administrator types the "
+"hospital password given by your VSHMS provider. It is checked online and "
+"is not saved here."
+msgstr ""
+
 msgid "This hospital does not use this part of VSHMS."
 msgstr "এই হাসপাতাল VSHMS-এর এই অংশটি ব্যবহার করে না।"
+
+msgid "This is the computer you are using. It will stop syncing."
+msgstr ""
 
 msgid "This looks like a patient already on file"
 msgstr "এটি আগে থেকে নথিভুক্ত রোগী বলে মনে হচ্ছে"
@@ -3095,6 +3318,11 @@ msgid ""
 msgstr ""
 "বাক্সে ছাপা নামটি লিখুন। GST হার, HSN কোড ও ওষুধের শিডিউল নিজে দিন; MRP "
 "মাল আসার সময় দেওয়া হয়।"
+
+msgid ""
+"Type your username and password. They are checked online, so this needs "
+"the internet. Then you choose a PIN for this computer."
+msgstr ""
 
 msgid "UHID"
 msgstr "UHID"
@@ -3292,8 +3520,17 @@ msgstr "হ্যাঁ"
 msgid "You cannot do this"
 msgstr "আপনি এটি করতে পারবেন না"
 
+msgid ""
+"You signed in with a temporary password. Choose your own: at least 8 "
+"characters, which only you know. You need it the first time you use any "
+"other computer."
+msgstr ""
+
 msgid "Your 4-digit PIN"
 msgstr "আপনার ৪ অঙ্কের পিন"
+
+msgid "Your own password"
+msgstr ""
 
 msgid "Your role does not include this screen."
 msgstr "আপনার ভূমিকায় এই স্ক্রিন অন্তর্ভুক্ত নয়।"
@@ -3308,6 +3545,9 @@ msgid "beds"
 msgstr "বেড"
 
 msgid "chart day"
+msgstr ""
+
+msgid "code"
 msgstr ""
 
 msgid "days"
@@ -3545,4 +3785,16 @@ msgstr "বছর"
 
 #~ msgid "Wrong username or password."
 #~ msgstr "ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।"
+
+#~ msgid ""
+#~ "Online sync through the VSHMS cloud "
+#~ "is not available yet. If your "
+#~ "provider has given you an address "
+#~ "and a hospital code, they can be"
+#~ " saved now for when it is."
+#~ msgstr ""
+#~ "VSHMS ক্লাউডের মাধ্যমে অনলাইন সিঙ্ক এখনও"
+#~ " চালু হয়নি। আপনার প্রদানকারী ঠিকানা "
+#~ "ও হাসপাতাল কোড দিয়ে থাকলে এখনই "
+#~ "সেগুলি রাখা যায়।"
 

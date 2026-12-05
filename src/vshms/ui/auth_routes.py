@@ -50,6 +50,8 @@ def _page(
         "error": error,
         "next_url": next_url,
         "no_users": not auth.has_users(db),
+        # Online and connected: a person new to this computer signs in with their password.
+        "first_signin": bool(request.app.state.settings.online and request.app.state.enrolled),
         "locked_name": next((p.name for p in people if p.user_id == locked), ""),
         "nav": "",
     }  # fmt: skip

@@ -52,6 +52,7 @@ class StaffMember:
     user: accounts.User
     role_codes: list[str]
     doctor: Practitioner | None
+    locked_until: datetime | None = None  # too many wrong tries on this computer
 
 
 # ---- reading ----------------------------------------------------------------------------------
@@ -63,6 +64,11 @@ def doctor_for(session: Session, user_id: str) -> Practitioner | None:
     ).first()
 
 
+def _locked_until(session: Session, user_id: str) -> datetime | None:
+    found = session.get(accounts.DevicePin, user_id)
+    return found.locked_until if found is not None else None
+
+
 def staff(session: Session) -> list[StaffMember]:
     users = session.scalars(
         select(accounts.User)
@@ -70,7 +76,12 @@ def staff(session: Session) -> list[StaffMember]:
         .order_by(accounts.User.active.desc(), accounts.User.full_name)
     )
     return [
-        StaffMember(u, accounts.role_codes_for(session, u.id), doctor_for(session, u.id))
+        StaffMember(
+            u,
+            accounts.role_codes_for(session, u.id),
+            doctor_for(session, u.id),
+            _locked_until(session, u.id),
+        )
         for u in users
     ]
 
@@ -80,8 +91,9 @@ def member(session: Session, user_id: str) -> StaffMember:
     if user is None or user.deleted:
         raise StaffError("No such staff member")
     return StaffMember(
-        user, accounts.role_codes_for(session, user.id), doctor_for(session, user.id)
-    )
+        user, accounts.role_codes_for(session, user.id), doctor_for(session, user.id),
+        _locked_until(session, user.id),
+    )  # fmt: skip
 
 
 def doctors(session: Session) -> list[Practitioner]:
@@ -221,10 +233,11 @@ def _check_roles(role_codes: list[str]) -> list[str]:
 
 
 def add_staff(
-    session: Session, hasher: PasswordHasher, *, full_name: str, pin: str, role_codes: list[str],
-    actor_id: str, now: datetime, doctor: DoctorDetails | None = None,
+    session: Session, hasher: PasswordHasher, *, full_name: str, pin: str | None,
+    role_codes: list[str], actor_id: str, now: datetime, doctor: DoctorDetails | None = None,
 ) -> accounts.User:  # fmt: skip
-    """A new staff member who can sign in with ``pin`` straight away."""
+    """A new staff member who can sign in with ``pin`` straight away. With no PIN (online
+    installs) they sign in first with a temporary password and choose their own PIN."""
     name = full_name.strip()
     if not name:
         raise StaffError("Enter the person's full name")
@@ -233,7 +246,8 @@ def add_staff(
         user = accounts.create_user(
             session, username=_username_for(session, name), full_name=name, role_codes=roles
         )
-        auth.set_pin(session, hasher, user, pin, now=now, actor_id=actor_id)
+        if pin is not None:
+            auth.set_pin(session, hasher, user, pin, now=now, actor_id=actor_id)
     except (accounts.AccountError, auth.AuthError) as error:
         raise StaffError(str(error)) from error
     _record(session, "user.created", entity_type="user", entity_id=user.id, actor_id=actor_id,
@@ -312,6 +326,4 @@ def reset_pin(
         auth.set_pin(session, hasher, user, pin, now=now, actor_id=actor_id)
     except auth.AuthError as error:
         raise StaffError(str(error)) from error
-    user.pin_failures = 0
-    user.pin_locked_until = None
     return user

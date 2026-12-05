@@ -10,7 +10,12 @@
 <section class="panel rx"><div class="rx__body" x-data="{ doctor: false }"><h2>{{ _('Add a staff member') }}</h2>
   <form method="post" action="/settings/staff" novalidate><div class="grid">
     <div class="field c8"><label for="full_name">{{ _('Full name') }} <span class="req">*</span></label><input id="full_name" class="input" name="full_name" required autocomplete="off"></div>
+    {% if online %}
+    <div class="field c4"><label for="temporary">{{ _('Temporary password') }} <span class="req">*</span></label><input id="temporary" class="input" name="temporary" required minlength="8" autocomplete="off"><p class="hint">{{ _('At least 8 characters. Tell it to the person: they sign in with it the first time, then choose their own password and a PIN.') }}</p></div>
+    <div class="field c6"><label for="my_password">{{ _('Your own password') }} <span class="req">*</span></label><input id="my_password" class="input" type="password" name="my_password" required autocomplete="current-password"><p class="hint">{{ _('Needed to add staff on an online hospital. This needs the internet.') }}</p></div>
+    {% else %}
     <div class="field c4"><label for="pin">{{ _('PIN (4 digits)') }} <span class="req">*</span></label><input id="pin" class="input input--num" name="pin" required inputmode="numeric" maxlength="4" autocomplete="off"><p class="hint">{{ _('Not 0000 or 1234. Tell it to the person; they can sign in straight away.') }}</p></div>
+    {% endif %}
     {{ role_boxes(roles, []) }}
   </div>
   <fieldset class="grid" x-show="doctor" x-cloak style="margin-top: 12px"><legend class="label c12">{{ _('Doctor details') }} <span class="hint">{{ _('printed on tokens, prescriptions and bills') }}</span></legend>
@@ -24,7 +29,7 @@
 <tbody>{% for p in people %}<tr>
 <td><b>{{ p.user.full_name }}</b><br><span class="hint">{{ p.user.username }}</span></td>
 <td>{% for r in roles if r.code in p.role_codes %}<span class="badge">{{ role_name(r) }}</span> {% endfor %}</td>
-<td>{% if not p.user.active %}<span class="badge badge--danger">{{ _('Switched off') }}</span>{% elif p.user.pin_locked_until %}<span class="badge badge--warn">{{ _('May be locked out') }}</span>{% else %}<span class="badge badge--ok">{{ _('Can sign in') }}</span>{% endif %}</td>
+<td>{% if not p.user.active %}<span class="badge badge--danger">{{ _('Switched off') }}</span>{% elif p.locked_until %}<span class="badge badge--warn">{{ _('May be locked out') }}</span>{% else %}<span class="badge badge--ok">{{ _('Can sign in') }}</span>{% endif %}</td>
 <td><a class="btn btn--sm" href="/settings/staff/{{ p.user.id }}">{{ icon('user') }}{{ _('Change') }}</a></td></tr>{% endfor %}</tbody></table></div>
 {% else %}<div class="empty"><h2>{{ _('No staff yet') }}</h2></div>{% endif %}
 </section>

@@ -27,6 +27,10 @@ def is_append_only(obj: object) -> bool:
     return type(obj) in _protected
 
 
+def is_append_only_model(model: type[Any]) -> bool:
+    return model in _protected
+
+
 @event.listens_for(Session, "before_flush")
 def _reject_changes(session: Session, _context: Any, _instances: Any) -> None:
     for obj in session.dirty:

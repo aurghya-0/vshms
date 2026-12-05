@@ -15,3 +15,8 @@ dist/
 .ci-data/
 .coverage
 htmlcov/
+
+# Cloudflare relay (Node tooling)
+node_modules/
+.wrangler/
+.dev.vars

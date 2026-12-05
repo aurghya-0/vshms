@@ -18,7 +18,15 @@
   <p><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save changes') }}</button></p></form>
 </div></section>
 <div class="grid" style="margin-top: 20px">
-  <section class="panel rx c6"><div class="rx__body"><h2>{{ _('New PIN') }}</h2>
+  {% if online %}
+  <section class="panel rx c6"><div class="rx__body"><h2>{{ _('Temporary password') }}</h2>
+    <p class="hint">{{ _('For a forgotten password. The person signs in with it the next time they use a new computer, then chooses their own. This needs the internet.') }}</p>
+    <form method="post" action="/settings/staff/{{ person.user.id }}/password" novalidate>
+      <div class="field"><label for="temporary">{{ _('Temporary password') }}</label><input id="temporary" class="input" name="temporary" minlength="8" autocomplete="off"></div>
+      <div class="field"><label for="my_password">{{ _('Your own password') }}</label><input id="my_password" class="input" type="password" name="my_password" autocomplete="current-password"></div>
+      <p><button class="btn" type="submit">{{ icon('lock') }}{{ _('Set temporary password') }}</button></p></form></div></section>
+  {% endif %}
+  <section class="panel rx c6"><div class="rx__body"><h2>{% if online %}{{ _('New PIN on this computer') }}{% else %}{{ _('New PIN') }}{% endif %}</h2>
     <p class="hint">{{ _('For a forgotten PIN, or after too many wrong tries. The old PIN stops working.') }}</p>
     <form method="post" action="/settings/staff/{{ person.user.id }}/pin" novalidate>
       <div class="field"><label for="pin">{{ _('PIN (4 digits)') }}</label><input id="pin" class="input input--num" name="pin" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width: 8rem"></div>

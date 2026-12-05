@@ -56,6 +56,7 @@
         <ul class="nav nav--end">
           {% if can_manage_people %}
           <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
+          {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
           <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
           <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
           {% if 'ipd' in modules %}<li><a href="/settings/nursing" title="{{ _('Nursing') }}" {% if nav == 'nursing-settings' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Nursing') }}</span></a></li>{% endif %}

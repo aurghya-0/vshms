@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from tests.helpers import PIN, signed_in_client
-from vshms.core import auth
+from vshms.core import accounts, auth
 from vshms.core.accounts import User
 from vshms.core.audit import AuditEvent
 
@@ -53,7 +53,7 @@ def test_a_wrong_current_pin_counts_towards_the_lockout(app: FastAPI) -> None:
     assert "The current PIN is wrong" in shown
     with app.state.session_factory() as session:
         user = session.scalars(select(User).where(User.username == "tester")).one()
-        assert user.pin_failures == 1
+        assert accounts.device_pin(session, user.id).failures == 1
 
 
 def test_too_many_wrong_pins_lock_the_account(app: FastAPI) -> None:

@@ -62,7 +62,7 @@
         <fieldset class="grid">
           <legend><h2>{{ _('Online sync') }}</h2></legend>
           <div class="field c12">
-            <p class="muted">{{ _('Online sync through the VSHMS cloud is not available yet. If your provider has given you an address and a hospital code, they can be saved now for when it is.') }}</p>
+            <p class="muted">{{ _('For online sync through the VSHMS cloud. If your provider has given you an address and a hospital code, save them here. After VSHMS starts again, a hospital administrator connects this computer with the hospital password.') }}</p>
             <label class="check"><input type="checkbox" name="cloud" value="yes" x-model="cloud" {{ 'checked' if cloud }}> {{ _('Save cloud details') }}</label>
           </div>
           <div class="field c8" x-show="cloud"><label for="cloud_url">{{ _('Cloud relay address (https://...)') }}</label><input id="cloud_url" class="input" name="cloud_url" value="{{ values.cloud_url }}" inputmode="url" autocomplete="off"{{ bad('cloud_url') }}><p class="hint">{{ _('Given by your VSHMS provider.') }}</p>{{ problem('cloud_url') }}</div>
