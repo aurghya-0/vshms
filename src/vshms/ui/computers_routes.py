@@ -12,7 +12,7 @@ from vshms.api.deps import DbSession, Now
 from vshms.core import accounts
 from vshms.core.permissions import Principal
 from vshms.i18n import t
-from vshms.sync import device, logins
+from vshms.sync import device, inbox, logins
 from vshms.ui import relay_words
 from vshms.ui.access import require_ui
 from vshms.ui.connect_routes import relay_for
@@ -39,6 +39,7 @@ def computers_page(
         error = relay_words.message(request, refused.code, refused.until)
     return render(request, "settings/computers.html",
                   {"computers": found, "enrolment": enrolment, "error": error, "done": done,
+                   "parked": inbox.parked_reasons(db),
                    "problem": problem, "nav": "computers"})  # fmt: skip
 
 

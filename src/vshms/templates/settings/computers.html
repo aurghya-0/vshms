@@ -8,6 +8,9 @@
 {{ flash(done, problem) }}
 {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
 {% if enrolment.revoked_at %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ _('This computer is revoked. It keeps working, but no longer syncs with the hospital.') }}</span></p>{% endif %}
+{% if parked %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ _("%(n)d changes from the hospital's other computers could not be saved on this computer yet. They are tried again at every sync.") % {'n': parked.values() | sum} }}
+  {% if parked.clash %}{{ _('Some use a code or number this computer also used (for example the same role code or username); change one of them.') }}{% endif %}
+  {% if parked.unknown_table %}{{ _('Some come from a newer version of VSHMS; update this computer.') }}{% endif %}</span></p>{% endif %}
 <section class="panel">
 {% if computers %}
 <div class="table-wrap"><table class="table"><thead><tr>

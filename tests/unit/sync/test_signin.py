@@ -11,19 +11,25 @@ from tests.fake_relay import HOSPITAL_PHRASE, PERSON_PHRASE, FakeRelay
 from tests.helpers import BAD_PHRASE, LONG_PHRASE
 from vshms.core import accounts
 from vshms.core.audit import AuditEvent
-from vshms.sync import device, signin
+from vshms.core.hlc import HybridClock
+from vshms.sync import device, inbox, signin
 from vshms.sync.relay import RelayClient
 
 T0 = datetime(2026, 12, 5, 12, 0, tzinfo=UTC)
 
 
-def enrolled(session: Session, relay: FakeRelay) -> RelayClient:
+def enrolled(session: Session, relay: FakeRelay, *, synced: bool = True) -> RelayClient:
+    """Connected; by default also through its first sync (the hospital's cloud is empty)."""
     enrolment = device.connect(
         session, RelayClient(relay.url, transport=relay.transport()), hospital="TST",
         password=HOSPITAL_PHRASE, label="Test PC", site="", current_device_code="1", now=T0,
     )  # fmt: skip
     assert isinstance(enrolment, device.Enrolment)
-    return RelayClient(relay.url, token=enrolment.token, transport=relay.transport())
+    session.commit()
+    client = RelayClient(relay.url, token=enrolment.token, transport=relay.transport())
+    if synced:
+        inbox.pull_pending(session, client, HybridClock("1"), T0)
+    return client
 
 
 def test_the_first_administrator_is_created_on_a_new_computer(session: Session) -> None:
@@ -133,3 +139,17 @@ def test_a_temporary_password_is_changed_with_the_ticket(session: Session) -> No
 
     assert mismatch.value.code == "mismatch"
     assert login.phrase == LONG_PHRASE and not login.must_change
+
+
+def test_the_first_administrator_waits_for_the_first_sync_on_a_new_computer(
+    session: Session,
+) -> None:
+    relay = FakeRelay()
+    relay.add_login("admin.tst", first_admin=True)
+    client = enrolled(session, relay, synced=False)
+
+    with pytest.raises(signin.FirstSignInError) as refused:
+        signin.check_password(session, client, username="admin.tst", password=PERSON_PHRASE, now=T0)
+
+    assert refused.value.code == "not_here_yet"
+    assert session.scalars(select(accounts.Role)).first() is None  # no roles of its own made

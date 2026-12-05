@@ -78,6 +78,8 @@ class FakeRelay:
             return httpx.Response(200, json={"ok": True})
         if route == "POST /v1/push":
             return self.push(me, body)
+        if route == "GET /v1/pull":
+            return self.pull(me, int(request.url.params.get("after", "0")))
         if route == "GET /v1/devices":
             listed = [{"id": d.id, "site": d.site, "site_name": self.sites[d.site], "code": d.code,
                        "label": d.label, "enrolled_at": "2026-12-05T06:00:00+00:00",
@@ -179,3 +181,12 @@ class FakeRelay:
         return httpx.Response(
             200, json={"stored": stored, "ignored": len(body["changes"]) - stored}
         )
+
+    page: int = 1000
+
+    def pull(self, me: FakeDevice, after: int) -> httpx.Response:
+        rows = [c for c in self.changes if c["seq"] > after][: self.page]
+        last = rows[-1]["seq"] if rows else after
+        mine = [c for c in rows if c["device"] != me.id]
+        return httpx.Response(200, json={"changes": mine, "last": last,
+                                         "more": len(rows) == self.page})  # fmt: skip

@@ -90,11 +90,11 @@ def push_pending(
             client.push([_wire(e) for e in entries])
         except RelayError as error:
             session.rollback()
-            _failed(session, error.code, now)
+            note_failure(session, error.code, now)
             session.commit()
             return Pushed(sent, error.code)
         mark_pushed(session, [e.seq for e in entries], now=now)
-        _reached(session, now)
+        note_contact(session, now)
         session.commit()
         sent += len(entries)
     if sent == 0:
@@ -103,7 +103,7 @@ def push_pending(
     return Pushed(sent)
 
 
-def _reached(session: Session, now: datetime) -> None:
+def note_contact(session: Session, now: datetime) -> None:
     enrolment = device.current(session)
     if enrolment is not None:
         enrolment.last_contact_at = now
@@ -116,12 +116,12 @@ def _reached_if_quiet(session: Session, client: RelayClient, now: datetime) -> N
     try:
         client.ping()
     except RelayError as error:
-        _failed(session, error.code, now)
+        note_failure(session, error.code, now)
         return
-    _reached(session, now)
+    note_contact(session, now)
 
 
-def _failed(session: Session, code: str, now: datetime) -> None:
+def note_failure(session: Session, code: str, now: datetime) -> None:
     if code == "device_revoked":
         logins.mark_revoked(session, now)
     enrolment = device.current(session)

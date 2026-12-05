@@ -50,6 +50,8 @@ class Enrolment(Base):
     # Since when sync has been failing, and why (the relay's code, or "offline"); for the status.
     offline_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_error: Mapped[str] = mapped_column(String(40), default="")
+    # When a pull last reached the end of the hospital's changes: this computer is up to date.
+    pulled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class ConnectError(Exception):

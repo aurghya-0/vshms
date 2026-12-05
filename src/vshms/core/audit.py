@@ -9,17 +9,22 @@ is what catches edits made behind the ORM's back (a direct SQL change, or a rest
 Privacy: ``detail`` holds identifiers and short codes only, never names, mobile numbers or
 diagnoses (CLAUDE.md). ``record`` refuses anything that is not a short scalar.
 
-Concurrency: one chain per database. SQLite allows a single writer; on PostgreSQL the unique
-``seq`` makes a racing writer fail rather than fork the chain, and the caller retries.
+Chains: one per database, named by a random id kept in ``core_audit_chain`` (never synced).
+Events pulled from the hospital's other computers keep their own chain, so every computer's
+log can be checked on any computer (docs/SYNC.md, part 6). ``seq`` counts within a chain.
+
+Concurrency: SQLite allows a single writer; on PostgreSQL the unique (chain, seq) makes a racing
+writer fail rather than fork the chain, and the caller retries.
 """
 
 import hashlib
 import json
+import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import DateTime, Integer, String, select, text
+from sqlalchemy import DateTime, Integer, String, UniqueConstraint, select, text
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from vshms.core.append_only import append_only
@@ -37,8 +42,10 @@ class AuditError(Exception):
 @append_only
 class AuditEvent(SyncBase, Base):
     __tablename__ = "core_audit_event"
+    __table_args__ = (UniqueConstraint("chain", "seq", name="uq_core_audit_event_chain_seq"),)
 
-    seq: Mapped[int] = mapped_column(Integer, unique=True)
+    chain: Mapped[str] = mapped_column(String(40), default="", server_default="")
+    seq: Mapped[int] = mapped_column(Integer)
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     actor_id: Mapped[str] = mapped_column(String(36), default="")
     action: Mapped[str] = mapped_column(String(48), index=True)  # e.g. "login.failed"
@@ -47,6 +54,24 @@ class AuditEvent(SyncBase, Base):
     detail: Mapped[str] = mapped_column(String(1000), default="{}")  # canonical JSON
     prev_hash: Mapped[str] = mapped_column(String(64))
     hash: Mapped[str] = mapped_column(String(64))
+
+
+class AuditChain(Base):
+    """This database's own chain id. One row; local, not synced."""
+
+    __tablename__ = "core_audit_chain"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chain: Mapped[str] = mapped_column(String(40))
+
+
+def own_chain(session: Session) -> str:
+    found = session.get(AuditChain, 1)
+    if found is None:
+        found = AuditChain(id=1, chain=uuid.uuid4().hex)
+        session.add(found)
+        session.flush()
+    return found.chain
 
 
 def _canonical(
@@ -103,14 +128,19 @@ def record(
     so the action and its audit entry commit or roll back together."""
     if not action:
         raise AuditError("An audit event needs an action")
+    chain = own_chain(session)
     last = session.execute(
-        select(AuditEvent.seq, AuditEvent.hash).order_by(AuditEvent.seq.desc()).limit(1)
+        select(AuditEvent.seq, AuditEvent.hash)
+        .where(AuditEvent.chain == chain)
+        .order_by(AuditEvent.seq.desc())
+        .limit(1)
     ).first()
     seq, prev_hash = (last[0] + 1, last[1]) if last else (1, GENESIS)
     detail_json = _clean_detail(detail)
     canonical = _canonical(seq, now, actor_id, action, entity_type, entity_id, detail_json)
     event = AuditEvent(
-        seq=seq, occurred_at=now, actor_id=actor_id, action=action, entity_type=entity_type,
+        chain=chain, seq=seq, occurred_at=now, actor_id=actor_id, action=action,
+        entity_type=entity_type,
         entity_id=entity_id, detail=detail_json, prev_hash=prev_hash,
         hash=_hash(prev_hash, canonical),
     )  # fmt: skip
@@ -128,9 +158,23 @@ class ChainResult:
 
 
 def verify_chain(session: Session) -> ChainResult:
-    """Walk the chain from the start. Reports the first event that does not fit."""
+    """Walk every chain (this computer's and those pulled from others) from the start. Reports
+    the first event that does not fit."""
+    names = session.scalars(select(AuditEvent.chain).distinct().order_by(AuditEvent.chain))
+    checked = 0
+    chains = list(names)
+    for chain in chains:
+        result = _verify_one(session, chain)
+        checked += result.checked
+        if not result.ok:
+            return ChainResult(False, checked, result.bad_seq, result.reason)
+    return ChainResult(True, checked)
+
+
+def _verify_one(session: Session, chain: str) -> ChainResult:
     expected_seq, prev_hash, checked = 1, GENESIS, 0
-    for event in session.scalars(select(AuditEvent).order_by(AuditEvent.seq)):
+    events = select(AuditEvent).where(AuditEvent.chain == chain).order_by(AuditEvent.seq)
+    for event in session.scalars(events):
         if event.seq != expected_seq:
             return ChainResult(False, checked, event.seq, "an event is missing or out of order")
         if event.prev_hash != prev_hash:

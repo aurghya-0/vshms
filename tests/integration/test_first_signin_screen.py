@@ -15,6 +15,7 @@ from vshms.config import Settings
 from vshms.core import accounts, auth
 from vshms.db import Base
 from vshms.main import create_app
+from vshms.sync.runner import SyncRunner
 
 
 @pytest.fixture
@@ -40,6 +41,7 @@ def connected(tmp_path: Path, relay: FakeRelay) -> Iterator[FastAPI]:
     client.post("/connect", data={"csrf_token": token(page), "hospital": "TST",
                                   "password": HOSPITAL_PHRASE, "label": "Test PC"})  # fmt: skip
     assert app.state.enrolled
+    SyncRunner(app.state).run_once()  # the first sync, as the app does straight after connecting
     yield app
     app.state.engine.dispose()
 

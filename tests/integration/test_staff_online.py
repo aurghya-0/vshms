@@ -12,7 +12,7 @@ from sqlalchemy import select
 from tests.fake_relay import HOSPITAL_PHRASE, PERSON_PHRASE, FakeRelay
 from tests.helpers import BAD_PHRASE, LONG_PHRASE, restrict, signed_in_client
 from vshms.core import accounts
-from vshms.sync import device
+from vshms.sync import device, inbox
 
 
 def where(response: Response) -> str:
@@ -169,3 +169,15 @@ def test_the_computers_page_says_when_the_cloud_cannot_be_reached(
     page = admin.get("/settings/computers")
 
     assert page.status_code == 200 and "could not be reached" in page.text
+
+
+def test_the_computers_page_counts_changes_set_aside(admin: TestClient, online: FastAPI) -> None:
+    with online.state.session_factory() as session:
+        for row in ("r1", "r2"):
+            session.add(inbox.Parked(relay_seq=1, table_name="core_role", row_id=row, hlc="h",
+                                     op="insert", snapshot="{}", reason="clash"))  # fmt: skip
+        session.commit()
+
+    page = admin.get("/settings/computers").text
+
+    assert "2 changes from the hospital" in page and "same role code" in page

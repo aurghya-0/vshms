@@ -75,6 +75,9 @@ class RelayClient:
     def push(self, changes: list[dict[str, Any]]) -> dict[str, Any]:
         return self._call("POST", "/v1/push", {"changes": changes})
 
+    def pull(self, *, after: int) -> dict[str, Any]:
+        return self._call("GET", f"/v1/pull?after={int(after)}")
+
     def ping(self) -> dict[str, Any]:
         """Checks the relay answers and still accepts this computer's token."""
         return self._call("GET", "/v1/ping")

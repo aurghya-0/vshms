@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:34+0530\n"
+"POT-Creation-Date: 2026-12-05 17:56+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -17,6 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid ""
+"%(n)d changes from the hospital's other computers could not be saved on "
+"this computer yet. They are tried again at every sync."
+msgstr ""
 
 #, python-format
 msgid "%(n)d days ago"
@@ -2907,8 +2913,16 @@ msgstr "अकेला · ऑफ़लाइन चलता है"
 msgid "Some answers were not accepted. Check the lines marked below."
 msgstr "कुछ उत्तर स्वीकार नहीं हुए। नीचे चिह्नित पंक्तियाँ देखें।"
 
+msgid "Some come from a newer version of VSHMS; update this computer."
+msgstr ""
+
 msgid "Some details need attention."
 msgstr "कुछ विवरणों पर ध्यान देना ज़रूरी है।"
+
+msgid ""
+"Some use a code or number this computer also used (for example the same "
+"role code or username); change one of them."
+msgstr ""
 
 msgid "Something else (type it below)"
 msgstr "कुछ और (नीचे लिखें)"

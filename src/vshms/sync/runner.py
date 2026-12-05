@@ -1,7 +1,8 @@
 """The background sync loop of an online install (docs/SYNC.md, parts 5 and 6).
 
 One daemon thread per app, started and stopped with the app (``main.lifespan``). Every
-``interval`` seconds, or at once when ``wake()`` is called, it pushes what is waiting. While the
+``interval`` seconds, or at once when ``wake()`` is called, it pushes what is waiting, then
+pulls and applies what other computers sent. While the
 relay can't be reached it waits longer each time (doubling up to ``max_wait``), so a computer
 offline for days costs nothing. No screen waits for it (CLAUDE.md rule 1).
 
@@ -15,6 +16,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from vshms.sync import device
+from vshms.sync.inbox import pull_pending
 from vshms.sync.push import Pushed, push_pending
 from vshms.sync.relay import RelayClient
 
@@ -52,7 +54,11 @@ class SyncRunner:
                 return Pushed(0, "not_connected")
             client = RelayClient(enrolment.relay_url, token=enrolment.token,
                                  transport=getattr(state, "relay_transport", None))  # fmt: skip
-            return push_pending(session, client, state.hlc, datetime.now(UTC))
+            pushed = push_pending(session, client, state.hlc, datetime.now(UTC))
+            if pushed.error:
+                return pushed
+            pulled = pull_pending(session, client, state.hlc, datetime.now(UTC))
+            return Pushed(pushed.sent, pulled.error)
 
     def _loop(self) -> None:
         wait = 0.0  # first round straight away

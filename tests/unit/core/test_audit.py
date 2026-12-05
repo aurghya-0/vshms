@@ -190,3 +190,52 @@ def test_cli_reports_ok_and_problems(session: Session, capsys: pytest.CaptureFix
     session.commit()
     assert cli.audit_verify(session) == 1
     assert "event 2" in capsys.readouterr().err
+
+
+def _other_computers_events(session: Session, chain: str, n: int) -> None:
+    """Events as another computer made them and sync brought them here: their own chain."""
+    prev = audit.GENESIS
+    for seq in range(1, n + 1):
+        moment = datetime(2026, 12, 5, 9, seq, tzinfo=UTC)
+        canonical = audit._canonical(seq, moment, "", "test.elsewhere", "", "", "{}")
+        event = audit.AuditEvent(chain=chain, seq=seq, occurred_at=moment, action="test.elsewhere",
+                                 prev_hash=prev, hash=audit._hash(prev, canonical))  # fmt: skip
+        session.add(event)
+        prev = event.hash
+    session.commit()
+
+
+def test_events_from_other_computers_keep_their_own_chain(session: Session) -> None:
+    add(session, 3)
+    _other_computers_events(session, "other-computer", 2)
+
+    add(session, 1)
+
+    result = audit.verify_chain(session)
+    mine = audit.own_chain(session)
+    seqs = session.scalars(
+        select(audit.AuditEvent.seq)
+        .where(audit.AuditEvent.chain == mine)
+        .order_by(audit.AuditEvent.seq)
+    ).all()
+    assert result == audit.ChainResult(True, 6)
+    assert list(seqs) == [1, 2, 3, 4]
+
+
+def test_a_changed_event_in_another_computers_chain_is_detected(session: Session) -> None:
+    add(session, 2)
+    _other_computers_events(session, "other-computer", 3)
+
+    session.execute(text("update core_audit_event set action = 'edited' "
+                         "where chain = 'other-computer' and seq = 2"))  # fmt: skip
+    session.commit()
+
+    result = audit.verify_chain(session)
+    assert (result.ok, result.bad_seq) == (False, 2)
+
+
+def test_this_databases_chain_id_stays_the_same(session: Session) -> None:
+    first = audit.own_chain(session)
+    session.commit()
+
+    assert audit.own_chain(session) == first and len(first) == 32

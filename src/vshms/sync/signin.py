@@ -16,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from vshms.core import accounts, audit
+from vshms.sync import device
 from vshms.sync.relay import RelayClient, RelayError
 
 
@@ -45,6 +46,11 @@ def _local_user(session: Session, answer: dict[str, object]) -> accounts.User:
             raise FirstSignInError("inactive")
         return user
     if not answer.get("first_admin"):
+        raise FirstSignInError("not_here_yet")
+    # The first administrator is made here only once this computer has the hospital's records:
+    # on a later computer they arrive by sync, with the hospital's own roles.
+    enrolment = device.current(session)
+    if enrolment is None or enrolment.pulled_at is None:
         raise FirstSignInError("not_here_yet")
     clash = session.scalars(
         select(accounts.User.id).where(accounts.User.username == username)
