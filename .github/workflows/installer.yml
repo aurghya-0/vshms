@@ -1,0 +1,80 @@
+name: Windows installer
+
+# Builds the windowed installer, installs it on the runner, proves the installed program sets up
+# its database and answers /health, then uninstalls it and checks the data stays. Runs by hand
+# (Actions > Windows installer > Run workflow) and whenever the packaging or start-up code changes.
+# This is not the clean-PC test: that needs a real Windows 10 machine (docs/adr/0006).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "packaging/**"
+      - "desktop/**"
+      - "migrations/env.py"
+      - "src/vshms/dbupgrade.py"
+      - ".github/workflows/installer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      VSHMS_DATA_DIR: ${{ runner.temp }}\vshms-data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install uv and Inno Setup
+        run: |
+          pip install uv
+          choco install innosetup -y --no-progress
+      - name: Build
+        shell: pwsh
+        run: ./packaging/build.ps1
+
+      - name: Install it (as a hospital would, for the current user only)
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\installer\VSHMS-Setup-*.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$env:RUNNER_TEMP\VSHMS" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "the installer failed ($($p.ExitCode))" }
+          "installer bytes: $($setup.Length)"
+          Get-ChildItem "$env:RUNNER_TEMP\VSHMS" -Recurse | Measure-Object Length -Sum | ForEach-Object { "installed bytes: $($_.Sum)" }
+
+      - name: First start creates the database; the second finds it up to date
+        shell: pwsh
+        run: |
+          foreach ($run in "first", "second") {
+            $out = "$env:RUNNER_TEMP\check-$run.txt"
+            $p = Start-Process "$env:RUNNER_TEMP\VSHMS\VSHMS.exe" -ArgumentList "--check",$out -PassThru
+            if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "VSHMS.exe --check did not finish in 120 s ($run start)" }
+            "$run start: $(Get-Content $out -ErrorAction SilentlyContinue)"
+            if ($p.ExitCode -ne 0) { throw "VSHMS.exe --check failed on the $run start" }
+          }
+          if (-not (Test-Path "$env:VSHMS_DATA_DIR\vshms.db")) { throw "no database was created" }
+          if (Test-Path "$env:VSHMS_DATA_DIR\backups\*") { throw "an up-to-date database was copied for no reason" }
+
+      - name: Uninstall keeps the hospital's data
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\VSHMS\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "the uninstaller failed ($($p.ExitCode))" }
+          # The uninstaller hands over to a copy of itself and returns early; give it time.
+          for ($i = 0; $i -lt 60 -and (Test-Path "$env:RUNNER_TEMP\VSHMS\VSHMS.exe"); $i++) { Start-Sleep -Milliseconds 500 }
+          if (Test-Path "$env:RUNNER_TEMP\VSHMS\VSHMS.exe") { throw "the program is still there" }
+          if (-not (Test-Path "$env:VSHMS_DATA_DIR\vshms.db")) { throw "uninstalling removed the database" }
+
+      - name: Start-up log (when something failed)
+        if: failure()
+        shell: pwsh
+        run: Get-Content "$env:VSHMS_DATA_DIR\logs\launcher.log" -ErrorAction SilentlyContinue
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VSHMS-Setup
+          path: dist/installer/VSHMS-Setup-*.exe
+          if-no-files-found: error

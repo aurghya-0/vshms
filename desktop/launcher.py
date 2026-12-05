@@ -2,10 +2,12 @@
 
 1. Allow one running instance: a second start finds the first one's address in
    ``<data_dir>/launcher.json`` and opens the existing server in a window instead.
-2. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a thread.
-3. Wait until ``/health`` answers, then open a pywebview window on it. With no ``.env`` next to
+2. Bring the database up to this version (``vshms.dbupgrade``), copying it first if it holds
+   records. If that fails, say so in a message box and stop: never run on a half-updated file.
+3. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a thread.
+4. Wait until ``/health`` answers, then open a pywebview window on it. With no ``.env`` next to
    the program yet, the window opens on the first-start questions (``vshms.ui.first_start``).
-4. When the window closes, stop the server and exit, leaving no process behind.
+5. When the window closes, stop the server and exit, leaving no process behind.
 
 NOT yet verified on Windows 10/11 (this was written and tested on Linux without a display).
 The pure parts (port, health wait, single-instance record) are unit-tested; the window itself
@@ -14,18 +16,24 @@ needs a manual check. ``pywebview`` (extra ``desktop``) is imported only when th
 
 import http.client
 import json
+import logging
 import os
 import socket
 import sys
 import threading
 import time
 from collections.abc import Callable
+from datetime import UTC, datetime
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import uvicorn
+from pydantic import ValidationError
 
+from vshms import dbupgrade
 from vshms.config import Settings
+from vshms.i18n import load_translations, translate
 from vshms.main import create_app
 from vshms.ui.first_start import env_for_this_start
 
@@ -33,6 +41,11 @@ HOST = "127.0.0.1"
 STATE_FILE = "launcher.json"
 START_TIMEOUT = 20.0
 TITLE = "VSHMS"
+LOG_FILE = "launcher.log"
+# Before the settings are read there is no language to translate into, so this one is English.
+SETTINGS_WRONG = "VSHMS could not read its settings file. Ask your VSHMS provider to check it."
+
+log = logging.getLogger("vshms.launcher")
 
 
 def free_port() -> int:
@@ -98,7 +111,12 @@ class Server:
 
     def __init__(self, settings: Settings, port: int, first_start_env: Path | None = None) -> None:
         app = create_app(settings, first_start_env=first_start_env)
-        config = uvicorn.Config(app, host=HOST, port=port, log_level="warning", lifespan="on")
+        # log_config=None: Uvicorn's own console logging needs a console, and the installed
+        # program has none (its formatter calls sys.stdout.isatty(), and sys.stdout is None).
+        # Its messages go to the root logger instead: the log file when installed.
+        config = uvicorn.Config(
+            app, host=HOST, port=port, log_level="warning", log_config=None, lifespan="on"
+        )
         self.server = uvicorn.Server(config)
         self.thread = threading.Thread(target=self.server.run, name="vshms-server", daemon=True)
 
@@ -108,6 +126,53 @@ class Server:
     def stop(self, *, timeout: float = 10.0) -> None:
         self.server.should_exit = True
         self.thread.join(timeout)
+
+
+def start_log(data_dir: Path) -> Path:
+    """Write start-up problems to ``<data_dir>/logs/launcher.log``: the installed program has no
+    console to print them on. Only versions, paths and error types go in, never patient data."""
+    folder = data_dir / "logs"
+    folder.mkdir(parents=True, exist_ok=True)
+    handler = RotatingFileHandler(
+        folder / LOG_FILE, maxBytes=1_000_000, backupCount=3, encoding="utf-8"
+    )
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.addHandler(handler)
+    root.setLevel(logging.INFO)
+    return folder / LOG_FILE
+
+
+def prepare_database(
+    settings: Settings,
+    *,
+    tell: Callable[[str], object],
+    now: Callable[[], datetime] = lambda: datetime.now(UTC),
+) -> bool:
+    """Bring the database up to date before the server opens it. On failure, ``tell`` the person
+    why in the hospital's language, and return False."""
+    try:
+        result = dbupgrade.upgrade(settings, now=now())
+    except dbupgrade.UpgradeError as error:
+        log.exception("database update failed")
+        tables = load_translations()
+        tell(error.words(lambda text: translate(tables, settings.default_language, text)))
+        return False
+    if result.changed:
+        log.info(
+            "database updated from %s to %s; copy: %s", result.before, result.after, result.snapshot
+        )
+    return True
+
+
+def tell_user(message: str) -> None:  # pragma: no cover - needs a display
+    """A message box on Windows (the installed program has no console); printed elsewhere."""
+    if sys.platform == "win32":
+        import ctypes
+
+        ctypes.windll.user32.MessageBoxW(None, message, TITLE, 0x10)  # 0x10: error icon
+    else:
+        print(message, file=sys.stderr)
 
 
 def open_window(url: str) -> None:  # pragma: no cover - needs a display
@@ -121,6 +186,10 @@ def check(result_file: Path, settings: Settings) -> int:
     """Start the server, wait for /health, record how long that took, stop. No window: used by
     the installer build to prove the packaged program starts, and to time a cold start."""
     started = time.monotonic()
+    told: list[str] = []  # the installed program has no console: problems go in the file
+    if not prepare_database(settings, tell=told.append):
+        result_file.write_text(f"FAILED database update: {' '.join(told)}\n", "utf-8")
+        return 1
     server = Server(settings, port := free_port())
     server.start()
     try:
@@ -139,20 +208,32 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
         # The installed program keeps its .env next to VSHMS.exe, whatever folder the shortcut
         # starts in, so the settings are found every time.
         os.chdir(Path(sys.executable).parent)
-    settings = Settings()
+    try:
+        settings = Settings()
+    except ValidationError as error:
+        start_log(Settings.model_fields["data_dir"].get_default(call_default_factory=True))
+        log.error("the settings file has mistakes in: %s", [e["loc"] for e in error.errors()])
+        tell_user(f"{SETTINGS_WRONG} ({Path('.env').resolve()})")
+        return 1
+    if getattr(sys, "frozen", False):
+        start_log(settings.data_dir)
     if args[:1] == ["--check"] and len(args) == 2:
         return check(Path(args[1]), settings)
     existing = running_instance(settings.data_dir)
     if existing is not None:
         open_window(existing)  # a second start shows the same hospital data, not a second server
         return 0
+    if not prepare_database(settings, tell=tell_user):
+        return 1
     port = free_port()
     url = f"http://{HOST}:{port}"
     server = Server(settings, port, first_start_env=env_for_this_start())
     server.start()
     try:
         if not wait_until_healthy(url):
-            print("VSHMS could not start its local server.")
+            log.error("the local server did not answer within %s s", START_TIMEOUT)
+            tables = load_translations()
+            tell_user(translate(tables, settings.default_language, dbupgrade.START_FAILED))
             return 1
         record_instance(settings.data_dir, url)
         open_window(url)

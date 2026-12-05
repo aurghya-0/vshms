@@ -3,6 +3,7 @@
 from logging.config import fileConfig
 
 from alembic import context
+from sqlalchemy import Engine
 
 import vshms.admin.models
 import vshms.billing.models
@@ -21,7 +22,7 @@ import vshms.stock.models
 import vshms.sync.device
 import vshms.sync.inbox
 import vshms.sync.outbox  # noqa: F401
-from vshms.config import get_settings
+from vshms.config import Settings, get_settings
 from vshms.db import Base, make_engine
 
 config = context.config
@@ -31,9 +32,15 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
+def _settings() -> Settings:
+    """The settings the caller passed (vshms.dbupgrade, tests), else the environment's."""
+    given = config.attributes.get("settings")
+    return given if isinstance(given, Settings) else get_settings()
+
+
 def run_migrations_offline() -> None:
     context.configure(
-        url=get_settings().resolved_database_url,
+        url=_settings().resolved_database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         render_as_batch=True,
@@ -43,7 +50,14 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    engine = make_engine(get_settings())
+    engine = make_engine(_settings())
+    try:
+        _migrate(engine)
+    finally:
+        engine.dispose()  # let the file go: a backup or restore may follow (Windows locks it)
+
+
+def _migrate(engine: Engine) -> None:
     with engine.connect() as connection:
         sqlite = connection.dialect.name == "sqlite"
         if sqlite:
