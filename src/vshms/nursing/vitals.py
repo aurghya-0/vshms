@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from vshms.core import audit
 from vshms.ipd import admissions as adm
 from vshms.nursing import news2
+from vshms.nursing.models import NURSING_POLICY_ID as POLICY_ID
 from vshms.nursing.models import NursingPolicy, NursingVoid, Spo2Scale, VitalSigns
 
 CLOCK_SKEW = timedelta(minutes=2)
@@ -81,7 +82,7 @@ def change_temp_unit(session: Session, *, unit: str, actor_id: str, now: datetim
         raise VitalsError("Choose °C or °F")
     row = session.scalars(select(NursingPolicy).where(NursingPolicy.deleted.is_(False))).first()
     if row is None:
-        row = NursingPolicy()
+        row = NursingPolicy(id=POLICY_ID)
         session.add(row)
     row.temp_unit = unit
     session.flush()

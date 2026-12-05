@@ -53,6 +53,7 @@ class StaffMember:
     role_codes: list[str]
     doctor: Practitioner | None
     locked_until: datetime | None = None  # too many wrong tries on this computer
+    has_pin: bool = True  # has chosen a PIN on this computer (online installs: one per computer)
 
 
 # ---- reading ----------------------------------------------------------------------------------
@@ -64,9 +65,12 @@ def doctor_for(session: Session, user_id: str) -> Practitioner | None:
     ).first()
 
 
-def _locked_until(session: Session, user_id: str) -> datetime | None:
+def _pin(session: Session, user_id: str) -> tuple[datetime | None, bool]:
+    """When the person's PIN here is locked until, and whether they have a PIN here at all."""
     found = session.get(accounts.DevicePin, user_id)
-    return found.locked_until if found is not None else None
+    if found is None:
+        return None, False
+    return found.locked_until, bool(found.pin_hash)
 
 
 def staff(session: Session) -> list[StaffMember]:
@@ -80,7 +84,7 @@ def staff(session: Session) -> list[StaffMember]:
             u,
             accounts.role_codes_for(session, u.id),
             doctor_for(session, u.id),
-            _locked_until(session, u.id),
+            *_pin(session, u.id),
         )
         for u in users
     ]
@@ -92,7 +96,7 @@ def member(session: Session, user_id: str) -> StaffMember:
         raise StaffError("No such staff member")
     return StaffMember(
         user, accounts.role_codes_for(session, user.id), doctor_for(session, user.id),
-        _locked_until(session, user.id),
+        *_pin(session, user.id),
     )  # fmt: skip
 
 

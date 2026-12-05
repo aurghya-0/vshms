@@ -18,7 +18,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    # Only a guard against a hung run. Windows runners take about 1.5x as long as Ubuntu and vary
+    # a lot from run to run; the full suite (with the sync simulation and durability tests) took
+    # 14-20 minutes there in December 2026, so 20 cut off healthy runs.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

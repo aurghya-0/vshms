@@ -211,3 +211,27 @@ def test_a_run_of_bed_numbers_is_distinct_consecutive_and_keeps_its_prefix(
     assert all(x.startswith(prefix.upper()) for x in labels)
     assert numbers == list(range(start, start + count))
     assert all(len(x) - len(prefix) >= len(f"{start:0{width}d}") for x in labels)
+
+
+def test_each_branch_sees_only_its_own_wards_and_beds(session: Session) -> None:
+    from vshms.db import make_session_factory
+
+    general(session)
+    session.commit()
+    category_id = session.scalars(select(BedCategory.id)).one()
+    bind = session.get_bind()
+    branch_a = make_session_factory(bind, site_id="A", device_id="1")()  # type: ignore[arg-type]
+    branch_b = make_session_factory(bind, site_id="B", device_id="2")()  # type: ignore[arg-type]
+    for branch, name in ((branch_a, "Test ward A"), (branch_b, "Test ward B")):
+        made = beds.add_ward(branch, name=name, actor_id="", now=NOW)
+        beds.add_beds(branch, ward_id=made.id, first_label="1", count=2, room="",
+                      category_id=category_id, actor_id="", now=NOW)  # fmt: skip
+        branch.commit()
+
+    seen_a = [w.ward.name for w in beds.wards(branch_a)]
+    same_name_in_b = beds.add_ward(branch_b, name="Test ward A", actor_id="", now=NOW)
+
+    assert seen_a == ["Test ward A"] and beds.bed_count(branch_a) == 2
+    assert same_name_in_b.name == "Test ward A"  # names only need to differ within a branch
+    branch_a.close()
+    branch_b.close()

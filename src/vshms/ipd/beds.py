@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from vshms.core import audit
+from vshms.db import this_site
 from vshms.ipd.models import Bed, BedCategory, Ward
 
 MAX_BEDS_AT_ONCE = 100
@@ -86,10 +87,13 @@ def categories(session: Session) -> list[BedCategory]:
 
 
 def wards(session: Session) -> list[WardBeds]:
-    """Every ward with its beds in label order (out-of-service beds included)."""
+    """This branch's wards, each with its beds in label order (out-of-service beds included).
+    Wards sync hospital-wide (admissions point at their beds), so other branches' are left out."""
     result = []
     for ward in session.scalars(
-        select(Ward).where(Ward.deleted.is_(False)).order_by(Ward.active.desc(), Ward.name)
+        select(Ward)
+        .where(Ward.deleted.is_(False), Ward.site_id == this_site(session))
+        .order_by(Ward.active.desc(), Ward.name)
     ):
         rows = session.execute(
             select(Bed, BedCategory)
@@ -103,7 +107,8 @@ def wards(session: Session) -> list[WardBeds]:
 
 def bed_count(session: Session) -> int:
     return session.scalar(
-        select(func.count()).select_from(Bed).where(Bed.deleted.is_(False), Bed.active.is_(True))
+        select(func.count()).select_from(Bed).join(Ward, Ward.id == Bed.ward_id)
+        .where(Bed.deleted.is_(False), Bed.active.is_(True), Ward.site_id == this_site(session))
     ) or 0  # fmt: skip
 
 

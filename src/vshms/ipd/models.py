@@ -16,6 +16,7 @@ from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Tex
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -171,6 +172,9 @@ class IpdCharge(SyncBase, Base):
     returns_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
     entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+IPD_POLICY_ID = fixed_id("ipd_policy")  # one row for the hospital, the same id everywhere
 
 
 class IpdPolicy(SyncBase, Base):

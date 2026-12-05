@@ -8,7 +8,7 @@
 //   device_code         its current device code, kept if it has records
 //
 // Answers:
-//   200 {token, device_id, device_code, site: {code, name}, hospital: {code, name}}
+//   200 {token, device_id, device_code, first_at_site, site: {code, name}, hospital: {code, name}}
 //   200 {choose_site: [{code, name}, ...]}   the password was right; ask which branch
 //   401 wrong_password (also for an unknown hospital) · 423 locked {until}
 //   400 bad_request · unknown_site · 409 has_data_refused · 503 hospital_not_ready
@@ -127,10 +127,19 @@ export async function enrol(request: Request, env: Env, now: Date): Promise<Resp
       if (String(error).includes("UNIQUE")) continue;
       throw error;
     }
+    // The first working computer of a branch issues plain OPD tokens (A-07); others add their
+    // code (A2-07). Decided after the insert, so two computers enrolling at once can't both be first.
+    const first = await env.CONTROL.prepare(
+      `SELECT id FROM device WHERE hospital = ? AND site = ? AND revoked_at IS NULL
+        ORDER BY enrolled_at, rowid LIMIT 1`,
+    )
+      .bind(code, site.code)
+      .first<{ id: string }>();
     return json({
       token,
       device_id: id,
       device_code: deviceCode,
+      first_at_site: first?.id === id,
       site,
       hospital: { code: hospital.code, name: hospital.name },
     });

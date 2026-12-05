@@ -106,6 +106,8 @@ POT = SRC / "locale" / "messages.pot"
 SHELL_AND_LOGIN = [
     "templates/base.html",
     "templates/auth/login.html",
+    "templates/auth/first.html",
+    "templates/connect.html",
     "templates/errors/denied.html",
     "templates/errors/module_off.html",
     "templates/errors/session.html",

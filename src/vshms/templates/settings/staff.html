@@ -29,7 +29,7 @@
 <tbody>{% for p in people %}<tr>
 <td><b>{{ p.user.full_name }}</b><br><span class="hint">{{ p.user.username }}</span></td>
 <td>{% for r in roles if r.code in p.role_codes %}<span class="badge">{{ role_name(r) }}</span> {% endfor %}</td>
-<td>{% if not p.user.active %}<span class="badge badge--danger">{{ _('Switched off') }}</span>{% elif p.locked_until %}<span class="badge badge--warn">{{ _('May be locked out') }}</span>{% else %}<span class="badge badge--ok">{{ _('Can sign in') }}</span>{% endif %}</td>
+<td>{% if not p.user.active %}<span class="badge badge--danger">{{ _('Switched off') }}</span>{% elif p.locked_until %}<span class="badge badge--warn">{{ _('May be locked out') }}</span>{% elif online and not p.has_pin %}<span class="badge" title="{{ _('Signs in with their password the first time on this computer, then chooses a PIN') }}">{{ _('No PIN here yet') }}</span>{% else %}<span class="badge badge--ok">{{ _('Can sign in') }}</span>{% endif %}</td>
 <td><a class="btn btn--sm" href="/settings/staff/{{ p.user.id }}">{{ icon('user') }}{{ _('Change') }}</a></td></tr>{% endfor %}</tbody></table></div>
 {% else %}<div class="empty"><h2>{{ _('No staff yet') }}</h2></div>{% endif %}
 </section>
