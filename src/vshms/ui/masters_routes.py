@@ -161,6 +161,23 @@ async def add_item(request: Request, db: DbSession, _: Masters) -> Response:
     return _back(done=f"{item.name} added ({item.code}).")
 
 
+@router.post("/stock/masters/items/{item_id}/tax")
+async def change_item_tax(
+    item_id: str, request: Request, db: DbSession, user: Masters, now: Now
+) -> Response:
+    form = await request.form()
+    try:
+        item = services.set_item_tax(
+            db, item_id=item_id, gst_rate_bp=gst_basis_points(formparse.text(form, "gst_rate")),
+            hsn_code=formparse.text(form, "hsn_code"), actor_id=user.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except (StockError, ValueError) as error:
+        db.rollback()
+        return _back(problem=str(error))
+    return _back(done=f"{item.name}: GST and HSN saved. New sales use them.")
+
+
 @router.post("/stock/masters/suppliers")
 async def add_supplier(request: Request, db: DbSession, _: Masters) -> Response:
     form = await request.form()
