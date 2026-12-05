@@ -3,7 +3,8 @@
 1. Allow one running instance: a second start finds the first one's address in
    ``<data_dir>/launcher.json`` and opens the existing server in a window instead.
 2. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a thread.
-3. Wait until ``/health`` answers, then open a pywebview window on it.
+3. Wait until ``/health`` answers, then open a pywebview window on it. With no ``.env`` next to
+   the program yet, the window opens on the first-start questions (``vshms.ui.first_start``).
 4. When the window closes, stop the server and exit, leaving no process behind.
 
 NOT yet verified on Windows 10/11 (this was written and tested on Linux without a display).
@@ -26,6 +27,7 @@ import uvicorn
 
 from vshms.config import Settings
 from vshms.main import create_app
+from vshms.ui.first_start import env_for_this_start
 
 HOST = "127.0.0.1"
 STATE_FILE = "launcher.json"
@@ -94,10 +96,9 @@ def forget_instance(data_dir: Path) -> None:
 class Server:
     """Uvicorn in a background thread that can be stopped from outside."""
 
-    def __init__(self, settings: Settings, port: int) -> None:
-        config = uvicorn.Config(
-            create_app(settings), host=HOST, port=port, log_level="warning", lifespan="on"
-        )
+    def __init__(self, settings: Settings, port: int, first_start_env: Path | None = None) -> None:
+        app = create_app(settings, first_start_env=first_start_env)
+        config = uvicorn.Config(app, host=HOST, port=port, log_level="warning", lifespan="on")
         self.server = uvicorn.Server(config)
         self.thread = threading.Thread(target=self.server.run, name="vshms-server", daemon=True)
 
@@ -134,6 +135,10 @@ def check(result_file: Path, settings: Settings) -> int:
 
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a display
     args = sys.argv[1:] if argv is None else argv
+    if getattr(sys, "frozen", False):
+        # The installed program keeps its .env next to VSHMS.exe, whatever folder the shortcut
+        # starts in, so the settings are found every time.
+        os.chdir(Path(sys.executable).parent)
     settings = Settings()
     if args[:1] == ["--check"] and len(args) == 2:
         return check(Path(args[1]), settings)
@@ -143,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
         return 0
     port = free_port()
     url = f"http://{HOST}:{port}"
-    server = Server(settings, port)
+    server = Server(settings, port, first_start_env=env_for_this_start())
     server.start()
     try:
         if not wait_until_healthy(url):

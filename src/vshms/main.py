@@ -4,6 +4,8 @@ Run during development with:
     uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 """
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
@@ -19,6 +21,7 @@ from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
+from vshms.ui.first_start import env_for_this_start, install_first_start
 from vshms.ui.handover_routes import router as handover_ui_router
 from vshms.ui.ipd_routes import router as ipd_ui_router
 from vshms.ui.masters_routes import router as masters_ui_router
@@ -35,8 +38,13 @@ from vshms.ui.templating import PACKAGE_DIR
 from vshms.ui.ward_routes import router as ward_ui_router
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
-    settings = settings or get_settings()
+def create_app(settings: Settings | None = None, *, first_start_env: Path | None = None) -> FastAPI:
+    """Build the app. Called with no settings (``uvicorn --factory``), it reads them itself and,
+    if there is no ``.env`` yet, asks the first-start questions in the browser. A caller that
+    passes settings (tests, the desktop launcher) asks only if it passes ``first_start_env``."""
+    if settings is None:
+        settings = get_settings()
+        first_start_env = first_start_env or env_for_this_start()
     app = FastAPI(
         title="VSHMS",
         version=__version__,
@@ -76,6 +84,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     install_denied_page(app)
     install_module_handler(app)
+    install_first_start(app, first_start_env)
     app.include_router(auth_ui_router)
     app.include_router(stock_router)
     app.include_router(masters_ui_router)

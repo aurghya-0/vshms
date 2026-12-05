@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:05+0530\n"
+"POT-Creation-Date: 2026-12-05 11:43+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,6 +29,11 @@ msgstr ""
 msgid "%(n)d min ago"
 msgstr ""
 
+msgid ""
+"1 to 4 letters or digits, different on every computer. It is part of "
+"every bill and UHID number made here, so do not change it later."
+msgstr ""
+
 msgid "12 means leaving after 12 noon counts the discharge day"
 msgstr ""
 
@@ -44,6 +49,11 @@ msgstr ""
 msgid ""
 "A doctor who signs in to VSHMS is added under Staff with the Doctor role."
 " Add a visiting consultant who never signs in here."
+msgstr ""
+
+msgid ""
+"A few questions before VSHMS is used here. Leave a line empty if you do "
+"not know it yet; you can change everything later in the settings file."
 msgstr ""
 
 msgid ""
@@ -71,6 +81,9 @@ msgid ""
 "during a day, that day is charged at the dearer bed."
 msgstr ""
 
+msgid "A settings file already exists"
+msgstr ""
+
 msgid "A vomit or stool not measured can be charted without an amount."
 msgstr ""
 
@@ -81,6 +94,12 @@ msgid "ABHA"
 msgstr ""
 
 msgid "ABHA number or address"
+msgstr ""
+
+msgid "About the hospital"
+msgstr ""
+
+msgid "About this computer"
 msgstr ""
 
 msgid "Absconded"
@@ -546,6 +565,9 @@ msgstr ""
 msgid "Choose a free bed"
 msgstr ""
 
+msgid "Choose one of the languages in the list."
+msgstr ""
+
 msgid "Choose the bed"
 msgstr ""
 
@@ -575,13 +597,27 @@ msgstr ""
 msgid "Clinical Establishment Reg. No."
 msgstr ""
 
+msgid "Clinical Establishment registration number"
+msgstr ""
+
+msgid ""
+"Close VSHMS and start it again to use them. Until then it runs with the "
+"default settings."
+msgstr ""
+
 msgid "Close indent"
 msgstr ""
 
 msgid "Close order"
 msgstr ""
 
+msgid "Cloud relay address (https://...)"
+msgstr ""
+
 msgid "Code"
+msgstr ""
+
+msgid "Code for this computer"
 msgstr ""
 
 msgid "Collected today"
@@ -769,7 +805,16 @@ msgstr ""
 msgid "Duplicate copy"
 msgstr ""
 
+msgid "Each person can change their own."
+msgstr ""
+
 msgid "Earliest-expiring batches are used first."
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Emergency phone"
 msgstr ""
 
 msgid "Emergency, 24 hours"
@@ -903,6 +948,9 @@ msgstr ""
 msgid "First bed number"
 msgstr ""
 
+msgid "First start"
+msgstr ""
+
 msgid "Fix the highlighted fields and save again."
 msgstr ""
 
@@ -988,6 +1036,9 @@ msgstr ""
 msgid "Give money back"
 msgstr ""
 
+msgid "Given by your VSHMS provider."
+msgstr ""
+
 msgid "Given out twice"
 msgstr ""
 
@@ -1028,7 +1079,13 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+msgid "Hospital code"
+msgstr ""
+
 msgid "Hospital details missing from the paper"
+msgstr ""
+
+msgid "Hospital name"
 msgstr ""
 
 msgid "House, street, village or locality"
@@ -1172,6 +1229,9 @@ msgid ""
 "wrong, void it and issue a new one."
 msgstr ""
 
+msgid "It was written while these questions were open, so it was left as it is."
+msgstr ""
+
 msgid "Item"
 msgstr ""
 
@@ -1215,6 +1275,9 @@ msgstr ""
 msgid ""
 "Leave blank if not known yet. A sale will not price the item until it is "
 "set."
+msgstr ""
+
+msgid "Leave empty if the hospital is not registered."
 msgstr ""
 
 msgid "Leave out what was not taken."
@@ -1334,6 +1397,9 @@ msgid "Medium"
 msgstr ""
 
 msgid "Midnights: one day for each midnight in a bed"
+msgstr ""
+
+msgid "Minutes without a click before the screen locks"
 msgstr ""
 
 msgid "Mobile"
@@ -1678,6 +1744,15 @@ msgstr ""
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr ""
 
+msgid "Online sync"
+msgstr ""
+
+msgid ""
+"Online sync through the VSHMS cloud is not available yet. If your "
+"provider has given you an address and a hospital code, they can be saved "
+"now for when it is."
+msgstr ""
+
 msgid "Only"
 msgstr ""
 
@@ -1859,6 +1934,9 @@ msgid "Print the discharge slip"
 msgstr ""
 
 msgid "Printed"
+msgstr ""
+
+msgid "Printed on bills, receipts and cards."
 msgstr ""
 
 msgid "Pulse"
@@ -2066,6 +2144,9 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
+msgid "Save cloud details"
+msgstr ""
+
 msgid "Save goods received"
 msgstr ""
 
@@ -2073,6 +2154,9 @@ msgid "Save only"
 msgstr ""
 
 msgid "Save rates"
+msgstr ""
+
+msgid "Save settings"
 msgstr ""
 
 msgid "Save the bill"
@@ -2096,6 +2180,9 @@ msgstr ""
 msgid ""
 "Schedule H1, X and narcotic sales are entered in the statutory register "
 "automatically."
+msgstr ""
+
+msgid "Screen language"
 msgstr ""
 
 msgid "Screen locked"
@@ -2187,7 +2274,16 @@ msgid ""
 " off the paper until then."
 msgstr ""
 
+msgid "Set up this computer"
+msgstr ""
+
 msgid "Sets on hand to what you counted; the difference is recorded."
+msgstr ""
+
+msgid "Settings file"
+msgstr ""
+
+msgid "Settings saved"
 msgstr ""
 
 msgid "Sex"
@@ -2238,7 +2334,15 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid ""
+"Skipping writes nothing; these questions come back the next time VSHMS "
+"starts."
+msgstr ""
+
 msgid "Solo · works offline"
+msgstr ""
+
+msgid "Some answers were not accepted. Check the lines marked below."
 msgstr ""
 
 msgid "Some details need attention."
@@ -2260,6 +2364,9 @@ msgid "Start a purchase order from these"
 msgstr ""
 
 msgid "Start bill"
+msgstr ""
+
+msgid "Start with the default settings"
 msgstr ""
 
 msgid "Starts"
@@ -2407,6 +2514,9 @@ msgstr ""
 msgid "That PIN is not right. 1 try left."
 msgstr ""
 
+msgid "The address must start with https:// and have no spaces."
+msgstr ""
+
 msgid "The chart day starts at"
 msgstr ""
 
@@ -2477,6 +2587,9 @@ msgstr ""
 msgid "To billing"
 msgstr ""
 
+msgid "To change anything later, edit it with a text editor and restart VSHMS."
+msgstr ""
+
 msgid "To issue"
 msgstr ""
 
@@ -2518,6 +2631,9 @@ msgid "Tube feed"
 msgstr ""
 
 msgid "Two computers gave out the same bed while offline."
+msgstr ""
+
+msgid "Type a whole number of minutes from 1 to 480."
 msgstr ""
 
 msgid ""
@@ -2567,6 +2683,12 @@ msgid "Usable in store"
 msgstr ""
 
 msgid "Usable now"
+msgstr ""
+
+msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
+msgstr ""
+
+msgid "Use up to 16 letters or digits, with no spaces."
 msgstr ""
 
 msgid "Username"

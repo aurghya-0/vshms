@@ -1,0 +1,33 @@
+{#- After the first-start questions: the settings file is written; a restart applies it. -#}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ _('Set up this computer') }} · VSHMS</title>
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+</head>
+<body>
+  {% include "partials/_sprite.html" %}
+  {% from "partials/_icon.html" import icon %}
+  <main class="bare">
+    <div class="login login--wide">
+      <div class="login__brand">
+        <span class="brand__mark" aria-hidden="true">V</span>
+        <div class="brand__name"><strong style="font-size: var(--text-md)">VSHMS</strong><span>{{ _('First start') }}</span></div>
+      </div>
+      <div class="login__panel" role="status">
+        {% if written %}
+        <h1>{{ icon('check') }} {{ _('Settings saved') }}</h1>
+        <p>{{ _('Close VSHMS and start it again to use them. Until then it runs with the default settings.') }}</p>
+        {% else %}
+        <h1>{{ _('A settings file already exists') }}</h1>
+        <p>{{ _('It was written while these questions were open, so it was left as it is.') }}</p>
+        {% endif %}
+        <p class="hint">{{ _('Settings file') }}: <code>{{ path }}</code>. {{ _('To change anything later, edit it with a text editor and restart VSHMS.') }}</p>
+        <p><a class="btn" href="/">{{ _('Continue') }}</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

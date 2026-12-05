@@ -1,7 +1,9 @@
 """First-start questions that write the ``.env`` file (``uv run vshms setup-env``).
 
-The run scripts call this when there is no ``.env`` yet. Every answer is checked with the same
-rules the app uses when it reads its settings, so a typo is caught here, not at start-up. Pressing
+The run scripts call this when there is no ``.env`` yet; the app asks the same questions on its
+first-start screen (``vshms.ui.first_start``) when it starts without one. Every answer is checked
+with the same rules the app uses when it reads its settings, so a typo is caught here, not at
+start-up. Pressing
 Enter keeps the default (or leaves an optional line out). The file is written only once every
 question is answered, and an existing ``.env`` is never overwritten.
 
@@ -9,7 +11,7 @@ Legal and tax values (GST thresholds, the tax note) are not asked: they stay at 
 defaults until the hospital's CA confirms them (see config.py).
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -87,6 +89,28 @@ def problem(key: str, value: str) -> str:
     return ""
 
 
+def check_answers(
+    values: Mapping[str, str], *, cloud: bool
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Answers typed on the first-start screen, checked like the terminal questions.
+
+    Only the questions' own settings are read, so a posted form can never set anything else
+    (the database address, say). Spaces are tidied; an empty answer takes the question's default
+    or is left out. The cloud answers count only when ``cloud`` is ticked. Returns the answers to
+    write and, for any that are refused, the reason in plain words, keyed by setting."""
+    wanted = [*HOSPITAL, *COMPUTER, *(CLOUD if cloud else [])]
+    answers: dict[str, str] = {}
+    problems: dict[str, str] = {}
+    for question in wanted:
+        answer = " ".join(str(values.get(question.key, "")).split()) or question.default
+        why = problem(question.key, answer) if answer else ""
+        if why:
+            problems[question.key] = question.rule or why
+        elif answer:
+            answers[question.key] = answer
+    return answers, problems
+
+
 def _ask_one(question: Question, ask: Ask, say: Say) -> str:
     if question.hint:
         say(f"  {question.hint}")
@@ -128,7 +152,7 @@ def _quoted(value: str) -> str:
 
 def render(answers: dict[str, str]) -> str:
     lines = [
-        "# VSHMS settings for this computer, written by `uv run vshms setup-env`.",
+        "# VSHMS settings for this computer, from the first-start questions.",
         "# Edit with a text editor and restart the app. Every setting is described in",
         "# src/vshms/config.py. Never share this file or commit it to git.",
         "",

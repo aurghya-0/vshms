@@ -53,6 +53,8 @@ Linux, macOS, WSL or Git Bash:
 
 Each answer is checked straight away. A wrong one is explained and asked again. The answers are saved to `.env` in the project folder, and the questions are never asked again once it exists. To change something later, edit `.env` in a text editor and restart. To ask the questions without starting the app, run `uv run vshms setup-env`.
 
+If the app starts without a `.env` (the script was run with `-NoQuestions`, its input was redirected, or the installed desktop program starts for the first time), the same questions appear in the browser instead, on a "Set up this computer" screen. Only a browser on the same computer sees it; other PCs on the network see the normal app. "Save settings" writes `.env` (next to `VSHMS.exe` for the installed program), and VSHMS must then be closed and started again to use it. "Start with the default settings" writes nothing, and the questions come back on the next start. The screen is not shown when the settings come from `VSHMS_` environment variables instead.
+
 The browser opens at http://127.0.0.1:8710 and you should see the reception home screen. Stop the app with `Ctrl+C` in its window.
 
 ### Starting the app later (Windows)

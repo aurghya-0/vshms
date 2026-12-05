@@ -123,3 +123,41 @@ def test_the_command_writes_where_it_is_told(
     code = cli.main(["setup-env", "--path", str(path)])
 
     assert code == 0 and load(path).hospital_name == 'Asha "Seva" Nursing Home'
+
+
+def test_screen_answers_are_tidied_checked_and_given_their_defaults() -> None:
+    answers, problems = envfile.check_answers(
+        {"hospital_name": "  Asha   Nursing Home ", "device_code": "", "idle_lock_minutes": ""},
+        cloud=False,
+    )
+
+    assert problems == {}
+    assert answers == {"hospital_name": "Asha Nursing Home", "device_code": "1",
+                       "default_language": "en", "idle_lock_minutes": "10"}  # fmt: skip
+
+
+def test_screen_answers_that_break_a_rule_say_why_in_plain_words() -> None:
+    _, problems = envfile.check_answers(
+        {"device_code": "KM-01", "idle_lock_minutes": "0", "default_language": "fr"}, cloud=False
+    )
+
+    assert set(problems) == {"device_code", "idle_lock_minutes", "default_language"}
+    assert "1 to 4 letters or digits" in problems["device_code"]
+
+
+def test_cloud_answers_count_only_when_cloud_is_chosen() -> None:
+    posted = {"cloud_url": "http://not-https.example", "hospital_code": "KMH"}
+
+    ignored, none = envfile.check_answers(posted, cloud=False)
+    _, refused = envfile.check_answers(posted, cloud=True)
+
+    assert none == {} and "cloud_url" not in ignored and "hospital_code" not in ignored
+    assert set(refused) == {"cloud_url"}
+
+
+def test_a_posted_form_cannot_set_anything_but_the_questions() -> None:
+    answers, _ = envfile.check_answers(
+        {"database_url": "postgresql://elsewhere", "data_dir": "C:/", "debug": "true"}, cloud=True
+    )
+
+    assert not {"database_url", "data_dir", "debug"} & set(answers)
