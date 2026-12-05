@@ -89,6 +89,7 @@ def seed(session: Session, today: date, now: datetime, device_code: str) -> bool
             session, code=seed_item.code, name=seed_item.name, store_kind=seed_item.kind,
             unit=seed_item.unit, pack_size=seed_item.pack, gst_rate_bp=seed_item.gst_bp,
             schedule=seed_item.schedule, reorder_level=seed_item.reorder,
+            generic_name=seed_item.name if seed_item.kind is P else "",
         )  # fmt: skip
         store = pharmacy if seed_item.kind is P else general
         supplier = suppliers[0] if seed_item.kind is P else suppliers[1]

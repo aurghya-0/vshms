@@ -1019,7 +1019,8 @@ def test_the_masters_screen_adds_a_medicine_with_its_gst_and_schedule(
     response = ui.post(
         "/stock/masters/items",
         data={
-            "name": "Montelukast 10 mg tablet", "unit": "tablet", "pack_size": "10",
+            "name": "Montelukast 10 mg tablet", "generic_name": "Montelukast 10 mg",
+            "unit": "tablet", "pack_size": "10",
             "gst_rate": "12", "schedule": "H", "reorder_level": "50",
         },
         follow_redirects=True,
@@ -1034,7 +1035,14 @@ def test_the_masters_screen_adds_a_medicine_with_its_gst_and_schedule(
 def test_a_medicine_added_on_the_masters_screen_can_be_received(
     ui: TestClient, app: FastAPI
 ) -> None:
-    ui.post("/stock/masters/items", data={"name": "Montelukast 10 mg tablet", "gst_rate": "12"})
+    ui.post(
+        "/stock/masters/items",
+        data={
+            "name": "Montelukast 10 mg tablet",
+            "generic_name": "Montelukast 10 mg",
+            "gst_rate": "12",
+        },
+    )
 
     found = ui.get("/stock/receive/items", params={"q": "montelukast"})
 
@@ -1044,10 +1052,13 @@ def test_a_medicine_added_on_the_masters_screen_can_be_received(
 def test_a_blank_gst_rate_is_left_unset_and_a_bad_one_is_refused(
     ui: TestClient, app: FastAPI
 ) -> None:
-    ui.post("/stock/masters/items", data={"name": "Unpriced syrup", "unit": "ml"})
+    ui.post(
+        "/stock/masters/items",
+        data={"name": "Unpriced syrup", "generic_name": "Syrup", "unit": "ml"},
+    )
 
     bad = ui.post(
-        "/stock/masters/items", data={"name": "Bad rate", "gst_rate": "250"},
+        "/stock/masters/items", data={"name": "Bad rate", "generic_name": "X", "gst_rate": "250"},
         follow_redirects=True,
     )  # fmt: skip
 
@@ -1059,10 +1070,10 @@ def test_a_blank_gst_rate_is_left_unset_and_a_bad_one_is_refused(
 def test_a_duplicate_item_code_is_refused_without_a_server_error(
     ui: TestClient, app: FastAPI
 ) -> None:
-    ui.post("/stock/masters/items", data={"name": "First", "code": "dup-1"})
+    ui.post("/stock/masters/items", data={"name": "First", "generic_name": "X", "code": "dup-1"})
 
     again = ui.post(
-        "/stock/masters/items", data={"name": "Second", "code": "DUP-1"},
+        "/stock/masters/items", data={"name": "Second", "generic_name": "X", "code": "DUP-1"},
         follow_redirects=True,
     )  # fmt: skip
 

@@ -51,7 +51,8 @@ class ItemIn(BaseModel):
     store_kind: StoreKind
     unit: str = Field(default="piece", max_length=16)
     pack_size: int = Field(default=1, ge=1)
-    generic_name: str = Field(default="", max_length=120)
+    generic_name: str = Field(default="", max_length=250)
+    catalogue_code: str = Field(default="", max_length=48)
     barcode: str = Field(default="", max_length=40)
     hsn_code: str = Field(default="", max_length=8)
     gst_rate_bp: int | None = Field(default=None, ge=0, le=10_000)
@@ -64,6 +65,7 @@ class ItemOut(_Out):
     code: str
     name: str
     generic_name: str
+    catalogue_code: str
     store_kind: StoreKind
     unit: str
     pack_size: int

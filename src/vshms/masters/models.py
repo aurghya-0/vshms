@@ -21,6 +21,9 @@ class Dataset(Base):
     licence: Mapped[str] = mapped_column(Text)
     loaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     row_count: Mapped[int] = mapped_column(Integer)
+    # SHA-256 of the file shipped with the app that was loaded; empty for a file loaded by hand.
+    # A new app version with a changed file is loaded again (see vshms.masters.catalogue).
+    checksum: Mapped[str] = mapped_column(String(64), default="", server_default="")
 
 
 class PinCode(Base):
@@ -35,14 +38,25 @@ class PinCode(Base):
 
 
 class GenericDrug(Base):
+    """One generic medicine in the catalogue: its composition, form, strength and usual pack.
+    ``source`` and ``code`` say where it came from (for example PMBJP drug code 23, or NLEM 2022
+    section 2.1.5); a row added by hand may leave them empty."""
+
     __tablename__ = "ref_generic_drug"
-    __table_args__ = (UniqueConstraint("name", "form", "strength", name="uq_generic_drug"),)
+    __table_args__ = (
+        UniqueConstraint("source", "code", "name", "form", "strength", name="uq_generic_drug"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(String(120), index=True)
+    name: Mapped[str] = mapped_column(String(250), index=True)  # the composition, as published
     form: Mapped[str] = mapped_column(String(60))
     strength: Mapped[str] = mapped_column(String(60))
     category: Mapped[str] = mapped_column(String(120), default="")
+    source: Mapped[str] = mapped_column(String(20), default="", server_default="")
+    code: Mapped[str] = mapped_column(String(20), default="", server_default="")
+    unit: Mapped[str] = mapped_column(String(16), default="", server_default="")  # tablet, ml...
+    pack_size: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    pack: Mapped[str] = mapped_column(String(40), default="", server_default="")  # "10's", "60 ml"
 
 
 class LabTest(Base):

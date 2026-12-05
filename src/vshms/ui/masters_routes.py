@@ -14,8 +14,9 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from vshms.api.deps import DbSession, require_module
+from vshms.api.deps import DbSession, Now, require_module
 from vshms.core.permissions import Principal
+from vshms.masters import catalogue
 from vshms.stock import services
 from vshms.stock.errors import StockError
 from vshms.stock.models import DrugSchedule, Item, StoreKind
@@ -61,10 +62,40 @@ def next_item_code(db: Session) -> str:
             return code
 
 
+def same_medicines(db: Session, entry: catalogue.Entry) -> list[Item]:
+    """Medicines already added from this catalogue entry or with the same composition, shown as
+    a warning (a second brand of the same generic is allowed)."""
+    composition = entry.composition.lower()
+    return [
+        i for i in db.scalars(select(Item).order_by(Item.name))
+        if (entry.key and i.catalogue_code == entry.key) or i.generic_name.lower() == composition
+    ]  # fmt: skip
+
+
+@router.get("/stock/masters/catalogue", response_class=HTMLResponse)
+def catalogue_suggestions(
+    request: Request, db: DbSession, _: Masters, now: Now, cq: str = ""
+) -> Response:
+    catalogue.ensure_loaded(db, now)
+    return render(request, "stock/_catalogue.html", {"entries": catalogue.search(db, cq), "cq": cq})
+
+
 @router.get("/stock/masters", response_class=HTMLResponse)
 def masters_page(
-    request: Request, db: DbSession, _: Masters, q: str = "", done: str = "", problem: str = ""
+    request: Request,
+    db: DbSession,
+    _: Masters,
+    now: Now,
+    q: str = "",
+    done: str = "",
+    problem: str = "",
+    cq: str = "",
+    pick: int | None = None,
 ) -> Response:
+    picked = None
+    if cq.strip() or pick is not None:
+        catalogue.ensure_loaded(db, now)
+        picked = catalogue.get(db, pick) if pick is not None else None
     needle = q.strip().lower()
     items = list(db.scalars(select(Item).order_by(Item.name)))
     if needle:
@@ -81,6 +112,10 @@ def masters_page(
         "stores": services.list_stores(db),
         "suppliers": services.list_suppliers(db),
         "schedules": list(DrugSchedule),
+        "cq": cq,
+        "entries": catalogue.search(db, cq) if cq.strip() and picked is None else [],
+        "picked": picked,
+        "same": same_medicines(db, picked) if picked else [],
         "done": done,
         "problem": problem,
         "nav": "masters",
@@ -106,6 +141,7 @@ async def add_item(request: Request, db: DbSession, _: Masters) -> Response:
             code=formparse.text(form, "code") or next_item_code(db),
             name=formparse.text(form, "name"),
             generic_name=formparse.text(form, "generic_name"),
+            catalogue_code=formparse.text(form, "catalogue_code"),
             store_kind=kind,
             unit=formparse.text(form, "unit") or "piece",
             pack_size=int(pack_raw),

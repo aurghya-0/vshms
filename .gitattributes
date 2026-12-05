@@ -4,3 +4,5 @@
 # PowerShell scripts need Windows line endings or a BOM-less UTF-8 file; CRLF is safest.
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
+# Shipped data files: same bytes everywhere, so their checksum (vshms.masters.catalogue) matches.
+src/vshms/masters/data/*.csv text eol=lf

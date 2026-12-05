@@ -83,7 +83,11 @@ class Item(SyncBase, Base):
 
     code: Mapped[str] = mapped_column(String(24), unique=True)
     name: Mapped[str] = mapped_column(String(120), index=True)
-    generic_name: Mapped[str] = mapped_column(String(120), default="")
+    # The generic composition ("Amoxicillin 500 mg + Clavulanic acid 125 mg"); ``name`` is what is
+    # printed on the box ("Augmentin 625 Duo"). Required for new pharmacy items.
+    generic_name: Mapped[str] = mapped_column(String(250), default="")
+    # The catalogue entry it was added from ("PMBJP:23"), if any (vshms.masters.catalogue).
+    catalogue_code: Mapped[str] = mapped_column(String(48), default="", server_default="")
     store_kind: Mapped[StoreKind] = mapped_column(String(12))  # which kind of store holds it
     unit: Mapped[str] = mapped_column(String(16), default="piece")  # tablet, ml, piece ...
     pack_size: Mapped[int] = mapped_column(Integer, default=1)  # base units in one pack

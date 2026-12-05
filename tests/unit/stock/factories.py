@@ -24,6 +24,7 @@ def make_item(
 ) -> Item:
     return services.create_item(
         session, code=code, name=f"Item {code}", store_kind=kind, unit="tablet",
+        generic_name=f"Generic {code}" if kind == StoreKind.PHARMACY else "",
         pack_size=pack_size, gst_rate_bp=gst_rate_bp, schedule=schedule,
         reorder_level=reorder_level,
     )  # fmt: skip
