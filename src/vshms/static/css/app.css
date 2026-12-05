@@ -1923,3 +1923,29 @@ a.tab[aria-current="page"] {
 .trend__hit:hover {
   fill: oklch(50% 0.15 252 / 0.12);
 }
+
+/* Intake and output (nursing) */
+.io-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.io-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.io-figure span {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.io-figure b {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}

@@ -9,42 +9,17 @@ from hypothesis import strategies as st
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from tests.unit.ipd.conftest import TODAY, make_patient
-from vshms.core.clock import INDIA
+from tests.unit.nursing.conftest import NOW, at, entry
 from vshms.ipd import admissions as adm
-from vshms.ipd import beds
-from vshms.ipd.models import Admission, BillingMode, DischargeKind
+from vshms.ipd.models import Admission, DischargeKind
 from vshms.nursing import vitals
 from vshms.nursing.models import VitalSigns
 from vshms.nursing.news2 import Consciousness, Risk
 from vshms.nursing.vitals import Reading
 
-NOW = datetime(2026, 12, 4, 15, 0, tzinfo=INDIA)
 FULL = Reading(temp_c10=370, pulse=72, resp_rate=16, systolic=120, diastolic=80, spo2=97,
                on_oxygen=False, consciousness=Consciousness.ALERT, pain=2,
                sugar_mgdl=110)  # fmt: skip
-
-
-def entry(now: datetime = NOW) -> adm.Entry:
-    return adm.Entry("nurse-1", now)
-
-
-def at(hour: int, day: int = 4) -> datetime:
-    return datetime(2026, 12, day, hour, 0, tzinfo=INDIA)
-
-
-@pytest.fixture
-def admission(session: Session) -> Admission:
-    """Admitted at 08:00 on 3 December, still in bed."""
-    category = beds.add_category(session, name="General", icu=False, rates=beds.Rates(80_000),
-                                 actor_id="a", now=NOW)  # fmt: skip
-    ward = beds.add_ward(session, name="Female ward", actor_id="a", now=NOW)
-    (bed,) = beds.add_beds(session, ward_id=ward.id, first_label="G-01", count=1, room="",
-                           category_id=category.id, actor_id="a", now=NOW)  # fmt: skip
-    return adm.admit(session, patient_id=make_patient(session, 1).id, bed_id=bed.id,
-                     admitted_at=at(8, day=3), billing_mode=BillingMode.RUNNING,
-                     entry=adm.Entry("a", NOW, True, "Register"), device_code="1",
-                     today=TODAY)  # fmt: skip
 
 
 def chart(session: Session, admission: Admission, reading: Reading, when: datetime) -> VitalSigns:

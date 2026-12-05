@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 06:57+0530\n"
+"POT-Creation-Date: 2026-12-05 07:14+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -78,6 +78,9 @@ msgid ""
 msgstr ""
 "उसी दिन की भर्ती हमेशा 1 दिन है। अगर मरीज़ दिन में महँगे बिस्तर पर गया, "
 "तो वह दिन महँगे बिस्तर की दर से लगेगा।"
+
+msgid "A vomit or stool not measured can be charted without an amount."
+msgstr "बिना मापी उल्टी या मल को बिना मात्रा के दर्ज किया जा सकता है।"
 
 msgid "A ward or department asks the store for stock with an indent."
 msgstr ""
@@ -255,6 +258,9 @@ msgstr "पहले से भर्ती"
 msgid "Alternate mobile"
 msgstr "वैकल्पिक मोबाइल"
 
+msgid "Amount (ml)"
+msgstr "मात्रा (ml)"
+
 msgid "Amount (₹)"
 msgstr "राशि (₹)"
 
@@ -413,6 +419,9 @@ msgstr "बिलिंग"
 msgid "Bills"
 msgstr "बिल"
 
+msgid "Blood"
+msgstr "रक्त"
+
 msgid "Blood pressure mmHg"
 msgstr "रक्तचाप mmHg"
 
@@ -482,8 +491,17 @@ msgstr "शुल्क"
 msgid "Charges entered"
 msgstr "दर्ज शुल्क"
 
+msgid "Chart"
+msgstr "दर्ज करें"
+
 msgid "Chart a set of vitals"
 msgstr "वाइटल्स का एक सेट दर्ज करें"
+
+msgid "Chart day"
+msgstr "चार्ट दिवस"
+
+msgid "Chart intake or output"
+msgstr "सेवन या निकास दर्ज करें"
 
 msgid "Chart vitals"
 msgstr "वाइटल्स दर्ज करें"
@@ -622,6 +640,12 @@ msgstr "तारीख, समय"
 msgid "Day"
 msgstr "दिन"
 
+msgid "Day after"
+msgstr "अगला दिन"
+
+msgid "Day before"
+msgstr "पिछला दिन"
+
 msgid "Death"
 msgstr "मृत्यु"
 
@@ -706,6 +730,9 @@ msgstr "पूर्ण"
 
 msgid "Dose changed, bought twice"
 msgstr ""
+
+msgid "Drain"
+msgstr "ड्रेन"
 
 msgid "Dressing set"
 msgstr "ड्रेसिंग सेट"
@@ -984,11 +1011,17 @@ msgstr "आईपीडी बिल"
 msgid "IPD chart"
 msgstr "आईपीडी चार्ट"
 
+msgid "IV"
+msgstr "IV"
+
 msgid "If found, please return to the hospital above."
 msgstr "मिलने पर कृपया ऊपर दिए अस्पताल में लौटा दें।"
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "अगर मरीज़ पहले आया था, तो भर्ती की असली तारीख और समय डालें।"
+
+msgid "In (ml)"
+msgstr "सेवन (ml)"
 
 msgid "In bed"
 msgstr "बिस्तर पर"
@@ -1020,6 +1053,17 @@ msgstr "इंडेंट"
 
 msgid "Inpatients"
 msgstr "भर्ती मरीज़"
+
+msgid "Intake"
+msgstr "सेवन"
+
+msgid "Intake and output"
+msgstr "सेवन और निकास"
+
+msgid ""
+"Intake and output are totalled from this hour to the same hour the next "
+"day."
+msgstr "सेवन और निकास इस घंटे से अगले दिन इसी घंटे तक जोड़े जाते हैं।"
 
 msgid "Interim"
 msgstr "अंतरिम"
@@ -1436,13 +1480,16 @@ msgid "Not yet chosen"
 msgstr "अभी नहीं चुना"
 
 msgid "Note"
-msgstr ""
+msgstr "टिप्पणी"
 
 msgid "Note shown in the queue"
 msgstr "कतार में दिखने वाली टिप्पणी"
 
 msgid "Notes"
 msgstr ""
+
+msgid "Nothing charted on this day."
+msgstr "इस दिन कुछ दर्ज नहीं।"
 
 msgid "Nothing here"
 msgstr ""
@@ -1528,6 +1575,9 @@ msgstr "वैकल्पिक"
 msgid "Or describe it"
 msgstr "या विवरण लिखें"
 
+msgid "Oral"
+msgstr "मुँह से"
+
 msgid "Order"
 msgstr ""
 
@@ -1543,11 +1593,20 @@ msgstr "मूल प्रति"
 msgid "Other"
 msgstr "अन्य"
 
+msgid "Other output"
+msgstr "अन्य निकास"
+
+msgid "Out (ml)"
+msgstr "निकास (ml)"
+
 msgid "Out of service"
 msgstr "बंद"
 
 msgid "Out of stock"
 msgstr "स्टॉक में नहीं"
+
+msgid "Output"
+msgstr "निकास"
 
 msgid "PIN (4 digits)"
 msgstr "PIN (4 अंक)"
@@ -2099,6 +2158,9 @@ msgstr ""
 msgid "Stocktake"
 msgstr ""
 
+msgid "Stool"
+msgstr "मल"
+
 msgid "Stops owing the rest."
 msgstr ""
 
@@ -2199,6 +2261,9 @@ msgstr "यह पिन सही नहीं है। %(left)d प्रय�
 msgid "That PIN is not right. 1 try left."
 msgstr "यह पिन सही नहीं है। 1 प्रयास बाकी है।"
 
+msgid "The chart day starts at"
+msgstr "चार्ट दिवस शुरू होता है"
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "सभी मद क्लियर होने पर छुट्टी पर्ची छप सकती है।"
 
@@ -2278,6 +2343,9 @@ msgstr ""
 msgid "To pay"
 msgstr "देय"
 
+msgid "Today"
+msgstr "आज"
+
 msgid "Today at a glance"
 msgstr "आज एक नज़र में"
 
@@ -2305,6 +2373,9 @@ msgstr "कुल ₹"
 
 msgid "Trends"
 msgstr "रुझान"
+
+msgid "Tube feed"
+msgstr "ट्यूब फ़ीड"
 
 msgid "Two computers gave out the same bed while offline."
 msgstr "ऑफ़लाइन रहते दो कंप्यूटरों ने एक ही बिस्तर दे दिया।"
@@ -2346,6 +2417,9 @@ msgstr "कोई प्रतिक्रिया नहीं"
 msgid "Unused medicines returned to the pharmacy"
 msgstr "बची दवाएँ फ़ार्मेसी को लौटाई गईं"
 
+msgid "Urine"
+msgstr "मूत्र"
+
 msgid "Usable in store"
 msgstr ""
 
@@ -2385,6 +2459,9 @@ msgstr ""
 msgid "Voided"
 msgstr ""
 
+msgid "Vomit"
+msgstr "उल्टी"
+
 msgid "Wait"
 msgstr "प्रतीक्षा"
 
@@ -2402,6 +2479,9 @@ msgstr "वार्ड का नाम"
 
 msgid "Wards and beds"
 msgstr "वार्ड और बिस्तर"
+
+msgid "What"
+msgstr "क्या"
 
 msgid "What happened"
 msgstr ""
@@ -2463,6 +2543,9 @@ msgstr "बिस्तर"
 msgid "days"
 msgstr "दिन"
 
+msgid "e.g. NS 500 ml, RT feed"
+msgstr "जैसे NS 500 ml, RT फ़ीड"
+
 msgid "expected"
 msgstr ""
 
@@ -2504,6 +2587,9 @@ msgstr "महीने"
 
 msgid "not applicable"
 msgstr "लागू नहीं"
+
+msgid "not measured"
+msgstr "मापा नहीं"
 
 msgid "not priced"
 msgstr ""

@@ -135,7 +135,7 @@ def choose_scale(
     session: Session, *, admission_id: str, scale: int, reason: str, entry: adm.Entry
 ) -> Spo2Scale:
     """Switch the admission's SpO2 scale from now on. The reason names the clinician's decision."""
-    _live(session, admission_id)
+    live(session, admission_id)
     if scale not in (1, 2):
         raise VitalsError("The SpO2 scale is 1 or 2")
     if scale == scale_at(scale_choices(session, admission_id), entry.now):
@@ -156,11 +156,24 @@ def choose_scale(
 # ---- vitals --------------------------------------------------------------------------------------
 
 
-def _live(session: Session, admission_id: str) -> adm.AdmissionState:
+def live(session: Session, admission_id: str) -> adm.AdmissionState:
+    """The admission, or a ``VitalsError`` saying why there is none."""
     try:
         return adm.get(session, admission_id)
     except adm.AdmissionError as error:
         raise VitalsError(str(error)) from error
+
+
+def check_moment(state: adm.AdmissionState, moment: datetime, now: datetime) -> datetime:
+    """The moment in UTC, if it falls within the stay and is not in the future."""
+    moment = adm.utc(moment)
+    if moment > adm.utc(now) + CLOCK_SKEW:
+        raise VitalsError("The time taken cannot be in the future")
+    if moment < adm.utc(state.admission.admitted_at):
+        raise VitalsError("The time taken is before the admission")
+    if state.ends_at is not None and moment > state.ends_at:
+        raise VitalsError("The time taken is after the discharge")
+    return moment
 
 
 def _check(reading: Reading) -> None:
@@ -182,15 +195,9 @@ def _check(reading: Reading) -> None:
 def record(
     session: Session, *, admission_id: str, reading: Reading, taken_at: datetime, entry: adm.Entry
 ) -> VitalSigns:
-    state = _live(session, admission_id)
+    state = live(session, admission_id)
     _check(reading)
-    moment = adm.utc(taken_at)
-    if moment > adm.utc(entry.now) + CLOCK_SKEW:
-        raise VitalsError("The time taken cannot be in the future")
-    if moment < adm.utc(state.admission.admitted_at):
-        raise VitalsError("The time taken is before the admission")
-    if state.ends_at is not None and moment > state.ends_at:
-        raise VitalsError("The time taken is after the discharge")
+    moment = check_moment(state, taken_at, entry.now)
     consciousness = news2.Consciousness(reading.consciousness).value if reading.consciousness \
         else ""  # fmt: skip
     row = VitalSigns(

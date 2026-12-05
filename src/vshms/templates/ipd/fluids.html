@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set a = o.state.admission %}
+{% set kind_names = {'oral': _('Oral'), 'iv': _('IV'), 'tube': _('Tube feed'), 'blood': _('Blood'), 'urine': _('Urine'), 'drain': _('Drain'), 'vomit': _('Vomit'), 'stool': _('Stool'), 'other_out': _('Other output')} %}
+{% block title %}{{ _('Intake and output') }} · {{ a.number }}{% endblock %}
+{% block back %}/ipd/admissions/{{ a.id }}{% endblock %}
+{% block content %}
+<div class="page-head page-head--row">
+  <div><h1>{{ _('Intake and output') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
+  <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %}</p></div>
+  <a class="btn" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a>
+</div>
+{{ flash(done, problem) }}
+
+{% if 'nursing.chart' in can %}
+<form method="post" action="/ipd/admissions/{{ a.id }}/fluids" novalidate class="panel rx"><div class="rx__body">
+  <h2>{{ _('Chart intake or output') }}</h2>
+  <fieldset class="field"><legend class="label">{{ _('Intake') }}</legend>
+    <div class="seg" role="radiogroup">{% for k in intake %}<label><input type="radio" name="kind" value="{{ k.value }}" {{ 'checked' if values.kind == k.value }}>{{ kind_names[k.value] }}</label>{% endfor %}</div></fieldset>
+  <fieldset class="field" style="margin-top: 12px"><legend class="label">{{ _('Output') }}</legend>
+    <div class="seg" role="radiogroup">{% for k in output %}<label><input type="radio" name="kind" value="{{ k.value }}" {{ 'checked' if values.kind == k.value }}>{{ kind_names[k.value] }}</label>{% endfor %}</div></fieldset>
+  <div class="grid" style="margin-top: 12px">
+    <div class="field c3"><label for="f-ml">{{ _('Amount (ml)') }}</label><input id="f-ml" class="input input--num input--big" name="ml" value="{{ values.ml }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="f-on">{{ _('Date') }}</label><input id="f-on" class="input" type="date" name="on" value="{{ values.on }}"></div>
+    <div class="field c3"><label for="f-at">{{ _('Time') }}</label><input id="f-at" class="input" type="time" name="at" value="{{ values.at }}"></div>
+    <div class="field c3"><label for="f-note">{{ _('Note') }}</label><input id="f-note" class="input" name="note" value="{{ values.note }}" placeholder="{{ _('e.g. NS 500 ml, RT feed') }}" autocomplete="off"></div>
+  </div>
+  <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Chart') }}</button> <span class="hint">{{ _('A vomit or stool not measured can be charted without an amount.') }}</span></p>
+</div></form>
+{% endif %}
+
+<section class="panel rx" style="margin-top: 20px" aria-labelledby="day-title"><div class="rx__body">
+  <div class="page-head--row" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+    <h2 id="day-title">{{ _('Chart day') }} {{ b.day|dmy }} <span class="hint">· {{ b.starts|hm }} {{ _('to') }} {{ b.ends|hm }}</span></h2>
+    <div class="cell-actions">
+      <a class="btn btn--sm" href="?day={{ previous.isoformat() }}">{{ icon('arrow-left') }}{{ _('Day before') }}</a>
+      {% if next %}<a class="btn btn--sm" href="?day={{ next.isoformat() }}">{{ _('Day after') }}{{ icon('arrow-right') }}</a>{% endif %}
+      {% if b.day != today %}<a class="btn btn--sm" href="?day={{ today.isoformat() }}">{{ _('Today') }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="io-figures">
+    <div class="io-figure"><span>{{ _('Intake') }}</span><b>{{ b.intake_ml }} ml</b></div>
+    <div class="io-figure"><span>{{ _('Output') }}</span><b>{{ b.output_ml }} ml</b></div>
+    <div class="io-figure"><span>{{ _('Balance') }}</span><b>{{ '+' if b.net_ml > 0 }}{{ b.net_ml }} ml</b></div>
+  </div>
+  {% if b.by_kind or b.unmeasured %}
+  <p class="hint">{% for k in intake + output if k in b.by_kind or k in b.unmeasured %}{{ kind_names[k.value] }} {% if k in b.by_kind %}{{ b.by_kind[k] }} ml{% endif %}{% if b.unmeasured[k] %}{{ ' + ' if k in b.by_kind }}{{ b.unmeasured[k] }}× {{ _('not measured') }}{% endif %}{{ ' · ' if not loop.last }}{% endfor %}</p>
+  {% endif %}
+  {% if b.entries %}
+  <div class="table-wrap"><table class="table tbl--dense"><thead><tr>
+    <th scope="col">{{ _('Time') }}</th><th scope="col">{{ _('What') }}</th><th scope="col" class="num">{{ _('In (ml)') }}</th><th scope="col" class="num">{{ _('Out (ml)') }}</th><th scope="col">{{ _('Note') }}</th>
+  </tr></thead><tbody>
+  {% for e in b.entries %}{% set r = e.row %}
+    <tr{% if e.struck %} class="struck"{% endif %}>
+      <td><span class="nowrap">{{ local(r.at)|dmy }} {{ local(r.at)|hm }}</span>{% if e.struck %}<br><span class="hint">{{ _('Struck out') }}: {{ e.struck.reason }}</span>
+        {%- elif 'nursing.chart' in can %}<details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Strike out') }}</summary>
+        <form method="post" action="/ipd/admissions/{{ a.id }}/fluids/{{ r.id }}/strike" class="row-form" novalidate><input type="hidden" name="day" value="{{ b.day.isoformat() }}"><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Why it was wrong') }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form></details>{% endif %}</td>
+      <td>{{ kind_names[r.kind] }}</td>
+      <td class="num">{% if e.intake %}{{ r.volume_ml }}{% endif %}</td>
+      <td class="num">{% if not e.intake %}{{ r.volume_ml if r.volume_ml is not none else _('not measured') }}{% endif %}</td>
+      <td>{{ r.note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="hint">{{ _('Nothing charted on this day.') }}</p>{% endif %}
+</div></section>
+{% endblock %}
