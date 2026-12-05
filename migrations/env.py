@@ -13,6 +13,7 @@ import vshms.core.audit
 import vshms.core.modules
 import vshms.ipd.models
 import vshms.masters.models
+import vshms.nursing.models
 import vshms.opd.models
 import vshms.patients.models
 import vshms.pharmacy.models
