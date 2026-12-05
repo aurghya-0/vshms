@@ -9,7 +9,8 @@
     If uv is not installed yet (a brand-new machine), it runs scripts\setup.ps1 first.
     If there is no .env settings file yet, it asks a few questions (hospital name, address, a
     code for this computer, language) and writes one; see "uv run vshms setup-env".
-    Packages are brought up to date from the lock file on every start, which takes a second.
+    Packages are brought up to date from the lock file on every start, which takes a second,
+    and so is the database (alembic upgrade head).
     Full guide: docs\SETUP.md
 
 .PARAMETER Port
@@ -94,6 +95,12 @@ if (-not (Test-Path '.env')) {
         if ($LASTEXITCODE -ne 0) { Stop-Run 'No settings file was written. Start VSHMS again to answer the questions, or see docs\SETUP.md.' }
     }
 }
+
+# Bring the database up to date with this version (new tables and columns). Safe on every
+# start: it does nothing when the database is already up to date.
+Write-Host 'Updating the database ...'
+& uv run --locked alembic upgrade head
+if ($LASTEXITCODE -ne 0) { Stop-Run 'The database could not be updated. Read the messages above, or see docs\SETUP.md.' }
 
 $serverArgs = @('run', '--locked', 'uvicorn', 'vshms.main:create_app', '--factory', '--host', '127.0.0.1', '--port', "$Port")
 if ($Reload) { $serverArgs += '--reload' }
