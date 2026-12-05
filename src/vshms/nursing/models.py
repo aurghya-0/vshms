@@ -4,9 +4,9 @@ Clinical records here are append-only (CLAUDE.md rule 2): a mistake is struck ou
 ``NursingVoid`` row that names it and gives a reason, and the original stays visible.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
@@ -79,6 +79,49 @@ class FluidEntry(SyncBase, Base):
     entered_by_id: Mapped[str] = mapped_column(String(36), default="")
 
 
+class NursingShift(SyncBase, Base):
+    """A shift the hospital works (a setting, edited in place and audited). Times are minutes
+    after midnight, Indian time; a shift whose end is before its start runs past midnight.
+    Removing a shift tombstones it; handovers already given keep pointing at it."""
+
+    __tablename__ = "nursing_shift"
+
+    name: Mapped[str] = mapped_column(String(40))
+    start_minute: Mapped[int] = mapped_column(Integer)
+    end_minute: Mapped[int] = mapped_column(Integer)
+
+
+@append_only
+class NursingNote(SyncBase, Base):
+    """A nurse's note about the patient, for the moment ``noted_at``."""
+
+    __tablename__ = "nursing_note"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    noted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    text: Mapped[str] = mapped_column(Text)
+    entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
+class Handover(SyncBase, Base):
+    """The handover of one patient at the end of one shift, in SBAR form. ``shift_day`` is the
+    date (Indian time) the shift started. To change one, strike it out and give it again."""
+
+    __tablename__ = "nursing_handover"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    shift_id: Mapped[str] = mapped_column(ForeignKey("nursing_shift.id"))
+    shift_day: Mapped[date] = mapped_column(Date)
+    situation: Mapped[str] = mapped_column(Text, default="")
+    background: Mapped[str] = mapped_column(Text, default="")
+    assessment: Mapped[str] = mapped_column(Text, default="")
+    recommendation: Mapped[str] = mapped_column(Text, default="")
+    given_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    given_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
 @append_only
 class NursingVoid(SyncBase, Base):
     """Strikes out one nursing record charted by mistake."""
@@ -86,7 +129,9 @@ class NursingVoid(SyncBase, Base):
     __tablename__ = "nursing_void"
 
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
-    target_kind: Mapped[str] = mapped_column(String(16))  # vitals | spo2_scale | fluid
+    target_kind: Mapped[str] = mapped_column(
+        String(16)
+    )  # vitals | spo2_scale | fluid | note | handover
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")

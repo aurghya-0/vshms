@@ -17,4 +17,24 @@
     <p class="hint">{{ _('Intake and output are totalled from this hour to the same hour the next day.') }}</p></div>
   <p style="margin-top: 16px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save') }}</button></p>
 </div></form>
+
+<section class="panel rx" style="margin-top: 20px" id="shifts" aria-labelledby="shifts-title"><div class="rx__body">
+  <h2 id="shifts-title">{{ _('Shifts') }}</h2>
+  <p class="hint">{{ _('Set the shifts your nurses work. Shifts may not overlap; a shift may run past midnight. Handover is available once at least one shift is set.') }}</p>
+  {% for s in shifts %}
+  <form method="post" action="/settings/nursing/shifts/{{ s.id }}" class="shift-row" style="margin-top: 8px" novalidate>
+    <input class="input" name="name" value="{{ s.name }}" aria-label="{{ _('Shift name') }}" autocomplete="off">
+    <input class="input" type="time" name="start" value="{{ clock(s.start_minute) }}" aria-label="{{ _('Starts') }}">
+    <input class="input" type="time" name="end" value="{{ clock(s.end_minute) }}" aria-label="{{ _('Ends') }}">
+    <button class="btn btn--sm" type="submit">{{ _('Save') }}</button>
+    <button class="btn btn--sm btn--ghost" type="submit" name="remove" value="1">{{ _('Remove') }}</button>
+  </form>
+  {% else %}<p>{{ _('No shifts set yet.') }}</p>{% endfor %}
+  <form method="post" action="/settings/nursing/shifts" class="shift-row" style="margin-top: 16px" novalidate>
+    <input class="input" name="name" placeholder="{{ _('e.g. Morning') }}" aria-label="{{ _('Shift name') }}" autocomplete="off">
+    <input class="input" type="time" name="start" aria-label="{{ _('Starts') }}">
+    <input class="input" type="time" name="end" aria-label="{{ _('Ends') }}">
+    <button class="btn btn--sm btn--primary" type="submit">{{ icon('plus') }}{{ _('Add shift') }}</button>
+  </form>
+</div></section>
 {% endblock %}

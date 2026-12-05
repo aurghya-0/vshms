@@ -70,6 +70,7 @@ def bed_board(request: Request, db: DbSession, user: Viewer, now: Now) -> Respon
         "occupied": sum(w.count("occupied") + w.count("conflict") for w in wards),
         "conflicts": sum(w.count("conflict") for w in wards),
         "done": request.query_params.get("done", ""),
+        "problem": request.query_params.get("problem", ""),
         "can_admit": "ipd.admit" in user.permissions,
     })  # fmt: skip
 

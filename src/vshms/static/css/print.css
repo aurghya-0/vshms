@@ -289,6 +289,39 @@ html[data-letterhead="preprinted"] .letterhead {
   flex: 1 1 0;
 }
 
+/* ---- A4 landscape ward handover sheet ------------------------------------------------- */
+.sheet--handover {
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  width: 297mm;
+  padding: 10mm;
+  box-sizing: border-box;
+  font-size: 11px;
+}
+.handover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 2mm;
+  border-bottom: 0.3mm solid var(--paper-ink);
+}
+.handover-table td {
+  vertical-align: top;
+  white-space: pre-line;
+}
+.handover-table th:nth-child(-n + 4),
+.handover-table td:nth-child(-n + 4) {
+  white-space: nowrap;
+}
+.sheet--handover .sign-row {
+  margin-top: 8mm;
+}
+.sheet--handover .sign-row .sign {
+  width: 70mm;
+}
+
 /* ---- 80 mm receipt --------------------------------------------------------------------- */
 .sheet--receipt {
   width: 80mm;
@@ -446,6 +479,10 @@ html[data-letterhead="preprinted"] .letterhead {
   .sheet--a5 {
     width: auto;
     min-height: 192mm;
+    padding: 0;
+  }
+  .sheet--handover {
+    width: auto;
     padding: 0;
   }
   .card {
