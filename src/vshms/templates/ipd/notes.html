@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set a = o.state.admission %}
+{% set sbar_names = {'situation': _('Situation'), 'background': _('Background'), 'assessment': _('Assessment'), 'recommendation': _('Recommendation')} %}
+{% set sbar_hints = {'situation': _('What is going on now'), 'background': _('Diagnosis, history, what has been done'), 'assessment': _('How the patient is: vitals, worries'), 'recommendation': _('What the next shift should do or watch')} %}
+{% macro strike_form(action) -%}
+<details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Strike out') }}</summary>
+  <form method="post" action="{{ action }}" class="row-form" novalidate><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Why it was wrong') }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form></details>
+{%- endmacro %}
+{% block title %}{{ _('Notes and handover') }} · {{ a.number }}{% endblock %}
+{% block back %}/ipd/admissions/{{ a.id }}{% endblock %}
+{% block content %}
+<div class="page-head page-head--row">
+  <div><h1>{{ _('Notes and handover') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
+  <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %}</p></div>
+  <div class="cell-actions"><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a></div>
+</div>
+{{ flash(done, problem) }}
+
+<section class="panel rx" id="handover" aria-labelledby="handover-title"><div class="rx__body">
+  <h2 id="handover-title">{{ _('Shift handover') }}</h2>
+  {% if not choices %}
+  <p class="hint">{{ _('Handover needs the hospital’s shifts. An administrator sets them in Settings → Nursing.') }}</p>
+  {% elif 'nursing.chart' in can %}
+  <form method="post" action="/ipd/admissions/{{ a.id }}/handover" novalidate>
+    <div class="field" style="max-width: 360px"><label for="h-shift">{{ _('Handover for') }}</label>
+      <select id="h-shift" class="input" name="shift">{% for s, d in choices %}<option value="{{ s.id }}|{{ d.isoformat() }}">{{ s.name }} · {{ d|dmy }} ({{ clock(s.start_minute) }}–{{ clock(s.end_minute) }})</option>{% endfor %}</select></div>
+    <div class="grid" style="margin-top: 12px">
+      {% for part in ['situation', 'background', 'assessment', 'recommendation'] %}
+      <div class="field c6"><label for="h-{{ part }}">{{ sbar_names[part] }}</label><textarea id="h-{{ part }}" class="input" name="{{ part }}" rows="3" placeholder="{{ sbar_hints[part] }}"></textarea></div>
+      {% endfor %}
+    </div>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Give handover') }}</button></p>
+  </form>
+  {% endif %}
+  {% if handovers %}
+  <ul class="written">
+    {% for h in handovers %}{% set r = h.row %}
+    <li{% if h.struck %} class="struck"{% endif %}>
+      <div class="written__head"><strong>{{ shift_names.get(r.shift_id, '') }} · {{ r.shift_day|dmy }}</strong> <span class="hint">{{ _('given') }} {{ local(r.given_at)|dmy }} {{ local(r.given_at)|hm }}</span>
+        {% if h.struck %}<span class="hint">· {{ _('Struck out') }}: {{ h.struck.reason }}</span>{% elif 'nursing.chart' in can %}{{ strike_form('/ipd/admissions/' ~ a.id ~ '/handover/' ~ r.id ~ '/strike') }}{% endif %}</div>
+      <dl class="sbar">{% for part in ['situation', 'background', 'assessment', 'recommendation'] %}{% if r[part] %}<dt>{{ sbar_names[part] }}</dt><dd>{{ r[part] }}</dd>{% endif %}{% endfor %}</dl>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div></section>
+
+<section class="panel rx" style="margin-top: 20px" id="notes" aria-labelledby="notes-title"><div class="rx__body">
+  <h2 id="notes-title">{{ _('Nursing notes') }}</h2>
+  {% if 'nursing.chart' in can %}
+  <form method="post" action="/ipd/admissions/{{ a.id }}/notes" novalidate>
+    <div class="field"><label for="n-text">{{ _('Note') }}</label><textarea id="n-text" class="input" name="text" rows="3"></textarea></div>
+    <div class="grid" style="margin-top: 12px">
+      <div class="field c3"><label for="n-on">{{ _('Date') }}</label><input id="n-on" class="input" type="date" name="on" value="{{ on }}"></div>
+      <div class="field c3"><label for="n-at">{{ _('Time') }}</label><input id="n-at" class="input" type="time" name="at" value="{{ at }}"></div>
+    </div>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Write note') }}</button></p>
+  </form>
+  {% endif %}
+  {% if notes %}
+  <ul class="written">
+    {% for n in notes %}{% set r = n.row %}
+    <li{% if n.struck %} class="struck"{% endif %}>
+      <div class="written__head"><strong>{{ local(r.noted_at)|dmy }} {{ local(r.noted_at)|hm }}</strong>
+        {% if n.struck %}<span class="hint">· {{ _('Struck out') }}: {{ n.struck.reason }}</span>{% elif 'nursing.chart' in can %}{{ strike_form('/ipd/admissions/' ~ a.id ~ '/notes/' ~ r.id ~ '/strike') }}{% endif %}</div>
+      <p class="written__text">{{ r.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="hint">{{ _('No notes yet.') }}</p>{% endif %}
+</div></section>
+{% endblock %}

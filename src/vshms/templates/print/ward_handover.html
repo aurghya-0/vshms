@@ -1,0 +1,34 @@
+{% extends "print/_frame.html" %}
+{% set risk_names = {'low': _('Low'), 'low_medium': _('Low–medium'), 'medium': _('Medium'), 'high': _('High')} %}
+{% block title %}{{ _('Handover sheet') }} · {{ ward.name }}{% endblock %}
+{% block page_rule %}@page { size: A4 landscape; margin: 10mm; }{% endblock %}
+{% block heading %}{{ _('Handover sheet') }} · {{ ward.name }} · A4{% endblock %}
+{% block options %}<a class="btn btn--ghost" href="?shift={{ before[0].id }}|{{ before[1].isoformat() }}">{{ _('Shift before') }}: {{ before[0].name }} {{ before[1]|dmy }}</a>{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--handover" aria-label="{{ _('Handover sheet') }}">
+  <header class="handover-head">
+    <strong>{{ hospital.name }}</strong>
+    <span>{{ _('Handover sheet') }} · {{ ward.name }} · {{ shift.name }} {{ day|dmy }} ({{ clock(shift.start_minute) }}–{{ clock(shift.end_minute) }})</span>
+    <span class="k">{{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }}</span>
+  </header>
+  {% if rows %}
+  <table class="tbl tbl--dense handover-table">
+    <thead><tr><th>{{ _('Bed') }}</th><th>{{ _('Patient') }}</th><th>NEWS2</th><th>{{ _('I/O today') }}</th><th>{{ _('Situation') }}</th><th>{{ _('Background') }}</th><th>{{ _('Assessment') }}</th><th>{{ _('Recommendation') }}</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><strong>{{ r.bed }}</strong></td>
+        <td><strong>{{ r.occupant.patient_name }}</strong><br>{{ r.occupant.uhid }}<br><span class="k">{{ _('Day') }} {{ r.occupant.days }}</span></td>
+        <td>{% if r.latest and r.latest.score.total is not none %}<strong>{{ r.latest.score.total }}</strong> {{ risk_names[r.latest.score.risk] }}<br><span class="k">{{ local(r.latest.row.taken_at)|hm }}</span>{% else %}—{% endif %}</td>
+        <td>{{ _('In') }} {{ r.balance.intake_ml }}<br>{{ _('Out') }} {{ r.balance.output_ml }}<br><strong>{{ '+' if r.balance.net_ml > 0 }}{{ r.balance.net_ml }} ml</strong></td>
+        {% if r.handover %}{% for part in ['situation', 'background', 'assessment', 'recommendation'] %}<td>{{ r.handover[part] }}</td>{% endfor %}
+        {% else %}<td colspan="4" class="k">{{ _('No handover given for this shift') }}</td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>{{ _('No patients in this ward.') }}</p>{% endif %}
+  <div class="sign-row"><div class="sign">{{ _('Handed over by') }}</div><div class="sign">{{ _('Taken over by') }}</div></div>
+</article>
+{% endblock %}

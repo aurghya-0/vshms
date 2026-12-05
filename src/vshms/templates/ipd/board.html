@@ -8,12 +8,13 @@
   <p>{{ _('Free') }}: <b>{{ free }}</b> · {{ _('Occupied') }}: <b>{{ occupied }}</b>{% if conflicts %} · <span class="badge badge--danger">{{ _('Beds given out twice') }}: {{ conflicts }}</span>{% endif %}</p></div>
   {% if can_admit %}<a class="btn btn--primary" href="/ipd/admit">{{ icon('user-plus') }}{{ _('Admit a patient') }}</a>{% endif %}
 </div>
-{{ flash(done, '') }}
+{{ flash(done, problem) }}
 {% if conflicts %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ _('Two computers gave out the same bed while offline.') }}</strong> {{ _('Move one of the patients to a free bed.') }}</div></div>{% endif %}
 
 {% for w in wards %}
 <section class="panel rx" style="margin-bottom: 20px" aria-labelledby="ward-{{ loop.index }}"><div class="rx__body">
-  <h2 id="ward-{{ loop.index }}">{{ w.ward.name }} <span class="hint">· {{ _('Free') }} {{ w.count('free') }} / {{ w.tiles|length }}</span></h2>
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 id="ward-{{ loop.index }}">{{ w.ward.name }} <span class="hint">· {{ _('Free') }} {{ w.count('free') }} / {{ w.tiles|length }}</span></h2>
+  {% if w.count('occupied') or w.count('conflict') %}<a class="btn btn--sm" href="/ipd/wards/{{ w.ward.id }}/handover">{{ icon('printer') }}{{ _('Handover sheet') }}</a>{% endif %}</div>
   {% if w.tiles %}
   <ul class="beds">
     {% for t in w.tiles %}

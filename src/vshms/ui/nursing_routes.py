@@ -19,10 +19,11 @@ from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
 from vshms.ipd import overview
 from vshms.ipd.charges import RoomGst
-from vshms.nursing import fluids, vitals
+from vshms.nursing import fluids, handover, vitals
 from vshms.nursing.news2 import Consciousness
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
+from vshms.ui.handover_routes import clock
 from vshms.ui.ipd_routes import parse_moment, room_gst
 from vshms.ui.routes import render
 from vshms.ui.vitals_chart import trends
@@ -241,6 +242,7 @@ async def strike_fluid(
 def nursing_settings(request: Request, db: DbSession, _: Admin) -> Response:
     return render(request, "settings/nursing.html", {
         "nav": "nursing-settings", "unit": vitals.temp_unit(db), "day_start": fluids.day_start(db),
+        "shifts": handover.shifts(db), "clock": clock,
         "done": request.query_params.get("done", ""),
         "problem": request.query_params.get("problem", ""),
     })  # fmt: skip

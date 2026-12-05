@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 07:14+0530\n"
+"POT-Creation-Date: 2026-12-05 07:58+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -170,6 +170,9 @@ msgstr "डॉक्टर जोडा"
 msgid "Add item"
 msgstr "वस्तू जोडा"
 
+msgid "Add shift"
+msgstr "शिफ्ट जोडा"
+
 msgid "Add staff member"
 msgstr "कर्मचारी जोडा"
 
@@ -300,6 +303,9 @@ msgstr ""
 msgid "Ask which store"
 msgstr ""
 
+msgid "Assessment"
+msgstr "मूल्यांकन"
+
 msgid "Authorised signatory"
 msgstr "अधिकृत स्वाक्षरीकर्ता"
 
@@ -326,6 +332,9 @@ msgstr ""
 
 msgid "Back to the queue"
 msgstr "रांगेकडे परत जा"
+
+msgid "Background"
+msgstr "पार्श्वभूमी"
 
 #, python-format
 msgid "Backup %(when)s"
@@ -660,6 +669,9 @@ msgstr "ठेवी"
 msgid "Deposits received"
 msgstr "मिळालेली ठेव"
 
+msgid "Diagnosis, history, what has been done"
+msgstr "निदान, इतिहास, काय केले आहे"
+
 msgid "Discharge"
 msgstr "डिस्चार्ज करा"
 
@@ -747,6 +759,9 @@ msgstr ""
 
 msgid "Emergency, 24 hours"
 msgstr "आपत्कालीन, २४ तास"
+
+msgid "Ends"
+msgstr "समाप्त"
 
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
@@ -947,6 +962,9 @@ msgstr "जनरल वॉर्ड"
 msgid "Generic name"
 msgstr "जेनेरिक नाव"
 
+msgid "Give handover"
+msgstr "हँडओव्हर द्या"
+
 msgid "Give money back"
 msgstr "पैसे परत द्या"
 
@@ -964,6 +982,22 @@ msgstr "पालक"
 
 msgid "HSN code"
 msgstr "HSN कोड"
+
+msgid "Handed over by"
+msgstr "हँडओव्हर देणारे"
+
+msgid "Handover for"
+msgstr "कोणत्या शिफ्टचा हँडओव्हर"
+
+msgid ""
+"Handover needs the hospital’s shifts. An administrator sets them in "
+"Settings → Nursing."
+msgstr ""
+"हँडओव्हरसाठी रुग्णालयाच्या शिफ्ट हव्यात. प्रशासक त्या सेटिंग्ज → नर्सिंग "
+"मध्ये ठरवतात."
+
+msgid "Handover sheet"
+msgstr "हँडओव्हर शीट"
 
 msgid "High"
 msgstr "उच्च"
@@ -986,11 +1020,17 @@ msgstr "दाखल रुग्णांचे बिल कसे होत�
 msgid "How many"
 msgstr "किती"
 
+msgid "How the patient is: vitals, worries"
+msgstr "रुग्ण कसा आहे: व्हायटल्स, चिंता"
+
 msgid "How the patient left"
 msgstr "रुग्ण कसा गेला"
 
 msgid "How to reach them"
 msgstr "त्यांच्याशी संपर्क कसा करावा"
+
+msgid "I/O today"
+msgstr "आज सेवन/उत्सर्जन"
 
 msgid "ICU"
 msgstr "ICU"
@@ -1015,6 +1055,9 @@ msgstr "सापडल्यास कृपया वरील रुग्ण
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "रुग्ण आधी आला असल्यास दाखल होण्याची खरी तारीख व वेळ टाका."
+
+msgid "In"
+msgstr "सेवन"
 
 msgid "In (ml)"
 msgstr "सेवन (ml)"
@@ -1182,6 +1225,9 @@ msgstr ""
 
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
+
+msgid "Low–medium"
+msgstr "कमी–मध्यम"
 
 msgid "Low–medium: a 3 in one sign"
 msgstr "कमी–मध्यम: एका लक्षणात 3"
@@ -1366,6 +1412,9 @@ msgstr "अजून कोणतेही डॉक्टर नाहीत"
 msgid "No free bed."
 msgstr "रिकामी खाट नाही."
 
+msgid "No handover given for this shift"
+msgstr "या शिफ्टचा हँडओव्हर दिलेला नाही"
+
 msgid "No indents here"
 msgstr ""
 
@@ -1386,6 +1435,9 @@ msgstr "हलवले नाही"
 
 msgid "No movements yet."
 msgstr ""
+
+msgid "No notes yet."
+msgstr "अजून नोंदी नाहीत."
 
 msgid ""
 "No one has a PIN yet. On this computer, open a terminal in the VSHMS "
@@ -1409,6 +1461,9 @@ msgstr "कोणताही रुग्ण जुळला नाही"
 msgid "No patients in"
 msgstr "कोणीही रुग्ण नाही:"
 
+msgid "No patients in this ward."
+msgstr "या वॉर्डमध्ये रुग्ण नाहीत."
+
 msgid "No pharmacy store is set up"
 msgstr ""
 
@@ -1417,6 +1472,9 @@ msgstr "कोणतीही सेवा जुळली नाही"
 
 msgid "No services on this bill yet"
 msgstr "या बिलात अजून कोणतीही सेवा नाही"
+
+msgid "No shifts set yet."
+msgstr "अजून शिफ्ट ठरवलेल्या नाहीत."
 
 msgid "No staff yet"
 msgstr "अजून कोणी कर्मचारी नाही"
@@ -1486,6 +1544,9 @@ msgstr "रांगेत दिसणारी टीप"
 msgid "Notes"
 msgstr ""
 
+msgid "Notes and handover"
+msgstr "नोंदी आणि हँडओव्हर"
+
 msgid "Nothing charted on this day."
 msgstr "या दिवशी काहीही नोंदवलेले नाही."
 
@@ -1512,6 +1573,9 @@ msgstr "नर्सिंग"
 
 msgid "Nursing clearance"
 msgstr "नर्सिंग क्लिअरन्स"
+
+msgid "Nursing notes"
+msgstr "नर्सिंग नोंदी"
 
 msgid "Nursing per day (₹)"
 msgstr "नर्सिंग प्रति दिवस (₹)"
@@ -1593,6 +1657,9 @@ msgstr "इतर"
 
 msgid "Other output"
 msgstr "इतर उत्सर्जन"
+
+msgid "Out"
+msgstr "उत्सर्जन"
 
 msgid "Out (ml)"
 msgstr "उत्सर्जन (ml)"
@@ -1819,6 +1886,9 @@ msgstr "मिळाले ₹"
 
 msgid "Reception"
 msgstr "स्वागत कक्ष"
+
+msgid "Recommendation"
+msgstr "शिफारस"
 
 msgid "Record count"
 msgstr ""
@@ -2054,6 +2124,14 @@ msgid "Set PIN"
 msgstr "PIN सेट करा"
 
 msgid ""
+"Set the shifts your nurses work. Shifts may not overlap; a shift may run "
+"past midnight. Handover is available once at least one shift is set."
+msgstr ""
+"तुमच्या परिचारिका ज्या शिफ्टमध्ये काम करतात त्या ठरवा. शिफ्ट एकमेकांवर "
+"येऊ शकत नाहीत; एखादी शिफ्ट मध्यरात्रीनंतरही चालू शकते. किमान एक शिफ्ट "
+"ठरल्यावर हँडओव्हर उपलब्ध होतो."
+
+msgid ""
 "Set them in the .env file (VSHMS_HOSPITAL_...) and restart. They are left"
 " off the paper until then."
 msgstr ""
@@ -2065,6 +2143,18 @@ msgstr ""
 
 msgid "Sex"
 msgstr "लिंग"
+
+msgid "Shift before"
+msgstr "मागची शिफ्ट"
+
+msgid "Shift handover"
+msgstr "शिफ्ट हँडओव्हर"
+
+msgid "Shift name"
+msgstr "शिफ्टचे नाव"
+
+msgid "Shifts"
+msgstr "शिफ्ट"
 
 msgid "Short by"
 msgstr ""
@@ -2093,6 +2183,9 @@ msgstr "साइन इन करतात"
 msgid "Since"
 msgstr "पासून"
 
+msgid "Situation"
+msgstr "परिस्थिती"
+
 msgid "Skip to content"
 msgstr "मजकुराकडे जा"
 
@@ -2119,6 +2212,9 @@ msgstr ""
 
 msgid "Start bill"
 msgstr "बिल सुरू करा"
+
+msgid "Starts"
+msgstr "सुरू"
 
 msgid "State"
 msgstr "राज्य"
@@ -2236,6 +2332,9 @@ msgstr "वापराबाहेर करा"
 
 msgid "Taken"
 msgstr "घेतले"
+
+msgid "Taken over by"
+msgstr "हँडओव्हर घेणारे"
 
 msgid "Taking patients"
 msgstr "रुग्ण तपासत आहेत"
@@ -2478,6 +2577,12 @@ msgstr "काय"
 msgid "What happened"
 msgstr ""
 
+msgid "What is going on now"
+msgstr "आता काय चालू आहे"
+
+msgid "What the next shift should do or watch"
+msgstr "पुढच्या शिफ्टने काय करावे किंवा कशावर लक्ष ठेवावे"
+
 msgid "What was wrong"
 msgstr "काय चुकले"
 
@@ -2511,6 +2616,9 @@ msgstr "डॉक्टरांकडे"
 msgid "Works offline"
 msgstr "ऑफलाइन चालते"
 
+msgid "Write note"
+msgstr "नोंद लिहा"
+
 msgid "Write off"
 msgstr ""
 
@@ -2535,6 +2643,9 @@ msgstr "खाटा"
 msgid "days"
 msgstr "दिवस"
 
+msgid "e.g. Morning"
+msgstr "उदा. सकाळ"
+
 msgid "e.g. NS 500 ml, RT feed"
 msgstr "उदा. NS 500 ml, RT फीड"
 
@@ -2546,6 +2657,9 @@ msgstr ""
 
 msgid "for"
 msgstr "साठी"
+
+msgid "given"
+msgstr "दिला"
 
 msgid "if the patient is registered"
 msgstr ""

@@ -1949,3 +1949,55 @@ a.tab[aria-current="page"] {
   font-size: var(--text-xl);
   font-weight: 600;
 }
+
+/* Nursing notes and handover */
+.written {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.written > li {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.written__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.written__text {
+  margin: 6px 0 0;
+  white-space: pre-line;
+}
+.written .struck .written__text,
+.written .struck .sbar dd {
+  text-decoration: line-through;
+}
+.sbar {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+.sbar dt {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.sbar dd {
+  margin: 0;
+  white-space: pre-line;
+}
+.shift-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+.shift-row .btn--primary {
+  grid-column: span 2;
+}
