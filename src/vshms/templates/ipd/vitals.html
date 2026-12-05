@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set a = o.state.admission %}
+{% set risk_names = {'low': _('Low'), 'low_medium': _('Low–medium: a 3 in one sign'), 'medium': _('Medium'), 'high': _('High')} %}
+{% set risk_badge = {'low': 'badge--ok', 'low_medium': 'badge--warn', 'medium': 'badge--warn', 'high': 'badge--danger'} %}
+{% set level_names = {'alert': _('Alert'), 'confusion': _('New confusion'), 'voice': _('Responds to voice'), 'pain': _('Responds to pain'), 'unresponsive': _('Unresponsive')} %}
+{% set panel_names = {'pulse': _('Pulse /min'), 'resp': _('Respiration /min'), 'bp': _('Blood pressure mmHg'), 'spo2': _('SpO2 %'), 'news2': 'NEWS2'} %}
+{% macro news_badge(score) -%}
+{% if score.total is not none %}<span class="badge {{ risk_badge[score.risk] }}">{{ icon('alert') if score.risk != 'low' else icon('check') }}NEWS2 {{ score.total }} · {{ risk_names[score.risk] }}</span>
+{%- else %}<span class="badge" title="{{ _('NEWS2 needs all seven signs') }}">NEWS2 —</span>{% endif %}
+{%- endmacro %}
+{% block title %}{{ _('Vitals') }} · {{ a.number }}{% endblock %}
+{% block back %}/ipd/admissions/{{ a.id }}{% endblock %}
+{% block content %}
+<div class="page-head page-head--row">
+  <div><h1>{{ _('Vitals') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
+  <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %} · {{ _('SpO2 scale') }} {{ scale }}</p></div>
+  {% if latest %}<div>{{ news_badge(latest.score) }}</div>{% endif %}
+</div>
+{{ flash(done, problem) }}
+
+{% if 'nursing.chart' in can %}
+<form method="post" action="/ipd/admissions/{{ a.id }}/vitals" novalidate class="panel rx"><div class="rx__body">
+  <h2>{{ _('Chart a set of vitals') }}</h2>
+  <div class="grid">
+    <div class="field c3"><label for="v-temp">{{ _('Temperature') }} °{{ unit }}</label><input id="v-temp" class="input input--num input--big" name="temp" value="{{ values.temp }}" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c3"><label for="v-pulse">{{ _('Pulse /min') }}</label><input id="v-pulse" class="input input--num input--big" name="pulse" value="{{ values.pulse }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-resp">{{ _('Respiration /min') }}</label><input id="v-resp" class="input input--num input--big" name="resp_rate" value="{{ values.resp_rate }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-spo2">{{ _('SpO2 %') }}</label><input id="v-spo2" class="input input--num input--big" name="spo2" value="{{ values.spo2 }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-sys">{{ _('BP systolic') }}</label><input id="v-sys" class="input input--num input--big" name="systolic" value="{{ values.systolic }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-dia">{{ _('BP diastolic') }}</label><input id="v-dia" class="input input--num input--big" name="diastolic" value="{{ values.diastolic }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-pain">{{ _('Pain (0–10)') }}</label><input id="v-pain" class="input input--num input--big" name="pain" value="{{ values.pain }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-sugar">{{ _('Blood sugar mg/dL') }}</label><input id="v-sugar" class="input input--num input--big" name="sugar_mgdl" value="{{ values.sugar_mgdl }}" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <fieldset class="field" style="margin-top: 12px"><legend class="label">{{ _('Breathing') }}</legend>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="on_oxygen" value="air" {{ 'checked' if values.on_oxygen == 'air' }}>{{ _('Room air') }}</label>
+      <label><input type="radio" name="on_oxygen" value="oxygen" {{ 'checked' if values.on_oxygen == 'oxygen' }}>{{ _('On oxygen') }}</label>
+    </div></fieldset>
+  <fieldset class="field" style="margin-top: 12px"><legend class="label">{{ _('Consciousness (ACVPU)') }}</legend>
+    <div class="seg" role="radiogroup">
+      {% for level in levels %}<label><input type="radio" name="consciousness" value="{{ level.value }}" {{ 'checked' if values.consciousness == level.value }}>{{ level_names[level.value] }}</label>{% endfor %}
+    </div></fieldset>
+  <div class="grid" style="margin-top: 12px">
+    <div class="field c3"><label for="v-on">{{ _('Date taken') }}</label><input id="v-on" class="input" type="date" name="on" value="{{ values.on }}"></div>
+    <div class="field c3"><label for="v-at">{{ _('Time taken') }}</label><input id="v-at" class="input" type="time" name="at" value="{{ values.at }}"></div>
+  </div>
+  <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Chart vitals') }}</button> <span class="hint">{{ _('Leave out what was not taken.') }}</span></p>
+</div></form>
+{% endif %}
+
+{% if trends %}
+<section class="panel rx" style="margin-top: 20px" aria-labelledby="trend-title"><div class="rx__body">
+  <h2 id="trend-title">{{ _('Trends') }}</h2>
+  <p class="hint">{{ _('The shaded band is the range that scores 0 in NEWS2.') }}</p>
+  <div class="trends">
+  {% for p in trends.panels %}
+    <figure class="trend">
+      <figcaption><span>{{ (_('Temperature') ~ ' °' ~ unit) if p.key == 'temp' else panel_names[p.key] }}</span><b>{{ p.latest }}</b></figcaption>
+      <svg viewBox="0 0 {{ trends.width }} {{ trends.height }}" role="img" aria-label="{{ panel_names.get(p.key, _('Temperature')) }}: {{ _('latest') }} {{ p.latest }}">
+        {% if p.band %}<rect class="trend__band" x="{{ trends.left }}" y="{{ p.band[0] }}" width="{{ trends.right - trends.left }}" height="{{ [p.band[1] - p.band[0], 0]|max }}"/>{% endif %}
+        {% for y, label in p.y_ticks %}<line class="trend__grid" x1="{{ trends.left }}" x2="{{ trends.right }}" y1="{{ y }}" y2="{{ y }}"/><text class="trend__tick" x="{{ trends.left - 6 }}" y="{{ y + 4 }}" text-anchor="end">{{ label }}</text>{% endfor %}
+        {% for x, label in trends.x_ticks %}<text class="trend__tick" x="{{ x }}" y="{{ trends.bottom + 16 }}" text-anchor="middle">{{ label }}</text>{% endfor %}
+        {% if p.path %}<path class="trend__line" d="{{ p.path }}"/>{% endif %}
+        {% for pt in p.points %}
+          {% if pt.y2 is not none %}<line class="trend__range" x1="{{ pt.x }}" x2="{{ pt.x }}" y1="{{ pt.y }}" y2="{{ pt.y2 }}"/>
+          {% else %}<circle class="trend__dot" cx="{{ pt.x }}" cy="{{ pt.y }}" r="4"/>{% endif %}
+          <circle class="trend__hit" cx="{{ pt.x }}" cy="{{ pt.y }}" r="12"><title>{{ pt.tip }}</title></circle>
+        {% endfor %}
+      </svg>
+    </figure>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Readings') }}</h2>
+  {% if charted %}
+  <div class="table-wrap"><table class="table tbl--dense"><thead><tr>
+    <th scope="col">{{ _('Taken') }}</th><th scope="col">NEWS2</th><th scope="col" class="num">°{{ unit }}</th><th scope="col" class="num">{{ _('Pulse') }}</th><th scope="col" class="num">{{ _('Resp.') }}</th><th scope="col" class="num">{{ _('BP') }}</th><th scope="col" class="num">SpO2</th><th scope="col">{{ _('O2') }}</th><th scope="col">ACVPU</th><th scope="col" class="num">{{ _('Pain') }}</th><th scope="col" class="num">{{ _('Sugar') }}</th>
+  </tr></thead><tbody>
+  {% for c in charted %}{% set r = c.row %}
+    <tr{% if c.struck %} class="struck"{% endif %}>
+      <td><span class="nowrap">{{ local(r.taken_at)|dmy }} {{ local(r.taken_at)|hm }}</span>{% if c.struck %}<br><span class="hint">{{ _('Struck out') }}: {{ c.struck.reason }}</span>
+        {%- elif 'nursing.chart' in can %}<details class="act"><summary class="btn btn--sm btn--ghost">{{ _('Strike out') }}</summary>
+        <form method="post" action="/ipd/admissions/{{ a.id }}/vitals/{{ r.id }}/strike" class="row-form" novalidate><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Why it was wrong') }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form></details>{% endif %}</td>
+      <td class="nowrap">{% if not c.struck %}{{ news_badge(c.score) }}{% endif %}</td>
+      <td class="num">{{ shown_temp(r.temp_c10, unit) if r.temp_c10 is not none else '' }}</td>
+      <td class="num">{{ r.pulse if r.pulse is not none }}</td><td class="num">{{ r.resp_rate if r.resp_rate is not none }}</td>
+      <td class="num nowrap">{% if r.systolic is not none %}{{ r.systolic }}/{{ r.diastolic }}{% endif %}</td>
+      <td class="num">{{ r.spo2 if r.spo2 is not none }}{% if r.spo2 is not none and c.scale == 2 %} <span class="hint">({{ _('scale 2') }})</span>{% endif %}</td>
+      <td>{{ (_('O2') if r.on_oxygen else _('Air')) if r.on_oxygen is not none }}</td>
+      <td>{{ r.consciousness[:1]|upper if r.consciousness }}</td>
+      <td class="num">{{ r.pain if r.pain is not none }}</td><td class="num">{{ r.sugar_mgdl if r.sugar_mgdl is not none }}</td>
+    </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="hint">{{ _('No vitals charted yet.') }}</p>{% endif %}
+</div></section>
+
+{% if 'nursing.chart' in can %}
+<section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('SpO2 scale') }}</h2>
+  <p class="hint">{{ _('Scale 2 is only for a patient with hypercapnic respiratory failure (target 88–92%), on a doctor’s decision. It applies from now; earlier readings keep their scale.') }}</p>
+  <form method="post" action="/ipd/admissions/{{ a.id }}/vitals/scale" class="row-form" novalidate>
+    <input type="hidden" name="scale" value="{{ 1 if scale == 2 else 2 }}">
+    <input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ _('Whose decision, and why') }}" autocomplete="off">
+    <button class="btn btn--sm" type="submit">{{ _('Switch to scale 1') if scale == 2 else _('Switch to scale 2') }}</button>
+  </form>
+</div></section>
+{% endif %}
+{% endblock %}

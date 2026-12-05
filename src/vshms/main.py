@@ -23,6 +23,7 @@ from vshms.ui.ipd_routes import router as ipd_ui_router
 from vshms.ui.masters_routes import router as masters_ui_router
 from vshms.ui.modules_ui import install_module_handler
 from vshms.ui.modules_ui import router as modules_ui_router
+from vshms.ui.nursing_routes import router as nursing_ui_router
 from vshms.ui.orders_routes import router as orders_ui_router
 from vshms.ui.people_routes import router as people_ui_router
 from vshms.ui.pharmacy_routes import router as pharmacy_ui_router
@@ -80,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(people_ui_router)
     app.include_router(ward_ui_router)
     app.include_router(ipd_ui_router)
+    app.include_router(nursing_ui_router)
     app.include_router(stock_ui_router)
     app.include_router(pharmacy_ui_router)
     app.include_router(orders_ui_router)

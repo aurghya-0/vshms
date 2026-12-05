@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 06:12+0530\n"
+"POT-Creation-Date: 2026-12-05 06:57+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -228,6 +228,12 @@ msgstr "वयाचे एकक"
 msgid "Age, or date of birth if known"
 msgstr "वय, किंवा माहीत असल्यास जन्मतारीख"
 
+msgid "Air"
+msgstr "हवा"
+
+msgid "Alert"
+msgstr "सजग"
+
 msgid "All doctors"
 msgstr "सर्व डॉक्टर"
 
@@ -290,6 +296,15 @@ msgstr ""
 
 msgid "Authorised signatory"
 msgstr "अधिकृत स्वाक्षरीकर्ता"
+
+msgid "BP"
+msgstr "बीपी"
+
+msgid "BP diastolic"
+msgstr "बीपी डायस्टोलिक"
+
+msgid "BP systolic"
+msgstr "बीपी सिस्टोलिक"
 
 msgid "Back"
 msgstr "मागे"
@@ -396,6 +411,15 @@ msgstr "बिलिंग"
 msgid "Bills"
 msgstr "बिले"
 
+msgid "Blood pressure mmHg"
+msgstr "रक्तदाब mmHg"
+
+msgid "Blood sugar mg/dL"
+msgstr "रक्तशर्करा mg/dL"
+
+msgid "Breathing"
+msgstr "श्वास"
+
 msgid "Bring back into service"
 msgstr "पुन्हा वापरात आणा"
 
@@ -455,6 +479,12 @@ msgstr "शुल्क"
 
 msgid "Charges entered"
 msgstr "नोंदवलेले शुल्क"
+
+msgid "Chart a set of vitals"
+msgstr "व्हायटल्सचा एक संच नोंदवा"
+
+msgid "Chart vitals"
+msgstr "व्हायटल्स नोंदवा"
 
 msgid "Check the bed days to be added"
 msgstr "जोडले जाणारे खाट दिवस तपासा"
@@ -534,6 +564,9 @@ msgstr "संगणकाद्वारे तयार केलेले ब
 msgid "Confirm"
 msgstr "निश्चित करा"
 
+msgid "Consciousness (ACVPU)"
+msgstr "शुद्ध (ACVPU)"
+
 msgid "Continue"
 msgstr "पुढे जा"
 
@@ -575,6 +608,9 @@ msgstr "दाखल तारीख"
 
 msgid "Date of birth"
 msgstr "जन्मतारीख"
+
+msgid "Date taken"
+msgstr "घेतल्याची तारीख"
 
 msgid "Date, time"
 msgstr "तारीख, वेळ"
@@ -902,6 +938,9 @@ msgstr "पालक"
 msgid "HSN code"
 msgstr "HSN कोड"
 
+msgid "High"
+msgstr "उच्च"
+
 msgid "Home"
 msgstr "मुख्यपृष्ठ"
 
@@ -1065,6 +1104,9 @@ msgstr ""
 "अजून माहीत नसल्यास रिकामे ठेवा. दर ठरेपर्यंत विक्रीत वस्तूची किंमत लावली "
 "जाणार नाही."
 
+msgid "Leave out what was not taken."
+msgstr "जे घेतले नाही ते रिकामे ठेवा."
+
 msgid "Left against medical advice (LAMA)"
 msgstr "वैद्यकीय सल्ल्याविरुद्ध गेले (LAMA)"
 
@@ -1086,11 +1128,17 @@ msgstr "आता लागू नसलेल्या दिवसांच्
 msgid "Lines sold"
 msgstr ""
 
+msgid "Low"
+msgstr "कमी"
+
 msgid "Low stock"
 msgstr ""
 
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
+
+msgid "Low–medium: a 3 in one sign"
+msgstr "कमी–मध्यम: एका लक्षणात 3"
 
 msgid "MRP"
 msgstr "एमआरपी"
@@ -1165,6 +1213,9 @@ msgstr ""
 msgid "Medicines on this sale"
 msgstr ""
 
+msgid "Medium"
+msgstr "मध्यम"
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "मध्यरात्री: खाटेवर घालवलेल्या प्रत्येक मध्यरात्रीसाठी एक दिवस"
 
@@ -1197,6 +1248,9 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr "माझ्या कागदावर लेटरहेड आहे"
 
+msgid "NEWS2 needs all seven signs"
+msgstr "NEWS2 साठी सातही लक्षणे हवीत"
+
 msgid "Name"
 msgstr "नाव"
 
@@ -1226,6 +1280,9 @@ msgstr "नवी खाट"
 
 msgid "New category"
 msgstr "नवीन प्रकार"
+
+msgid "New confusion"
+msgstr "नवीन गोंधळ"
 
 msgid "New indent"
 msgstr ""
@@ -1327,6 +1384,9 @@ msgstr ""
 msgid "No token issued yet."
 msgstr "अजून कोणतेही टोकन दिलेले नाही."
 
+msgid "No vitals charted yet."
+msgstr "अजून व्हायटल्स नोंदवलेले नाहीत."
+
 msgid ""
 "No wards yet. An administrator adds wards and beds under Settings, Wards "
 "and beds."
@@ -1407,6 +1467,12 @@ msgstr "नर्सिंग क्लिअरन्स"
 msgid "Nursing per day (₹)"
 msgstr "नर्सिंग प्रति दिवस (₹)"
 
+msgid "Nursing settings"
+msgstr "नर्सिंग सेटिंग्ज"
+
+msgid "O2"
+msgstr "O2"
+
 msgid "OPD BILL"
 msgstr "OPD बिल"
 
@@ -1430,6 +1496,9 @@ msgstr "व्यापलेली"
 
 msgid "On hand"
 msgstr ""
+
+msgid "On oxygen"
+msgstr "ऑक्सिजनवर"
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "या संगणकावर VSHMS फोल्डरमध्ये टर्मिनल उघडा आणि चालवा:"
@@ -1502,6 +1571,12 @@ msgstr "भरण्याची पद्धत"
 
 msgid "Paid in full"
 msgstr "पूर्ण भरले"
+
+msgid "Pain"
+msgstr "वेदना"
+
+msgid "Pain (0–10)"
+msgstr "वेदना (0–10)"
 
 msgid "Paracetamol 500 mg tablet"
 msgstr "पॅरासिटामॉल ५०० mg गोळी"
@@ -1605,6 +1680,12 @@ msgstr "डिस्चार्ज स्लिप छापा"
 msgid "Printed"
 msgstr "प्रिंट केले"
 
+msgid "Pulse"
+msgstr "नाडी"
+
+msgid "Pulse /min"
+msgstr "नाडी /मिनिट"
+
 msgid "Purchase orders"
 msgstr "खरेदी आदेश"
 
@@ -1640,6 +1721,16 @@ msgstr "दर ₹"
 
 msgid "Rate ₹ per pack"
 msgstr ""
+
+msgid "Readings"
+msgstr "नोंदी"
+
+msgid ""
+"Readings are kept in °C either way, so changing this never changes a "
+"reading."
+msgstr ""
+"नोंदी नेहमी °C मध्ये ठेवल्या जातात, त्यामुळे हे बदलल्याने कोणतीही नोंद "
+"बदलत नाही."
 
 msgid "Reason"
 msgstr "कारण"
@@ -1727,6 +1818,18 @@ msgstr "पुन्हा मागणी पातळी (एकके)"
 msgid "Requested"
 msgstr ""
 
+msgid "Resp."
+msgstr "श्वसन"
+
+msgid "Respiration /min"
+msgstr "श्वसन /मिनिट"
+
+msgid "Responds to pain"
+msgstr "वेदनेला प्रतिसाद"
+
+msgid "Responds to voice"
+msgstr "आवाजाला प्रतिसाद"
+
 msgid "Return"
 msgstr "परत घ्या"
 
@@ -1741,6 +1844,9 @@ msgstr "भूमिका"
 
 msgid "Room"
 msgstr "खोली"
+
+msgid "Room air"
+msgstr "खोलीतील हवा"
 
 msgid "Running bill"
 msgstr "चालू बिल"
@@ -1789,6 +1895,15 @@ msgstr "नोंदणी जतन करा"
 
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
+
+msgid ""
+"Scale 2 is only for a patient with hypercapnic respiratory failure "
+"(target 88–92%), on a doctor’s decision. It applies from now; earlier "
+"readings keep their scale."
+msgstr ""
+"स्केल 2 फक्त हायपरकॅपनिक श्वसन निकामी असलेल्या रुग्णासाठी आहे (लक्ष्य "
+"88–92%), डॉक्टरांच्या निर्णयानुसार. हे आतापासून लागू होते; आधीच्या नोंदी "
+"त्यांचा स्केल ठेवतात."
 
 msgid "Schedule"
 msgstr "अनुसूची"
@@ -1929,6 +2044,12 @@ msgstr "काही तपशिलांकडे लक्ष देणे �
 msgid "Something else (type it below)"
 msgstr "दुसरे काही (खाली लिहा)"
 
+msgid "SpO2 %"
+msgstr "SpO2 %"
+
+msgid "SpO2 scale"
+msgstr "SpO2 स्केल"
+
 msgid "Staff"
 msgstr "कर्मचारी"
 
@@ -1989,8 +2110,17 @@ msgstr "भांडार कोड"
 msgid "Store name"
 msgstr "भांडाराचे नाव"
 
+msgid "Strike out"
+msgstr "खोडा"
+
+msgid "Struck out"
+msgstr "खोडले"
+
 msgid "Subtotal"
 msgstr "उप-बेरीज"
+
+msgid "Sugar"
+msgstr "शर्करा"
 
 msgid "Supplier"
 msgstr ""
@@ -2006,6 +2136,12 @@ msgstr "बंद करा"
 
 msgid "Switch on"
 msgstr "चालू करा"
+
+msgid "Switch to scale 1"
+msgstr "स्केल 1 वर बदला"
+
+msgid "Switch to scale 2"
+msgstr "स्केल 2 वर बदला"
 
 msgid "Switch user"
 msgstr "वापरकर्ता बदला"
@@ -2034,8 +2170,17 @@ msgstr "ठेव घ्या"
 msgid "Take out of service"
 msgstr "वापराबाहेर करा"
 
+msgid "Taken"
+msgstr "घेतले"
+
 msgid "Taking patients"
 msgstr "रुग्ण तपासत आहेत"
+
+msgid "Temperature"
+msgstr "तापमान"
+
+msgid "Temperature is entered and shown in"
+msgstr "तापमान यात नोंदवले व दाखवले जाते"
 
 msgid "Thank you. Get well soon."
 msgstr "धन्यवाद. लवकर बरे व्हा."
@@ -2068,6 +2213,9 @@ msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
 msgstr "रुग्णाला त्यांची माहिती कशी वापरली जाते हे सांगितले आहे आणि ते सहमत आहेत."
+
+msgid "The shaded band is the range that scores 0 in NEWS2."
+msgstr "छायांकित पट्टा म्हणजे NEWS2 मध्ये 0 गुण मिळणारी मर्यादा."
 
 msgid "The ward sees this reason."
 msgstr ""
@@ -2103,6 +2251,9 @@ msgstr "टिक केले"
 
 msgid "Time"
 msgstr "वेळ"
+
+msgid "Time taken"
+msgstr "घेतल्याची वेळ"
 
 msgid "To"
 msgstr ""
@@ -2144,6 +2295,9 @@ msgstr ""
 msgid "Total ₹"
 msgstr "एकूण ₹"
 
+msgid "Trends"
+msgstr "कल"
+
 msgid "Two computers gave out the same bed while offline."
 msgstr "ऑफलाइन असताना दोन संगणकांनी एकच खाट दिली."
 
@@ -2176,6 +2330,9 @@ msgstr "एकक"
 msgid "Units in one pack"
 msgstr "एका पॅकमधील एकके"
 
+msgid "Unresponsive"
+msgstr "प्रतिसाद नाही"
+
 msgid "Unused medicines returned to the pharmacy"
 msgstr "न वापरलेली औषधे फार्मसीला परत"
 
@@ -2202,6 +2359,12 @@ msgstr "भेट"
 
 msgid "Visiting"
 msgstr "भेट देणारे"
+
+msgid "Vitals"
+msgstr "व्हायटल्स"
+
+msgid "Vitals chart"
+msgstr "व्हायटल्स चार्ट"
 
 msgid "Void"
 msgstr ""
@@ -2247,6 +2410,9 @@ msgstr "रुग्ण कोण आहे"
 
 msgid "Who is using this computer?"
 msgstr "हा संगणक कोण वापरत आहे?"
+
+msgid "Whose decision, and why"
+msgstr "कोणाचा निर्णय, आणि का"
 
 msgid "Why it is entered now"
 msgstr "आता का नोंदवले जात आहे"
@@ -2314,6 +2480,9 @@ msgstr "सुरू नाही"
 msgid "issued"
 msgstr "दिले"
 
+msgid "latest"
+msgstr "नवीनतम"
+
 msgid "loose"
 msgstr ""
 
@@ -2370,6 +2539,9 @@ msgstr "निकाल"
 
 msgid "results"
 msgstr "निकाल"
+
+msgid "scale 2"
+msgstr "स्केल 2"
 
 msgid "sold singly"
 msgstr ""
