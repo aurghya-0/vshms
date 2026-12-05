@@ -92,6 +92,7 @@ CATALOGUE: dict[str, str] = {
     "ipd.bill": "Make interim and final inpatient bills",
     "ipd.clear": "Tick discharge clearance items (medicines, nursing, belongings)",
     "nursing.chart": "Chart vitals, intake and output, nursing notes and care plans",
+    "nursing.transcribe": "Transcribe the doctor's written drug orders into the drug chart",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
 }
@@ -131,7 +132,8 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     ),
     "nurse": (
         "Nurse",
-        frozenset({"patient.view", "indent.request", "ipd.charge", "ipd.clear", "nursing.chart"}
+        frozenset({"patient.view", "indent.request", "ipd.charge", "ipd.clear", "nursing.chart",
+                   "nursing.transcribe"}
                   | _COUNTER | _IPD_DESK),
     ),
     "pharmacist": ("Pharmacist", frozenset(_PHARMACY | {"ipd.view"})),
