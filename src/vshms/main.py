@@ -4,6 +4,8 @@ Run during development with:
     uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 """
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI
@@ -19,6 +21,7 @@ from vshms.core.hlc import HybridClock
 from vshms.db import make_engine, make_session_factory
 from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
+from vshms.sync.runner import SyncRunner
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.bills_routes import router as bills_ui_router
@@ -44,6 +47,18 @@ from vshms.ui.templating import PACKAGE_DIR
 from vshms.ui.ward_routes import router as ward_ui_router
 
 
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """An online install syncs in the background while the app runs."""
+    runner = SyncRunner(app.state) if app.state.settings.online else None
+    app.state.sync_runner = runner
+    if runner is not None:
+        runner.start()
+    yield
+    if runner is not None:
+        runner.stop()
+
+
 def create_app(settings: Settings | None = None, *, first_start_env: Path | None = None) -> FastAPI:
     """Build the app. Called with no settings (``uvicorn --factory``), it reads them itself and,
     if there is no ``.env`` yet, asks the first-start questions in the browser. A caller that
@@ -52,6 +67,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
         settings = get_settings()
         first_start_env = first_start_env or env_for_this_start()
     app = FastAPI(
+        lifespan=_lifespan,
         title="VSHMS",
         version=__version__,
         docs_url="/api/docs" if settings.debug else None,

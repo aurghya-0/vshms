@@ -5,6 +5,7 @@ import { listDevices, revokeDevice, setLogin } from "./admin";
 import { enrol } from "./enrol";
 import { type Device, deviceFor, type Env, json, refuse } from "./http";
 import { changePassword, login } from "./login";
+import { pull, push } from "./sync";
 
 export type { Env } from "./http";
 
@@ -17,6 +18,9 @@ const withDevice: Record<string, Handler> = {
   "POST /v1/users": setLogin,
   "GET /v1/devices": listDevices,
   "POST /v1/devices/revoke": revokeDevice,
+  "POST /v1/push": push,
+  "GET /v1/pull": pull,
+  "GET /v1/ping": async () => json({ ok: true }),
 };
 
 export default {

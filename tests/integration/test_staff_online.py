@@ -1,9 +1,6 @@
 """Staff passwords and the computers list on a connected online install (docs/SYNC.md, part 4),
 with the fake relay standing in for the cloud. Synthetic data only."""
 
-import re
-from collections.abc import Iterator
-from pathlib import Path
 from urllib.parse import unquote_plus
 
 import pytest
@@ -13,40 +10,14 @@ from httpx import Response
 from sqlalchemy import select
 
 from tests.fake_relay import HOSPITAL_PHRASE, PERSON_PHRASE, FakeRelay
-from tests.helpers import BAD_PHRASE, LONG_PHRASE, fast_hasher, restrict, signed_in_client
-from vshms.config import Settings
+from tests.helpers import BAD_PHRASE, LONG_PHRASE, restrict, signed_in_client
 from vshms.core import accounts
-from vshms.db import Base
-from vshms.main import create_app
 from vshms.sync import device
 
 
 def where(response: Response) -> str:
     """The redirect's address, readable: its message unquoted."""
     return unquote_plus(response.headers["location"])
-
-
-@pytest.fixture
-def relay() -> FakeRelay:
-    return FakeRelay()
-
-
-@pytest.fixture
-def online(tmp_path: Path, relay: FakeRelay) -> Iterator[FastAPI]:
-    settings = Settings(data_dir=tmp_path / "data", debug=True, cloud_url=relay.url,
-                        hospital_code="TST")  # fmt: skip
-    app = create_app(settings)
-    app.state.hasher = fast_hasher()
-    app.state.relay_transport = relay.transport()
-    Base.metadata.create_all(app.state.engine)
-    client = TestClient(app, follow_redirects=False)
-    page = client.get("/connect").text
-    token = re.search(r'name="csrf_token" value="([^"]+)"', page)
-    assert token is not None
-    client.post("/connect", data={"csrf_token": token.group(1), "hospital": "TST",
-                                  "password": HOSPITAL_PHRASE, "label": "Test PC"})  # fmt: skip
-    yield app
-    app.state.engine.dispose()
 
 
 @pytest.fixture

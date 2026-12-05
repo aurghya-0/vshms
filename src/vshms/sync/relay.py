@@ -72,6 +72,13 @@ class RelayClient:
                 "temporary_password": temporary_password}  # fmt: skip
         return self._call("POST", "/v1/users", body)
 
+    def push(self, changes: list[dict[str, Any]]) -> dict[str, Any]:
+        return self._call("POST", "/v1/push", {"changes": changes})
+
+    def ping(self) -> dict[str, Any]:
+        """Checks the relay answers and still accepts this computer's token."""
+        return self._call("GET", "/v1/ping")
+
     def devices(self) -> dict[str, Any]:
         return self._call("GET", "/v1/devices")
 

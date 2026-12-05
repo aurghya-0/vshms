@@ -33,8 +33,9 @@ router = APIRouter()
 def apply_enrolment(app: FastAPI, enrolment: device.Enrolment) -> None:
     """Use the relay's codes from now on: new rows, UHIDs and document numbers carry them."""
     settings = app.state.settings.model_copy(
-        update={"site_code": enrolment.site_code, "device_code": enrolment.device_code}
-    )
+        update={"site_code": enrolment.site_code, "device_code": enrolment.device_code,
+                "hospital_name": enrolment.hospital_name}
+    )  # fmt: skip
     app.state.settings = settings
     app.state.hlc = HybridClock(settings.device_code)
     app.state.session_factory = make_session_factory(
@@ -159,4 +160,7 @@ def connect_answer(
         return _page(request, db, values=values, sites=answer.sites)
     db.commit()
     apply_enrolment(request.app, answer)
+    runner = getattr(request.app.state, "sync_runner", None)
+    if runner is not None:
+        runner.wake()  # send what this computer already holds
     return RedirectResponse(PATH, status_code=303)

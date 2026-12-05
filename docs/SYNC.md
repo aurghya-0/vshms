@@ -114,7 +114,7 @@ A Worker can only use the D1 databases bound in its configuration, so each new h
 
 ## The sync protocol
 
-- **Push:** a background job (Huey) sends unpushed outbox entries in batches and marks them `pushed_at` when the relay confirms. Rows created before the outbox existed are back-filled into it once, at enrolment (ADR 0003, consequences).
+- **Push:** a background thread sends unpushed outbox entries in batches and marks them `pushed_at` when the relay confirms. Rows created before the outbox existed are back-filled into it once, at enrolment (ADR 0003, consequences).
 - **Pull:** the device asks for changes after the last server sequence it saw. It applies them through an **inbox**, which skips outbox capture so they aren't re-queued. Then the HLC follows each received stamp.
 - **Merge rules:**
   - **Append-only tables** (clinical, financial, stock movements, audit): the row is inserted if it's missing. Rows never conflict, because ids are UUIDv7.
@@ -139,7 +139,7 @@ Each part is small, tested, and merged after the full check.
 2. **Done (05-12-2026). Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
 3. **Done (05-12-2026). Relay: control database and enrolment.** The Worker lives in `relay/` (tests: `npm test`, also run by the main gate). Device codes are numbers unique across the hospital, because document numbers carry no branch code; an install that joins with records keeps its code if free. Enrolment locks for 15 minutes after 5 wrong hospital passwords. Also the provider script and the "Connect this computer" screen.
 4. **Done (05-12-2026). Online sign-in.** The first time on a computer a person signs in with a password the relay checks; a temporary password is changed at once (with a one-time ticket from the relay, so no password is kept in the browser); then they choose a PIN for this computer. The same steps reset a forgotten PIN. The provider script makes the first administrator. On an online install the staff screen gives new people a temporary password instead of a PIN, and resets a forgotten password; the administrator confirms each change with their own password, and nothing is saved if the relay refuses or can't be reached. Settings → Computers lists the hospital's computers and revokes one; a revoked computer keeps working but stops syncing.
-5. **Push:** the outbox job, back-fill, and the status in the sidebar.
+5. **Done (05-12-2026). Push.** A background thread in the app (not Huey: a desktop install is one process, and the outbox is already the queue) pushes unsent outbox entries in batches of 500 every minute, waiting up to 30 minutes between tries while offline. The relay ignores an entry it already holds, so a lost answer just means sending again. Before the first push every row without an outbox entry gets one (back-fill). The sidebar shows "Synced 3 min ago", "Offline since 10:42", "Not synced yet" or "Computer revoked".
 6. **Pull:** inbox, merge rules, branch scoping, and setting up a new device from the cloud.
 7. **Sync simulation and durability:** several devices with partitions, clock skew and replays (Hypothesis). They must converge with no lost append-only rows. Also kill the process mid-push and mid-pull.
 

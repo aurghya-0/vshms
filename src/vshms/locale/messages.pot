@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 17:13+0530\n"
+"POT-Creation-Date: 2026-12-05 17:34+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -730,6 +730,9 @@ msgid "Computer"
 msgstr ""
 
 msgid "Computer generated"
+msgstr ""
+
+msgid "Computer revoked · not syncing"
 msgstr ""
 
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
@@ -1967,6 +1970,9 @@ msgstr ""
 msgid "Not allowed"
 msgstr ""
 
+msgid "Not connected"
+msgstr ""
+
 msgid "Not enough stock for"
 msgstr ""
 
@@ -1986,6 +1992,12 @@ msgid "Not set"
 msgstr ""
 
 msgid "Not set:"
+msgstr ""
+
+msgid "Not synced"
+msgstr ""
+
+msgid "Not synced yet"
 msgstr ""
 
 msgid "Not taking patients"
@@ -2088,6 +2100,13 @@ msgid "OPD visits"
 msgstr ""
 
 msgid "Occupied"
+msgstr ""
+
+msgid "Offline"
+msgstr ""
+
+#, python-format
+msgid "Offline since %(when)s"
 msgstr ""
 
 msgid "On hand"
@@ -2935,6 +2954,13 @@ msgid "Switch user"
 msgstr ""
 
 msgid "Switched off"
+msgstr ""
+
+msgid "Synced"
+msgstr ""
+
+#, python-format
+msgid "Synced %(when)s"
 msgstr ""
 
 msgid "Syncing"

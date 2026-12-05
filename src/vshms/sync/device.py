@@ -45,6 +45,11 @@ class Enrolment(Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_contact_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     pulled_seq: Mapped[int] = mapped_column(Integer, default=0)  # the relay's sequence seen
+    # Set once every row already here was given an outbox entry (vshms.sync.push.backfill).
+    backfilled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Since when sync has been failing, and why (the relay's code, or "offline"); for the status.
+    offline_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_error: Mapped[str] = mapped_column(String(40), default="")
 
 
 class ConnectError(Exception):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 17:13+0530\n"
+"POT-Creation-Date: 2026-12-05 17:34+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -762,6 +762,9 @@ msgstr ""
 
 msgid "Computer generated"
 msgstr "संगणकाद्वारे तयार"
+
+msgid "Computer revoked · not syncing"
+msgstr "संगणक रद्द · सिंक होत नाही"
 
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
 msgstr "संगणकाद्वारे तयार केलेले बिल. दुरुस्ती रद्द करून नवीन बिल देऊन केली जाते."
@@ -2040,6 +2043,9 @@ msgstr "0000 किंवा 1234 नको. व्यक्तीला PIN स
 msgid "Not allowed"
 msgstr "परवानगी नाही"
 
+msgid "Not connected"
+msgstr "कनेक्ट केलेले नाही"
+
 msgid "Not enough stock for"
 msgstr ""
 
@@ -2060,6 +2066,12 @@ msgstr "निश्चित नाही"
 
 msgid "Not set:"
 msgstr "निश्चित नाही:"
+
+msgid "Not synced"
+msgstr "सिंक नाही"
+
+msgid "Not synced yet"
+msgstr "अजून सिंक झाले नाही"
 
 msgid "Not taking patients"
 msgstr "रुग्ण तपासत नाहीत"
@@ -2162,6 +2174,13 @@ msgstr "ओपीडी भेटी"
 
 msgid "Occupied"
 msgstr "व्यापलेली"
+
+msgid "Offline"
+msgstr "ऑफलाइन"
+
+#, python-format
+msgid "Offline since %(when)s"
+msgstr "%(when)s पासून ऑफलाइन"
 
 msgid "On hand"
 msgstr ""
@@ -2594,7 +2613,7 @@ msgid "Revoke this computer"
 msgstr ""
 
 msgid "Revoked"
-msgstr ""
+msgstr "रद्द"
 
 msgid "Roles"
 msgstr "भूमिका"
@@ -3025,6 +3044,13 @@ msgstr "वापरकर्ता बदला"
 
 msgid "Switched off"
 msgstr "बंद केले"
+
+msgid "Synced"
+msgstr "सिंक झाले"
+
+#, python-format
+msgid "Synced %(when)s"
+msgstr "सिंक झाले %(when)s"
 
 msgid "Syncing"
 msgstr ""

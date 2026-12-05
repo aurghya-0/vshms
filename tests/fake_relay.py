@@ -51,6 +51,8 @@ class FakeRelay:
     logins: dict[str, FakeLogin] = field(default_factory=dict)
     requests: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
     offline: bool = False
+    # The hospital's change log, as the relay keeps it: one dict per stored change.
+    changes: list[dict[str, Any]] = field(default_factory=list)
     url: str = "https://relay.example.test"
 
     def transport(self) -> httpx.MockTransport:
@@ -72,6 +74,10 @@ class FakeRelay:
         if route == "POST /v1/password":
             return self.change_password(body)
         me = next(d for d in self.devices if d.token == token)
+        if route == "GET /v1/ping":
+            return httpx.Response(200, json={"ok": True})
+        if route == "POST /v1/push":
+            return self.push(me, body)
         if route == "GET /v1/devices":
             listed = [{"id": d.id, "site": d.site, "site_name": self.sites[d.site], "code": d.code,
                        "label": d.label, "enrolled_at": "2026-12-05T06:00:00+00:00",
@@ -160,3 +166,16 @@ class FakeRelay:
         self.logins[username] = FakeLogin(str(body["user_id"]), username, str(body["full_name"]),
                                           phrase=temporary, must_change=True)  # fmt: skip
         return httpx.Response(200, json={"ok": True})
+
+    def push(self, me: FakeDevice, body: dict[str, Any]) -> httpx.Response:
+        held = {(c["device"], c["outbox_seq"]) for c in self.changes}
+        stored = 0
+        for change in body["changes"]:
+            if (me.id, change["outbox_seq"]) in held:
+                continue
+            self.changes.append({**change, "device": me.id, "site": me.site,
+                                 "seq": len(self.changes) + 1})  # fmt: skip
+            stored += 1
+        return httpx.Response(
+            200, json={"stored": stored, "ignored": len(body["changes"]) - stored}
+        )
