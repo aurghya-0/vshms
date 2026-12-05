@@ -36,5 +36,8 @@ class Patient(SyncBase, Base):
     category: Mapped[str] = mapped_column(String(20), default="General")
     abha: Mapped[str] = mapped_column(String(20), default="")  # ABHA number; masked when shown
     allergy: Mapped[str] = mapped_column(String(200), default="")
+    # The language prescription instructions print in, besides English ("hi", "bn", "mr"; empty
+    # means English only). See docs/OPD.md.
+    language: Mapped[str] = mapped_column(String(5), default="", server_default="")
     registered_on: Mapped[date] = mapped_column(Date)
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

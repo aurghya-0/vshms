@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:40+0530\n"
+"POT-Creation-Date: 2026-12-05 22:53+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -3622,14 +3622,26 @@ msgstr "आपका अपना पासवर्ड"
 msgid "Your role does not include this screen."
 msgstr "आपकी भूमिका में यह स्क्रीन शामिल नहीं है।"
 
+msgid "after food"
+msgstr "खाने के बाद"
+
 msgid "after food, check BP first"
 msgstr ""
+
+msgid "afternoon"
+msgstr "दोपहर"
 
 msgid "at"
 msgstr ""
 
+msgid "at bedtime"
+msgstr "सोते समय"
+
 msgid "beds"
 msgstr "बिस्तर"
+
+msgid "before food"
+msgstr "खाने से पहले"
 
 msgid "chart day"
 msgstr ""
@@ -3649,6 +3661,9 @@ msgstr "जैसे NS 500 ml, RT फ़ीड"
 msgid "e.g. nil by mouth, BP 84/50, patient asleep"
 msgstr ""
 
+msgid "evening"
+msgstr "शाम"
+
 msgid "every"
 msgstr ""
 
@@ -3660,6 +3675,30 @@ msgstr ""
 
 msgid "for"
 msgstr "के लिए"
+
+#, python-format
+msgid "for %(n)d days"
+msgstr "%(n)d दिन तक"
+
+#, python-format
+msgid "for %(n)d months"
+msgstr "%(n)d महीने तक"
+
+#, python-format
+msgid "for %(n)d weeks"
+msgstr "%(n)d हफ़्ते तक"
+
+msgid "for 1 day"
+msgstr "1 दिन तक"
+
+msgid "for 1 month"
+msgstr "1 महीने तक"
+
+msgid "for 1 week"
+msgstr "1 हफ़्ते तक"
+
+msgid "four times a day"
+msgstr "दिन में चार बार"
 
 msgid "from"
 msgstr ""
@@ -3705,6 +3744,12 @@ msgstr ""
 msgid "months"
 msgstr "महीने"
 
+msgid "morning"
+msgstr "सुबह"
+
+msgid "night"
+msgstr "रात"
+
 msgid "not applicable"
 msgstr "लागू नहीं"
 
@@ -3716,6 +3761,15 @@ msgstr ""
 
 msgid "of"
 msgstr "में से"
+
+msgid "once a day"
+msgstr "दिन में एक बार"
+
+msgid "one dose now"
+msgstr "अभी एक खुराक"
+
+msgid "only when needed"
+msgstr "केवल ज़रूरत होने पर"
 
 msgid "optional"
 msgstr "वैकल्पिक"
@@ -3789,6 +3843,9 @@ msgstr ""
 msgid "the queue"
 msgstr "कतार"
 
+msgid "three times a day"
+msgstr "दिन में तीन बार"
+
 msgid "time"
 msgstr ""
 
@@ -3803,6 +3860,9 @@ msgstr "वापस देना है"
 
 msgid "to now"
 msgstr "से अब तक"
+
+msgid "twice a day"
+msgstr "दिन में दो बार"
 
 msgid "usable"
 msgstr "उपयोग योग्य"

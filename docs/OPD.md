@@ -1,0 +1,64 @@
+# OPD consultation and e-prescription (PLAN M2/M3)
+
+The doctor's side of an OPD visit: triage vitals, the consultation, the prescription and its
+printout, and the pharmacy dispensing against it. Registration, the token queue and OPD billing
+already exist. Phase 1 exit: a pilot clinic runs one full week of OPD with no paper.
+
+## Owner's decisions (05-12-2026)
+
+- **Who enters:** the doctor, or an assistant on a named doctor's behalf. The record keeps both
+  (doctor and entered-by); only the doctor's name, qualification and registration number print.
+- **Diagnosis:** free text, with each doctor's frequent diagnoses offered as quick picks. ICD-10
+  coding comes later (it needs a licensed code list; Phase 2 MCCD and IPD reports need it).
+- **Triage vitals:** BP, pulse, temperature, SpO2, weight and optional height (BMI shown), by
+  reception or a nurse. All optional: a missing value never blocks the queue. No NEWS2 in OPD.
+- **Printout language:** drug names in English; how to take each one in English and in the
+  patient's language (Hindi, Bengali or Marathi), chosen per patient.
+- **Deferred until after the pilot week:** appointments, multiple tariffs, a print-template
+  designer.
+
+## Records
+
+All clinical records here are append-only (CLAUDE.md rule 2).
+
+| Record | Table | Notes |
+|---|---|---|
+| Triage vitals | `opd_triage` | One set per visit is usual; a correction adds a new set that replaces the earlier one on screen, which stays in history |
+| Consultation | `opd_consult` | Complaints, findings, diagnosis, advice, follow-up date, doctor, entered by. Signing it is what the doctor does; a change after signing is a new version (`supersedes_id`), and the printout says which version it is |
+| Prescription line | `opd_rx_line` | Belongs to one consultation version: generic name (always), brand or stock item (optional), strength and form, dose, frequency, duration, food timing, route, quantity, free-text instructions |
+
+- **Generic first:** the generic name is printed first and always; a brand is optional and printed
+  after it.
+- **Dose shorthand:** `1-0-1`, `1-1-1`, `0-0-1`, `OD`, `BD`, `TDS`, `QID`, `HS`, `SOS`, `STAT`, with
+  `x5d` / `x2w` for duration and `AF` / `BF` for after or before food. The shorthand expands into
+  plain words on screen and on the printout; what the doctor typed is kept as well.
+- **Allergy warning:** if a drug's name or composition matches the patient's recorded allergy text,
+  the doctor sees a warning before signing. It never blocks: the doctor decides.
+- **Patient language:** a new `language` field on the patient (empty means English only).
+- **Translated instructions need a check:** the Hindi, Bengali and Marathi pieces ("morning", "after food", "for %(n)d days" ...) were written by the developer. A native-speaking clinician checks them before the pilot. TODO(compliance): verify.
+
+## Permissions
+
+- `opd.triage` (new): enter triage vitals. Default roles: reception, nurse, administrator.
+- `opd.consult` (new): write and sign consultations and prescriptions. Default roles: doctor,
+  administrator. A user who is not linked to a doctor must choose the doctor they write for.
+- Existing roles get these through the migration, as `nursing.chart` did (a grant an
+  administrator removed stays removed).
+
+## Parts
+
+Each part is small, tested, and merged after the full check.
+
+1. **Done (05-12-2026). Records and rules** (no screens; `opd/consult.py`, `prescriptions/shorthand.py`): the three tables, the patient's language, the two
+   permissions, dose shorthand parsing and expansion (English and the three languages), versioning
+   and the allergy match. Services take a `Session`.
+2. **Triage** from the queue: reception or a nurse records vitals for a waiting patient.
+3. **The doctor's screen:** the doctor's own queue; the consultation form with prescription lines
+   (search the stock items and the medicine catalogue), shorthand, favourite diagnoses, "repeat
+   last prescription", the allergy warning; signing moves the token on to billing.
+4. **The printout:** A5 prescription with the letterhead, the doctor's registration number, the
+   generic-first drug list, bilingual instructions and the follow-up date; reprint and versions.
+5. **Pharmacy against a prescription:** the counter opens a patient's signed prescription and
+   fills the sale lines from it; the pharmacist picks the brand and batch.
+6. **Follow-up visits:** the follow-up date on the queue and the revisit fee rule (to decide with
+   the owner before building).

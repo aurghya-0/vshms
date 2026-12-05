@@ -64,6 +64,8 @@ CATALOGUE: dict[str, str] = {
     "patient.register": "Register patients and issue UHIDs",
     "patient.view": "Search and open patient records",
     "queue.manage": "Issue tokens and manage the OPD queue",
+    "opd.triage": "Take OPD vitals before the doctor sees the patient",
+    "opd.consult": "Write and sign OPD consultations and prescriptions",
     "billing.create": "Make OPD bills and take payment",
     "billing.view": "Open and reprint bills",
     "billing.refund": "Refund or cancel a bill",
@@ -124,16 +126,18 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view", "ipd.deposit", "ipd.clear"} | _COUNTER | _IPD_DESK),
+                   "billing.view", "ipd.deposit", "ipd.clear", "opd.triage"}
+                  | _COUNTER | _IPD_DESK),
     ),
     "doctor": (
         "Doctor",
-        frozenset({"patient.view", "queue.manage", "stock.view", "ipd.view", "ipd.discharge"}),
+        frozenset({"patient.view", "queue.manage", "stock.view", "ipd.view", "ipd.discharge",
+                   "opd.consult"}),
     ),
     "nurse": (
         "Nurse",
         frozenset({"patient.view", "indent.request", "ipd.charge", "ipd.clear", "nursing.chart",
-                   "nursing.transcribe"}
+                   "nursing.transcribe", "opd.triage"}
                   | _COUNTER | _IPD_DESK),
     ),
     "pharmacist": ("Pharmacist", frozenset(_PHARMACY | {"ipd.view"})),

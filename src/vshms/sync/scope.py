@@ -31,6 +31,9 @@ SCOPE: dict[str, str] = {
     # patients, OPD and billing
     "patient": HOSPITAL,
     "opd_queue_token": HOSPITAL,
+    "opd_triage": HOSPITAL,
+    "opd_consult": HOSPITAL,
+    "opd_rx_line": HOSPITAL,
     "billing_invoice": HOSPITAL,
     "billing_invoice_line": HOSPITAL,
     "billing_invoice_void": HOSPITAL,

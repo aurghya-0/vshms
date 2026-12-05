@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 19:40+0530\n"
+"POT-Creation-Date: 2026-12-05 22:53+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3496,13 +3496,25 @@ msgstr ""
 msgid "Your role does not include this screen."
 msgstr ""
 
+msgid "after food"
+msgstr ""
+
 msgid "after food, check BP first"
+msgstr ""
+
+msgid "afternoon"
 msgstr ""
 
 msgid "at"
 msgstr ""
 
+msgid "at bedtime"
+msgstr ""
+
 msgid "beds"
+msgstr ""
+
+msgid "before food"
 msgstr ""
 
 msgid "chart day"
@@ -3523,6 +3535,9 @@ msgstr ""
 msgid "e.g. nil by mouth, BP 84/50, patient asleep"
 msgstr ""
 
+msgid "evening"
+msgstr ""
+
 msgid "every"
 msgstr ""
 
@@ -3533,6 +3548,30 @@ msgid "expired, not counted"
 msgstr ""
 
 msgid "for"
+msgstr ""
+
+#, python-format
+msgid "for %(n)d days"
+msgstr ""
+
+#, python-format
+msgid "for %(n)d months"
+msgstr ""
+
+#, python-format
+msgid "for %(n)d weeks"
+msgstr ""
+
+msgid "for 1 day"
+msgstr ""
+
+msgid "for 1 month"
+msgstr ""
+
+msgid "for 1 week"
+msgstr ""
+
+msgid "four times a day"
 msgstr ""
 
 msgid "from"
@@ -3579,6 +3618,12 @@ msgstr ""
 msgid "months"
 msgstr ""
 
+msgid "morning"
+msgstr ""
+
+msgid "night"
+msgstr ""
+
 msgid "not applicable"
 msgstr ""
 
@@ -3589,6 +3634,15 @@ msgid "not priced"
 msgstr ""
 
 msgid "of"
+msgstr ""
+
+msgid "once a day"
+msgstr ""
+
+msgid "one dose now"
+msgstr ""
+
+msgid "only when needed"
 msgstr ""
 
 msgid "optional"
@@ -3663,6 +3717,9 @@ msgstr ""
 msgid "the queue"
 msgstr ""
 
+msgid "three times a day"
+msgstr ""
+
 msgid "time"
 msgstr ""
 
@@ -3676,6 +3733,9 @@ msgid "to give back"
 msgstr ""
 
 msgid "to now"
+msgstr ""
+
+msgid "twice a day"
 msgstr ""
 
 msgid "usable"

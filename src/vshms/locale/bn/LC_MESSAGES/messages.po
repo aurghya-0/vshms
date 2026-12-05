@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 19:40+0530\n"
+"POT-Creation-Date: 2026-12-05 22:53+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -3607,14 +3607,26 @@ msgstr "আপনার নিজের পাসওয়ার্ড"
 msgid "Your role does not include this screen."
 msgstr "আপনার ভূমিকায় এই স্ক্রিন অন্তর্ভুক্ত নয়।"
 
+msgid "after food"
+msgstr "খাওয়ার পরে"
+
 msgid "after food, check BP first"
 msgstr ""
+
+msgid "afternoon"
+msgstr "দুপুর"
 
 msgid "at"
 msgstr ""
 
+msgid "at bedtime"
+msgstr "ঘুমানোর আগে"
+
 msgid "beds"
 msgstr "বেড"
+
+msgid "before food"
+msgstr "খাওয়ার আগে"
 
 msgid "chart day"
 msgstr ""
@@ -3634,6 +3646,9 @@ msgstr "যেমন NS 500 ml, RT ফিড"
 msgid "e.g. nil by mouth, BP 84/50, patient asleep"
 msgstr ""
 
+msgid "evening"
+msgstr "সন্ধ্যা"
+
 msgid "every"
 msgstr ""
 
@@ -3645,6 +3660,30 @@ msgstr ""
 
 msgid "for"
 msgstr "জন্য"
+
+#, python-format
+msgid "for %(n)d days"
+msgstr "%(n)d দিন ধরে"
+
+#, python-format
+msgid "for %(n)d months"
+msgstr "%(n)d মাস ধরে"
+
+#, python-format
+msgid "for %(n)d weeks"
+msgstr "%(n)d সপ্তাহ ধরে"
+
+msgid "for 1 day"
+msgstr "1 দিন ধরে"
+
+msgid "for 1 month"
+msgstr "1 মাস ধরে"
+
+msgid "for 1 week"
+msgstr "1 সপ্তাহ ধরে"
+
+msgid "four times a day"
+msgstr "দিনে চারবার"
 
 msgid "from"
 msgstr ""
@@ -3690,6 +3729,12 @@ msgstr ""
 msgid "months"
 msgstr "মাস"
 
+msgid "morning"
+msgstr "সকাল"
+
+msgid "night"
+msgstr "রাত"
+
 msgid "not applicable"
 msgstr "প্রযোজ্য নয়"
 
@@ -3701,6 +3746,15 @@ msgstr ""
 
 msgid "of"
 msgstr "এর মধ্যে"
+
+msgid "once a day"
+msgstr "দিনে একবার"
+
+msgid "one dose now"
+msgstr "এখনই একটি ডোজ"
+
+msgid "only when needed"
+msgstr "শুধু প্রয়োজন হলে"
 
 msgid "optional"
 msgstr "ঐচ্ছিক"
@@ -3774,6 +3828,9 @@ msgstr ""
 msgid "the queue"
 msgstr "সারি"
 
+msgid "three times a day"
+msgstr "দিনে তিনবার"
+
 msgid "time"
 msgstr ""
 
@@ -3788,6 +3845,9 @@ msgstr "ফেরত দিতে হবে"
 
 msgid "to now"
 msgstr "থেকে এখন পর্যন্ত"
+
+msgid "twice a day"
+msgstr "দিনে দুবার"
 
 msgid "usable"
 msgstr "ব্যবহারযোগ্য"
