@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 08:42+0530\n"
+"POT-Creation-Date: 2026-12-05 11:05+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -252,6 +252,9 @@ msgstr ""
 msgid "Allergy"
 msgstr ""
 
+msgid "Already added"
+msgstr ""
+
 msgid "Already admitted"
 msgstr ""
 
@@ -283,6 +286,9 @@ msgid "Approve"
 msgstr ""
 
 msgid "Approve order"
+msgstr ""
+
+msgid "As printed on the box, like Crocin 500"
 msgstr ""
 
 msgid ""
@@ -474,6 +480,9 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+msgid "Catalogue medicines"
+msgstr ""
+
 msgid "Category"
 msgstr ""
 
@@ -551,6 +560,9 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
+msgid "Clear"
+msgstr ""
+
 msgid "Clear sale"
 msgstr ""
 
@@ -576,6 +588,9 @@ msgid "Collected today"
 msgstr ""
 
 msgid "Coming later"
+msgstr ""
+
+msgid "Composition missing"
 msgstr ""
 
 msgid "Computer generated"
@@ -847,6 +862,9 @@ msgstr ""
 msgid "Female ward"
 msgstr ""
 
+msgid "Fill in the form by hand."
+msgstr ""
+
 msgid "Filter by doctor"
 msgstr ""
 
@@ -869,6 +887,9 @@ msgid "Find an item by name"
 msgstr ""
 
 msgid "Find by name, UHID or mobile"
+msgstr ""
+
+msgid "Find it in the medicine catalogue"
 msgstr ""
 
 msgid ""
@@ -916,6 +937,9 @@ msgstr ""
 msgid "From 5 pm"
 msgstr ""
 
+msgid "From the catalogue"
+msgstr ""
+
 msgid "From the rate list"
 msgstr ""
 
@@ -952,7 +976,10 @@ msgstr ""
 msgid "General ward"
 msgstr ""
 
-msgid "Generic name"
+msgid "Generic composition"
+msgstr ""
+
+msgid "Generic name and strength, like amoxicillin 500"
 msgstr ""
 
 msgid "Give handover"
@@ -965,6 +992,11 @@ msgid "Given out twice"
 msgstr ""
 
 msgid "Goods received"
+msgstr ""
+
+msgid ""
+"Government generics from the Jan Aushadhi list and the National List of "
+"Essential Medicines 2022. Not listed? Fill in the form below by hand."
 msgstr ""
 
 msgid "Grace period in hours"
@@ -1275,6 +1307,9 @@ msgstr ""
 msgid "Medicine"
 msgstr ""
 
+msgid "Medicine name"
+msgstr ""
+
 msgid "Medicines"
 msgstr ""
 
@@ -1520,6 +1555,9 @@ msgstr ""
 msgid "Not enough stock for"
 msgstr ""
 
+msgid "Not in the catalogue"
+msgstr ""
+
 msgid "Not recorded"
 msgstr ""
 
@@ -1722,9 +1760,6 @@ msgid "Pain"
 msgstr ""
 
 msgid "Pain (0–10)"
-msgstr ""
-
-msgid "Paracetamol 500 mg tablet"
 msgstr ""
 
 msgid "Patient"
@@ -2485,6 +2520,11 @@ msgstr ""
 msgid "Two computers gave out the same bed while offline."
 msgstr ""
 
+msgid ""
+"Type the name printed on the box. Set the GST rate, HSN code and drug "
+"schedule yourself; MRP is entered when stock is received."
+msgstr ""
+
 msgid "UHID"
 msgstr ""
 
@@ -2752,6 +2792,9 @@ msgid "per pack of"
 msgstr ""
 
 msgid "printed on tokens, prescriptions and bills"
+msgstr ""
+
+msgid "required for pharmacy medicines"
 msgstr ""
 
 msgid "result"

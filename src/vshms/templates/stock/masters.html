@@ -26,7 +26,7 @@
   </div></div>{% endif %}
   <form method="post" action="/stock/masters/items" novalidate><div class="grid">
     <input type="hidden" name="catalogue_code" value="{{ picked.key if picked else '' }}">
-    <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ picked.composition if picked else '' }}"{% if picked %} autofocus{% endif %}></div>
+    <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ picked.composition if picked else '' }}"{% if picked %} autofocus x-data x-init="$el.focus(); $el.select()"{% endif %}></div>
     <div class="field c6"><label for="generic_name">{{ _('Generic composition') }} <span class="hint">{{ _('required for pharmacy medicines') }}</span></label><input id="generic_name" class="input" name="generic_name" autocomplete="off" maxlength="250" value="{{ picked.composition if picked else '' }}"></div>
     <div class="field c4"><label for="store_kind">{{ _('Kept in') }}</label><select id="store_kind" class="input" name="store_kind"><option value="pharmacy">{{ _('Pharmacy') }}</option><option value="hospital">{{ _('General store') }}</option></select></div>
     <div class="field c4"><label for="unit">{{ _('Unit') }}</label><input id="unit" class="input" name="unit" value="{{ picked.unit if picked else 'tablet' }}" autocomplete="off"><p class="hint">{{ _('tablet, ml, piece …') }}</p></div>

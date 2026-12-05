@@ -49,6 +49,33 @@ def test_scheduled_drug_cannot_be_a_general_store_item(session: Session) -> None
         )  # fmt: skip
 
 
+def test_a_pharmacy_medicine_needs_its_generic_composition(session: Session) -> None:
+    with pytest.raises(StockError, match="generic composition"):
+        services.create_item(
+            session, code="CROC", name="Crocin 500", store_kind=StoreKind.PHARMACY,
+            generic_name="   ",
+        )  # fmt: skip
+
+
+def test_a_general_store_item_needs_no_composition(session: Session) -> None:
+    item = services.create_item(session, code="GLOVE", name="Gloves", store_kind=StoreKind.HOSPITAL)
+
+    assert item.generic_name == "" and item.catalogue_code == ""
+
+
+def test_a_medicine_keeps_its_brand_name_composition_and_catalogue_entry(
+    session: Session,
+) -> None:
+    item = services.create_item(
+        session, code="crocin", name=" Crocin 500 ", store_kind=StoreKind.PHARMACY,
+        generic_name=" Paracetamol Tablets IP 500 mg ", catalogue_code=" PMBJP:1 ",
+    )  # fmt: skip
+
+    assert (item.code, item.name) == ("CROCIN", "Crocin 500")
+    assert item.generic_name == "Paracetamol Tablets IP 500 mg"
+    assert item.catalogue_code == "PMBJP:1"
+
+
 def test_store_and_supplier_need_a_name(session: Session) -> None:
     with pytest.raises(StockError):
         services.create_store(session, code="", name="x", kind=StoreKind.HOSPITAL)

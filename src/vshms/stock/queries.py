@@ -25,6 +25,7 @@ class BatchStock:
     purchase_rate_paise: int
     pack_size: int
     unit: str = ""
+    generic_name: str = ""  # the composition, shown under the medicine name
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,7 @@ def stock_by_batch(
             batch.purchase_rate_paise,
             item.pack_size,
             item.unit,
+            item.generic_name,
         )
         for batch, item, qty in session.execute(query).all()
     ]

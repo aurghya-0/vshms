@@ -6,6 +6,7 @@
   <span>
     {{ item.name }}
     <small>
+      {% if item.generic_name %}{{ item.generic_name }} · {% endif %}
       {% if item.schedule != 'none' %}{{ _(schedule_note[item.schedule]) }} · {% endif %}
       {% if usable > 0 %}{{ usable }} {{ item.unit }} {{ _('usable') }}{% else %}{{ _('Out of stock') }}{% endif %}
     </small>

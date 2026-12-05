@@ -449,7 +449,7 @@ PMBJP,593,"Folic Acid 15mg, Cyanocobalamine 500mcg and Nicotinamide 200mg Inject
 PMBJP,594,Dextrose Monohydrate IP Powder,Powder,,sachet,1,75 gm
 PMBJP,595,"Thiamine 100mg, Pyridoxine Hydrochloride 100mg and Cyanocobalamin 1000mcg per 3 ml Injection",Injection,,vial,1,3 ml
 PMBJP,597,Pyridoxine Tablets IP 50 mg,Tablet,,tablet,10,10's
-PMBJP,598,Pregabalin 75mg and Methylcobalamin 750mcg Tabletsa,,,piece,1,10's
+PMBJP,598,Pregabalin 75mg and Methylcobalamin 750mcg Tabletsa,Tablet,,tablet,10,10's
 PMBJP,599,Pregabalin Tablets 75 mg,Tablet,,tablet,10,10's
 PMBJP,601,Disulfiram Tablets IP 500 mg,Tablet,,tablet,4,4's
 PMBJP,608,Betamethasone Dipropionate 0.05% w/w and Salicylic Acid 3% w/w Ointment,Ointment,,tube,1,20 gm
@@ -515,7 +515,7 @@ PMBJP,709,Piroxicam with bezyl alcohol Injection 20 mg,Injection,,vial,1,1 ml
 PMBJP,710,Piroxicam with bezyl alcohol Injection 40 mg,Injection,,vial,1,2 ml
 PMBJP,712,Paracetamol Oral Suspension IP 250mg per 5ml,Suspension,,bottle,1,60 ml
 PMBJP,713,Glibenclamide 5mg and Metformin Hydrochloride 500mg Tablets IP,Tablet,,tablet,10,10's
-PMBJP,715,Glycerin IP 98%W/W,,,piece,1,50 GM
+PMBJP,715,Glycerin IP 98%W/W,Liquid,,bottle,1,50 GM
 PMBJP,717,Etodolac Tablets IP 300mg,Tablet,,tablet,10,10's
 PMBJP,718,Escitalopram Oxelate 10mg and Clonazepam 0.5mg Tablets IP,Tablet,,tablet,10,10's
 PMBJP,720,Ringer Lactate Infusion,Infusion,,bottle,1,500 ml in FFS Bottle
@@ -609,7 +609,7 @@ PMBJP,915,Hydroxyzine Hydrochloride Tablets IP 10mg,Tablet,,tablet,10,10's
 PMBJP,916,Imatinib Mesylate Tablets IP 400mg,Tablet,,tablet,10,10's
 PMBJP,917,Imipramine Hydrochloride Tablets IP 25mg,Tablet,,tablet,10,10's
 PMBJP,920,Soluble Insulin Injection IP 100 IU per ml (R-DNA Origin),Injection,,vial,1,3 ml Catridge
-PMBJP,922,Isopropyl Alcohol IP (70%) (Spirit),,,piece,1,100 ML bottle
+PMBJP,922,Isopropyl Alcohol IP (70%) (Spirit),Solution,,bottle,1,100 ML bottle
 PMBJP,923,Isosorbidemononitrate Tablets IP 20mg,Tablet,,tablet,10,10's
 PMBJP,924,Isoxsuprine Hydrochloride Tablets IP 10mg,Tablet,,tablet,50,50's
 PMBJP,926,Ketoconazole Cream 2% w/w,Cream,,tube,1,15 gm Tube
@@ -796,13 +796,13 @@ PMBJP,1435,Capecitabine Tablets IP 500mg,Tablet,,tablet,10,10's
 PMBJP,1437,Cefpodoxime Proxetil Oral Suspension IP 50mg,Suspension,,bottle,1,30 ml
 PMBJP,1438,"Metformin Hydrochloride 500mg (Sustained Release), Glimepiride 2mg and V oglibose 0.2mg Tablets",Tablet,,tablet,10,10's
 PMBJP,1440,Janaushadhi Protein Powder 250g 1's Tin,Powder,,sachet,1,250g
-PMBJP,1441,Janaushadhi Nirmal (Nicotine Polacrilex Chewing Gum 2 mg)),,,piece,1,1 x 9's (mono carton pack)
+PMBJP,1441,Janaushadhi Nirmal (Nicotine Polacrilex Chewing Gum 2 mg)),Chewing gum,,piece,9,1 x 9's (mono carton pack)
 PMBJP,1442,Janaushadhi Urja (Glucose Powder (Orange Flavour) 300 g),Powder,,sachet,1,300 g Box
 PMBJP,1443,Janaushadhi Urja (Glucose Powder (Orange Flavour) 100 g) 100 gm Tetra,Powder,,sachet,1,pack
 PMBJP,1444,Janaushadhi Urja (Glucose Powder (Orange Flavour) 500g) 500g Screw-Cap jar with scoop,Powder,,sachet,1,
 PMBJP,1445,Jan Pudina Soft Gel Capsules,Gel,,tube,1,10's
-PMBJP,1446,Janushadhi Madhurak (Stevia Natural Sweetener),,,piece,1,100 gm Plastic Jar
-PMBJP,1447,Janaushadhi Janani 250g 1's Tin,,,piece,1,250g
+PMBJP,1446,Janushadhi Madhurak (Stevia Natural Sweetener),Other,,piece,1,100 gm Plastic Jar
+PMBJP,1447,Janaushadhi Janani 250g 1's Tin,Other,,piece,1,250g
 PMBJP,1448,Lamotrigine Dispersible Tablets IP 100mg,Tablet,,tablet,10,10's
 PMBJP,1449,Enzyme syrup mixed fruit flavour,Syrup,,bottle,1,200 ml
 PMBJP,1450,Pyrantel Pamoate Oral Suspension IP 250mg per 5ml,Suspension,,bottle,1,10 ml
@@ -814,20 +814,20 @@ PMBJP,1455,L-Arginine Granules 3g,Granules,,sachet,1,5 gm
 PMBJP,1456,Itraconazole Capsules 200 mg,Capsule,,capsule,4,4's
 PMBJP,1457,Luliconazole Cream IP 1% w/w,Cream,,tube,1,10 gms tube
 PMBJP,1458,Sodium Chloride Injection IP 0.9%w/v,Injection,,vial,1,500 ml IV Fluid Plastic Container
-PMBJP,1459,"Janaushadhi Poshan (Malt based food, 500gm) 1's Screw Cap",,,piece,1,Plastic Jar
+PMBJP,1459,"Janaushadhi Poshan (Malt based food, 500gm) 1's Screw Cap",Other,,piece,1,Plastic Jar
 PMBJP,1460,Insulin Pen,Pen,,pen,1,1's
 PMBJP,1461,Vildagliptin Tablets IP 50mg,Tablet,,tablet,15,15's
 PMBJP,1462,Vildagliptin 50mg and Metformin Hydrochloride 500mg Tablets IP,Tablet,,tablet,15,15's
 PMBJP,1463,Vildagliptin 50mg and Metformin Hydrochloride 1000mg Tablets IP,Tablet,,tablet,15,15's
-PMBJP,1464,Janaushadhi Protein Bar (35 gm) Bar,,,piece,1,1's
-PMBJP,1465,Janaushadhi Immunity Bar (10 gm) Bar,,,piece,1,1's
+PMBJP,1464,Janaushadhi Protein Bar (35 gm) Bar,Other,,piece,1,1's
+PMBJP,1465,Janaushadhi Immunity Bar (10 gm) Bar,Other,,piece,1,1's
 PMBJP,1466,Janaushadhi Protein Powder (Vanilla) 250 gm 1's Tin,Powder,,sachet,1,250g
 PMBJP,1467,Janaushadhi Protein Powder (Kesar Pista) 250 gm 1's Tin,Powder,,sachet,1,250g
-PMBJP,1471,"Janaushadhi Poshan (Malt based food with Cocoa, 500gm) 1's Screw Cap",,,piece,1,Plastic Jar
-PMBJP,1472,Janaushadhi Janani (V anilla) 250 gm 1's Tin,,,piece,1,250g
-PMBJP,1473,Hand Sanitizer 100 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),,,piece,1,100 ml
-PMBJP,1474,Hand Sanitizer 500 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),,,piece,1,500 ml
-PMBJP,1475,Hand Sanitizer 250 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),,,piece,1,250 ml
+PMBJP,1471,"Janaushadhi Poshan (Malt based food with Cocoa, 500gm) 1's Screw Cap",Other,,piece,1,Plastic Jar
+PMBJP,1472,Janaushadhi Janani (V anilla) 250 gm 1's Tin,Other,,piece,1,250g
+PMBJP,1473,Hand Sanitizer 100 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),Solution,,bottle,1,100 ml
+PMBJP,1474,Hand Sanitizer 500 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),Solution,,bottle,1,500 ml
+PMBJP,1475,Hand Sanitizer 250 ml (Each pack contains: Ethanol 70% v/v and Chlorhexidine Gluconate 0.5% w/v),Solution,,bottle,1,250 ml
 PMBJP,1476,Hydroxychloroquine Tablet IP 400 mg,Tablet,,tablet,10,10's
 PMBJP,1479,Canagliflozin Tablets 100 mg,Tablet,,tablet,10,10's
 PMBJP,1480,Metformin 500mg (Prolonged release) and Glimepiride 0.5mg Tablets IP,Tablet,,tablet,10,10's
@@ -1036,7 +1036,7 @@ PMBJP,1740,Pancreatin Capsules 25000,Capsule,,capsule,10,10's
 PMBJP,1741,Pantoprazole 20mg (Gastro-resistant) and Domperidone 10mg (Prolonged Release) Capsules IP,Capsule,,capsule,10,10's
 PMBJP,1742,Paracetamol Infusion IP 1 gm per 100 ml,Infusion,,bottle,1,100 ml
 PMBJP,1743,Paracetamol Drops 100 mg per ml,Drops,,bottle,1,15 ml
-PMBJP,1744,"Paracetamol 125 mg, Phenylephrine 2.5 mg and 15 ml Chlorpheniramine",,,piece,1,1 mg Drops
+PMBJP,1744,"Paracetamol 125 mg, Phenylephrine 2.5 mg and 15 ml Chlorpheniramine",Drops,,bottle,1,1 mg Drops
 PMBJP,1745,"Paracetamol 125 mg, Phenylephrine 5 mg and Chlorpheniramine 1 mg Suspension",Suspension,,bottle,1,60 ML
 PMBJP,1747,Paracetamol 162.5 mg and Tramadol 18.75 mg Tablet,Tablet,,tablet,10,10's
 PMBJP,1749,"Paracetamol 250 mg, Phenylephrine 5 mg and Chlorpheniramine 2 mg Suspension",Suspension,,bottle,1,60 ML
@@ -1309,7 +1309,7 @@ PMBJP,2074,Atorvastatin 20mg and Aspirin 75mg Capsules IP,Capsule,,capsule,10,10
 PMBJP,2076,Atorvastatin Tablets IP 5mg,Tablet,,tablet,10,10's
 PMBJP,2077,Benzoyl Peroxide Gel IP 2.5% w/w,Gel,,tube,1,20gm Tube
 PMBJP,2078,Bifonazole IP 1% w/w Cream 30gm Lami,Cream,,tube,1,Tube
-PMBJP,2079,Bisacodyl Suppositories IP 10mg,,,piece,1,5's
+PMBJP,2079,Bisacodyl Suppositories IP 10mg,Suppository,,suppository,5,5's
 PMBJP,2080,Bisoprolol 5mg and Hydrochlorothiazide 12.5mg Tablets,Tablet,,tablet,10,10's
 PMBJP,2081,Calcipotriol 0.005% and Clobetasol Propionate 0.05 % Ointment 15gm Lami-tube,Ointment,,tube,1,
 PMBJP,2082,Calcium Dobesilate Monohydrate Capsules 500mg,Capsule,,capsule,10,10's
@@ -1332,7 +1332,7 @@ PMBJP,2099,Dapagliflozin 10mg and Metformin Hydrochloride (Extended Release) 100
 PMBJP,2100,Dapagliflozin 10mg and Metformin Hydrochloride (Extended Release) 500mg Tablets,Tablet,,tablet,10,10's
 PMBJP,2101,Dapagliflozin Tablets 5mg,Tablet,,tablet,10,10's
 PMBJP,2102,Desloratadine Tablets 5mg,Tablet,,tablet,10,10's
-PMBJP,2103,Diclofenac Sodium Suppositories 100mg,,,piece,1,5's
+PMBJP,2103,Diclofenac Sodium Suppositories 100mg,Suppository,,suppository,5,5's
 PMBJP,2104,Divalproex Sodium Extended Release Tablets IP 250 mg,Tablet,,tablet,10,10's
 PMBJP,2105,Dosulepin (Dothiepin) Tablets IP 50mg,Tablet,,tablet,10,10's
 PMBJP,2106,Doxofylline (Sustained-release) 400mg and Montelukast 10mg Tablets,Tablet,,tablet,10,10's
@@ -1453,23 +1453,23 @@ PMBJP,2225,Acetylcysteine Effervescent Tablets 600mg,Tablet,,tablet,10,10's
 PMBJP,2226,Alendronate Sodium Tablets USP 70mg,Tablet,,tablet,4,4's
 PMBJP,2227,"Amlodipine 5 mg, Losartan Potassium 50 mg & Hydrochlorothiazide 12.5 mg Tablets",Tablet,,tablet,10,10's
 PMBJP,2228,Amlodipine 5mg and Perindopril 4mg Tablets,Tablet,,tablet,10,10's
-PMBJP,2229,Amorphous Hydrogel Wound Dressing with Colloidal Silver 10gm Lami,,,piece,1,Tube
+PMBJP,2229,Amorphous Hydrogel Wound Dressing with Colloidal Silver 10gm Lami,Gel,,tube,1,Tube
 PMBJP,2238,Protein Powder (100% Whey Protein) 1 kg (2.2 lbs) Jar 1 kg (2.2 lbs),Powder,,sachet,1,Jar
-PMBJP,2239,Cereal Based Foods Products (for Baby above 6 months),,,piece,1,300g Mono Carton
+PMBJP,2239,Cereal Based Foods Products (for Baby above 6 months),Other,,piece,1,300g Mono Carton
 PMBJP,2240,Diabetes Care Protein Powder,Powder,,sachet,1,400g Jar
 PMBJP,2241,Renal care protein powder (Low Protein),Powder,,sachet,1,400g Jar
 PMBJP,2242,Renal care protein powder for dialysis patients (High Protein),Powder,,sachet,1,400g Jar
 PMBJP,2243,Oral Rehydration Salt (Liquid form) 200ml Tetra,Liquid,,bottle,1,Pack
 PMBJP,2244,Janushadhi Madhurak (Stevia Natural Sweetener (Liquid)),Liquid,,bottle,1,30ml Drops in Mono Carton
 PMBJP,2245,Janushadhi Madhurak (Stevia Natural Sweetener (Tablets/Pellets)),Tablet,,tablet,100,100's
-PMBJP,2246,Janaushadhi Women Protein (Chocolate) 250g,,,piece,1,250g Jar
-PMBJP,2247,Janaushadhi Women Protein (Vanilla) 250 gm,,,piece,1,250g Jar
-PMBJP,2248,"Janaushadhi Poshan (Malt based food with Cocoa, 30gm)",,,piece,1,30g Sachet
+PMBJP,2246,Janaushadhi Women Protein (Chocolate) 250g,Other,,piece,1,250g Jar
+PMBJP,2247,Janaushadhi Women Protein (Vanilla) 250 gm,Other,,piece,1,250g Jar
+PMBJP,2248,"Janaushadhi Poshan (Malt based food with Cocoa, 30gm)",Other,,piece,1,30g Sachet
 PMBJP,2249,"Abacavir 600mg, Dolutegravir 50mg and Lamivudine 300mg Tablets",Tablet,,tablet,30,30's Bottle
 PMBJP,2250,Abacavir 600mg and Lamivudine 300mg Tablets,Tablet,,tablet,30,30's Bottle
 PMBJP,2251,Recombinant Human Tissue type Plasminogen Activator Injection 20mg (Alteplase) Vial with WFI and Transfer canula,Injection,,vial,1,in Mono Carton
 PMBJP,2252,Recombinant Human Tissue type Plasminogen Activator Injection 50mg (Alteplase) Vial with WFI and Transfer canula,Injection,,vial,1,in Mono Carton
-PMBJP,2253,Bisacodyl Suppositories IP 5mg,,,piece,1,5's
+PMBJP,2253,Bisacodyl Suppositories IP 5mg,Suppository,,suppository,5,5's
 PMBJP,2254,Caffeine Citrate Injection 20mg/ml,Injection,,vial,1,2ml vial
 PMBJP,2255,Colchicine Tablets 0.5mg,Tablet,,tablet,10,10's
 PMBJP,2256,Midazolam Injection 10mg,Injection,,vial,1,10ml vial
@@ -1589,11 +1589,11 @@ PMBJP,2372,Oxcarbazepine Tablets IP 300mg,Tablet,,tablet,15,15's
 PMBJP,2374,Shilajit Capsule 500 mg,Capsule,,capsule,60,60's in Bottle
 PMBJP,2375,Triphala Tablets 500 mg,Tablet,,tablet,60,60's in Bottle
 PMBJP,2376,Ashwagandha Tablets 250 mg,Tablet,,tablet,60,60's in Bottle
-PMBJP,2377,Madhu (Makshik) 100g,,,piece,1,100g Glass Bottle
-PMBJP,2378,Madhu (Makshik) 250g,,,piece,1,250g Glass Bottle
-PMBJP,2379,Madhu (Makshik) 500g,,,piece,1,500g Glass Bottle
-PMBJP,2380,Chyawanprash Special 500g Jar,,,piece,1,500g Jar
-PMBJP,2381,Chyawanprash Special 1Kg Jar,,,piece,1,1kg Jar
+PMBJP,2377,Madhu (Makshik) 100g,Other,,piece,1,100g Glass Bottle
+PMBJP,2378,Madhu (Makshik) 250g,Other,,piece,1,250g Glass Bottle
+PMBJP,2379,Madhu (Makshik) 500g,Other,,piece,1,500g Glass Bottle
+PMBJP,2380,Chyawanprash Special 500g Jar,Other,,piece,1,500g Jar
+PMBJP,2381,Chyawanprash Special 1Kg Jar,Other,,piece,1,1kg Jar
 PMBJP,2382,Aceclofenac 200mg and Cyclobenzaprine 15mg Sustained Release Tablets,Tablet,,tablet,10,10's
 PMBJP,2383,Aceclofenac 100mg and Tizanidine 2mg Tablets,Tablet,,tablet,10,10's
 PMBJP,2384,Amorolfine Nail Lacquer 5.0% w/w,Lacquer,,bottle,1,2.5ml in Bottle
@@ -1746,7 +1746,7 @@ PMBJP,2530,Deferasirox Dispersible Tablets 500mg,Tablet,,tablet,30,30's
 PMBJP,2531,Deferiprone Capsules 250mg,Capsule,,capsule,50,50's
 PMBJP,2532,Deferiprone Capsules 500mg,Capsule,,capsule,50,50's
 PMBJP,2533,Deflazacort oral Suspension 6mg per 5ml 30ml in Mono- carton with measuring cap,Suspension,,bottle,1,
-PMBJP,2534,Denosumab (r-DNA origin) 60mg/ml in Pre-filled Syringe 1ml Pre-filled Syringe in Mono-carton,,,piece,1,
+PMBJP,2534,Denosumab (r-DNA origin) 60mg/ml in Pre-filled Syringe 1ml Pre-filled Syringe in Mono-carton,Injection,,syringe,1,
 PMBJP,2535,Diclofenac 200mg Transdermal patch 10's in Mono-,Patch,,patch,1,carton
 PMBJP,2536,"Diclofenac Diethylamine 1.16% w/w, Sesame oil 2.5% w/w, Linseed oil 0.5% w/w, Methyl Salicylate 10% w/w & Menthol 5% w/w Gel 30g in Mono-",Gel,,tube,1,carton
 PMBJP,2537,"Diclofenac Sodium 2% w/v, Methyl Salicylate 10% w/v, Menthol 5%, Absolute alcohol 10% v/v Spray",Spray,,piece,1,50ml
@@ -1989,12 +1989,12 @@ PMBJP,2775,Janaushadhi Urja (Glucose Powder (Orange Flavour) 1kg) 1kg Screw-Cap 
 PMBJP,2776,Janaushadhi Urja (Glucose Powder 500g) 500g Screw-Cap jar with scoop,Powder,,sachet,1,
 PMBJP,2777,Janaushadhi Urja (Glucose Powder 1kg) 1kg Screw-Cap jar with scoop,Powder,,sachet,1,
 PMBJP,2778,Janaushadhi Onco-Care Protein Powder 500g HDPE,Powder,,sachet,1,Container
-PMBJP,2779,"Janaushadhi Poshan (Malt based food with Cocoa, 1000gm) 1000g HDPE",,,piece,1,Container
-PMBJP,2780,"Janaushadhi Poshan (Malt based food, 1000gm) 1000g HDPE",,,piece,1,Container
-PMBJP,2781,Janaushadhi Ragi Malt based food (500gm) 500g HDPE,,,piece,1,Container
-PMBJP,2782,Janaushadhi Ragi Malt based food (1000gm) 1000g HDPE,,,piece,1,Container
-PMBJP,2783,Janaushadhi Ragi Sticks (Chocolate) Screw-cap,,,piece,1,plastic container
-PMBJP,2784,Janaushadhi Energy Drink (Orange Flavour) 200ml Tetra,,,piece,1,Pack
+PMBJP,2779,"Janaushadhi Poshan (Malt based food with Cocoa, 1000gm) 1000g HDPE",Other,,piece,1,Container
+PMBJP,2780,"Janaushadhi Poshan (Malt based food, 1000gm) 1000g HDPE",Other,,piece,1,Container
+PMBJP,2781,Janaushadhi Ragi Malt based food (500gm) 500g HDPE,Other,,piece,1,Container
+PMBJP,2782,Janaushadhi Ragi Malt based food (1000gm) 1000g HDPE,Other,,piece,1,Container
+PMBJP,2783,Janaushadhi Ragi Sticks (Chocolate) Screw-cap,Other,,piece,1,plastic container
+PMBJP,2784,Janaushadhi Energy Drink (Orange Flavour) 200ml Tetra,Other,,piece,1,Pack
 PMBJP,2785,Abiraterone Acetate Tablets 500mg,Tablet,,tablet,60,60's bottle
 PMBJP,2786,Amlodipine + Enalapril Tablet (5/5 Mg),Tablet,,tablet,10,10's
 PMBJP,2787,Amlodipine + Indapamide Tablet (5/1.5 Mg),Tablet,,tablet,10,10's
@@ -2115,55 +2115,57 @@ NLEM 2022,1.1.2,Isoflurane,Liquid for inhalation,,bottle,1,
 NLEM 2022,1.1.3,Ketamine,Injection,10 mg/mL,vial,1,
 NLEM 2022,1.1.3,Ketamine,Injection,50 mg/mL,vial,1,
 NLEM 2022,1.1.7,Sevoflurane,Liquid for inhalation,,bottle,1,
-NLEM 2022,1.1.8,Thiopentone,Powder for injection,,vial,1,
-NLEM 2022,1.2.1,Bupivacaine,Injection,,vial,1,
-NLEM 2022,1.2.2,Lignocaine,Injection,1 %,vial,1,
-NLEM 2022,1.2.2,Lignocaine,Injection,5 % with,vial,1,
+NLEM 2022,1.1.8,Thiopentone,Powder for injection,0.5 g,vial,1,
+NLEM 2022,1.1.8,Thiopentone,Powder for injection,1 g,vial,1,
+NLEM 2022,1.2.1,Bupivacaine,Injection,0.25%,vial,1,
+NLEM 2022,1.2.1,Bupivacaine,Injection,0.5%,vial,1,
+NLEM 2022,1.2.1,Bupivacaine,Injection,0.5% with 7.5% glucose,vial,1,
+NLEM 2022,1.2.2,Lignocaine,Injection,1%,vial,1,
+NLEM 2022,1.2.2,Lignocaine,Injection,5% with 7.5% glucose,vial,1,
 NLEM 2022,1.2.3,Lignocaine (A) + Adrenaline (B),Injection,1% (A) + 1:200000 (5 mcg/mL) (B),vial,1,
 NLEM 2022,1.2.3,Lignocaine (A) + Adrenaline (B),Injection,2% (A) + 1:200000 (5 mcg/mL) (B),vial,1,
-NLEM 2022,1.3.1,Atropine,Injection,,vial,1,
-NLEM 2022,10.2.5,Glycopyrrolate,Injection,,vial,1,
-NLEM 2022,1.3.3,Midazolam,Tablet,,tablet,1,
+NLEM 2022,1.3.3,Midazolam,Tablet,7.5 mg Nasal,tablet,1,
+NLEM 2022,1.3.3,Midazolam,Spray,0.5mg Nasal,piece,1,
+NLEM 2022,1.3.3,Midazolam,Spray,1.25 mg,piece,1,
+NLEM 2022,1.3.3,Midazolam,Injection,1 mg/mL,vial,1,
+NLEM 2022,1.3.3,Midazolam,Injection,5 mg/mL,vial,1,
 NLEM 2022,1.3.4,Morphine,Injection,10 mg/mL,vial,1,
 NLEM 2022,1.3.4,Morphine,Injection,15 mg/mL,vial,1,
 NLEM 2022,1.4.1,Atracurium,Injection,10 mg/mL,vial,1,
 NLEM 2022,1.4.2,Baclofen,Tablet,5 mg,tablet,1,
-NLEM 2022,7.4.13,Neostigmine,Tablet,15 mg,tablet,1,
-NLEM 2022,7.4.13,Neostigmine,Injection,,vial,1,
+NLEM 2022,1.4.3,Neostigmine,Tablet,15 mg,tablet,1,
 NLEM 2022,1.4.4,Succinylcholine,Injection,50 mg/mL,vial,1,
 NLEM 2022,1.4.5,Vecuronium,Powder for injection,4 mg,vial,1,
 NLEM 2022,1.4.5,Vecuronium,Powder for injection,10 mg,vial,1,
-NLEM 2022,2.1.1,Acetylsalicylic acid,Tablet,300 mg to 500 mg Effervescent/ Dispersible/ Enteric coated,tablet,1,
+NLEM 2022,2.1.1,Acetylsalicylic acid,Tablet,300 mg to 500 mg Effervescent/Dispersible/Enteric coated,tablet,1,
 NLEM 2022,2.1.1,Acetylsalicylic acid,Tablet,300 mg to 500 mg,tablet,1,
 NLEM 2022,2.1.3,Ibuprofen,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,2.1.4,Mefenamic acid,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,2.1.5,Paracetamol,Oral liquid,120 mg/5 mL,bottle,1,
-NLEM 2022,2.1.5,Paracetamol,Oral Liquid,125 mg/5 mL,bottle,1,
-NLEM 2022,2.1.5,Paracetamol,Oral Liquid,250 mg/5 mL,bottle,1,
-NLEM 2022,2.1.5,Paracetamol,Injection,150 mg/ mL,vial,1,
+NLEM 2022,2.1.5,Paracetamol,Oral liquid,125 mg/5 mL,bottle,1,
+NLEM 2022,2.1.5,Paracetamol,Oral liquid,250 mg/5 mL,bottle,1,
+NLEM 2022,2.1.5,Paracetamol,Injection,150 mg/mL,vial,1,
 NLEM 2022,2.1.5,Paracetamol,Suppository,80 mg,suppository,1,
 NLEM 2022,2.1.5,Paracetamol,Suppository,170 mg,suppository,1,
 NLEM 2022,2.2.1,Fentanyl,Injection,50 mcg/mL,vial,1,
-NLEM 2022,5.2.2,Morphine,Tablet,10 mg,tablet,1,
+NLEM 2022,2.2.2,Morphine,Tablet,10 mg,tablet,1,
 NLEM 2022,2.2.3,Tramadol,Capsule,50 mg,capsule,1,
 NLEM 2022,2.2.3,Tramadol,Capsule,100 mg,capsule,1,
 NLEM 2022,2.2.3,Tramadol,Injection,50 mg/mL,vial,1,
-NLEM 2022,2.3.2,Colchicine,Tablet,,tablet,1,
-NLEM 2022,1.3.4,Azathioprine,Tablet,25 mg,tablet,1,
-NLEM 2022,2.4.3,Methotrexate,Tablet,,tablet,1,
-NLEM 2022,7.4.3,Activated Charcoal,Powder,as licensed),sachet,1,
+NLEM 2022,2.4.1,Azathioprine,Tablet,25 mg,tablet,1,
+NLEM 2022,4.1.1,Activated Charcoal,Powder,As licensed,sachet,1,
 NLEM 2022,4.2.2,Calcium gluconate,Injection,100 mg/mL,vial,1,
 NLEM 2022,4.2.3,D- Penicillamine,Capsule,150 mg,capsule,1,
 NLEM 2022,4.2.3,D- Penicillamine,Capsule,250 mg,capsule,1,
 NLEM 2022,4.2.4,Desferrioxamine,Powder for injection,500 mg,vial,1,
 NLEM 2022,4.2.5,Methylthioninium chloride (Methylene blue),Injection,10 mg/mL,vial,1,
-NLEM 2022,1.3.1,N-acetylcysteine,Sachet,200 mg,sachet,1,
-NLEM 2022,1.3.1,N-acetylcysteine,Injection,200 mg/mL,vial,1,
-NLEM 2022,4.2.7,Naloxone,Injection,,vial,1,
+NLEM 2022,4.2.6,N-acetylcysteine,Sachet,200 mg,sachet,1,
+NLEM 2022,4.2.6,N-acetylcysteine,Injection,200 mg/mL,vial,1,
+NLEM 2022,4.2.7,Naloxone,Injection,0.4 mg/mL,vial,1,
 NLEM 2022,4.2.9,Pralidoxime chloride (2-PAM),Injection,25 mg/mL,vial,1,
 NLEM 2022,4.2.11,Sodium nitrite,Injection,30 mg/mL,vial,1,
 NLEM 2022,4.2.12,Sodium thiosulphate,Injection,250 mg/mL,vial,1,
-NLEM 2022,1.4.3,Carbamazepine,Oral liquid,100 mg/5 mL,bottle,1,
+NLEM 2022,5.1.1,Carbamazepine,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,5.1.3,Diazepam,Oral liquid,2 mg/5 mL,bottle,1,
 NLEM 2022,5.1.3,Diazepam,Suppository,5 mg,suppository,1,
 NLEM 2022,5.1.4,Levetiracetam,Oral liquid,100 mg/mL,bottle,1,
@@ -2171,7 +2173,11 @@ NLEM 2022,5.1.4,Levetiracetam,Injection,100 mg/mL,vial,1,
 NLEM 2022,5.1.5,Lorazepam,Injection,2 mg/mL,vial,1,
 NLEM 2022,5.1.5,Lorazepam,Injection,4 mg/mL,vial,1,
 NLEM 2022,23.2.2.3,Magnesium sulphate,Injection,500 mg/mL,vial,1,
-NLEM 2022,5.1.8,Phenobarbitone,Oral liquid,"20 mg/5 mL S,T",bottle,1,
+NLEM 2022,5.1.7,Midazolam,Tablet,7.5 mg,tablet,1,
+NLEM 2022,5.1.7,Midazolam,Tablet,15 mg Nasal,tablet,1,
+NLEM 2022,5.1.7,Midazolam,Spray,0.5 mg/actuation Nasal,piece,1,
+NLEM 2022,5.1.7,Midazolam,Spray,1.25 mg/actuation,piece,1,
+NLEM 2022,5.1.8,Phenobarbitone,Oral liquid,20 mg/5 mL,bottle,1,
 NLEM 2022,5.1.8,Phenobarbitone,Injection,200 mg/mL,vial,1,
 NLEM 2022,5.1.9,Phenytoin,Tablet,50 mg,tablet,1,
 NLEM 2022,5.1.9,Phenytoin,Tablet,300 mg Modified Release,tablet,1,
@@ -2180,21 +2186,17 @@ NLEM 2022,5.1.9,Phenytoin,Oral liquid,30 mg/5 mL,bottle,1,
 NLEM 2022,5.1.9,Phenytoin,Oral liquid,125 mg/5 mL,bottle,1,
 NLEM 2022,5.1.9,Phenytoin,Injection,25 mg/mL,vial,1,
 NLEM 2022,5.1.9,Phenytoin,Injection,50 mg/mL,vial,1,
-NLEM 2022,1.3.3,Sodium Valproate,Tablet,300 mgTablet 500 mg,tablet,1,
-NLEM 2022,1.3.3,Sodium Valproate,Oral liquid,"200 mg/5 mL S,T",bottle,1,
-NLEM 2022,1.3.3,Sodium Valproate,Injection,100 mg/mL,vial,1,
-NLEM 2022,5.2.3,Paracetamol,Oral liquid,120 mg/5mL,bottle,1,
-NLEM 2022,5.2.3,Paracetamol,Oral Liquid,125 mg/5mL,bottle,1,
-NLEM 2022,5.2.3,Paracetamol,Oral Liquid,250 mg/5mL,bottle,1,
+NLEM 2022,5.1.10,Sodium Valproate,Tablet,300 mgTablet 500 mg,tablet,1,
+NLEM 2022,5.1.10,Sodium Valproate,Oral liquid,200 mg/5 mL,bottle,1,
+NLEM 2022,5.1.10,Sodium Valproate,Injection,100 mg/mL,vial,1,
 NLEM 2022,5.2.4,Sumatriptan,Tablet,25 mg,tablet,1,
 NLEM 2022,5.3.1,Levodopa (A) + Carbidopa (B),Tablet,100 mg (A) + 10 mg (B),tablet,1,
 NLEM 2022,5.3.1,Levodopa (A) + Carbidopa (B),Tablet,250 mg (A) + 25 mg (B) Modified Release,tablet,1,
 NLEM 2022,5.3.2,Trihexyphenidyl,Tablet,2 mg,tablet,1,
-NLEM 2022,5.4.1,Donepezil,Tablet,10 mg === page 19,tablet,1,
 NLEM 2022,6.1.1.1,Albendazole,Oral liquid,200 mg/5 mL,bottle,1,
 NLEM 2022,6.1.1.2,Mebendazole,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,6.1.2.2,Diethylcarbamazine (DEC),Oral liquid,120 mg/5 mL,bottle,1,
-NLEM 2022,6.1.1.1,Ivermectin,Tablet,6 mg,tablet,1,
+NLEM 2022,6.1.2.3,Ivermectin,Tablet,6 mg,tablet,1,
 NLEM 2022,6.1.3.1,Praziquantel,Tablet,600 mg,tablet,1,
 NLEM 2022,6.2.1,Amoxicillin,Capsule,250 mg,capsule,1,
 NLEM 2022,6.2.1,Amoxicillin,Capsule,500 mg,capsule,1,
@@ -2204,7 +2206,10 @@ NLEM 2022,6.2.1,Amoxicillin,Injection,250 mg,vial,1,
 NLEM 2022,6.2.1,Amoxicillin,Injection,500 mg,vial,1,
 NLEM 2022,6.2.1,Amoxicillin,Powder for injection,1000 mg,vial,1,
 NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Tablet,500 mg (A) + 125 mg (B),tablet,1,
-NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Oral liquid,200 mg (A) +,bottle,1,
+NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Oral liquid,200 mg (A) + 28.5 mg (B)/5 mL,bottle,1,
+NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Dry syrup,125 mg (A) + 31.25 (B)/5 mL,piece,1,
+NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Injection,500 mg (A) + 100 mg (B),vial,1,
+NLEM 2022,6.2.1.2,Amoxicillin (A) + Clavulanic acid (B),Injection,1 g (A) + 200 mg (B),vial,1,
 NLEM 2022,6.2.1.3,Ampicillin,Injection,500 mg,vial,1,
 NLEM 2022,6.2.1.3,Ampicillin,Injection,1000 mg,vial,1,
 NLEM 2022,6.2.1.4,Benzathine benzylpenicillin,Injection,6 lac units,vial,1,
@@ -2222,15 +2227,15 @@ NLEM 2022,6.2.1.8,Cefixime,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,6.2.1.9,Cefotaxime,Injection,250 mg,vial,1,
 NLEM 2022,6.2.1.9,Cefotaxime,Injection,500 mg,vial,1,
 NLEM 2022,6.2.1.9,Cefotaxime,Injection,1000 mg,vial,1,
-NLEM 2022,6.7.5.2,Ceftazidime,Injection,250 mg,vial,1,
-NLEM 2022,6.7.5.2,Ceftazidime,Injection,1000 mg,vial,1,
+NLEM 2022,6.2.1.10,Ceftazidime,Injection,250 mg,vial,1,
+NLEM 2022,6.2.1.10,Ceftazidime,Injection,1000 mg,vial,1,
 NLEM 2022,6.2.1.11,Ceftriaxone,Injection,250 mg,vial,1,
 NLEM 2022,6.2.1.11,Ceftriaxone,Injection,500 mg,vial,1,
 NLEM 2022,6.2.1.11,Ceftriaxone,Injection,1000 mg,vial,1,
 NLEM 2022,6.2.1.11,Ceftriaxone,Injection,2000 mg,vial,1,
 NLEM 2022,6.2.1.12,Cloxacillin,Capsule,250 mg,capsule,1,
 NLEM 2022,6.2.1.12,Cloxacillin,Capsule,500 mg,capsule,1,
-NLEM 2022,6.2.1.12,Cloxacillin,Oral Liquid,125 mg/5 mL,bottle,1,
+NLEM 2022,6.2.1.12,Cloxacillin,Oral liquid,125 mg/5 mL,bottle,1,
 NLEM 2022,6.2.1.12,Cloxacillin,Injection,250 mg,vial,1,
 NLEM 2022,6.2.1.13,Piperacillin (A) + Tazobactam (B),Injection,1000 mg (A) + 125 mg (B),vial,1,
 NLEM 2022,6.2.1.13,Piperacillin (A) + Tazobactam (B),Injection,2000 mg (A) + 250 mg (B),vial,1,
@@ -2238,17 +2243,17 @@ NLEM 2022,6.2.1.14,Meropenem,Injection,500 mg (as trihydrate),vial,1,
 NLEM 2022,6.2.1.14,Meropenem,Injection,1000 mg (as trihydrate),vial,1,
 NLEM 2022,6.2.2.1,Azithromycin,Oral liquid,200 mg/5 mL,bottle,1,
 NLEM 2022,6.2.2.1,Azithromycin,Injection,500 mg,vial,1,
-NLEM 2022,6.2.2.2,Cefuroxime,Oral liquid,125 mg/ 5 mL,bottle,1,
+NLEM 2022,6.2.2.2,Cefuroxime,Oral liquid,125 mg/5 mL,bottle,1,
 NLEM 2022,6.2.2.2,Cefuroxime,Injection,1500 mg,vial,1,
-NLEM 2022,6.7.6.1,Ciprofloxacin,Oral liquid,250 mg/ 5 mL,bottle,1,
-NLEM 2022,6.7.6.1,Ciprofloxacin,Injection,200 mg/ 100 mL,vial,1,
+NLEM 2022,6.7.6.1,Ciprofloxacin,Oral liquid,250 mg/5 mL,bottle,1,
+NLEM 2022,6.7.6.1,Ciprofloxacin,Injection,200 mg/100 mL,vial,1,
 NLEM 2022,6.2.2.4,Clarithromycin,Oral liquid,125 mg/5 mL,bottle,1,
 NLEM 2022,6.2.2.5,Clindamycin,Capsule,150 mg,capsule,1,
 NLEM 2022,6.2.2.5,Clindamycin,Injection,150 mg /mL,vial,1,
 NLEM 2022,6.2.2.6,Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],Tablet,400 mg (A) + 80 mg (B),tablet,1,
 NLEM 2022,6.2.2.6,Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],Oral liquid,200 mg (A) + 40 mg (B)/5 mL,bottle,1,
-NLEM 2022,6.4.3,Doxycycline,Syrup,50 mg/5 mL Power for,bottle,1,
-NLEM 2022,6.4.3,Doxycycline,Injection,100 mg,vial,1,
+NLEM 2022,6.2.2.7,Doxycycline,Dry syrup,50 mg/5 mL Power for,piece,1,
+NLEM 2022,6.2.2.7,Doxycycline,Injection,100 mg,vial,1,
 NLEM 2022,6.2.2.8,Gentamicin,Injection,10 mg/mL,vial,1,
 NLEM 2022,6.2.2.8,Gentamicin,Injection,40 mg/mL,vial,1,
 NLEM 2022,6.2.2.9,Metronidazole,Oral liquid,200 mg/5 mL,bottle,1,
@@ -2260,8 +2265,8 @@ NLEM 2022,6.2.2.13,Vancomycin,Capsule,125 mg,capsule,1,
 NLEM 2022,6.2.2.13,Vancomycin,Injection,250 mg,vial,1,
 NLEM 2022,6.2.2.13,Vancomycin,Injection,500 mg,vial,1,
 NLEM 2022,6.2.2.13,Vancomycin,Injection,1000 mg,vial,1,
-NLEM 2022,6.9.1.1,Clofazimine,Capsule,50 mg,capsule,1,
-NLEM 2022,6.9.1.1,Clofazimine,Capsule,100 mg,capsule,1,
+NLEM 2022,6.3.1,Clofazimine,Capsule,50 mg,capsule,1,
+NLEM 2022,6.3.1,Clofazimine,Capsule,100 mg,capsule,1,
 NLEM 2022,6.3.2,Dapsone,Tablet,50 mg,tablet,1,
 NLEM 2022,6.3.2,Dapsone,Tablet,100 mg,tablet,1,
 NLEM 2022,6.3.3,Rifampicin,Capsule,150 mg,capsule,1,
@@ -2282,39 +2287,39 @@ NLEM 2022,6.4.8,Ethionamide,Tablet,125 mg,tablet,1,
 NLEM 2022,6.4.8,Ethionamide,Tablet,250 mg,tablet,1,
 NLEM 2022,6.4.9,Isoniazid,Tablet,100 mg,tablet,1,
 NLEM 2022,6.4.9,Isoniazid,Tablet,300 mg,tablet,1,
-NLEM 2022,6.4.9,Isoniazid,Oral Liquid,50 mg/5 mL,bottle,1,
+NLEM 2022,6.4.9,Isoniazid,Oral liquid,50 mg/5 mL,bottle,1,
 NLEM 2022,6.4.10,Levofloxacin,Tablet,750 mg,tablet,1,
 NLEM 2022,6.4.11,Linezolid,Tablet,300 mg,tablet,1,
-NLEM 2022,6.3.1,Para- aminosalicylic acid,Granules,,sachet,1,
+NLEM 2022,6.4.13,Para- aminosalicylic acid,Granules,,sachet,1,
 NLEM 2022,6.4.14,Pyrazinamide,Tablet,500 mg,tablet,1,
 NLEM 2022,6.4.14,Pyrazinamide,Tablet,750 mg,tablet,1,
 NLEM 2022,6.4.14,Pyrazinamide,Tablet,1500 mg,tablet,1,
 NLEM 2022,6.4.14,Pyrazinamide,Oral liquid,250 mg/5 mL,bottle,1,
 NLEM 2022,6.4.15,Rifampicin,Capsule,450 mg,capsule,1,
 NLEM 2022,6.4.15,Rifampicin,Capsule,600 mg,capsule,1,
-NLEM 2022,6.4.15,Rifampicin,Oral liquid,100 mg/ 5 mL,bottle,1,
+NLEM 2022,6.4.15,Rifampicin,Oral liquid,100 mg/5 mL,bottle,1,
 NLEM 2022,6.4.16,Streptomycin,Injection,750 mg,vial,1,
 NLEM 2022,6.4.16,Streptomycin,Injection,1000 mg,vial,1,
-NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial b) Lipid Amphotericin B,vial,1,
-NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial c) Liposomal Amphotericin B,vial,1,
-NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial,vial,1,
-NLEM 2022,6.9.2.1,Clotrimazole,Pessary,100 mg,pessary,1,
+NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial (conventional),vial,1,
+NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial (lipid),vial,1,
+NLEM 2022,6.5.1,Amphotericin B,Injection,50 mg/vial (liposomal),vial,1,
+NLEM 2022,6.5.2,Clotrimazole,Pessary,100 mg,pessary,1,
 NLEM 2022,6.5.3,Fluconazole,Tablet,100 mg,tablet,1,
-NLEM 2022,6.5.3,Fluconazole,Oral liquid,"50 mg/ 5 mL S,T",bottle,1,
-NLEM 2022,6.5.3,Fluconazole,Injection,200 mg / 100 mL,vial,1,
+NLEM 2022,6.5.3,Fluconazole,Oral liquid,50 mg/5 mL,bottle,1,
+NLEM 2022,6.5.3,Fluconazole,Injection,200 mg /100 mL,vial,1,
 NLEM 2022,6.5.4,Griseofulvin,Tablet,125 mg,tablet,1,
 NLEM 2022,6.5.4,Griseofulvin,Tablet,375 mg,tablet,1,
 NLEM 2022,6.5.5,Itraconazole,Oral liquid,10 mg/mL,bottle,1,
 NLEM 2022,6.5.7,Nystatin,Pessary,1 Lac IU,pessary,1,
-NLEM 2022,6.5.7,Nystatin,Oral Liquid,1 Lac IU/mL,bottle,1,
-NLEM 2022,6.7.5.4,Acyclovir,Tablet,400 mg,tablet,1,
-NLEM 2022,6.7.5.4,Acyclovir,Tablet,800 mg,tablet,1,
-NLEM 2022,6.7.5.4,Acyclovir,Injection,250 mg,vial,1,
-NLEM 2022,6.7.5.4,Acyclovir,Injection,500 mg,vial,1,
-NLEM 2022,6.7.5.4,Acyclovir,Oral liquid,400 mg/5 mL,bottle,1,
+NLEM 2022,6.5.7,Nystatin,Oral liquid,1 Lac IU/mL,bottle,1,
+NLEM 2022,6.6.1.1,Acyclovir,Tablet,400 mg,tablet,1,
+NLEM 2022,6.6.1.1,Acyclovir,Tablet,800 mg,tablet,1,
+NLEM 2022,6.6.1.1,Acyclovir,Injection,250 mg,vial,1,
+NLEM 2022,6.6.1.1,Acyclovir,Injection,500 mg,vial,1,
+NLEM 2022,6.6.1.1,Acyclovir,Oral liquid,400 mg/5 mL,bottle,1,
 NLEM 2022,6.7.1,Abacavir,Tablet,60 mg,tablet,1,
 NLEM 2022,6.7.1,Abacavir,Tablet,300 mg,tablet,1,
-NLEM 2022,6.7.5.1,Abacavir (A) + Lamivudine (B),Tablet,60 mg (A) + 30 mg (B),tablet,1,
+NLEM 2022,6.7.1.2,Abacavir (A) + Lamivudine (B),Tablet,60 mg (A) + 30 mg (B),tablet,1,
 NLEM 2022,6.7.1.3,Lamivudine,Tablet,150 mg,tablet,1,
 NLEM 2022,6.7.1.5,Tenofovir Disproxil Fumarate (A) + Lamivudine (B),Tablet,300 mg (A) + 300 mg (B),tablet,1,
 NLEM 2022,6.7.1.6,Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Dolutegravir (C),Tablet,300 mg (A) + 300 mg (B) + 50 mg (C),tablet,1,
@@ -2323,54 +2328,49 @@ NLEM 2022,6.7.1.8,Zidovudine,Tablet,300 mg,tablet,1,
 NLEM 2022,6.7.1.8,Zidovudine,Oral liquid,50 mg/5 mL,bottle,1,
 NLEM 2022,6.7.1.9,Zidovudine (A) + Lamivudine (B),Tablet,60 mg (A) + 30 mg (B),tablet,1,
 NLEM 2022,6.7.1.9,Zidovudine (A) + Lamivudine (B),Tablet,300 mg (A) + 150 mg (B),tablet,1,
-NLEM 2022,6.8.6,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),Tablet,60 mg (A) + 30 mg (B) + 50 mg (C),tablet,1,
-NLEM 2022,6.8.6,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),Tablet,300 mg (A) + 150 mg (B) + 200 mg (C),tablet,1,
+NLEM 2022,6.7.1.10,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),Tablet,60 mg (A) + 30 mg (B) + 50 mg (C),tablet,1,
+NLEM 2022,6.7.1.10,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),Tablet,300 mg (A) + 150 mg (B) + 200 mg (C),tablet,1,
 NLEM 2022,6.7.2,Efavirenz,Tablet,200 mg,tablet,1,
 NLEM 2022,6.7.2.2,Nevirapine,Tablet,200 mg,tablet,1,
 NLEM 2022,6.7.2.2,Nevirapine,Dispersible Tablet,50 mg,tablet,1,
-NLEM 2022,6.7.2.2,Nevirapine,Oral liquid,50 mg/ 5 mL,bottle,1,
+NLEM 2022,6.7.2.2,Nevirapine,Oral liquid,50 mg/5 mL,bottle,1,
 NLEM 2022,6.7.3.2,Raltegravir,Tablet,400 mg,tablet,1,
-NLEM 2022,6.7.4,Atazanavir (A) + Ritonavir (B),Tablet,300 mg (A) +,tablet,1,
-NLEM 2022,6.7.4,Atazanavir (A) + Ritonavir (B),Tablet,100 mg (B) === page 32,tablet,1,
 NLEM 2022,6.7.4.2,Darunavir,Tablet,600 mg,tablet,1,
-NLEM 2022,6.7.4.3,Darunavir (A) + Ritonavir (B),Tablet,600 mg (A) +,tablet,1,
-NLEM 2022,6.7.4.3,Darunavir (A) + Ritonavir (B),Tablet,100 mg (B),tablet,1,
+NLEM 2022,6.7.4.3,Darunavir (A) + Ritonavir (B),Tablet,600 mg (A) + 100 mg (B),tablet,1,
 NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Tablet,100 mg (A) + 25 mg (B),tablet,1,
-NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Oral Liquid,80 mg (A) + 20 mg (B) /mL,bottle,1,
-NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Capsule,,capsule,1,
-NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Sachet,containing pellets/granules) 40 mg (A) + 10 mg (B),sachet,1,
+NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Oral liquid,80 mg (A) + 20 mg (B) /mL,bottle,1,
+NLEM 2022,6.7.4.4,Lopinavir (A) + Ritonavir (B),Sachet,40 mg (A) + 10 mg (B),sachet,1,
 NLEM 2022,6.7.4.5,Ritonavir,Tablet,100 mg,tablet,1,
 NLEM 2022,6.7.5.3,Clindamycin,Tablet,300 mg,tablet,1,
-NLEM 2022,6.6.1.1,Clotrimazole,Ointment,1 %,tube,1,
-NLEM 2022,6.7.5.5,Valganciclovir,Tablet,,tablet,1,
+NLEM 2022,6.7.5.4,Clotrimazole,Ointment,1%,tube,1,
 NLEM 2022,6.7.5.5,Valganciclovir,Capsule,450 mg,capsule,1,
 NLEM 2022,6.7.6,Azithromycin,Tablet,1000 mg,tablet,1,
 NLEM 2022,6.8.1,Daclatasvir,Tablet,30 mg,tablet,1,
-NLEM 2022,6.8.2,Entecavir,Tablet,,tablet,1,
-NLEM 2022,6.2.2.9,Amphotericin B,Injection,50 mg b) Lipid Amphotericin B,vial,1,
-NLEM 2022,6.2.2.9,Amphotericin B,Injection,50 mg c) Liposomal Amphotericin B,vial,1,
-NLEM 2022,6.2.2.9,Amphotericin B,Injection,50 mg,vial,1,
+NLEM 2022,6.8.2,Entecavir,Tablet,1 mg,tablet,1,
+NLEM 2022,6.8.2,Entecavir,Oral liquid,0.05 mg/mL,bottle,1,
 NLEM 2022,6.9.2.2,Miltefosine,Capsule,50 mg,capsule,1,
 NLEM 2022,6.9.2.3,Paromomycin,Injection,375 mg/mL,vial,1,
 NLEM 2022,6.10.1.1,Artemether (A) + Lumefantrine (B),Tablet,20 mg (A) + 120 mg (B),tablet,1,
 NLEM 2022,6.10.1.1,Artemether (A) + Lumefantrine (B),Tablet,40 mg (A) + 240 mg (B),tablet,1,
 NLEM 2022,6.10.1.2,Artesunate,Injection,120 mg,vial,1,
-NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Tablet,25 mg (A) + 1,tablet,1,
-NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Tablet,250 mg +,tablet,1,
-NLEM 2022,6.2.2.6,Chloroquine,Tablet,150 mg,tablet,1,
-NLEM 2022,6.2.2.6,Chloroquine,Oral liquid,50 mg/5 mL,bottle,1,
-NLEM 2022,6.10.1.6,Primaquine,Tablet,,tablet,1,
+NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Combi pack,1 tablet 25 mg (A) + 1 tablet (250 mg + 12.5 mg) (B),piece,1,
+NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Combi pack,1 tablet 50 mg (A) + 1 tablet (500 mg + 25 mg) (B),piece,1,
+NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Combi pack,1 tablet 100 mg (A) + 1 tablet (750 mg + 37.5 mg) (B),piece,1,
+NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Combi pack,1 tablet 150 mg (A) + 2 tablets (500 mg + 25 mg) (B),piece,1,
+NLEM 2022,6.10.1.3,Artesunate (A) + Sulphadoxine - Pyrimethamine (B),Combi pack,1 tablet 200 mg (A) + 2 tablets (750 mg + 37.5 mg) (B),piece,1,
+NLEM 2022,6.10.1.4,Chloroquine,Tablet,150 mg,tablet,1,
+NLEM 2022,6.10.1.4,Chloroquine,Oral liquid,50 mg/5 mL,bottle,1,
+NLEM 2022,6.10.1.6,Primaquine,Tablet,15 mg,tablet,1,
 NLEM 2022,6.10.1.7,Quinine,Injection,300 mg/mL,vial,1,
-NLEM 2022,6.10.2.1,Doxycycline,Oral liquid,50 mg/ 5mL,bottle,1,
-NLEM 2022,7.1.3,Actinomycin D,Injection,,vial,1,
+NLEM 2022,6.10.2.1,Doxycycline,Oral liquid,50 mg/5 mL,bottle,1,
+NLEM 2022,7.1.3,Actinomycin D,Injection,0.5 mg,vial,1,
 NLEM 2022,7.1.4,All-trans retinoic acid,Capsule,10 mg,capsule,1,
-NLEM 2022,7.1.5,Arsenic trioxide,Injection,1mg/ mL,vial,1,
-NLEM 2022,7.1.6,Bendamustine hydrochloride,Injection,25 mg/ vial,vial,1,
+NLEM 2022,7.1.5,Arsenic trioxide,Injection,1mg/mL,vial,1,
+NLEM 2022,7.1.6,Bendamustine hydrochloride,Injection,25 mg/vial,vial,1,
 NLEM 2022,7.1.6,Bendamustine hydrochloride,Injection,100 mg/vial,vial,1,
 NLEM 2022,7.1.8,Bortezomib,Injection,2 mg,vial,1,
 NLEM 2022,7.1.9,Calcium folinate,Tablet,15 mg,tablet,1,
 NLEM 2022,7.1.9,Calcium folinate,Injection,3 mg/mL,vial,1,
-NLEM 2022,7.1.10,Capecitabine,Tablet,500 mg === page 39,tablet,1,
 NLEM 2022,7.1.11,Carboplatin,Injection,10 mg/mL,vial,1,
 NLEM 2022,7.1.12,Chlorambucil,Tablet,2 mg,tablet,1,
 NLEM 2022,7.1.12,Chlorambucil,Tablet,5 mg,tablet,1,
@@ -2387,28 +2387,28 @@ NLEM 2022,7.1.18,Docetaxel,Injection,20 mg,vial,1,
 NLEM 2022,7.1.18,Docetaxel,Injection,80 mg,vial,1,
 NLEM 2022,7.1.19,Doxorubicin,Injection,2 mg/mL,vial,1,
 NLEM 2022,7.1.20,Etoposide,Injection,20 mg/mL,vial,1,
-NLEM 2022,7.1.21,Gefitinib,Tablet,250 mg === page 40,tablet,1,
 NLEM 2022,7.1.22,Gemcitabine,Injection,200 mg,vial,1,
 NLEM 2022,7.1.22,Gemcitabine,Injection,1000 mg,vial,1,
 NLEM 2022,7.1.24,Ifosfamide,Injection,1000 mg,vial,1,
 NLEM 2022,7.1.24,Ifosfamide,Injection,2000 mg,vial,1,
 NLEM 2022,7.1.25,Imatinib,Tablet,100 mg,tablet,1,
-NLEM 2022,7.1.26,Irinotecan HCl trihydrate,Solution,for injection 20 mg/ mL,bottle,1,
+NLEM 2022,7.1.26,Irinotecan HCl trihydrate,Solution,for injection 20 mg/mL,bottle,1,
 NLEM 2022,7.1.27,L-Asparaginase,Injection,5000 KU,vial,1,
 NLEM 2022,7.1.27,L-Asparaginase,Injection,10000 KU,vial,1,
 NLEM 2022,7.1.28,Lenalidomide,Capsule,5 mg,capsule,1,
 NLEM 2022,7.1.28,Lenalidomide,Capsule,25 mg,capsule,1,
 NLEM 2022,7.1.29,Melphalan,Tablet,2 mg,tablet,1,
 NLEM 2022,7.1.29,Melphalan,Tablet,5 mg,tablet,1,
-NLEM 2022,2.4.3,Oxaliplatin,Injection,5 mg/mL in 10 mL vial,vial,1,
-NLEM 2022,2.4.3,Oxaliplatin,Injection,5 mg/mL in 20 mL vial,vial,1,
+NLEM 2022,7.1.30,Methotrexate,Injection,50 mg/mL,vial,1,
+NLEM 2022,7.1.31,Oxaliplatin,Injection,5 mg/mL in 10 mL vial,vial,1,
+NLEM 2022,7.1.31,Oxaliplatin,Injection,5 mg/mL in 20 mL vial,vial,1,
 NLEM 2022,7.1.32,Paclitaxel,Injection,30 mg/5 mL,vial,1,
 NLEM 2022,7.1.32,Paclitaxel,Injection,100 mg/16.7 mL,vial,1,
 NLEM 2022,7.1.33,Rituximab,Injection,10 mg/mL,vial,1,
 NLEM 2022,7.1.36,Trastuzumab,Injection,440 mg/50 mL,vial,1,
 NLEM 2022,7.1.37,Vinblastine,Injection,1 mg/mL,vial,1,
-NLEM 2022,7.2.2,Letrozole,Tablet,,tablet,1,
-NLEM 2022,7.2.3,Leuprolide acetate,Powder for injection,,vial,1,
+NLEM 2022,7.2.3,Leuprolide acetate,Powder for injection,11.25 mg,vial,1,
+NLEM 2022,7.2.3,Leuprolide acetate,Powder for injection,22.5 mg,vial,1,
 NLEM 2022,7.2.4,Prednisolone,Oral liquid,5 mg/5 mL,bottle,1,
 NLEM 2022,7.2.4,Prednisolone,Oral liquid,15 mg/5 mL,bottle,1,
 NLEM 2022,7.2.4,Prednisolone,Injection,20 mg/2 mL,vial,1,
@@ -2416,15 +2416,16 @@ NLEM 2022,7.3.2,Cyclosporine,Capsule,25 mg,capsule,1,
 NLEM 2022,7.3.2,Cyclosporine,Capsule,50 mg,capsule,1,
 NLEM 2022,7.3.2,Cyclosporine,Oral liquid,100 mg/mL,bottle,1,
 NLEM 2022,7.3.2,Cyclosporine,Injection,50 mg/mL,vial,1,
-NLEM 2022,18.1.5,Mycophenolate mofetil,Tablet,250 mg,tablet,1,
-NLEM 2022,7.3.4,Tacrolimus,Capsule,,capsule,1,
-NLEM 2022,7.4.3,Dexamethasone,Tablet,,tablet,1,
-NLEM 2022,7.4.7,Haloperidol,Tablet,,tablet,1,
+NLEM 2022,7.3.3,Mycophenolate mofetil,Tablet,250 mg,tablet,1,
+NLEM 2022,7.3.4,Tacrolimus,Capsule,0.5 mg,capsule,1,
+NLEM 2022,7.4.3,Dexamethasone,Tablet,4 mg,tablet,1,
+NLEM 2022,7.4.7,Haloperidol,Tablet,1.5 mg,tablet,1,
+NLEM 2022,7.4.7,Haloperidol,Tablet,5 mg,tablet,1,
+NLEM 2022,7.4.7,Haloperidol,Injection,5 mg/mL,vial,1,
 NLEM 2022,7.4.8,Lactulose,Oral liquid,10 g/15 mL,bottle,1,
 NLEM 2022,7.4.9,Loperamide,Tablet,2 mg,tablet,1,
-NLEM 2022,5.1.3,Metoclopramide,Oral liquid,5 mg/5 mL,bottle,1,
+NLEM 2022,7.4.10,Metoclopramide,Oral liquid,5 mg/5 mL,bottle,1,
 NLEM 2022,7.4.11,Mesna,Injection,100 mg/mL,vial,1,
-NLEM 2022,7.4.12,Midazolam,Injection,1 mg/mL,vial,1,
 NLEM 2022,7.4.13,Morphine,Tablet,10 mg Modified Release,tablet,1,
 NLEM 2022,7.4.13,Morphine,Tablet,30 mg,tablet,1,
 NLEM 2022,7.4.14,Ondansetron,Oral liquid,2 mg/5 mL,bottle,1,
@@ -2435,34 +2436,31 @@ NLEM 2022,8.1.2,Ferrous salts (a) Iron Dextran (b) Iron sorbitol citrate complex
 NLEM 2022,8.1.3,Ferrous Salt (A)+ Folic acid (B),Tablet,45 mg elemental iron (A) + 400 mcg (B),tablet,1,
 NLEM 2022,8.1.3,Ferrous Salt (A)+ Folic acid (B),Tablet,100 mg elemental iron (A) + 500 mcg (B),tablet,1,
 NLEM 2022,8.1.3,Ferrous Salt (A)+ Folic acid (B),Oral liquid,20 mg elemental iron (A) + 100 mcg/mL (B),bottle,1,
-NLEM 2022,2.2.3,Folic Acid,Tablet,1 mg,tablet,1,
+NLEM 2022,8.1.4,Folic Acid,Tablet,1 mg,tablet,1,
 NLEM 2022,8.1.5,Hydroxocobalamin,Injection,1 mg/mL,vial,1,
 NLEM 2022,8.1.7,Iron sucrose,Injection,20 mg/mL,vial,1,
-NLEM 2022,8.2.1,Enoxaparin,Injection,40 mg/,vial,1,
 NLEM 2022,8.2.2,Heparin,Injection,1000 IU/mL,vial,1,
 NLEM 2022,8.2.3,Phytomenadione (Vitamin K1),Tablet,10 mg,tablet,1,
 NLEM 2022,8.2.3,Phytomenadione (Vitamin K1),Injection,10 mg/mL,vial,1,
 NLEM 2022,8.2.5,Tranexamic acid,Injection,100 mg/mL,vial,1,
-NLEM 2022,7.1.26,Warfarin,Tablet,3 mg,tablet,1,
-NLEM 2022,9.2.1,Dextran-40,Injection,10 %,vial,1,
+NLEM 2022,8.2.6,Warfarin,Tablet,3 mg,tablet,1,
+NLEM 2022,9.2.1,Dextran-40,Injection,10%,vial,1,
 NLEM 2022,9.3.1,Coagulation factor IX,Injection,600 IU,vial,1,
 NLEM 2022,9.3.2,Coagulation factor VIII,Injection,250 IU,vial,1,
 NLEM 2022,9.3.2,Coagulation factor VIII,Injection,500 IU,vial,1,
-NLEM 2022,10.1.1,Diltiazem,Tablet,"180 mg S, T",tablet,1,
+NLEM 2022,10.1.1,Diltiazem,Tablet,180 mg,tablet,1,
 NLEM 2022,10.1.1,Diltiazem,Injection,5 mg/mL,vial,1,
-NLEM 2022,10.1.2,Glyceryl trinitrate,Tablet,,tablet,1,
-NLEM 2022,10.1.4,Metoprolol,Injection,1 mg/mL === page 51,vial,1,
+NLEM 2022,10.1.2,Glyceryl trinitrate,Tablet,0.5 mg,tablet,1,
+NLEM 2022,10.1.2,Glyceryl trinitrate,Injection,5 mg/mL,vial,1,
+NLEM 2022,10.1.4,Metoprolol,Injection,1 mg/mL,vial,1,
 NLEM 2022,10.2.2,Amiodarone,Injection,50 mg/mL,vial,1,
-NLEM 2022,10.2.3,Digoxin,Tablet,,tablet,1,
+NLEM 2022,10.2.3,Digoxin,Oral liquid,0.05 mg/mL,bottle,1,
+NLEM 2022,10.2.3,Digoxin,Injection,0.25 mg/mL,vial,1,
 NLEM 2022,10.2.4,Esmolol,Injection,10 mg/mL,vial,1,
-NLEM 2022,10.2.6,Verapamil,Injection,,vial,1,
-NLEM 2022,10.3.1,Amlodipine,Tablet,,tablet,1,
-NLEM 2022,1.2.2,Enalapril,Tablet,,tablet,1,
-NLEM 2022,10.3.3,Hydrochlorothiazide,Tablet,,tablet,1,
+NLEM 2022,10.2.6,Verapamil,Injection,2.5 mg/mL,vial,1,
 NLEM 2022,10.3.4,Labetalol,Tablet,50 mg,tablet,1,
-NLEM 2022,10.3.5,Ramipril,Tablet,,tablet,1,
 NLEM 2022,10.3.6,Sodium nitroprusside,Injection,10 mg/mL,vial,1,
-NLEM 2022,10.2.3,Dobutamine,Injection,50 mg/mL,vial,1,
+NLEM 2022,10.4.2,Dobutamine,Injection,50 mg/mL,vial,1,
 NLEM 2022,10.4.3,Dopamine,Injection,40 mg/mL,vial,1,
 NLEM 2022,10.4.4,Noradrenaline,Injection,2 mg/mL,vial,1,
 NLEM 2022,10.5.1,Acetylsalicylic acid,Tablet,75 mg Enteric coated,tablet,1,
@@ -2472,123 +2470,111 @@ NLEM 2022,10.5.3,Dabigatran,Tablet,150 mg,tablet,1,
 NLEM 2022,10.5.6,Streptokinase,Injection,"750,000 IU",vial,1,
 NLEM 2022,10.5.7,Tenecteplase,Injection,30 mg/vial,vial,1,
 NLEM 2022,10.5.7,Tenecteplase,Injection,40 mg/vial,vial,1,
-NLEM 2022,8.2.1,Clotrimazole,Lotion,1 %,bottle,1,
-NLEM 2022,11.2.3,Silver sulphadiazine,Cream,1 %,tube,1,
-NLEM 2022,11.3.1,Betamethasone valerate,Cream,,tube,1,
-NLEM 2022,11.4.1,Benzoyl peroxide,Gel,,tube,1,
-NLEM 2022,11.4.2,Coal tar (A) + Salicylic Acid (B),Solution,1 % (A) + 3 % (B),bottle,1,
-NLEM 2022,11.4.3,Podophyllin resin,Solution,20 %,bottle,1,
-NLEM 2022,11.4.4,Salicylic acid,Ointment,3-6 %,tube,1,
-NLEM 2022,11.5.1,Permethrin,Lotion,1 %,bottle,1,
+NLEM 2022,11.1.1,Clotrimazole,Lotion,1%,bottle,1,
+NLEM 2022,11.2.3,Silver sulphadiazine,Cream,1%,tube,1,
+NLEM 2022,11.3.1,Betamethasone valerate,Cream,0.05%,tube,1,
+NLEM 2022,11.4.1,Benzoyl peroxide,Gel,2.5% - 5%,tube,1,
+NLEM 2022,11.4.2,Coal tar (A) + Salicylic Acid (B),Solution,1% (A) + 3% (B),bottle,1,
+NLEM 2022,11.4.3,Podophyllin resin,Solution,20%,bottle,1,
+NLEM 2022,11.4.4,Salicylic acid,Ointment,3-6%,tube,1,
+NLEM 2022,11.5.1,Permethrin,Lotion,1%,bottle,1,
 NLEM 2022,12.1.1,Fluorescein,Ophthalmic,,piece,1,
 NLEM 2022,12.1.2,Proparacaine,Drops,0.5%,bottle,1,
-NLEM 2022,12.2.1,Barium sulphate,Oral Liquid,95% w/v,bottle,1,
+NLEM 2022,12.2.1,Barium sulphate,Oral liquid,95% w/v,bottle,1,
 NLEM 2022,12.2.2,Gadobenate dimeglumine,Injection,529 mg/mL,vial,1,
 NLEM 2022,12.2.3,Iohexol,Injection,140 to 350 mg iodine/mL,vial,1,
-NLEM 2022,12.2.4,Meglumine diatrizoate,Injection,60 % w/v,vial,1,
-NLEM 2022,12.2.4,Meglumine diatrizoate,Injection,76 % w/v,vial,1,
+NLEM 2022,12.2.4,Meglumine diatrizoate,Injection,60% w/v,vial,1,
+NLEM 2022,12.2.4,Meglumine diatrizoate,Injection,76% w/v,vial,1,
 NLEM 2022,14.1.1,Chlorhexidine,Solution,5%,bottle,1,
-NLEM 2022,14.1.1,Chlorhexidine,Concentrate,,vial,1,
 NLEM 2022,14.1.2,Ethyl alcohol (Denatured),Solution,70%,bottle,1,
-NLEM 2022,14.1.3,Hydrogen peroxide,Solution,6 %,bottle,1,
-NLEM 2022,14.1.5,Povidone iodine,Solution,4 % to 10 %,bottle,1,
-NLEM 2022,6.2.2.3,Omeprazole,Capsule,10 mg,capsule,1,
-NLEM 2022,6.2.2.3,Omeprazole,Capsule,40 mg,capsule,1,
+NLEM 2022,14.1.3,Hydrogen peroxide,Solution,6%,bottle,1,
+NLEM 2022,14.1.5,Povidone iodine,Solution,4% to 10%,bottle,1,
+NLEM 2022,17.1.1,Omeprazole,Capsule,10 mg,capsule,1,
+NLEM 2022,17.1.1,Omeprazole,Capsule,40 mg,capsule,1,
 NLEM 2022,17.1.2,Pantoprazole,Injection,40 mg,vial,1,
-NLEM 2022,17.2.1,Domperidone,Oral Liquid,1 mg/mL,bottle,1,
-NLEM 2022,17.4.1,Dicyclomine,Solution,10 mg/5mL,bottle,1,
+NLEM 2022,17.2.1,Domperidone,Oral liquid,1 mg/mL,bottle,1,
+NLEM 2022,17.4.1,Dicyclomine,Solution,10 mg/5 mL,bottle,1,
 NLEM 2022,17.4.2,Hyoscine butyl bromide,Tablet,100 mg,tablet,1,
-NLEM 2022,17.4.2,Hyoscine butyl bromide,Injection,20 mg/ mL,vial,1,
+NLEM 2022,17.4.2,Hyoscine butyl bromide,Injection,20 mg/mL,vial,1,
 NLEM 2022,17.5.1,Bisacodyl,Suppository,5 mg,suppository,1,
 NLEM 2022,17.5.2,Ispaghula,Granules,,sachet,1,
-NLEM 2022,17.5.2,Ispaghula,Powder,=== page 63,sachet,1,
+NLEM 2022,17.5.2,Ispaghula,Powder,,sachet,1,
 NLEM 2022,17.7.1,Somatostatin,Injection,3 mg,vial,1,
-NLEM 2022,18.1.2,Fludrocortisone,Tablet,,tablet,1,
+NLEM 2022,18.1.2,Fludrocortisone,Tablet,0.1 mg,tablet,1,
 NLEM 2022,18.1.3,Hydrocortisone,Tablet,20 mg,tablet,1,
 NLEM 2022,18.1.3,Hydrocortisone,Injection,100 mg,vial,1,
 NLEM 2022,18.1.4,Methylprednisolone,Injection,40mg/mL,vial,1,
-NLEM 2022,18.2.1.1,Ethinylestradiol (A)+ Levonorgestrel (B),Tablet,,tablet,1,
-NLEM 2022,18.2.1.2,Levonorgestrel,Tablet,,tablet,1,
+NLEM 2022,18.2.1.2,Levonorgestrel,Tablet,0.75 mg,tablet,1,
 NLEM 2022,18.2.1.3,Ormeloxifene (Centchroman),Tablet,30 mg,tablet,1,
 NLEM 2022,18.3.1.2,Insulin (Soluble),Injection,40 IU/mL,vial,1,
-NLEM 2022,18.3.1.3,Insulin Intermediate Acting (NPH),Injection,40 IU/mL === page 67,vial,1,
+NLEM 2022,18.3.1.3,Insulin Intermediate Acting (NPH),Injection,40 IU/mL,vial,1,
 NLEM 2022,18.3.1.5,Insulin Premix Injection 30:70 (Regular : NPH),Injection,40 IU/mL,vial,1,
-NLEM 2022,18.3.2.1,Glucose,Injection,25 %,vial,1,
+NLEM 2022,18.3.2.1,Glucose,Injection,25%,vial,1,
 NLEM 2022,18.4.1,Clomiphene citrate,Tablet,100 mg,tablet,1,
 NLEM 2022,18.4.2,Human chorionic gonadotropin,Injection,2000 IU,vial,1,
 NLEM 2022,18.4.2,Human chorionic gonadotropin,Injection,5000 IU,vial,1,
 NLEM 2022,18.4.2,Human chorionic gonadotropin,Injection,10000 IU,vial,1,
 NLEM 2022,18.5.1,Medroxyprogesterone acetate,Tablet,5 mg,tablet,1,
-NLEM 2022,18.5.1,Medroxyprogesterone acetate,Injection,150 mg/ mL,vial,1,
+NLEM 2022,18.5.1,Medroxyprogesterone acetate,Injection,150 mg/mL,vial,1,
 NLEM 2022,18.6.1,Carbimazole,Tablet,20 mg,tablet,1,
-NLEM 2022,18.6.2,Levothyroxine,Tablet,,tablet,1,
+NLEM 2022,18.6.2,Levothyroxine,Tablet,12.5 mcg to 150 mcg,tablet,1,
 NLEM 2022,21.1.2,Ciprofloxacin,Ointment,0.3%,tube,1,
-NLEM 2022,21.1.3,Natamycin,Drops,5 %,bottle,1,
-NLEM 2022,21.1.4,Povidone iodine,Drops,5 %,bottle,1,
-NLEM 2022,6.6.1.1,Proparacaine,Drops,,bottle,1,
-NLEM 2022,21.4.2,Latanoprost,Drops,0.005 %,bottle,1,
-NLEM 2022,21.4.3,Pilocarpine,Drops,4 %,bottle,1,
-NLEM 2022,21.4.4,Timolol,Drops,,bottle,1,
+NLEM 2022,21.1.3,Natamycin,Drops,5%,bottle,1,
+NLEM 2022,21.1.4,Povidone iodine,Drops,5%,bottle,1,
+NLEM 2022,21.4.2,Latanoprost,Drops,0.005%,bottle,1,
+NLEM 2022,21.4.3,Pilocarpine,Drops,4%,bottle,1,
+NLEM 2022,21.4.4,Timolol,Drops,0.25%,bottle,1,
 NLEM 2022,21.5.1,Atropine,Drops,1%,bottle,1,
 NLEM 2022,21.5.1,Atropine,Ointment,1%,tube,1,
-NLEM 2022,21.5.3,Phenylephrine,Drops,5 %,bottle,1,
-NLEM 2022,21.5.3,Phenylephrine,Drops,10 %,bottle,1,
+NLEM 2022,21.5.3,Phenylephrine,Drops,5%,bottle,1,
+NLEM 2022,21.5.3,Phenylephrine,Drops,10%,bottle,1,
 NLEM 2022,21.6.1,Carboxymethyl cellulose,Drops,0.5%,bottle,1,
 NLEM 2022,21.6.1,Carboxymethyl cellulose,Drops,1%,bottle,1,
 NLEM 2022,21.6.2,Hydroxypropyl methylcellulose,Injection,2%,vial,1,
-NLEM 2022,22.1.1,Dinoprostone,Tablet,,tablet,1,
+NLEM 2022,22.1.1,Dinoprostone,Tablet,0.5 mg,tablet,1,
+NLEM 2022,22.1.1,Dinoprostone,Gel,0.5 mg,tube,1,
 NLEM 2022,22.1.2,Methylergometrine,Tablet,0.125 mg,tablet,1,
-NLEM 2022,22.1.2,Methylergometrine,Injection,,vial,1,
+NLEM 2022,22.1.2,Methylergometrine,Injection,0.2 mg/mL,vial,1,
 NLEM 2022,22.1.4,Misoprostol,Tablet,100 mcg,tablet,1,
 NLEM 2022,22.1.5,Oxytocin,Injection,5 IU/mL,vial,1,
 NLEM 2022,22.1.5,Oxytocin,Injection,10 IU/mL,vial,1,
-NLEM 2022,23.1.2,Fluphenazine,Injection,25 mg/mL === page 76,vial,1,
+NLEM 2022,23.1.2,Fluphenazine,Injection,25 mg/mL,vial,1,
 NLEM 2022,23.1.3,Haloperidol,Tablet,2 mg,tablet,1,
-NLEM 2022,23.1.3,Haloperidol,Tablet,5 mg,tablet,1,
 NLEM 2022,23.1.3,Haloperidol,Tablet,10 mg,tablet,1,
 NLEM 2022,23.1.3,Haloperidol,Tablet,20 mg,tablet,1,
 NLEM 2022,23.1.3,Haloperidol,Oral liquid,2 mg/5 mL,bottle,1,
-NLEM 2022,23.1.3,Haloperidol,Injection,5 mg/mL,vial,1,
 NLEM 2022,23.1.4,Risperidone,Oral liquid,1 mg/mL,bottle,1,
-NLEM 2022,23.1.4,Risperidone,Injection,Long acting) 25 mg,vial,1,
-NLEM 2022,23.1.4,Risperidone,Injection,,vial,1,
+NLEM 2022,23.1.4,Risperidone,Long-acting injection,25 mg,piece,1,
+NLEM 2022,23.1.4,Risperidone,Long-acting injection,37.5 mg,piece,1,
 NLEM 2022,23.2.1.3,Fluoxetine,Capsule,10 mg,capsule,1,
 NLEM 2022,23.2.1.3,Fluoxetine,Capsule,40 mg,capsule,1,
-NLEM 2022,7.4.6,Clonazepam,Tablet,,tablet,1,
 NLEM 2022,23.4.1,Clomipramine,Capsule,10 mg,capsule,1,
 NLEM 2022,23.4.1,Clomipramine,Capsule,25 mg,capsule,1,
 NLEM 2022,23.4.1,Clomipramine,Capsule,75 mg,capsule,1,
-NLEM 2022,7.4.6,Buprenorphine,Tablet,,tablet,1,
-NLEM 2022,23.5.2,Buprenorphine (A) + Naloxone (B),Tablet,,tablet,1,
-NLEM 2022,24.1.1,Budesonide,Inhalation,,piece,1,
-NLEM 2022,24.1.1,Budesonide,MDI,/DPI) 100 mcg/dose,piece,1,
-NLEM 2022,24.1.1,Budesonide,MDI,/DPI) 200 mcg/dose,piece,1,
-NLEM 2022,24.1.1,Budesonide,Respirator solution,,piece,1,
-NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),Inhalation,,piece,1,
-NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),MDI,/DPI) 100 mcg (A) + 6 mcg (B),piece,1,
-NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),MDI,/DPI) 200 mcg (A) + 6 mcg (B),piece,1,
-NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),MDI,/DPI) 400 mcg (A) + 6 mcg (B),piece,1,
+NLEM 2022,23.2.1.3,Buprenorphine,Sublingual tablet,0.4 mg,piece,1,
+NLEM 2022,23.5.2,Buprenorphine (A) + Naloxone (B),Sublingual tablet,0.4 mg (A) + 0.1 mg (B),piece,1,
+NLEM 2022,23.5.2,Buprenorphine (A) + Naloxone (B),Sublingual tablet,2 mg (A) + 0.5 mg (B),piece,1,
+NLEM 2022,23.5.3,Nicotine (for nicotine replacement therapy),Oral Dosage forms,2 mg,piece,1,
+NLEM 2022,23.5.3,Nicotine (for nicotine replacement therapy),Oral Dosage forms,4 mg,piece,1,
+NLEM 2022,24.1.1,Budesonide,Nebuliser solution,0.5 mg/mL,piece,1,
+NLEM 2022,24.1.1,Budesonide,Nebuliser solution,1 mg/mL,piece,1,
+NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),Inhalation,100 mcg (A) + 6 mcg (B),piece,1,
+NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),Inhalation,200 mcg (A) + 6 mcg (B),piece,1,
+NLEM 2022,24.1.2,Budesonide (A) + Formoterol (B),Inhalation,400 mcg (A) + 6 mcg (B),piece,1,
 NLEM 2022,24.1.3,Hydrocortisone,Injection,200 mg,vial,1,
-NLEM 2022,24.1.4,Ipratropium,Inhalation,,piece,1,
-NLEM 2022,24.1.4,Ipratropium,MDI,/DPI) 20 mcg/dose,piece,1,
+NLEM 2022,24.1.4,Ipratropium,Inhalation,20 mcg/dose,piece,1,
 NLEM 2022,24.1.5,Montelukast,Tablet,4 mg,tablet,1,
 NLEM 2022,24.1.6,Salbutamol,Oral liquid,2 mg/5 mL,bottle,1,
-NLEM 2022,24.1.6,Salbutamol,Inhalation,,piece,1,
-NLEM 2022,24.1.6,Salbutamol,MDI,,piece,1,
-NLEM 2022,24.1.6,Salbutamol,Solution,,bottle,1,
-NLEM 2022,24.1.6,Salbutamol,Solution,for Nebulizer 5 mg/mL),bottle,1,
-NLEM 2022,18.1.3,Tiotropium,Inhalation,,piece,1,
-NLEM 2022,18.1.3,Tiotropium,MDI,) 9 mcg/dose,piece,1,
-NLEM 2022,18.1.3,Tiotropium,Inhalation,DPI) 18 mcg/dose,piece,1,
-NLEM 2022,18.1.3,Tiotropium,MDI,,piece,1,
-NLEM 2022,18.1.3,Tiotropium,Dry Powder Inhaler,,piece,1,
-NLEM 2022,25.1.1,Glucose,Injection,5 %,vial,1,
-NLEM 2022,25.1.1,Glucose,Injection,10 %,vial,1,
-NLEM 2022,25.1.1,Glucose,Injection,50 %,vial,1,
-NLEM 2022,25.1.2,Glucose(A) + Sodium chloride (B),Injection,5% (A) +,vial,1,
-NLEM 2022,25.1.4,Potassium chloride,Oral liquid,"500 mg/5 mL S,T",bottle,1,
+NLEM 2022,24.1.6,Salbutamol,Nebuliser solution,5 mg/mL,piece,1,
+NLEM 2022,24.1.7,Tiotropium,MDI,9 mcg/dose,piece,1,
+NLEM 2022,24.1.7,Tiotropium,Dry Powder Inhaler,18 mcg/dose,piece,1,
+NLEM 2022,25.1.1,Glucose,Injection,5%,vial,1,
+NLEM 2022,25.1.1,Glucose,Injection,10%,vial,1,
+NLEM 2022,25.1.1,Glucose,Injection,50%,vial,1,
+NLEM 2022,25.1.2,Glucose(A) + Sodium chloride (B),Injection,5% (A) + 0.9% (B),vial,1,
+NLEM 2022,25.1.4,Potassium chloride,Oral liquid,500 mg/5 mL,bottle,1,
 NLEM 2022,25.1.4,Potassium chloride,Injection,150 mg/mL,vial,1,
-NLEM 2022,17.6.1,Ringer lactate,Injection,,vial,1,
+NLEM 2022,25.1.5,Ringer lactate,Injection,,vial,1,
 NLEM 2022,25.1.6,Sodium bicarbonate,Injection,,vial,1,
 NLEM 2022,25.1.7,Sodium chloride,Injection,3%,vial,1,
 NLEM 2022,25.2.1,Water for Injection,Injection,,vial,1,
