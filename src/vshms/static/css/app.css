@@ -1186,6 +1186,28 @@ input[type="search"]::-webkit-search-cancel-button {
   background: var(--surface);
   box-shadow: var(--shadow-1);
 }
+/* First-start questions: the sign-in layout, wider, with grouped fields. */
+.login--wide {
+  max-width: 720px;
+}
+.login--wide fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.login--wide legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.login--wide legend h2 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+.login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .people {
   display: flex;
   flex-direction: column;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:05+0530\n"
+"POT-Creation-Date: 2026-12-05 11:43+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -30,6 +30,9 @@ msgstr "%(n)d ঘণ্টা আগে"
 msgid "%(n)d min ago"
 msgstr "%(n)d মিনিট আগে"
 
+msgid "1 to 4 letters or digits, different on every computer. It is part of every bill and UHID number made here, so do not change it later."
+msgstr "১ থেকে ৪টি অক্ষর বা সংখ্যা, প্রতিটি কম্পিউটারে আলাদা। এখানে তৈরি প্রতিটি বিল ও UHID নম্বরে এটি থাকে, তাই পরে বদলাবেন না।"
+
 msgid "12 means leaving after 12 noon counts the discharge day"
 msgstr "12 মানে: দুপুর 12টার পরে গেলে ছুটির দিন গোনা হবে"
 
@@ -44,6 +47,9 @@ msgstr "বেডের শ্রেণি তার প্রতিটি ব�
 
 msgid "A doctor who signs in to VSHMS is added under Staff with the Doctor role. Add a visiting consultant who never signs in here."
 msgstr "যে ডাক্তার VSHMS-এ সাইন ইন করেন, তাঁকে কর্মী-তে ডাক্তার ভূমিকা দিয়ে যোগ করুন। যে ভিজিটিং কনসালট্যান্ট কখনও সাইন ইন করেন না, তাঁকে এখানে যোগ করুন।"
+
+msgid "A few questions before VSHMS is used here. Leave a line empty if you do not know it yet; you can change everything later in the settings file."
+msgstr "এখানে VSHMS ব্যবহারের আগে কয়েকটি প্রশ্ন। যা এখনও জানা নেই, তা ফাঁকা রাখুন; পরে সেটিংস ফাইলে সব বদলানো যায়।"
 
 msgid "A patient appears here as soon as a token is issued. Register a new patient, or search for one who is already on file, to issue the first token."
 msgstr "টোকেন দেওয়া মাত্র রোগী এখানে দেখা যাবে। প্রথম টোকেন দিতে নতুন রোগী নিবন্ধন করুন, বা আগে থেকে নথিভুক্ত রোগীকে খুঁজুন।"
@@ -60,6 +66,9 @@ msgstr ""
 msgid "A same-day stay is always 1 day. If the patient moved to a dearer bed during a day, that day is charged at the dearer bed."
 msgstr "একই দিনের ভর্তি সবসময় ১ দিন। রোগী দিনের মধ্যে দামি বেডে গেলে সেই দিন দামি বেডের হারে ধরা হয়।"
 
+msgid "A settings file already exists"
+msgstr "সেটিংস ফাইল আগে থেকেই আছে"
+
 msgid "A vomit or stool not measured can be charted without an amount."
 msgstr "মাপা হয়নি এমন বমি বা মল পরিমাণ ছাড়াই লেখা যায়।"
 
@@ -71,6 +80,12 @@ msgstr "ABHA"
 
 msgid "ABHA number or address"
 msgstr "ABHA নম্বর বা ঠিকানা"
+
+msgid "About the hospital"
+msgstr "হাসপাতাল সম্পর্কে"
+
+msgid "About this computer"
+msgstr "এই কম্পিউটার সম্পর্কে"
 
 msgid "Absconded"
 msgstr "না জানিয়ে চলে গেছেন"
@@ -517,6 +532,9 @@ msgstr "ডাক্তার বেছে নিন"
 msgid "Choose a free bed"
 msgstr "খালি বেড বাছুন"
 
+msgid "Choose one of the languages in the list."
+msgstr "তালিকা থেকে একটি ভাষা বেছে নিন।"
+
 msgid "Choose the bed"
 msgstr "বেড বেছে নিন"
 
@@ -544,14 +562,26 @@ msgstr "ক্লিয়ারেন্স"
 msgid "Clinical Establishment Reg. No."
 msgstr "ক্লিনিক্যাল এস্টাবলিশমেন্ট নিবন্ধন নং"
 
+msgid "Clinical Establishment registration number"
+msgstr "ক্লিনিক্যাল এস্টাবলিশমেন্ট রেজিস্ট্রেশন নম্বর"
+
+msgid "Close VSHMS and start it again to use them. Until then it runs with the default settings."
+msgstr "এগুলি চালু করতে VSHMS বন্ধ করে আবার চালু করুন। ততক্ষণ এটি ডিফল্ট সেটিংসে চলবে।"
+
 msgid "Close indent"
 msgstr ""
 
 msgid "Close order"
 msgstr ""
 
+msgid "Cloud relay address (https://...)"
+msgstr "ক্লাউড রিলে ঠিকানা (https://...)"
+
 msgid "Code"
 msgstr "কোড"
+
+msgid "Code for this computer"
+msgstr "এই কম্পিউটারের কোড"
 
 msgid "Collected today"
 msgstr "আজ আদায়"
@@ -736,8 +766,17 @@ msgstr "ওষুধের তফসিল"
 msgid "Duplicate copy"
 msgstr "ডুপ্লিকেট কপি"
 
+msgid "Each person can change their own."
+msgstr "প্রত্যেকে নিজের ভাষা বদলাতে পারেন।"
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
+
+msgid "Email"
+msgstr "ইমেল"
+
+msgid "Emergency phone"
+msgstr "জরুরি ফোন"
 
 msgid "Emergency, 24 hours"
 msgstr "জরুরি, ২৪ ঘণ্টা"
@@ -866,6 +905,9 @@ msgstr "এই রোগীকে খুঁজুন"
 msgid "First bed number"
 msgstr "প্রথম বেড নম্বর"
 
+msgid "First start"
+msgstr "প্রথম চালু"
+
 msgid "Fix the highlighted fields and save again."
 msgstr "চিহ্নিত ঘরগুলি ঠিক করে আবার সংরক্ষণ করুন।"
 
@@ -944,6 +986,9 @@ msgstr "হ্যান্ডওভার দিন"
 msgid "Give money back"
 msgstr "টাকা ফেরত দিন"
 
+msgid "Given by your VSHMS provider."
+msgstr "আপনার VSHMS প্রদানকারী দিয়েছেন।"
+
 msgid "Given out twice"
 msgstr "দু'বার দেওয়া"
 
@@ -980,8 +1025,14 @@ msgstr "উচ্চ"
 msgid "Home"
 msgstr "হোম"
 
+msgid "Hospital code"
+msgstr "হাসপাতাল কোড"
+
 msgid "Hospital details missing from the paper"
 msgstr "কাগজে হাসপাতালের তথ্য নেই"
+
+msgid "Hospital name"
+msgstr "হাসপাতালের নাম"
 
 msgid "House, street, village or locality"
 msgstr "বাড়ি, রাস্তা, গ্রাম বা এলাকা"
@@ -1118,6 +1169,9 @@ msgstr ""
 msgid "It is stored on this computer. A saved bill cannot be edited; if it is wrong, void it and issue a new one."
 msgstr "এটি এই কম্পিউটারে সংরক্ষিত। সংরক্ষিত বিল বদলানো যায় না; ভুল হলে বাতিল করে নতুন বিল করুন।"
 
+msgid "It was written while these questions were open, so it was left as it is."
+msgstr "প্রশ্নগুলি খোলা থাকার সময় এটি লেখা হয়েছে, তাই যেমন ছিল তেমনই রাখা হয়েছে।"
+
 msgid "Item"
 msgstr "বিবরণ"
 
@@ -1160,6 +1214,9 @@ msgstr "শেষ ভিজিট"
 
 msgid "Leave blank if not known yet. A sale will not price the item until it is set."
 msgstr "এখনও জানা না থাকলে ফাঁকা রাখুন। হার নির্ধারণ না হওয়া পর্যন্ত বিক্রিতে দাম ধরা হবে না।"
+
+msgid "Leave empty if the hospital is not registered."
+msgstr "হাসপাতাল নিবন্ধিত না হলে ফাঁকা রাখুন।"
 
 msgid "Leave out what was not taken."
 msgstr "যা নেওয়া হয়নি তা ফাঁকা রাখুন।"
@@ -1277,6 +1334,9 @@ msgstr "মাঝারি"
 
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "মধ্যরাত: বেডে কাটানো প্রতিটি মধ্যরাতে এক দিন"
+
+msgid "Minutes without a click before the screen locks"
+msgstr "স্ক্রিন লক হওয়ার আগে ক্লিক ছাড়া মিনিট"
 
 msgid "Mobile"
 msgstr "মোবাইল"
@@ -1614,6 +1674,12 @@ msgstr "ছুটির দিনে একটি বিল"
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr "ছুটির দিনে একটিই বিল (ছোট হাসপাতালে সাধারণ)"
 
+msgid "Online sync"
+msgstr "অনলাইন সিঙ্ক"
+
+msgid "Online sync through the VSHMS cloud is not available yet. If your provider has given you an address and a hospital code, they can be saved now for when it is."
+msgstr "VSHMS ক্লাউডের মাধ্যমে অনলাইন সিঙ্ক এখনও চালু হয়নি। আপনার প্রদানকারী ঠিকানা ও হাসপাতাল কোড দিয়ে থাকলে এখনই সেগুলি রাখা যায়।"
+
 msgid "Only"
 msgstr ""
 
@@ -1796,6 +1862,9 @@ msgstr "ছুটির স্লিপ ছাপুন"
 
 msgid "Printed"
 msgstr "প্রিন্ট করা হয়েছে"
+
+msgid "Printed on bills, receipts and cards."
+msgstr "বিল, রসিদ ও কার্ডে ছাপা হয়।"
 
 msgid "Pulse"
 msgstr "নাড়ি"
@@ -1998,6 +2067,9 @@ msgstr "বিল সংরক্ষণ করুন"
 msgid "Save changes"
 msgstr "পরিবর্তন সংরক্ষণ করুন"
 
+msgid "Save cloud details"
+msgstr "ক্লাউডের তথ্য রাখুন"
+
 msgid "Save goods received"
 msgstr ""
 
@@ -2006,6 +2078,9 @@ msgstr "শুধু সংরক্ষণ"
 
 msgid "Save rates"
 msgstr "হার সংরক্ষণ করুন"
+
+msgid "Save settings"
+msgstr "সেটিংস সংরক্ষণ করুন"
 
 msgid "Save the bill"
 msgstr "বিল সংরক্ষণ করুন"
@@ -2024,6 +2099,9 @@ msgstr "তফসিল"
 
 msgid "Schedule H1, X and narcotic sales are entered in the statutory register automatically."
 msgstr ""
+
+msgid "Screen language"
+msgstr "স্ক্রিনের ভাষা"
 
 msgid "Screen locked"
 msgstr "স্ক্রিন লক করা আছে"
@@ -2103,8 +2181,17 @@ msgstr "আপনার নার্সরা যে শিফটে কাজ �
 msgid "Set them in the .env file (VSHMS_HOSPITAL_...) and restart. They are left off the paper until then."
 msgstr "এগুলি .env ফাইলে (VSHMS_HOSPITAL_...) নির্ধারণ করে আবার চালু করুন। ততদিন এগুলি কাগজে ছাপা হবে না।"
 
+msgid "Set up this computer"
+msgstr "এই কম্পিউটার সেট আপ করুন"
+
 msgid "Sets on hand to what you counted; the difference is recorded."
 msgstr ""
+
+msgid "Settings file"
+msgstr "সেটিংস ফাইল"
+
+msgid "Settings saved"
+msgstr "সেটিংস সংরক্ষিত হয়েছে"
 
 msgid "Sex"
 msgstr "লিঙ্গ"
@@ -2154,8 +2241,14 @@ msgstr "পরিস্থিতি"
 msgid "Skip to content"
 msgstr "বিষয়বস্তুতে যান"
 
+msgid "Skipping writes nothing; these questions come back the next time VSHMS starts."
+msgstr "এড়িয়ে গেলে কিছু লেখা হয় না; পরের বার VSHMS চালু হলে প্রশ্নগুলি আবার আসবে।"
+
 msgid "Solo · works offline"
 msgstr "একক · অফলাইনে চলে"
+
+msgid "Some answers were not accepted. Check the lines marked below."
+msgstr "কিছু উত্তর গ্রহণ করা হয়নি। নিচে চিহ্নিত লাইনগুলি দেখুন।"
 
 msgid "Some details need attention."
 msgstr "কিছু তথ্য ঠিক করা দরকার।"
@@ -2177,6 +2270,9 @@ msgstr ""
 
 msgid "Start bill"
 msgstr "বিল শুরু করুন"
+
+msgid "Start with the default settings"
+msgstr "ডিফল্ট সেটিংসে চালু করুন"
 
 msgid "Starts"
 msgstr "শুরু"
@@ -2323,6 +2419,9 @@ msgstr "এই পিনটি সঠিক নয়। আর %(left)d বা�
 msgid "That PIN is not right. 1 try left."
 msgstr "এই পিনটি সঠিক নয়। আর ১ বার চেষ্টা করা যাবে।"
 
+msgid "The address must start with https:// and have no spaces."
+msgstr "ঠিকানা https:// দিয়ে শুরু হতে হবে এবং তাতে ফাঁকা জায়গা থাকবে না।"
+
 msgid "The chart day starts at"
 msgstr "চার্ট দিন শুরু হয়"
 
@@ -2389,6 +2488,9 @@ msgstr "ফেরতযোগ্য"
 msgid "To billing"
 msgstr "বিলিংয়ে"
 
+msgid "To change anything later, edit it with a text editor and restart VSHMS."
+msgstr "পরে কিছু বদলাতে এটি টেক্সট এডিটরে বদলে VSHMS আবার চালু করুন।"
+
 msgid "To issue"
 msgstr ""
 
@@ -2431,6 +2533,9 @@ msgstr "টিউব ফিড"
 
 msgid "Two computers gave out the same bed while offline."
 msgstr "অফলাইনে থাকার সময় দুটি কম্পিউটার একই বেড দিয়েছে।"
+
+msgid "Type a whole number of minutes from 1 to 480."
+msgstr "১ থেকে ৪৮০-র মধ্যে মিনিটের পূর্ণ সংখ্যা লিখুন।"
 
 msgid "Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received."
 msgstr "বাক্সে ছাপা নামটি লিখুন। GST হার, HSN কোড ও ওষুধের শিডিউল নিজে দিন; MRP মাল আসার সময় দেওয়া হয়।"
@@ -2476,6 +2581,12 @@ msgstr ""
 
 msgid "Usable now"
 msgstr ""
+
+msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
+msgstr "১ থেকে ৪টি অক্ষর বা সংখ্যা দিন, ফাঁকা জায়গা বা ড্যাশ ছাড়া।"
+
+msgid "Use up to 16 letters or digits, with no spaces."
+msgstr "১৬টি পর্যন্ত অক্ষর বা সংখ্যা দিন, ফাঁকা জায়গা ছাড়া।"
 
 msgid "Username"
 msgstr "ইউজারনেম"
