@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 13:48+0530\n"
+"POT-Creation-Date: 2026-12-05 14:21+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -491,6 +491,9 @@ msgstr "এখনই বিল করুন"
 msgid "Bill number"
 msgstr "বিল নম্বর"
 
+msgid "Bill number, patient name or UHID"
+msgstr ""
+
 msgid "Bill saved"
 msgstr "বিল সংরক্ষিত হয়েছে"
 
@@ -505,6 +508,9 @@ msgstr "বিলিং"
 
 msgid "Bills"
 msgstr "বিল"
+
+msgid "Bills shown"
+msgstr ""
 
 msgid "Blood"
 msgstr "রক্ত"
@@ -940,6 +946,9 @@ msgstr "ডুপ্লিকেট কপি"
 msgid "Each person can change their own."
 msgstr "প্রত্যেকে নিজের ভাষা বদলাতে পারেন।"
 
+msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
+msgstr ""
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
 
@@ -1172,6 +1181,9 @@ msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
+msgstr ""
+
+msgid "From"
 msgstr ""
 
 msgid "From 5 pm"
@@ -1680,6 +1692,9 @@ msgstr "মোবাইল"
 msgid "Modules"
 msgstr "মডিউল"
 
+msgid "More bills match: narrow the dates or search."
+msgstr ""
+
 msgid "Move"
 msgstr "সরান"
 
@@ -1795,6 +1810,9 @@ msgstr ""
 
 msgid "No beds in this ward yet."
 msgstr "এই ওয়ার্ডে এখনও কোনো বেড নেই।"
+
+msgid "No bills in these dates."
+msgstr ""
 
 msgid "No charges entered yet."
 msgstr "এখনও কোনো চার্জ লেখা হয়নি।"
@@ -2064,6 +2082,9 @@ msgid "Only"
 msgstr ""
 
 msgid "Only new sales use the new rate; past bills keep theirs."
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open Modules"
@@ -2673,6 +2694,9 @@ msgstr ""
 msgid "Shortcuts"
 msgstr "শর্টকাট"
 
+msgid "Show"
+msgstr ""
+
 msgid "Show or hide this list"
 msgstr "এই তালিকা দেখান বা লুকান"
 
@@ -3041,6 +3065,9 @@ msgstr ""
 
 msgid "Total ₹"
 msgstr "মোট ₹"
+
+msgid "Total, leaving out cancelled bills"
+msgstr ""
 
 msgid "Transcribe an order"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 13:48+0530\n"
+"POT-Creation-Date: 2026-12-05 14:21+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -493,6 +493,9 @@ msgstr "आता बिल करा"
 msgid "Bill number"
 msgstr "बिल क्रमांक"
 
+msgid "Bill number, patient name or UHID"
+msgstr ""
+
 msgid "Bill saved"
 msgstr "बिल जतन केले"
 
@@ -507,6 +510,9 @@ msgstr "बिलिंग"
 
 msgid "Bills"
 msgstr "बिले"
+
+msgid "Bills shown"
+msgstr ""
 
 msgid "Blood"
 msgstr "रक्त"
@@ -944,6 +950,9 @@ msgstr "डुप्लिकेट प्रत"
 msgid "Each person can change their own."
 msgstr "प्रत्येक जण स्वतःची भाषा बदलू शकतो."
 
+msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
+msgstr ""
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
 
@@ -1179,6 +1188,9 @@ msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
+msgstr ""
+
+msgid "From"
 msgstr ""
 
 msgid "From 5 pm"
@@ -1687,6 +1699,9 @@ msgstr "मोबाईल"
 msgid "Modules"
 msgstr "मॉड्यूल"
 
+msgid "More bills match: narrow the dates or search."
+msgstr ""
+
 msgid "Move"
 msgstr "हलवा"
 
@@ -1802,6 +1817,9 @@ msgstr ""
 
 msgid "No beds in this ward yet."
 msgstr "या वॉर्डमध्ये अजून खाट नाही."
+
+msgid "No bills in these dates."
+msgstr ""
 
 msgid "No charges entered yet."
 msgstr "अजून शुल्क नोंदवले नाही."
@@ -2071,6 +2089,9 @@ msgid "Only"
 msgstr ""
 
 msgid "Only new sales use the new rate; past bills keep theirs."
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open Modules"
@@ -2682,6 +2703,9 @@ msgstr ""
 msgid "Shortcuts"
 msgstr "शॉर्टकट"
 
+msgid "Show"
+msgstr ""
+
 msgid "Show or hide this list"
 msgstr "ही यादी दाखवा किंवा लपवा"
 
@@ -3050,6 +3074,9 @@ msgstr ""
 
 msgid "Total ₹"
 msgstr "एकूण ₹"
+
+msgid "Total, leaving out cancelled bills"
+msgstr ""
 
 msgid "Transcribe an order"
 msgstr ""

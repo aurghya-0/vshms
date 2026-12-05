@@ -78,6 +78,7 @@ def render(
         "Status": Status,
         "modules": enabled_for(request),
         "can_manage_modules": user is not None and "settings.modules" in user.permissions,
+        "can_view_bills": user is not None and "billing.view" in user.permissions,
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
         "can_manage_masters": user is not None and "stock.masters" in user.permissions,
         # Opening stock may add a medicine and adds stock without an invoice: both are needed.

@@ -27,6 +27,7 @@
           <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
           <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
           <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
+          {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
         </ul>
         {% endif %}
         {% if 'ipd' in modules %}
