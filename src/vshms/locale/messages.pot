@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 06:57+0530\n"
+"POT-Creation-Date: 2026-12-05 07:14+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,6 +69,9 @@ msgstr ""
 msgid ""
 "A same-day stay is always 1 day. If the patient moved to a dearer bed "
 "during a day, that day is charged at the dearer bed."
+msgstr ""
+
+msgid "A vomit or stool not measured can be charted without an amount."
 msgstr ""
 
 msgid "A ward or department asks the store for stock with an indent."
@@ -243,6 +246,9 @@ msgstr ""
 msgid "Alternate mobile"
 msgstr ""
 
+msgid "Amount (ml)"
+msgstr ""
+
 msgid "Amount (₹)"
 msgstr ""
 
@@ -397,6 +403,9 @@ msgstr ""
 msgid "Bills"
 msgstr ""
 
+msgid "Blood"
+msgstr ""
+
 msgid "Blood pressure mmHg"
 msgstr ""
 
@@ -464,7 +473,16 @@ msgstr ""
 msgid "Charges entered"
 msgstr ""
 
+msgid "Chart"
+msgstr ""
+
 msgid "Chart a set of vitals"
+msgstr ""
+
+msgid "Chart day"
+msgstr ""
+
+msgid "Chart intake or output"
 msgstr ""
 
 msgid "Chart vitals"
@@ -596,6 +614,12 @@ msgstr ""
 msgid "Day"
 msgstr ""
 
+msgid "Day after"
+msgstr ""
+
+msgid "Day before"
+msgstr ""
+
 msgid "Death"
 msgstr ""
 
@@ -677,6 +701,9 @@ msgid "Done"
 msgstr ""
 
 msgid "Dose changed, bought twice"
+msgstr ""
+
+msgid "Drain"
 msgstr ""
 
 msgid "Dressing set"
@@ -946,10 +973,16 @@ msgstr ""
 msgid "IPD chart"
 msgstr ""
 
+msgid "IV"
+msgstr ""
+
 msgid "If found, please return to the hospital above."
 msgstr ""
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr ""
+
+msgid "In (ml)"
 msgstr ""
 
 msgid "In bed"
@@ -979,6 +1012,17 @@ msgid "Indents"
 msgstr ""
 
 msgid "Inpatients"
+msgstr ""
+
+msgid "Intake"
+msgstr ""
+
+msgid "Intake and output"
+msgstr ""
+
+msgid ""
+"Intake and output are totalled from this hour to the same hour the next "
+"day."
 msgstr ""
 
 msgid "Interim"
@@ -1396,6 +1440,9 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+msgid "Nothing charted on this day."
+msgstr ""
+
 msgid "Nothing here"
 msgstr ""
 
@@ -1480,6 +1527,9 @@ msgstr ""
 msgid "Or describe it"
 msgstr ""
 
+msgid "Oral"
+msgstr ""
+
 msgid "Order"
 msgstr ""
 
@@ -1495,10 +1545,19 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
+msgid "Other output"
+msgstr ""
+
+msgid "Out (ml)"
+msgstr ""
+
 msgid "Out of service"
 msgstr ""
 
 msgid "Out of stock"
+msgstr ""
+
+msgid "Output"
 msgstr ""
 
 msgid "PIN (4 digits)"
@@ -2044,6 +2103,9 @@ msgstr ""
 msgid "Stocktake"
 msgstr ""
 
+msgid "Stool"
+msgstr ""
+
 msgid "Stops owing the rest."
 msgstr ""
 
@@ -2144,6 +2206,9 @@ msgstr ""
 msgid "That PIN is not right. 1 try left."
 msgstr ""
 
+msgid "The chart day starts at"
+msgstr ""
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr ""
 
@@ -2217,6 +2282,9 @@ msgstr ""
 msgid "To pay"
 msgstr ""
 
+msgid "Today"
+msgstr ""
+
 msgid "Today at a glance"
 msgstr ""
 
@@ -2243,6 +2311,9 @@ msgid "Total ₹"
 msgstr ""
 
 msgid "Trends"
+msgstr ""
+
+msgid "Tube feed"
 msgstr ""
 
 msgid "Two computers gave out the same bed while offline."
@@ -2281,6 +2352,9 @@ msgid "Unresponsive"
 msgstr ""
 
 msgid "Unused medicines returned to the pharmacy"
+msgstr ""
+
+msgid "Urine"
 msgstr ""
 
 msgid "Usable in store"
@@ -2322,6 +2396,9 @@ msgstr ""
 msgid "Voided"
 msgstr ""
 
+msgid "Vomit"
+msgstr ""
+
 msgid "Wait"
 msgstr ""
 
@@ -2338,6 +2415,9 @@ msgid "Ward name"
 msgstr ""
 
 msgid "Wards and beds"
+msgstr ""
+
+msgid "What"
 msgstr ""
 
 msgid "What happened"
@@ -2400,6 +2480,9 @@ msgstr ""
 msgid "days"
 msgstr ""
 
+msgid "e.g. NS 500 ml, RT feed"
+msgstr ""
+
 msgid "expected"
 msgstr ""
 
@@ -2440,6 +2523,9 @@ msgid "months"
 msgstr ""
 
 msgid "not applicable"
+msgstr ""
+
+msgid "not measured"
 msgstr ""
 
 msgid "not priced"

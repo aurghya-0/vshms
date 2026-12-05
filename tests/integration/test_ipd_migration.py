@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+import sqlalchemy as sa
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import select
@@ -140,3 +141,24 @@ def test_nurses_get_the_charting_permission(alembic_config: Config, settings: Se
         held = {c: granted(session, c) for c in ("nurse", "doctor")}
     engine.dispose()
     assert held == {"nurse": {"nursing.chart"}, "doctor": set()}
+
+
+def test_an_existing_nursing_setting_gets_the_8_am_chart_day(
+    alembic_config: Config, settings: Settings
+) -> None:
+    command.upgrade(alembic_config, "03ba8e4952be")
+    engine = make_engine(settings)
+    with engine.begin() as connection:
+        connection.execute(sa.text("INSERT INTO nursing_policy (id, temp_unit, created_at) "
+                                   "VALUES ('p1', 'C', '2026-12-01')"))  # fmt: skip
+    engine.dispose()
+
+    command.upgrade(alembic_config, "107ad2a32db9")
+
+    engine = make_engine(settings)
+    with engine.connect() as connection:
+        row = connection.execute(
+            sa.text("SELECT temp_unit, day_start_hour FROM nursing_policy")
+        ).one()
+    engine.dispose()
+    assert tuple(row) == ("C", 8)

@@ -4,7 +4,7 @@
 {% block title %}{{ _('Nursing settings') }}{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('Nursing settings') }}</h1></div>
-{{ flash(done, '') }}
+{{ flash(done, problem) }}
 <form method="post" action="/settings/nursing" class="panel rx"><div class="rx__body">
   <fieldset class="field"><legend class="label">{{ _('Temperature is entered and shown in') }}</legend>
     <div class="seg" role="radiogroup">
@@ -12,6 +12,9 @@
       <label><input type="radio" name="temp_unit" value="C" {{ 'checked' if unit == 'C' }}>°C</label>
     </div>
     <p class="hint">{{ _('Readings are kept in °C either way, so changing this never changes a reading.') }}</p></fieldset>
+  <div class="field" style="margin-top: 16px; max-width: 260px"><label for="day-start">{{ _('The chart day starts at') }}</label>
+    <select id="day-start" class="input" name="day_start_hour">{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if h == day_start }}>{{ '%02d:00'|format(h) }}</option>{% endfor %}</select>
+    <p class="hint">{{ _('Intake and output are totalled from this hour to the same hour the next day.') }}</p></div>
   <p style="margin-top: 16px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save') }}</button></p>
 </div></form>
 {% endblock %}

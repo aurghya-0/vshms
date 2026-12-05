@@ -3,7 +3,7 @@
 Nursing works on admitted patients, so these screens are part of the IPD module.
 """
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any
 from urllib.parse import quote
@@ -19,7 +19,7 @@ from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
 from vshms.ipd import overview
 from vshms.ipd.charges import RoomGst
-from vshms.nursing import vitals
+from vshms.nursing import fluids, vitals
 from vshms.nursing.news2 import Consciousness
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
@@ -145,23 +145,119 @@ async def choose_scale(
     ))  # fmt: skip
 
 
+# ---- intake and output ---------------------------------------------------------------------------
+
+
+def _fluids_url(
+    admission_id: str, day: date | None = None, done: str = "", problem: str = ""
+) -> str:
+    query = [f"day={day.isoformat()}"] if day else []
+    query += [f"problem={quote(problem)}"] if problem else ([f"done={quote(done)}"] if done else [])
+    return f"/ipd/admissions/{admission_id}/fluids" + ("?" + "&".join(query) if query else "")
+
+
+def _fluids_page(
+    request: Request, db: Session, user: Principal, now: datetime, admission_id: str,
+    day: date | None = None, values: dict[str, str] | None = None, problem: str = "",
+    status: int = 200,
+) -> Response:  # fmt: skip
+    found = overview.overview(db, admission_id, as_of=now, room_gst=room_gst(request))
+    if found is None:
+        return Response("Admission not found.", status_code=404)
+    start = fluids.day_start(db)
+    today = fluids.chart_day(now, start)
+    shown = day or today
+    local = now.astimezone(INDIA)
+    defaults = {"on": local.date().isoformat(), "at": local.strftime("%H:%M")}
+    return render(request, "ipd/fluids.html", {
+        "o": found, "nav": "ipd", "can": user.permissions, "b": fluids.balance(db, admission_id,
+        shown, start), "today": today, "previous": shown - timedelta(days=1),
+        "next": shown + timedelta(days=1) if shown < today else None,
+        "intake": fluids.INTAKE, "output": fluids.OUTPUT, "unmeasured": fluids.MAY_BE_UNMEASURED,
+        "values": {**defaults, **(values or {})},
+        "local": lambda moment: adm.utc(moment).astimezone(INDIA),
+        "done": request.query_params.get("done", ""),
+        "problem": problem or request.query_params.get("problem", ""),
+    }, status_code=status)  # fmt: skip
+
+
+@router.get("/ipd/admissions/{admission_id}/fluids", response_class=HTMLResponse)
+def fluids_page(
+    request: Request, db: DbSession, user: Viewer, now: Now, admission_id: str, day: str = ""
+) -> Response:
+    try:
+        shown = date.fromisoformat(day) if day else None
+    except ValueError:
+        shown = None
+    return _fluids_page(request, db, user, now, admission_id, shown)
+
+
+@router.post("/ipd/admissions/{admission_id}/fluids")
+async def chart_fluid(
+    request: Request, db: DbSession, user: Charter, now: Now, admission_id: str
+) -> Response:
+    form = await request.form()
+    values = {k: formparse.text(form, k) for k in ("kind", "ml", "note", "on", "at")}
+    try:
+        if values["kind"] not in set(fluids.Kind):
+            raise vitals.VitalsError("Choose what it was")
+        if values["ml"] and not values["ml"].isdigit():
+            raise vitals.VitalsError("Enter the amount in ml as a whole number")
+        when = parse_moment(values["on"], values["at"])
+        fluids.record(db, admission_id=admission_id, kind=fluids.Kind(values["kind"]),
+                      volume_ml=int(values["ml"]) if values["ml"] else None, at=when,
+                      note=values["note"], entry=adm.Entry(user.user_id, now))  # fmt: skip
+        db.commit()
+    except (vitals.VitalsError, adm.AdmissionError) as error:
+        db.rollback()
+        return _fluids_page(request, db, user, now, admission_id, None, values, str(error), 422)
+    day = fluids.chart_day(when, fluids.day_start(db))
+    return RedirectResponse(_fluids_url(admission_id, day, done="Charted"), status_code=303)
+
+
+@router.post("/ipd/admissions/{admission_id}/fluids/{fluid_id}/strike")
+async def strike_fluid(
+    request: Request, db: DbSession, user: Charter, now: Now, admission_id: str, fluid_id: str
+) -> Response:
+    form = await request.form()
+    try:
+        day = date.fromisoformat(formparse.text(form, "day"))
+    except ValueError:
+        day = None
+    try:
+        fluids.strike(db, fluid_id=fluid_id, reason=formparse.text(form, "reason"),
+                      entry=adm.Entry(user.user_id, now))  # fmt: skip
+        db.commit()
+    except vitals.VitalsError as error:
+        db.rollback()
+        return RedirectResponse(_fluids_url(admission_id, day, problem=str(error)), status_code=303)
+    return RedirectResponse(_fluids_url(admission_id, day, done="Struck out"), status_code=303)
+
+
 # ---- settings ------------------------------------------------------------------------------------
 
 
 @router.get("/settings/nursing", response_class=HTMLResponse)
 def nursing_settings(request: Request, db: DbSession, _: Admin) -> Response:
     return render(request, "settings/nursing.html", {
-        "nav": "nursing-settings", "unit": vitals.temp_unit(db),
+        "nav": "nursing-settings", "unit": vitals.temp_unit(db), "day_start": fluids.day_start(db),
         "done": request.query_params.get("done", ""),
+        "problem": request.query_params.get("problem", ""),
     })  # fmt: skip
 
 
 @router.post("/settings/nursing")
 async def save_nursing_settings(request: Request, db: DbSession, user: Admin, now: Now) -> Response:
-    unit = formparse.text(await request.form(), "temp_unit")
+    form = await request.form()
+    hour = formparse.text(form, "day_start_hour")
     try:
-        vitals.change_temp_unit(db, unit=unit, actor_id=user.user_id, now=now)
+        vitals.change_temp_unit(db, unit=formparse.text(form, "temp_unit"), actor_id=user.user_id,
+                                now=now)  # fmt: skip
+        if hour:
+            fluids.change_day_start(db, hour=int(hour) if hour.isdigit() else -1,
+                                    actor_id=user.user_id, now=now)  # fmt: skip
         db.commit()
-    except vitals.VitalsError:
+    except vitals.VitalsError as error:
         db.rollback()
+        return RedirectResponse(f"/settings/nursing?problem={quote(str(error))}", status_code=303)
     return RedirectResponse(f"/settings/nursing?done={quote('Saved')}", status_code=303)
