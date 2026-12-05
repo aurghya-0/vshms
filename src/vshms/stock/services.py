@@ -155,14 +155,15 @@ def set_item_tax(
     hsn = hsn_code.strip()
     if len(hsn) > 8 or (hsn and not hsn.isdigit()):
         raise StockError("HSN code is up to 8 digits")
-    before = {"gst_rate_bp": item.gst_rate_bp, "hsn_code": item.hsn_code}
+    gst_before, hsn_before = item.gst_rate_bp, item.hsn_code
     item.gst_rate_bp = gst_rate_bp
     item.hsn_code = hsn
     session.flush()
     audit.record(
         session, action="stock.item_tax_changed", now=now, actor_id=actor_id,
         entity_type="stock_item", entity_id=item.id,
-        detail={"before": before, "after": {"gst_rate_bp": gst_rate_bp, "hsn_code": hsn}},
+        detail={"gst_before_bp": gst_before, "gst_after_bp": gst_rate_bp,
+                "hsn_before": hsn_before, "hsn_after": hsn},
     )  # fmt: skip
     return item
 
