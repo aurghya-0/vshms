@@ -38,14 +38,11 @@ jobs:
         run: uv run pytest --cov
 
   encrypted-db:
-    # C2: does SQLCipher install and work on both systems? Informational until Windows is proven.
-    name: Encrypted database (${{ matrix.os }})
+    # C2: SQLCipher on Linux. Not run on Windows: the project decided not to use SQLCipher
+    # there (docs/adr/0005-sqlcipher-spike.md).
+    name: Encrypted database (ubuntu-latest)
     continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
