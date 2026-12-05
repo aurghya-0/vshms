@@ -8,6 +8,7 @@ Offline installs never see this screen.
 """
 
 from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, FastAPI, Form, Request
@@ -16,6 +17,7 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from vshms.api.deps import DbSession, Now
+from vshms.core import audit
 from vshms.core.hlc import HybridClock
 from vshms.db import make_session_factory
 from vshms.i18n import t
@@ -57,6 +59,24 @@ def load_enrolment(app: FastAPI) -> None:
         return
     if found is not None:
         apply_enrolment(app, found)
+        _follow_moved_relay(app, found)
+
+
+def _follow_moved_relay(app: FastAPI, found: device.Enrolment) -> None:
+    """The relay's address is set in VSHMS_CLOUD_URL; if it changed since this computer
+    connected (the hospital's relay moved), use the new one. The device token stays valid."""
+    wanted = app.state.settings.cloud_url.rstrip("/")
+    if not wanted or wanted == found.relay_url:
+        return
+    with app.state.session_factory() as session:
+        enrolment = device.current(session)
+        if enrolment is None:  # disconnected in the meantime
+            return
+        old, enrolment.relay_url = enrolment.relay_url, wanted
+        audit.record(session, action="sync.relay_moved", now=datetime.now(UTC),
+                     entity_type="device", entity_id=enrolment.device_id,
+                     detail={"from": old, "to": wanted})  # fmt: skip
+        session.commit()
 
 
 def relay_client(request: Request) -> RelayClient:

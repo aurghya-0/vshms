@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from tests.fake_relay import FakeRelay
 from tests.helpers import signed_in_client
@@ -66,3 +67,24 @@ def test_an_online_app_runs_the_sync_loop_while_it_is_up(online: FastAPI, relay:
 def test_a_solo_app_has_no_sync_loop(app: FastAPI) -> None:
     with TestClient(app):
         assert app.state.sync_runner is None
+
+
+def test_a_changed_relay_address_replaces_the_stored_one_at_start_up(online: FastAPI) -> None:
+    from vshms.core import audit
+    from vshms.main import create_app
+    from vshms.sync import device
+
+    moved = "https://relay-moved.example.test"
+    online.state.engine.dispose()
+    settings = online.state.settings.model_copy(update={"cloud_url": moved + "/"})
+
+    restarted = create_app(settings)
+
+    with restarted.state.session_factory() as session:
+        enrolment = device.current(session)
+        assert enrolment is not None and enrolment.relay_url == moved
+        events = session.scalars(
+            select(audit.AuditEvent).where(audit.AuditEvent.action == "sync.relay_moved")
+        ).all()
+        assert len(events) == 1 and events[0].site_id == enrolment.site_code
+    restarted.state.engine.dispose()

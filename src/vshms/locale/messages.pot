@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 17:56+0530\n"
+"POT-Creation-Date: 2026-12-05 19:20+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1846,6 +1846,9 @@ msgstr ""
 msgid "No OPD visits yet."
 msgstr ""
 
+msgid "No PIN here yet"
+msgstr ""
+
 msgid "No backup yet"
 msgstr ""
 
@@ -2800,6 +2803,11 @@ msgid "Sign out"
 msgstr ""
 
 msgid "Signs in"
+msgstr ""
+
+msgid ""
+"Signs in with their password the first time on this computer, then "
+"chooses a PIN"
 msgstr ""
 
 msgid "Since"

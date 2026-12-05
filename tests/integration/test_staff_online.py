@@ -181,3 +181,23 @@ def test_the_computers_page_counts_changes_set_aside(admin: TestClient, online: 
     page = admin.get("/settings/computers").text
 
     assert "2 changes from the hospital" in page and "same role code" in page
+
+
+def test_staff_without_a_pin_on_this_computer_are_marked(admin: TestClient) -> None:
+    admin.post("/settings/staff", data={"full_name": "Test Rina Das", "role": "nurse",
+                                        "temporary": LONG_PHRASE,
+                                        "my_password": PERSON_PHRASE})  # fmt: skip
+
+    rows = admin.get("/settings/staff").text.split("<tr>")
+
+    rina = next(r for r in rows if "Test Rina Das" in r)
+    me = next(r for r in rows if "tester" in r)
+    assert "No PIN here yet" in rina and "No PIN here yet" not in me
+
+
+def test_an_offline_install_never_says_no_pin_here_yet(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    page = client.get("/settings/staff").text
+
+    assert "No PIN here yet" not in page
