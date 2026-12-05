@@ -88,6 +88,10 @@ printf '  uv run ruff check . && uv run ruff format --check . && uv run mypy && 
 printf 'Next: read docs/SETUP.md and CONTRIBUTING.md, then pick up your starter task.\n'
 
 if [ "$RUN" = 1 ]; then
+  if [ ! -f .env ] && [ -t 0 ]; then
+    step "No .env settings file yet: a few questions first"
+    uv run vshms setup-env || exit 1
+  fi
   step "Starting the app at http://127.0.0.1:8710 (Ctrl+C to stop)"
   exec uv run uvicorn vshms.main:create_app --factory --reload --port 8710
 fi
