@@ -1,5 +1,6 @@
 """Shared fixtures. Every test gets its own data directory and SQLite database."""
 
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -13,6 +14,16 @@ from tests.helpers import fast_hasher
 from vshms.config import Settings
 from vshms.db import make_engine, make_session_factory
 from vshms.main import create_app
+
+
+@pytest.fixture(autouse=True)
+def no_settings_from_this_computer(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A developer's own .env in the project folder, or VSHMS_ variables in their shell, must not
+    change what a test sees (a device code "MAIN" there once failed 90 tests). A test that needs
+    a settings file passes it explicitly (``Settings(_env_file=...)``) or sets variables itself."""
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    for key in [key for key in os.environ if key.startswith("VSHMS_")]:
+        monkeypatch.delenv(key)
 
 
 @pytest.fixture
