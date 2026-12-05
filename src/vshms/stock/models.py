@@ -56,6 +56,7 @@ class MovementKind(StrEnum):
     ADJUSTMENT = "adjustment"  # stocktake correction, with a reason
     WRITE_OFF = "write_off"  # expired, damaged or lost
     VOID = "void"  # reverses an earlier movement (amends_id points at it)
+    OPENING = "opening"  # stock already on the shelves when VSHMS started (stock/opening.py)
 
 
 class Store(SyncBase, Base):

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Import opening stock') }}{% endblock %}
+{% block back %}/stock/masters{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Import opening stock') }}</h1><p>{{ _('Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file.') }}</p></div>
+{{ flash('', problem) }}
+
+{% if result and done %}
+<div class="notice notice--ok" role="status" style="margin-bottom: 20px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ _('Opening stock imported') }}</strong>
+  <p>{{ _('Store') }}: {{ result.store.name }} · {{ _('Rows') }}: {{ result.imported|length }} · {{ _('Loose units') }}: {{ result.units|inr(0) }} · {{ _('New medicines') }}: {{ result.new_items }}</p></div></div>
+{% elif result %}
+<div class="notice {{ 'notice--warn' if result.refused else 'notice--ok' }}" role="status" style="margin-bottom: 20px">{{ icon('info') }}<div class="notice__body"><strong>{{ _('Checked. Nothing has been imported yet.') }}</strong>
+  <p>{{ _('Store') }}: {{ result.store.name }} · {{ _('Rows') }}: {{ result.imported|length }} · {{ _('Loose units') }}: {{ result.units|inr(0) }} · {{ _('New medicines') }}: {{ result.new_items }}</p></div></div>
+{% endif %}
+
+{% if result %}
+{% if result.refused %}
+<section class="panel" style="margin-bottom: 20px">
+  <h2 style="padding: 12px 16px 0">{{ _('Refused') if done else _('Will be refused') }}: {{ result.refused|length }}</h2>
+  <p class="hint" style="padding: 0 16px">{{ _('Fix these rows in the file and import the whole file again: the rows already imported are refused as repeats, so only the fixed rows are added.') }}</p>
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col" class="num">{{ _('Line') }}</th><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Why') }}</th></tr></thead>
+  <tbody>{% for r in result.refused[:shown] %}<tr><td class="num">{{ r.line }}</td><td>{{ r.values.get('name', '') }}</td><td>{{ r.values.get('batch_no', '') }}</td><td>{{ r.problem }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endif %}
+{% if result.ignored_columns %}<p class="hint">{{ _('Columns not used') }}: {{ result.ignored_columns|join(', ') }}</p>{% endif %}
+
+{% if result.imported %}
+<section class="panel" style="margin-bottom: 20px">
+  <h2 style="padding: 12px 16px 0">{{ _('Imported') if done else _('To import') }}: {{ result.imported|length }}</h2>
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col" class="num">{{ _('Line') }}</th><th scope="col">{{ _('Medicine') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th><th scope="col" class="num">{{ _('Loose units') }}</th></tr></thead>
+  <tbody>{% for r in result.imported[:shown] %}<tr><td class="num">{{ r.line }}</td><td><b>{{ r.name }}</b> <span class="hint">{{ r.item_code }}</span>{% if r.new_item %} <span class="badge">{{ _('New') }}</span>{% endif %}</td><td>{{ r.batch_no }}</td><td>{{ r.expiry|dmy }}</td><td class="num">{{ r.quantity|inr(0) }}</td></tr>{% endfor %}</tbody></table></div>
+  {% if result.imported|length > shown %}<p class="hint" style="padding: 12px">{{ _('Showing the first') }} {{ shown }} {{ _('of') }} {{ result.imported|length }}.</p>{% endif %}
+</section>
+{% endif %}
+
+{% if done %}
+<p><a class="btn btn--primary" href="/stock?store={{ result.store.id }}">{{ icon('boxes') }}{{ _('See the stock') }}</a> <a class="btn btn--ghost" href="/stock/opening">{{ _('Import another file') }}</a></p>
+{% else %}
+<form method="post" action="/stock/opening/import">
+  <input type="hidden" name="store" value="{{ store_id }}">
+  <input type="hidden" name="file_name" value="{{ file_name }}">
+  <input type="hidden" name="carried" value="{{ carried }}">
+  <p>{% if result.imported %}<button class="btn btn--primary" type="submit" autofocus>{{ icon('check') }}{{ _('Import these rows') }}</button> {% endif %}<a class="btn btn--ghost" href="/stock/opening">{{ _('Choose another file') }}</a></p>
+</form>
+{% endif %}
+
+{% else %}
+<section class="panel rx"><div class="rx__body">
+  {% if not stores %}
+  <p>{{ _('Add a store first, on the Medicines and suppliers screen.') }}</p>
+  {% else %}
+  <form method="post" action="/stock/opening/check" enctype="multipart/form-data">
+    <div class="grid">
+      <div class="field c6"><label for="store">{{ _('Into which store') }} <span class="req">*</span></label>
+        <select id="store" class="input" name="store">{% for s in stores %}<option value="{{ s.id }}" {% if s.id == store_id %}selected{% endif %}>{{ s.name }} ({{ s.code }})</option>{% endfor %}</select></div>
+      <div class="field c6"><label for="file">{{ _('CSV file') }} <span class="req">*</span></label>
+        <input id="file" class="input" type="file" name="file" accept=".csv,text/csv" required autofocus></div>
+    </div>
+    <p style="margin-top: 16px"><button class="btn btn--primary" type="submit">{{ icon('inbox') }}{{ _('Check the file') }}</button>
+      <span class="hint">{{ _('Nothing is imported until you have seen the check.') }}</span></p>
+  </form>
+  {% endif %}
+</div></section>
+
+<section class="panel rx" style="margin-top: 20px"><div class="rx__body">
+  <h2>{{ _('What the file needs') }}</h2>
+  <p>{{ _('One row per batch. The first line names the columns. Start from the sample file:') }} <a href="/stock/opening/sample.csv" download>{{ _('Download the sample file') }}</a></p>
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Column') }}</th><th scope="col">{{ _('What to put in it') }}</th></tr></thead><tbody>
+    <tr><td><code>name</code> <span class="req">*</span></td><td>{{ _('The name on the box, such as Paracip 500. A medicine already in VSHMS is matched by this name.') }}</td></tr>
+    <tr><td><code>batch_no</code> <span class="req">*</span></td><td>{{ _('The batch number printed on the strip.') }}</td></tr>
+    <tr><td><code>expiry</code> <span class="req">*</span></td><td>{{ _('31-03-2028, or a month such as 03/2028 (read as the last day of the month).') }}</td></tr>
+    <tr><td><code>quantity</code> <span class="req">*</span></td><td>{{ _('Loose units on the shelf: tablets, ml or pieces. Two strips of 10 is 20.') }}</td></tr>
+    <tr><td><code>mrp</code></td><td>{{ _('MRP in rupees for one pack, as printed. Needed for a pharmacy store.') }}</td></tr>
+    <tr><td><code>purchase_rate</code></td><td>{{ _('What one pack cost, before GST. Optional.') }}</td></tr>
+    <tr><td><code>code</code></td><td>{{ _('The item code in VSHMS, if the medicine is already there. Optional; it is matched before the name.') }}</td></tr>
+    <tr><td><code>composition</code></td><td>{{ _('For a new medicine: what is in it, such as Paracetamol 500 mg. Needed for a new pharmacy medicine.') }}</td></tr>
+    <tr><td><code>unit</code>, <code>pack_size</code></td><td>{{ _('For a new medicine: the loose unit (tablet, ml, piece) and how many are in one pack.') }}</td></tr>
+    <tr><td><code>gst_percent</code>, <code>hsn_code</code>, <code>schedule</code></td><td>{{ _('For a new medicine, if known: GST rate, HSN code, and schedule (H, H1, X or NDPS). Left empty, they can be set later.') }}</td></tr>
+  </tbody></table></div>
+  <p class="hint">{{ _('A batch already in the store is refused, so importing the same file twice adds nothing. To correct a quantity later, count the batch on its stock card.') }}</p>
+</div></section>
+{% endif %}
+{% endblock %}

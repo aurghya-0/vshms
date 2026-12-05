@@ -4,7 +4,8 @@
 {% block title %}{{ _('Medicines and suppliers') }}{% endblock %}
 {% block back %}/stock{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Medicines and suppliers') }}</h1><p>{{ _('Add the medicines, supplies, suppliers and stores this hospital uses. Add an item before you receive it.') }}</p></div>
+<div class="page-head"><h1>{{ _('Medicines and suppliers') }}</h1><p>{{ _('Add the medicines, supplies, suppliers and stores this hospital uses. Add an item before you receive it.') }}</p>
+  {% if can_import %}<p><a class="btn btn--ghost" href="/stock/opening">{{ icon('inbox') }}{{ _('Import opening stock from a CSV file') }}</a></p>{% endif %}</div>
 {{ flash(done, problem) }}
 <section class="panel rx"><div class="rx__body">
   <h2>{{ _('Add a medicine or item') }}</h2>
