@@ -2,6 +2,8 @@
 
 Status: **accepted by the project owner (December 2026). Needs the mentor's security review**, as B3 does.
 
+Still applies to offline installs. Installs connected to the cloud relay sign in with a password the first time on each device and then a device-only PIN: see [ADR 0008](0008-cloud-relay-on-cloudflare-d1.md).
+
 ## Decision
 
 On the local app, everyone signs in by choosing their name and typing a 4-digit PIN. There is no password screen. `create-admin` asks for a PIN; `set-password` is gone from the console. The password functions stay in `core/auth.py` for the cloud relay, which is reachable from the internet and must not rely on four digits.
