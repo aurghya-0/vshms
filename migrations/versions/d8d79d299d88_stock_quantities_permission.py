@@ -3,7 +3,7 @@ sees only whether a medicine is in stock, low or out, and batch expiry. A grant 
 removed by hand stays removed, as in 355ec647381c. No schema change.
 
 Revision ID: d8d79d299d88
-Revises: 107ad2a32db9
+Revises: c66b7d616a46
 Create Date: 2026-12-05 08:30:00
 
 """
@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 # revision identifiers, used by Alembic.
 revision: str = "d8d79d299d88"
-down_revision: str | Sequence[str] | None = "107ad2a32db9"
+down_revision: str | Sequence[str] | None = "c66b7d616a46"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
