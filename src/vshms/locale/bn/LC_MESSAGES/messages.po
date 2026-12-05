@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 06:12+0530\n"
+"POT-Creation-Date: 2026-12-05 06:57+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -227,6 +227,12 @@ msgstr "বয়সের একক"
 msgid "Age, or date of birth if known"
 msgstr "বয়স, বা জানা থাকলে জন্ম তারিখ"
 
+msgid "Air"
+msgstr "বাতাস"
+
+msgid "Alert"
+msgstr "সজাগ"
+
 msgid "All doctors"
 msgstr "সব ডাক্তার"
 
@@ -287,6 +293,15 @@ msgstr ""
 
 msgid "Authorised signatory"
 msgstr "অনুমোদিত স্বাক্ষরকারী"
+
+msgid "BP"
+msgstr "বিপি"
+
+msgid "BP diastolic"
+msgstr "বিপি ডায়াস্টোলিক"
+
+msgid "BP systolic"
+msgstr "বিপি সিস্টোলিক"
 
 msgid "Back"
 msgstr "পিছনে"
@@ -395,6 +410,15 @@ msgstr "বিলিং"
 msgid "Bills"
 msgstr "বিল"
 
+msgid "Blood pressure mmHg"
+msgstr "রক্তচাপ mmHg"
+
+msgid "Blood sugar mg/dL"
+msgstr "রক্তে শর্করা mg/dL"
+
+msgid "Breathing"
+msgstr "শ্বাস"
+
 msgid "Bring back into service"
 msgstr "আবার চালু করুন"
 
@@ -452,6 +476,12 @@ msgstr "চার্জ"
 
 msgid "Charges entered"
 msgstr "লেখা চার্জ"
+
+msgid "Chart a set of vitals"
+msgstr "এক সেট ভাইটালস লিখুন"
+
+msgid "Chart vitals"
+msgstr "ভাইটালস লিখুন"
 
 msgid "Check the bed days to be added"
 msgstr "যোগ হওয়া বেডের দিন মিলিয়ে নিন"
@@ -531,6 +561,9 @@ msgstr "কম্পিউটারে তৈরি বিল। সংশোধ
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
 
+msgid "Consciousness (ACVPU)"
+msgstr "চেতনা (ACVPU)"
+
 msgid "Continue"
 msgstr "এগিয়ে যান"
 
@@ -572,6 +605,9 @@ msgstr "ভর্তির তারিখ"
 
 msgid "Date of birth"
 msgstr "জন্ম তারিখ"
+
+msgid "Date taken"
+msgstr "নেওয়ার তারিখ"
 
 msgid "Date, time"
 msgstr "তারিখ, সময়"
@@ -897,6 +933,9 @@ msgstr "অভিভাবক"
 msgid "HSN code"
 msgstr "HSN কোড"
 
+msgid "High"
+msgstr "উচ্চ"
+
 msgid "Home"
 msgstr "হোম"
 
@@ -1060,6 +1099,9 @@ msgstr ""
 "এখনও জানা না থাকলে ফাঁকা রাখুন। হার নির্ধারণ না হওয়া পর্যন্ত বিক্রিতে "
 "দাম ধরা হবে না।"
 
+msgid "Leave out what was not taken."
+msgstr "যা নেওয়া হয়নি তা ফাঁকা রাখুন।"
+
 msgid "Left against medical advice (LAMA)"
 msgstr "চিকিৎসকের পরামর্শের বিরুদ্ধে গেছেন (LAMA)"
 
@@ -1081,11 +1123,17 @@ msgstr "যে দিনগুলো আর প্রযোজ্য নয়, 
 msgid "Lines sold"
 msgstr ""
 
+msgid "Low"
+msgstr "কম"
+
 msgid "Low stock"
 msgstr ""
 
 msgid "Lower the quantity or remove the medicine."
 msgstr ""
+
+msgid "Low–medium: a 3 in one sign"
+msgstr "কম–মাঝারি: একটি লক্ষণে 3"
 
 msgid "MRP"
 msgstr "এমআরপি"
@@ -1160,6 +1208,9 @@ msgstr ""
 msgid "Medicines on this sale"
 msgstr ""
 
+msgid "Medium"
+msgstr "মাঝারি"
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "মধ্যরাত: বেডে কাটানো প্রতিটি মধ্যরাতে এক দিন"
 
@@ -1192,6 +1243,9 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr "আমার কাগজে লেটারহেড আছে"
 
+msgid "NEWS2 needs all seven signs"
+msgstr "NEWS2-এর জন্য সাতটি লক্ষণই লাগে"
+
 msgid "Name"
 msgstr "নাম"
 
@@ -1221,6 +1275,9 @@ msgstr "নতুন বেড"
 
 msgid "New category"
 msgstr "নতুন শ্রেণি"
+
+msgid "New confusion"
+msgstr "নতুন বিভ্রান্তি"
 
 msgid "New indent"
 msgstr ""
@@ -1322,6 +1379,9 @@ msgstr ""
 msgid "No token issued yet."
 msgstr "এখনও কোনো টোকেন দেওয়া হয়নি।"
 
+msgid "No vitals charted yet."
+msgstr "এখনও কোনো ভাইটালস লেখা হয়নি।"
+
 msgid ""
 "No wards yet. An administrator adds wards and beds under Settings, Wards "
 "and beds."
@@ -1404,6 +1464,12 @@ msgstr "নার্সিং ক্লিয়ারেন্স"
 msgid "Nursing per day (₹)"
 msgstr "নার্সিং প্রতি দিন (₹)"
 
+msgid "Nursing settings"
+msgstr "নার্সিং সেটিংস"
+
+msgid "O2"
+msgstr "O2"
+
 msgid "OPD BILL"
 msgstr "OPD বিল"
 
@@ -1427,6 +1493,9 @@ msgstr "ভর্তি আছে"
 
 msgid "On hand"
 msgstr ""
+
+msgid "On oxygen"
+msgstr "অক্সিজেনে"
 
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "এই কম্পিউটারে VSHMS ফোল্ডারে টার্মিনাল খুলে চালান:"
@@ -1499,6 +1568,12 @@ msgstr "পরিশোধের মাধ্যম"
 
 msgid "Paid in full"
 msgstr "সম্পূর্ণ পরিশোধিত"
+
+msgid "Pain"
+msgstr "ব্যথা"
+
+msgid "Pain (0–10)"
+msgstr "ব্যথা (0–10)"
 
 msgid "Paracetamol 500 mg tablet"
 msgstr "প্যারাসিটামল ৫০০ mg ট্যাবলেট"
@@ -1602,6 +1677,12 @@ msgstr "ছুটির স্লিপ ছাপুন"
 msgid "Printed"
 msgstr "প্রিন্ট করা হয়েছে"
 
+msgid "Pulse"
+msgstr "নাড়ি"
+
+msgid "Pulse /min"
+msgstr "নাড়ি /মিনিট"
+
 msgid "Purchase orders"
 msgstr "ক্রয়ের আদেশ"
 
@@ -1637,6 +1718,14 @@ msgstr "হার ₹"
 
 msgid "Rate ₹ per pack"
 msgstr ""
+
+msgid "Readings"
+msgstr "রিডিং"
+
+msgid ""
+"Readings are kept in °C either way, so changing this never changes a "
+"reading."
+msgstr "রিডিং সবসময় °C-তে রাখা হয়, তাই এটি বদলালে কোনো রিডিং বদলায় না।"
 
 msgid "Reason"
 msgstr "কারণ"
@@ -1724,6 +1813,18 @@ msgstr "পুনরায় অর্ডারের স্তর (একক)"
 msgid "Requested"
 msgstr ""
 
+msgid "Resp."
+msgstr "শ্বাস"
+
+msgid "Respiration /min"
+msgstr "শ্বাস /মিনিট"
+
+msgid "Responds to pain"
+msgstr "ব্যথায় সাড়া দেয়"
+
+msgid "Responds to voice"
+msgstr "ডাকে সাড়া দেয়"
+
 msgid "Return"
 msgstr "ফেরত নিন"
 
@@ -1738,6 +1839,9 @@ msgstr "ভূমিকা"
 
 msgid "Room"
 msgstr "ঘর"
+
+msgid "Room air"
+msgstr "ঘরের বাতাস"
 
 msgid "Running bill"
 msgstr "চলতি বিল"
@@ -1786,6 +1890,15 @@ msgstr "নিবন্ধন সংরক্ষণ করুন"
 
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
+
+msgid ""
+"Scale 2 is only for a patient with hypercapnic respiratory failure "
+"(target 88–92%), on a doctor’s decision. It applies from now; earlier "
+"readings keep their scale."
+msgstr ""
+"স্কেল 2 শুধু হাইপারক্যাপনিক শ্বাসযন্ত্রের বিকলতার রোগীর জন্য (লক্ষ্য "
+"88–92%), ডাক্তারের সিদ্ধান্তে। এটি এখন থেকে প্রযোজ্য; আগের রিডিং তাদের "
+"স্কেল রাখে।"
 
 msgid "Schedule"
 msgstr "তফসিল"
@@ -1926,6 +2039,12 @@ msgstr "কিছু তথ্য ঠিক করা দরকার।"
 msgid "Something else (type it below)"
 msgstr "অন্য কিছু (নিচে লিখুন)"
 
+msgid "SpO2 %"
+msgstr "SpO2 %"
+
+msgid "SpO2 scale"
+msgstr "SpO2 স্কেল"
+
 msgid "Staff"
 msgstr "কর্মী"
 
@@ -1986,8 +2105,17 @@ msgstr "স্টোরের কোড"
 msgid "Store name"
 msgstr "স্টোরের নাম"
 
+msgid "Strike out"
+msgstr "কেটে দিন"
+
+msgid "Struck out"
+msgstr "কেটে দেওয়া হয়েছে"
+
 msgid "Subtotal"
 msgstr "উপমোট"
+
+msgid "Sugar"
+msgstr "শর্করা"
 
 msgid "Supplier"
 msgstr ""
@@ -2003,6 +2131,12 @@ msgstr "বন্ধ করুন"
 
 msgid "Switch on"
 msgstr "চালু করুন"
+
+msgid "Switch to scale 1"
+msgstr "স্কেল 1-এ বদলান"
+
+msgid "Switch to scale 2"
+msgstr "স্কেল 2-এ বদলান"
 
 msgid "Switch user"
 msgstr "ব্যবহারকারী বদলান"
@@ -2031,8 +2165,17 @@ msgstr "জমা নিন"
 msgid "Take out of service"
 msgstr "বন্ধ করুন"
 
+msgid "Taken"
+msgstr "নেওয়া হয়েছে"
+
 msgid "Taking patients"
 msgstr "রোগী দেখছেন"
+
+msgid "Temperature"
+msgstr "তাপমাত্রা"
+
+msgid "Temperature is entered and shown in"
+msgstr "তাপমাত্রা লেখা ও দেখানো হয়"
 
 msgid "Thank you. Get well soon."
 msgstr "ধন্যবাদ। শীঘ্র সুস্থ হয়ে উঠুন।"
@@ -2065,6 +2208,9 @@ msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
 msgstr "রোগীকে জানানো হয়েছে তাঁর তথ্য কীভাবে ব্যবহার হয় এবং তিনি সম্মত।"
+
+msgid "The shaded band is the range that scores 0 in NEWS2."
+msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
 
 msgid "The ward sees this reason."
 msgstr ""
@@ -2100,6 +2246,9 @@ msgstr "টিক দিয়েছেন"
 
 msgid "Time"
 msgstr "সময়"
+
+msgid "Time taken"
+msgstr "নেওয়ার সময়"
 
 msgid "To"
 msgstr ""
@@ -2141,6 +2290,9 @@ msgstr ""
 msgid "Total ₹"
 msgstr "মোট ₹"
 
+msgid "Trends"
+msgstr "প্রবণতা"
+
 msgid "Two computers gave out the same bed while offline."
 msgstr "অফলাইনে থাকার সময় দুটি কম্পিউটার একই বেড দিয়েছে।"
 
@@ -2175,6 +2327,9 @@ msgstr "একক"
 msgid "Units in one pack"
 msgstr "এক প্যাকে একক"
 
+msgid "Unresponsive"
+msgstr "সাড়া নেই"
+
 msgid "Unused medicines returned to the pharmacy"
 msgstr "অব্যবহৃত ওষুধ ফার্মেসিতে ফেরত"
 
@@ -2201,6 +2356,12 @@ msgstr "ভিজিট"
 
 msgid "Visiting"
 msgstr "ভিজিটিং"
+
+msgid "Vitals"
+msgstr "ভাইটালস"
+
+msgid "Vitals chart"
+msgstr "ভাইটালস চার্ট"
 
 msgid "Void"
 msgstr ""
@@ -2246,6 +2407,9 @@ msgstr "রোগী কে"
 
 msgid "Who is using this computer?"
 msgstr "এই কম্পিউটার কে ব্যবহার করছেন?"
+
+msgid "Whose decision, and why"
+msgstr "কার সিদ্ধান্ত, এবং কেন"
 
 msgid "Why it is entered now"
 msgstr "এখন কেন লেখা হচ্ছে"
@@ -2313,6 +2477,9 @@ msgstr "চালু নেই"
 msgid "issued"
 msgstr "দেওয়া হয়েছে"
 
+msgid "latest"
+msgstr "সর্বশেষ"
+
 msgid "loose"
 msgstr ""
 
@@ -2369,6 +2536,9 @@ msgstr "ফল"
 
 msgid "results"
 msgstr "ফল"
+
+msgid "scale 2"
+msgstr "স্কেল 2"
 
 msgid "sold singly"
 msgstr ""
