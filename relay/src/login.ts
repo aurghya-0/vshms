@@ -15,7 +15,7 @@ export const LOCKOUT_MINUTES = 15;
 export const MIN_PASSWORD_LENGTH = 8; // as vshms.core.auth.MIN_PASSWORD_LENGTH
 const TICKET_MINUTES = 10;
 
-interface Login {
+export interface Login {
   user_id: string;
   username: string;
   full_name: string;
@@ -29,12 +29,12 @@ interface Login {
   change_ticket_until: string | null;
 }
 
-function iterations(env: Env): number | undefined {
+export function iterations(env: Env): number | undefined {
   const value = Number(env.PBKDF2_ITERATIONS);
   return Number.isInteger(value) && value > 0 ? value : undefined;
 }
 
-async function find(env: Env, hospital: string, username: string): Promise<Login | null> {
+export async function find(env: Env, hospital: string, username: string): Promise<Login | null> {
   return env.CONTROL.prepare(
     `SELECT user_id, username, full_name, password_hash, must_change, first_admin, active, failures,
             locked_until, change_ticket_hash, change_ticket_until
@@ -45,7 +45,7 @@ async function find(env: Env, hospital: string, username: string): Promise<Login
 }
 
 // A wrong password: count it, and lock the login after MAX_FAILURES in a row.
-async function wrong(env: Env, device: Device, login: Login | null, at: Date): Promise<Response> {
+export async function wrong(env: Env, device: Device, login: Login | null, at: Date): Promise<Response> {
   if (!login) return refuse("wrong_password", 401);
   const failures = login.failures + 1;
   const locked = failures >= MAX_FAILURES;

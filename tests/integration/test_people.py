@@ -1,6 +1,8 @@
 """The administrator adds staff (with one or more roles and a PIN) and doctors (synthetic data)."""
 
+import contextlib
 from collections.abc import Iterator
+from datetime import UTC, datetime
 
 import pytest
 from fastapi import FastAPI
@@ -9,7 +11,7 @@ from sqlalchemy import select
 
 from tests.helpers import page_token, restrict, signed_in_client
 from vshms.admin.models import Practitioner
-from vshms.core import accounts, audit
+from vshms.core import accounts, audit, auth
 from vshms.db import Base
 from vshms.opd import services as queue
 
@@ -276,3 +278,21 @@ def test_the_menu_shows_staff_and_doctors_only_to_the_administrator(app: FastAPI
 
     assert 'href="/settings/staff"' in admin_page and 'href="/settings/doctors"' in admin_page
     assert 'href="/settings/staff"' not in clerk_page
+
+
+def test_a_person_locked_out_on_this_computer_is_marked_in_the_staff_list(
+    admin: TestClient, app: FastAPI
+) -> None:
+    add(admin, "Test Rina Das", "3816", "nurse")
+    rina = staff_named(app, "Test Rina Das")
+    with app.state.session_factory() as session:
+        for _ in range(auth.MAX_FAILURES):
+            with contextlib.suppress(auth.SignInError):
+                auth.sign_in_pin(session, app.state.hasher, user_id=rina.id, pin="0000",
+                                 now=datetime.now(UTC))  # fmt: skip
+        session.commit()
+
+    page = admin.get("/settings/staff").text
+
+    row = page[page.index("Test Rina Das") :].split("</tr>")[0]
+    assert "May be locked out" in row

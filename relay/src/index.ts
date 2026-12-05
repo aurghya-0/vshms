@@ -1,6 +1,7 @@
 // The VSHMS relay (docs/SYNC.md): stores and hands out each hospital's changes. Every device
 // stays a full offline node; nothing on a hospital screen waits for this Worker.
 
+import { listDevices, revokeDevice, setLogin } from "./admin";
 import { enrol } from "./enrol";
 import { type Device, deviceFor, type Env, json, refuse } from "./http";
 import { changePassword, login } from "./login";
@@ -13,6 +14,9 @@ type Handler = (request: Request, env: Env, device: Device, now: Date) => Promis
 const withDevice: Record<string, Handler> = {
   "POST /v1/login": login,
   "POST /v1/password": changePassword,
+  "POST /v1/users": setLogin,
+  "GET /v1/devices": listDevices,
+  "POST /v1/devices/revoke": revokeDevice,
 };
 
 export default {

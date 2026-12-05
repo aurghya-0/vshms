@@ -22,6 +22,7 @@ from vshms.stock.routes import router as stock_router
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.bills_routes import router as bills_ui_router
+from vshms.ui.computers_routes import router as computers_ui_router
 from vshms.ui.connect_routes import install_connect
 from vshms.ui.drug_routes import router as drug_ui_router
 from vshms.ui.first_signin_routes import router as first_signin_router
@@ -97,6 +98,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(masters_ui_router)
     app.include_router(opening_ui_router)
     app.include_router(people_ui_router)
+    app.include_router(computers_ui_router)
     app.include_router(ward_ui_router)
     app.include_router(ipd_ui_router)
     app.include_router(nursing_ui_router)

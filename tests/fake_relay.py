@@ -71,6 +71,24 @@ class FakeRelay:
             return self.login(body)
         if route == "POST /v1/password":
             return self.change_password(body)
+        me = next(d for d in self.devices if d.token == token)
+        if route == "GET /v1/devices":
+            listed = [{"id": d.id, "site": d.site, "site_name": self.sites[d.site], "code": d.code,
+                       "label": d.label, "enrolled_at": "2026-12-05T06:00:00+00:00",
+                       "revoked_at": "2026-12-05T07:00:00+00:00" if d.revoked else None,
+                       "last_seen_at": None} for d in self.devices]  # fmt: skip
+            return httpx.Response(200, json={"devices": listed, "this_device": me.id})
+        if route in {"POST /v1/users", "POST /v1/devices/revoke"}:
+            actor = self.logins.get(str(body.get("actor", "")))
+            if actor is None or body.get("actor_password") != actor.phrase:
+                return httpx.Response(401, json={"error": "wrong_password"})
+            if route == "POST /v1/users":
+                return self.set_login(body)
+            target = next((d for d in self.devices if d.id == body.get("device_id")), None)
+            if target is None:
+                return httpx.Response(404, json={"error": "unknown_device"})
+            target.revoked = True
+            return httpx.Response(200, json={"ok": True})
         return httpx.Response(404, json={"error": "not_found"})
 
     def add_login(self, username: str, **options: Any) -> FakeLogin:
@@ -130,3 +148,15 @@ class FakeRelay:
             "site": {"code": site, "name": self.sites[site]},
             "hospital": {"code": self.hospital, "name": self.name},
         })  # fmt: skip
+
+    def set_login(self, body: dict[str, Any]) -> httpx.Response:
+        temporary = str(body.get("temporary_password", ""))
+        if len(temporary) < 8:
+            return httpx.Response(400, json={"error": "too_short", "min": 8})
+        username = str(body["username"])
+        clash = self.logins.get(username)
+        if clash is not None and clash.user_id != body["user_id"]:
+            return httpx.Response(409, json={"error": "username_taken"})
+        self.logins[username] = FakeLogin(str(body["user_id"]), username, str(body["full_name"]),
+                                          phrase=temporary, must_change=True)  # fmt: skip
+        return httpx.Response(200, json={"ok": True})

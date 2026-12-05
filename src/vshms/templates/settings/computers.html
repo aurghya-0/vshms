@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Computers') }}{% endblock %}
+{% block back %}/{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Computers') }}</h1><p>{{ _('Every computer connected to %(hospital)s. Revoke one that is lost, stolen or no longer used: it stops syncing at once. Records already on it stay there, so keep its disk encrypted.') % {'hospital': enrolment.hospital_name} }}</p></div>
+{{ flash(done, problem) }}
+{% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
+{% if enrolment.revoked_at %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ _('This computer is revoked. It keeps working, but no longer syncs with the hospital.') }}</span></p>{% endif %}
+<section class="panel">
+{% if computers %}
+<div class="table-wrap"><table class="table"><thead><tr>
+  <th scope="col">{{ _('Computer') }}</th><th scope="col">{{ _('Branch') }}</th><th scope="col">{{ _('Connected') }}</th><th scope="col">{{ _('Last seen') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th>
+</tr></thead><tbody>
+{% for c in computers %}<tr>
+  <td><b>{{ c.label }}</b>{% if c.this_one %} <span class="badge">{{ _('This computer') }}</span>{% endif %}<br><span class="hint">{{ _('code') }} {{ c.code }}</span></td>
+  <td>{{ c.site_name }} ({{ c.site_code }})</td>
+  <td>{{ c.enrolled_at | dmy }}</td>
+  <td>{% if c.last_seen_at %}{{ c.last_seen_at | dmy }} {{ c.last_seen_at | hm }}{% else %}—{% endif %}</td>
+  <td>{% if c.revoked %}<span class="badge badge--danger">{{ _('Revoked') }}</span>{% else %}<span class="badge badge--ok">{{ _('Syncing') }}</span>{% endif %}</td>
+  <td>{% if not c.revoked %}
+    <details class="act"><summary class="btn btn--sm btn--danger">{{ _('Revoke') }}</summary>
+      <form method="post" action="/settings/computers/{{ c.id }}/revoke" novalidate>
+        <div class="field"><label for="pw-{{ c.id }}">{{ _('Your own password') }}</label><input id="pw-{{ c.id }}" class="input" type="password" name="my_password" autocomplete="current-password" required></div>
+        <p class="hint">{% if c.this_one %}{{ _('This is the computer you are using. It will stop syncing.') }}{% else %}{{ _('It cannot be undone; the computer must be connected again with the hospital password.') }}{% endif %}</p>
+        <p><button class="btn btn--danger" type="submit">{{ _('Revoke this computer') }}</button></p>
+      </form></details>
+  {% endif %}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+{% elif not error %}<div class="empty"><h2>{{ _('No computers yet') }}</h2></div>{% endif %}
+</section>
+{% endblock %}

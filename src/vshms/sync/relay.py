@@ -63,6 +63,22 @@ class RelayClient:
     def login(self, *, username: str, password: str) -> dict[str, Any]:
         return self._call("POST", "/v1/login", {"username": username, "password": password})
 
+    def set_login(
+        self, *, actor: str, actor_password: str, user_id: str, username: str, full_name: str,
+        temporary_password: str,
+    ) -> dict[str, Any]:  # fmt: skip
+        body = {"actor": actor, "actor_password": actor_password, "user_id": user_id,
+                "username": username, "full_name": full_name,
+                "temporary_password": temporary_password}  # fmt: skip
+        return self._call("POST", "/v1/users", body)
+
+    def devices(self) -> dict[str, Any]:
+        return self._call("GET", "/v1/devices")
+
+    def revoke(self, *, actor: str, actor_password: str, device_id: str) -> dict[str, Any]:
+        body = {"actor": actor, "actor_password": actor_password, "device_id": device_id}
+        return self._call("POST", "/v1/devices/revoke", body)
+
     def change_password(
         self, *, username: str, new_password: str, password: str = "", change_ticket: str = ""
     ) -> dict[str, Any]:

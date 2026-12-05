@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 16:49+0530\n"
+"POT-Creation-Date: 2026-12-05 17:13+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -362,6 +362,11 @@ msgid "Ask which store"
 msgstr ""
 
 msgid "Assessment"
+msgstr ""
+
+msgid ""
+"At least 8 characters. Tell it to the person: they sign in with it the "
+"first time, then choose their own password and a PIN."
 msgstr ""
 
 msgid "Authorised signatory"
@@ -730,6 +735,9 @@ msgstr ""
 msgid "Computer-generated bill. Corrections are made by void and re-issue."
 msgstr ""
 
+msgid "Computers"
+msgstr ""
+
 msgid "Confirm"
 msgstr ""
 
@@ -737,6 +745,9 @@ msgid "Connect"
 msgstr ""
 
 msgid "Connect this computer"
+msgstr ""
+
+msgid "Connected"
 msgstr ""
 
 msgid "Consciousness (ACVPU)"
@@ -1001,6 +1012,13 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
+#, python-format
+msgid ""
+"Every computer connected to %(hospital)s. Revoke one that is lost, stolen"
+" or no longer used: it stops syncing at once. Records already on it stay "
+"there, so keep its disk encrypted."
+msgstr ""
+
 msgid "Every item is above its reorder level."
 msgstr ""
 
@@ -1125,6 +1143,11 @@ msgstr ""
 msgid ""
 "For a forgotten PIN, or after too many wrong tries. The old PIN stops "
 "working."
+msgstr ""
+
+msgid ""
+"For a forgotten password. The person signs in with it the next time they "
+"use a new computer, then chooses their own. This needs the internet."
 msgstr ""
 
 msgid ""
@@ -1467,6 +1490,11 @@ msgid "Issued"
 msgstr ""
 
 msgid ""
+"It cannot be undone; the computer must be connected again with the "
+"hospital password."
+msgstr ""
+
+msgid ""
 "It is stored on this computer. A saved bill cannot be edited; if it is "
 "wrong, void it and issue a new one."
 msgstr ""
@@ -1512,6 +1540,9 @@ msgid "Last backup %(when)s"
 msgstr ""
 
 msgid "Last day"
+msgstr ""
+
+msgid "Last seen"
 msgstr ""
 
 msgid "Last visit"
@@ -1728,6 +1759,9 @@ msgstr ""
 msgid "Narcotic drugs only."
 msgstr ""
 
+msgid "Needed to add staff on an online hospital. This needs the internet."
+msgstr ""
+
 msgid "Needed when the admission was more than 30 minutes ago."
 msgstr ""
 
@@ -1750,6 +1784,9 @@ msgid "New PIN"
 msgstr ""
 
 msgid "New PIN again"
+msgstr ""
+
+msgid "New PIN on this computer"
 msgstr ""
 
 msgid "New UHIDs and bill numbers made here start with these codes."
@@ -1813,6 +1850,9 @@ msgid "No bills in these dates."
 msgstr ""
 
 msgid "No charges entered yet."
+msgstr ""
+
+msgid "No computers yet"
 msgstr ""
 
 msgid "No doctors yet"
@@ -2470,6 +2510,15 @@ msgstr ""
 msgid "Reverse"
 msgstr ""
 
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke this computer"
+msgstr ""
+
+msgid "Revoked"
+msgstr ""
+
 msgid "Roles"
 msgstr ""
 
@@ -2651,6 +2700,9 @@ msgid "Services on this bill"
 msgstr ""
 
 msgid "Set PIN"
+msgstr ""
+
+msgid "Set temporary password"
 msgstr ""
 
 msgid ""
@@ -2885,6 +2937,9 @@ msgstr ""
 msgid "Switched off"
 msgstr ""
 
+msgid "Syncing"
+msgstr ""
+
 msgid "TOTAL ₹"
 msgstr ""
 
@@ -2921,6 +2976,9 @@ msgstr ""
 msgid "Temperature is entered and shown in"
 msgstr ""
 
+msgid "Temporary password"
+msgstr ""
+
 msgid "Thank you. Get well soon."
 msgstr ""
 
@@ -2941,6 +2999,9 @@ msgid "The batch number printed on the strip."
 msgstr ""
 
 msgid "The chart day starts at"
+msgstr ""
+
+msgid "The computer is revoked."
 msgstr ""
 
 msgid "The discharge slip can be printed once every item is cleared."
@@ -3000,12 +3061,20 @@ msgstr ""
 msgid "This adds the remaining bed days and locks the stay."
 msgstr ""
 
+msgid "This computer"
+msgstr ""
+
 msgid ""
 "This computer already has records. It can join only as the first computer"
 " of its branch, and its records will be uploaded to the hospital."
 msgstr ""
 
 msgid "This computer is connected"
+msgstr ""
+
+msgid ""
+"This computer is revoked. It keeps working, but no longer syncs with the "
+"hospital."
 msgstr ""
 
 msgid ""
@@ -3016,6 +3085,9 @@ msgid ""
 msgstr ""
 
 msgid "This hospital does not use this part of VSHMS."
+msgstr ""
+
+msgid "This is the computer you are using. It will stop syncing."
 msgstr ""
 
 msgid "This looks like a patient already on file"
@@ -3325,6 +3397,9 @@ msgid ""
 msgstr ""
 
 msgid "Your 4-digit PIN"
+msgstr ""
+
+msgid "Your own password"
 msgstr ""
 
 msgid "Your role does not include this screen."
