@@ -33,6 +33,7 @@ from vshms.opd.reception import (
     Reception,
     Status,
 )
+from vshms.patients import profile
 from vshms.ui import billing
 from vshms.ui.access import require_ui
 from vshms.ui.status import device_status
@@ -507,3 +508,24 @@ def saved_bill(request: Request, store: Desk, sequence: str) -> Response:
 
 
 router.include_router(opd)
+
+
+# After the OPD routes, so "/patients/search" and "/patients/new" are matched first.
+@router.get("/patients/{uhid}", response_class=HTMLResponse)
+def patient_page(
+    request: Request,
+    store: Desk,
+    user: Annotated[Principal, Depends(require_ui("patient.view"))],
+    uhid: str,
+) -> Response:
+    """One patient: details, OPD visits, bills and admissions. Bills need "billing.view" and
+    admissions "ipd.view"; without them those parts are left out."""
+    found = profile.profile(store.session, uhid, store.today)
+    if found is None:
+        return Response("Patient not found.", status_code=404)
+    return render(request, "patients/profile.html", {
+        "p": found, "can": user.permissions,
+        "statuses": {s.value: label for s, label in STATUS_LABELS.items()},
+        "local": lambda moment: moment.astimezone(INDIA),
+        "modules_on": enabled_for(request),
+    })  # fmt: skip

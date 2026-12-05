@@ -1630,6 +1630,16 @@ a.tab[aria-current="page"] {
   display: flex;
   gap: 6px;
 }
+@media (min-width: 1025px) {
+  /* The full-width rail: the language picker on its own line, switch user and sign out below.
+     (At 1024px and narrower the rail is icons only and stacks everything in a column.) */
+  .rail__actions {
+    flex-wrap: wrap;
+  }
+  .rail__actions form:first-child {
+    flex-basis: 100%;
+  }
+}
 .rail__actions form {
   flex: 1;
   margin: 0;
@@ -1638,6 +1648,10 @@ a.tab[aria-current="page"] {
   width: 100%;
   justify-content: center;
   padding-inline: 6px;
+}
+.rail__actions .rail__switch {
+  flex: none;
+  width: auto;
 }
 
 @media print {
@@ -2000,4 +2014,24 @@ a.tab[aria-current="page"] {
 }
 .shift-row .btn--primary {
   grid-column: span 2;
+}
+
+/* My profile */
+.can-do {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px 20px;
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.can-do li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.can-do .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ok);
 }

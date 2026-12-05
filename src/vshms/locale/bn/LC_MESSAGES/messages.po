@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 08:27+0530\n"
+"POT-Creation-Date: 2026-12-05 08:42+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -83,6 +83,9 @@ msgstr "মাপা হয়নি এমন বমি বা মল পরি
 
 msgid "A ward or department asks the store for stock with an indent."
 msgstr ""
+
+msgid "ABHA"
+msgstr "ABHA"
 
 msgid "ABHA number or address"
 msgstr "ABHA নম্বর বা ঠিকানা"
@@ -203,8 +206,14 @@ msgstr "ওষুধ ও স্টক যোগ ও পরিচালনা ক
 msgid "Administrator"
 msgstr "প্রশাসক"
 
+msgid "Admission"
+msgstr "ভর্তি"
+
 msgid "Admission no."
 msgstr "ভর্তি নং"
+
+msgid "Admissions"
+msgstr "ভর্তিসমূহ"
 
 msgid "Admit"
 msgstr "ভর্তি করুন"
@@ -274,6 +283,9 @@ msgstr "টাকার পরিমাণ ₹"
 
 msgid "An administrator can turn it on under Modules."
 msgstr "প্রশাসক মডিউল থেকে এটি চালু করতে পারেন।"
+
+msgid "An administrator changes these in Settings → Staff."
+msgstr "এগুলি অ্যাডমিনিস্ট্রেটর সেটিংস → স্টাফ-এ বদলান।"
 
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr "৩০ মিনিটের বেশি আগের ভর্তি ম্যানেজারকেই লিখতে হবে।"
@@ -484,6 +496,12 @@ msgstr "বিভাগ, সম্মতি ও টোকেন"
 msgid "Change"
 msgstr "বদলান"
 
+msgid "Change PIN"
+msgstr "পিন বদলান"
+
+msgid "Change my PIN"
+msgstr "আমার পিন বদলান"
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
@@ -609,6 +627,9 @@ msgstr ""
 msgid "Create order"
 msgstr ""
 
+msgid "Current PIN"
+msgstr "বর্তমান পিন"
+
 msgid "Cut-off hour (0 to 23)"
 msgstr "নির্দিষ্ট সময় (0 থেকে 23)"
 
@@ -665,6 +686,9 @@ msgstr "জমা"
 
 msgid "Deposits received"
 msgstr "জমা পাওয়া গেছে"
+
+msgid "Details"
+msgstr "বিবরণ"
 
 msgid "Diagnosis, history, what has been done"
 msgstr "রোগনির্ণয়, ইতিহাস, কী করা হয়েছে"
@@ -906,6 +930,9 @@ msgstr ""
 "যিনি চলে গেছেন তাঁর জন্য। তিনি সাইন ইন করতে পারবেন না; আগের কাজে তাঁর নাম"
 " থাকবে। কিছুই মোছা হয় না।"
 
+msgid "Four digits, not repeated or running (like 1111 or 1234)."
+msgstr "চারটি অঙ্ক, পুনরাবৃত্ত বা ক্রমিক নয় (যেমন 1111 বা 1234)।"
+
 msgid "Free"
 msgstr "খালি"
 
@@ -1039,6 +1066,9 @@ msgstr "আইপিডি অন্তর্বর্তী বিল"
 msgid "IPD bill"
 msgstr "আইপিডি বিল"
 
+msgid "IPD bills are on each admission."
+msgstr "আইপিডি বিল প্রতিটি ভর্তিতে আছে।"
+
 msgid "IPD chart"
 msgstr "আইপিডি চার্ট"
 
@@ -1062,6 +1092,9 @@ msgstr "বেডে আছেন"
 
 msgid "In credit"
 msgstr "জমায় বাকি"
+
+msgid "In hospital"
+msgstr "হাসপাতালে"
 
 msgid "In packs"
 msgstr ""
@@ -1336,6 +1369,12 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr "আমার কাগজে লেটারহেড আছে"
 
+msgid "My profile"
+msgstr "আমার প্রোফাইল"
+
+msgid "My screens are in"
+msgstr "আমার স্ক্রিনের ভাষা"
+
 msgid "NEWS2 needs all seven signs"
 msgstr "NEWS2-এর জন্য সাতটি লক্ষণই লাগে"
 
@@ -1360,8 +1399,14 @@ msgstr "মোট প্রদেয়"
 msgid "Net amount ₹"
 msgstr "মোট প্রদেয় ₹"
 
+msgid "Never admitted."
+msgstr "কখনও ভর্তি হননি।"
+
 msgid "New PIN"
 msgstr "নতুন PIN"
+
+msgid "New PIN again"
+msgstr "নতুন পিন আবার"
 
 msgid "New bed"
 msgstr "নতুন বেড"
@@ -1389,6 +1434,12 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "No OPD bills yet."
+msgstr "এখনও কোনো ওপিডি বিল নেই।"
+
+msgid "No OPD visits yet."
+msgstr "এখনও কোনো ওপিডি ভিজিট নেই।"
 
 msgid "No backup yet"
 msgstr "এখনও কোনো ব্যাকআপ নেই"
@@ -1462,6 +1513,9 @@ msgstr "এই ওয়ার্ডে কোনো রোগী নেই।"
 
 msgid "No pharmacy store is set up"
 msgstr ""
+
+msgid "No role yet"
+msgstr "এখনও কোনো ভূমিকা নেই"
 
 msgid "No service matches"
 msgstr "কোনো পরিষেবা মেলেনি"
@@ -1560,6 +1614,9 @@ msgstr ""
 msgid "Nothing was saved."
 msgstr "কিছুই সংরক্ষণ করা হয়নি।"
 
+msgid "Nothing yet. Ask an administrator to give you a role."
+msgstr "এখনও কিছু নেই। অ্যাডমিনিস্ট্রেটরকে একটি ভূমিকা দিতে বলুন।"
+
 msgid "Nurse"
 msgstr "নার্স"
 
@@ -1593,6 +1650,9 @@ msgstr "OPD বিল"
 msgid "OPD billing"
 msgstr "OPD বিলিং"
 
+msgid "OPD bills"
+msgstr "ওপিডি বিল"
+
 msgid "OPD queue"
 msgstr "OPD সারি"
 
@@ -1601,6 +1661,9 @@ msgstr "আজ OPD"
 
 msgid "OPD token"
 msgstr "OPD টোকেন"
+
+msgid "OPD visits"
+msgstr "ওপিডি ভিজিট"
 
 msgid "Occupied"
 msgstr "ভর্তি আছে"
@@ -1918,6 +1981,9 @@ msgid ""
 "medicines"
 msgstr "রোগী নথিভুক্ত করেন, টোকেন ও বিল দেন, সাধারণ ওষুধ দেন"
 
+msgid "Registration"
+msgstr "রেজিস্ট্রেশন"
+
 msgid "Registration number"
 msgstr "নিবন্ধন সংখ্যা"
 
@@ -1968,6 +2034,9 @@ msgstr "বাতিল করুন"
 
 msgid "Roles"
 msgstr "ভূমিকা"
+
+msgid "Roles and permissions are set by an administrator."
+msgstr "ভূমিকা ও অনুমতি অ্যাডমিনিস্ট্রেটর ঠিক করেন।"
 
 msgid "Room"
 msgstr "ঘর"
@@ -2515,6 +2584,9 @@ msgstr ""
 msgid "Usable now"
 msgstr ""
 
+msgid "Username"
+msgstr "ইউজারনেম"
+
 msgid "Usual billing"
 msgstr "সাধারণ বিলিং"
 
@@ -2571,6 +2643,9 @@ msgstr "ওয়ার্ড ও বেড"
 
 msgid "What"
 msgstr "কী"
+
+msgid "What I can do"
+msgstr "আমি কী করতে পারি"
 
 msgid "What happened"
 msgstr ""

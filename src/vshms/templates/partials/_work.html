@@ -20,7 +20,7 @@
           {% for p in results %}
           <tr>
             <td>
-              <div class="cell-name"><b>{{ p.name }}</b><span>{{ p.age_label }} · {{ p.sex }}{% if p.guardian %} · {{ p.guardian }}{% endif %}</span></div>
+              <div class="cell-name"><b><a href="/patients/{{ p.uhid }}">{{ p.name }}</a></b><span>{{ p.age_label }} · {{ p.sex }}{% if p.guardian %} · {{ p.guardian }}{% endif %}</span></div>
               {% if p.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ p.allergy }}</span>{% endif %}
             </td>
             <td><div class="cell-name"><b>{{ p.uhid }}</b><span>{{ p.mobile }}</span></div></td>
