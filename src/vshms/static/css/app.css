@@ -1830,3 +1830,29 @@ a.tab[aria-current="page"] {
   gap: 8px 12px;
   margin-top: 12px;
 }
+.checklist {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.checklist__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.checklist__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.checklist__mark {
+  color: var(--ink-3);
+}
+.checklist__item--done .checklist__mark {
+  color: var(--ok);
+}

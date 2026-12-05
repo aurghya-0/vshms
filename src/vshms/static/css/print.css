@@ -265,6 +265,30 @@ html[data-letterhead="preprinted"] .letterhead {
   width: 220px;
 }
 
+/* ---- A5 discharge slip ----------------------------------------------------------------- */
+.sheet--a5 {
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  width: 148mm;
+  min-height: 210mm;
+  padding: 9mm 10mm 8mm;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+.sheet--a5 .grow {
+  flex-grow: 1;
+}
+.sheet--a5 .box {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 3px 12px;
+}
+.sheet--a5 .sign-row .sign {
+  width: auto;
+  flex: 1 1 0;
+}
+
 /* ---- 80 mm receipt --------------------------------------------------------------------- */
 .sheet--receipt {
   width: 80mm;
@@ -417,6 +441,11 @@ html[data-letterhead="preprinted"] .letterhead {
   .sheet--a4 {
     width: auto;
     min-height: 276mm;
+    padding: 0;
+  }
+  .sheet--a5 {
+    width: auto;
+    min-height: 192mm;
     padding: 0;
   }
   .card {

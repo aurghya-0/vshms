@@ -218,3 +218,14 @@ def test_each_action_needs_its_permission(
 
     assert refused.status_code == 403
     assert allowed.status_code == 303  # reached the action (and was told what was missing)
+
+
+def test_no_clearance_or_slip_while_the_patient_is_in_bed(
+    app: FastAPI, stay: dict[str, str]
+) -> None:
+    with signed_in_client(app, "ipd.view", "ipd.clear") as client:
+        page = client.get(stay["page"]).text
+        slip = client.get(stay["page"] + "/slip", follow_redirects=True).text
+
+    assert "Discharge clearance" not in page
+    assert "Enter the discharge first" in slip

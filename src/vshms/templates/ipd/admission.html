@@ -172,4 +172,34 @@
   </form>
   {% endif %}
 </div></section>
+
+{% if not o.in_bed %}
+{% set item_names = {'bill': _('Final bill made'), 'balance': _('Balance settled'), 'medicines': _('Unused medicines returned to the pharmacy'), 'nursing': _('Nursing clearance'), 'belongings': _("Patient's belongings handed over")} %}
+<section id="clearance" class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Discharge clearance') }}</h2>
+  <ul class="checklist">
+  {% for it in clearance %}
+    <li class="checklist__item{% if it.cleared %} checklist__item--done{% endif %}">
+      <span class="checklist__mark" aria-hidden="true">{{ icon('check-circle') if it.cleared else icon('clock') }}</span>
+      <div class="checklist__body">
+        <b>{{ item_names[it.code] }}</b>
+        {% if it.met %}<span class="hint">{{ _('Done') }}</span>
+        {% elif it.row and it.row.override %}<span class="hint"><span class="badge badge--warn">{{ _('Let go') }}</span> {{ it.row.note }} · {{ cleared_by.get(it.row.cleared_by_id, '') }}, {{ it.when|dmy }} {{ it.when|hm }}</span>
+        {% elif it.row %}<span class="hint">{{ _('Ticked by') }} {{ cleared_by.get(it.row.cleared_by_id, '') }}, {{ it.when|dmy }} {{ it.when|hm }}</span>
+        {% elif it.code == 'balance' and it.balance_paise > 0 %}<span class="hint">₹{{ it.balance_paise|paise }} {{ _('to give back') }}</span>
+        {% elif it.code == 'balance' and it.balance_paise < 0 %}<span class="hint">₹{{ (-it.balance_paise)|paise }} {{ _('still to pay') }}</span>
+        {% elif it.code == 'balance' %}<span class="hint">{{ _('Make the final bill first') }}</span>
+        {% else %}<span class="hint">{{ _('Not yet') }}</span>{% endif %}
+      </div>
+      <div class="cell-actions">
+        {% if not it.cleared and not it.automatic and 'ipd.clear' in can %}<form method="post" action="/ipd/admissions/{{ a.id }}/clearance/{{ it.code }}/tick"><button class="btn btn--sm" type="submit">{{ icon('check') }}{{ _('Tick') }}</button></form>{% endif %}
+        {% if not it.cleared and 'ipd.enter_late' in can %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/clearance/' ~ it.code ~ '/override', _('Let go anyway'), _('Why the patient may leave without this')) }}{% endif %}
+        {% if it.row and ('ipd.enter_late' in can if it.row.override else 'ipd.clear' in can) %}{{ reason_form('/ipd/admissions/' ~ a.id ~ '/clearance/' ~ it.row.id ~ '/undo', _('Undo'), _('Why it was wrong')) }}{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+  {% if cleared %}<p><a class="btn btn--primary" href="/ipd/admissions/{{ a.id }}/slip">{{ icon('printer') }}{{ _('Print the discharge slip') }}</a></p>
+  {% else %}<p class="hint">{{ _('The discharge slip can be printed once every item is cleared.') }}</p>{% endif %}
+</div></section>
+{% endif %}
 {% endblock %}

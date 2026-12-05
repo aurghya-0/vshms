@@ -1,5 +1,5 @@
-"""Migrations 4223e53fe789 and 5e1c0a7b9d42 give existing roles the new IPD permissions
-(synthetic data only)."""
+"""Migrations 4223e53fe789, 5e1c0a7b9d42 and 355ec647381c give existing roles the new IPD
+permissions (synthetic data only)."""
 
 from collections.abc import Iterator
 from pathlib import Path
@@ -95,3 +95,30 @@ def test_existing_roles_get_the_ipd_screen_permissions(
     assert held["billing"] == {"ipd.charge", "ipd.deposit"}
     assert held["pharmacist"] == {"ipd.view"}
     assert held["doctor"] == set()
+
+
+def test_ward_and_desk_roles_get_the_clearance_permission(
+    alembic_config: Config, settings: Settings
+) -> None:
+    command.upgrade(alembic_config, "5e1c0a7b9d42")
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        for code in ("nurse", "reception", "billing", "doctor"):
+            session.add(accounts.Role(code=code, name=code.title()))
+        session.flush()
+        reception = session.scalars(
+            select(accounts.Role).where(accounts.Role.code == "reception")
+        ).one()
+        session.add(accounts.RolePermission(role_id=reception.id, permission="ipd.clear",
+                                            deleted=True))  # removed by this hospital  # fmt: skip
+        session.commit()
+    engine.dispose()
+
+    command.upgrade(alembic_config, "355ec647381c")
+
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        held = {c: granted(session, c) for c in ("nurse", "reception", "billing", "doctor")}
+    engine.dispose()
+    assert held == {"nurse": {"ipd.clear"}, "reception": set(), "billing": {"ipd.clear"},
+                    "doctor": set()}  # fmt: skip
