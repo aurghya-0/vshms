@@ -267,6 +267,7 @@ def _new_item(session: Session, store: Store, row: Row, code: str) -> Item:
         name=row.name,
         store_kind=store.kind,
         generic_name=v.get("composition", ""),
+        catalogue_code=v.get("catalogue_code", ""),
         unit=(v.get("unit") or "piece").lower()[:16],
         pack_size=_whole(v.get("pack_size") or "1", "pack size", least=1),
         hsn_code=v.get("hsn_code", "")[:8],
@@ -286,10 +287,11 @@ def _next_code(session: Session) -> str:
 
 def _post_row(
     session: Session, store: Store, row: Row, *, reference: str, reason: str, actor_id: str,
-    now: datetime,
+    now: datetime, chosen: Item | None = None,
 ) -> None:  # fmt: skip
     """Check one row and, if it is acceptable, write it. Raises ``ValueError`` or
-    ``StockError`` before anything is written for a row that is refused."""
+    ``StockError`` before anything is written for a row that is refused. ``chosen`` is a
+    medicine picked on screen, used instead of matching by code and name."""
     v = row.values
     row.name, row.batch_no = v.get("name", ""), v.get("batch_no", "").upper()
     code = v.get("code", "").upper()
@@ -309,7 +311,9 @@ def _post_row(
     if store.kind == StoreKind.PHARMACY and mrp == 0:
         raise ValueError("the MRP cannot be 0")
 
-    item = _find_item(session, store, code, row.name)
+    if chosen is not None and chosen.store_kind != store.kind:
+        raise ValueError(f"{chosen.name} is not kept in a {store.kind} store")
+    item = chosen or _find_item(session, store, code, row.name)
     if item is not None:
         pack = v.get("pack_size", "")
         if pack and _whole(pack, "pack size", least=1) != item.pack_size:
@@ -378,3 +382,55 @@ def load_opening_stock(
                     "units": result.units},
         )  # fmt: skip
     return result
+
+
+# ---------------------------------------------------------------- one medicine, typed on screen
+
+
+def enter_line(
+    session: Session, *, store_id: str, values: dict[str, str], item_id: str = "",
+    actor_id: str, now: datetime,
+) -> Row:  # fmt: skip
+    """Opening stock of one batch, typed on the screen: a medicine already in VSHMS
+    (``item_id``), or a new one described in ``values`` (often filled from the catalogue, whose
+    key goes in ``catalogue_code``). Same columns and rules as a file row. Raises
+    ``OpeningStockError`` for an unknown store or medicine, ``ValueError`` or ``StockError``
+    (nothing written) for a refused entry; the caller commits."""
+    store = session.get(Store, store_id)
+    if store is None or not store.active:
+        raise OpeningStockError("Choose a store")
+    chosen = session.get(Item, item_id) if item_id else None
+    if item_id and chosen is None:
+        raise OpeningStockError("That medicine is no longer in VSHMS; search again")
+    kept = {*COLUMNS, "catalogue_code"}
+    row = Row(line=0, values={k: " ".join(v.split()) for k, v in values.items() if k in kept})
+    if chosen is not None:
+        row.values["name"] = chosen.name
+        row.values.pop("pack_size", None)
+    reference = f"opening:{uuid7()}"
+    _post_row(
+        session, store, row, reference=reference, reason="Opening stock entered by hand",
+        actor_id=actor_id, now=now, chosen=chosen,
+    )  # fmt: skip
+    audit.record(
+        session, action="stock.opening_entered", now=now, actor_id=actor_id,
+        entity_type="stock_store", entity_id=store.id,
+        detail={"reference": reference, "item": row.item_code, "batch": row.batch_no,
+                "units": row.quantity, "new_item": row.new_item},
+    )  # fmt: skip
+    return row
+
+
+def recent_lines(
+    session: Session, store_id: str, limit: int = 30
+) -> list[tuple[StockMovement, Batch, Item]]:
+    """The latest opening stock lines in a store, newest first, for the entry screen."""
+    query = (
+        select(StockMovement, Batch, Item)
+        .join(Batch, Batch.id == StockMovement.batch_id)
+        .join(Item, Item.id == StockMovement.item_id)
+        .where(StockMovement.store_id == store_id, StockMovement.kind == MovementKind.OPENING)
+        .order_by(StockMovement.occurred_at.desc(), StockMovement.id.desc())
+        .limit(limit)
+    )
+    return [(m, b, i) for m, b, i in session.execute(query)]

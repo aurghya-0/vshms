@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 12:25+0530\n"
+"POT-Creation-Date: 2026-12-05 12:42+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -174,6 +174,9 @@ msgstr "সরবরাহকারী যোগ করুন"
 msgid "Add the medicines, supplies, suppliers and stores this hospital uses. Add an item before you receive it."
 msgstr "এই হাসপাতালে ব্যবহৃত ওষুধ, সামগ্রী, সরবরাহকারী ও স্টোর যোগ করুন। গ্রহণ করার আগে সামগ্রী যোগ করুন।"
 
+msgid "Add to stock"
+msgstr "স্টকে যোগ করুন"
+
 msgid "Add ward"
 msgstr "ওয়ার্ড যোগ করুন"
 
@@ -252,6 +255,9 @@ msgstr "আগেই যোগ করা হয়েছে"
 msgid "Already admitted"
 msgstr "আগে থেকেই ভর্তি"
 
+msgid "Already in VSHMS"
+msgstr "VSHMS-এ আগে থেকে আছে"
+
 msgid "Alternate mobile"
 msgstr "বিকল্প মোবাইল"
 
@@ -284,6 +290,9 @@ msgstr ""
 
 msgid "As printed on the box, like Crocin 500"
 msgstr "বাক্সে যেমন ছাপা, যেমন Crocin 500"
+
+msgid "As printed: 03/2028 or 31-03-2028"
+msgstr "যেমন ছাপা আছে: 03/2028 বা 31-03-2028"
 
 msgid "Ask the administrator to add a store, or load the sample stock with: uv run python -m vshms.stock.demo_seed"
 msgstr ""
@@ -348,6 +357,9 @@ msgstr "বাকি ₹"
 
 msgid "Batch"
 msgstr "ব্যাচ"
+
+msgid "Batch number"
+msgstr "ব্যাচ নম্বর"
 
 msgid "Batch of"
 msgstr ""
@@ -427,6 +439,9 @@ msgstr "রক্তচাপ mmHg"
 msgid "Blood sugar mg/dL"
 msgstr "রক্তে শর্করা mg/dL"
 
+msgid "Brand or generic name, like Paracip or paracetamol 500"
+msgstr "ব্র্যান্ড বা জেনেরিক নাম, যেমন Paracip বা paracetamol 500"
+
 msgid "Breathing"
 msgstr "শ্বাস"
 
@@ -486,6 +501,9 @@ msgstr "পিন বদলান"
 
 msgid "Change my PIN"
 msgstr "আমার পিন বদলান"
+
+msgid "Change store"
+msgstr "স্টোর বদলান"
 
 msgid "Changing a rate applies to charges made from now on. Bills already made keep the old rate."
 msgstr "হার বদলালে তা এখন থেকে হওয়া চার্জে লাগবে। আগে তৈরি বিলে পুরোনো হার থাকবে।"
@@ -609,6 +627,9 @@ msgstr "কপির ধরন"
 
 msgid "Correct"
 msgstr ""
+
+msgid "Cost ₹ per pack"
+msgstr "খরচ ₹ প্রতি প্যাক"
 
 msgid "Counted on the shelf"
 msgstr ""
@@ -784,12 +805,24 @@ msgstr "আগের ভর্তি লিখুন"
 msgid "Enter all 4 digits of the PIN."
 msgstr "পিনের ৪টি অঙ্কই লিখুন।"
 
+msgid "Enter one batch at a time instead"
+msgstr "এর বদলে একটি একটি করে ব্যাচ লিখুন"
+
+msgid "Enter opening stock"
+msgstr "শুরুর স্টক লিখুন"
+
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s-এর পিন লিখুন, অথবা অন্য কাউকে বেছে নিন।"
 
 msgid "Enter the stay"
 msgstr "ভর্তি লিখুন"
+
+msgid "Enter the stock already on the shelves, one batch at a time. A medicine picked from the catalogue is added to VSHMS at the same time."
+msgstr "তাকে আগে থেকে থাকা স্টক একটি একটি ব্যাচ করে লিখুন। ক্যাটালগ থেকে বেছে নেওয়া ওষুধ একই সঙ্গে VSHMS-এ যোগ হয়।"
+
+msgid "Entered"
+msgstr "লেখা হয়েছে"
 
 msgid "Entered after the event"
 msgstr "পরে লেখা হয়েছে"
@@ -890,6 +923,9 @@ msgstr "ওষুধের তালিকায় খুঁজুন"
 msgid "Find the existing patient instead of registering again; you can issue a token from the search result."
 msgstr "আবার নিবন্ধন না করে বিদ্যমান রোগীকে খুঁজুন; খোঁজার ফল থেকেই টোকেন দিতে পারবেন।"
 
+msgid "Find the medicine"
+msgstr "ওষুধ খুঁজুন"
+
 msgid "Find this patient"
 msgstr "এই রোগীকে খুঁজুন"
 
@@ -937,6 +973,9 @@ msgstr "বিকেল ৫টা থেকে"
 
 msgid "From the catalogue"
 msgstr "তালিকা থেকে"
+
+msgid "From the medicine catalogue (adds a new medicine)"
+msgstr "ওষুধের ক্যাটালগ থেকে (নতুন ওষুধ যোগ করে)"
 
 msgid "From the rate list"
 msgstr "রেট তালিকা থেকে"
@@ -1075,6 +1114,9 @@ msgstr "পাওয়া গেলে অনুগ্রহ করে উপ�
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "রোগী আগে এসে থাকলে ভর্তির আসল তারিখ ও সময় দিন।"
+
+msgid "Import a CSV file instead"
+msgstr "এর বদলে CSV ফাইল ইমপোর্ট করুন"
 
 msgid "Import another file"
 msgstr "অন্য ফাইল ইমপোর্ট করুন"
@@ -1285,7 +1327,7 @@ msgid "MRP ₹"
 msgstr ""
 
 msgid "MRP ₹ per pack"
-msgstr ""
+msgstr "MRP ₹ প্রতি প্যাক"
 
 msgid "MRP, GST included."
 msgstr ""
@@ -1330,7 +1372,10 @@ msgid "Medicine name"
 msgstr "ওষুধের নাম"
 
 msgid "Medicines"
-msgstr ""
+msgstr "ওষুধ"
+
+msgid "Medicines already in VSHMS are listed first, then the medicine catalogue (Jan Aushadhi and the National List of Essential Medicines 2022)."
+msgstr "আগে VSHMS-এ থাকা ওষুধ দেখানো হয়, তারপর ওষুধের ক্যাটালগ (জন ঔষধি ও জাতীয় অত্যাবশ্যক ওষুধের তালিকা 2022)।"
 
 msgid "Medicines and suppliers"
 msgstr "ওষুধ ও সরবরাহকারী"
@@ -1433,6 +1478,9 @@ msgstr "নতুন বিভ্রান্তি"
 
 msgid "New indent"
 msgstr ""
+
+msgid "New medicine"
+msgstr "নতুন ওষুধ"
 
 msgid "New medicines"
 msgstr "নতুন ওষুধ"
@@ -1575,6 +1623,9 @@ msgstr ""
 msgid "Not in the catalogue"
 msgstr "তালিকায় নেই"
 
+msgid "Not listed: add a new medicine by hand"
+msgstr "তালিকায় নেই: নতুন ওষুধ হাতে যোগ করুন"
+
 msgid "Not recorded"
 msgstr "লেখা নেই"
 
@@ -1613,6 +1664,9 @@ msgstr "নোট ও হ্যান্ডওভার"
 
 msgid "Nothing charted on this day."
 msgstr "এই দিনে কিছু লেখা হয়নি।"
+
+msgid "Nothing entered yet."
+msgstr "এখনও কিছু লেখা হয়নি।"
 
 msgid "Nothing here"
 msgstr ""
@@ -1710,8 +1764,14 @@ msgstr "মডিউল খুলুন"
 msgid "Open Staff"
 msgstr "কর্মী খুলুন"
 
+msgid "Opening stock"
+msgstr "শুরুর স্টক"
+
 msgid "Opening stock imported"
 msgstr "শুরুর স্টক ইমপোর্ট হয়েছে"
+
+msgid "Opening stock in this store"
+msgstr "এই স্টোরের শুরুর স্টক"
 
 msgid "Optional"
 msgstr "ঐচ্ছিক"
@@ -2139,6 +2199,9 @@ msgstr ""
 msgid "Search above, press Enter to add the first match, then type the quantity in tablets, ml or pieces. The earliest-expiring batch is used automatically."
 msgstr ""
 
+msgid "Search again"
+msgstr "আবার খুঁজুন"
+
 msgid "Search by mobile, name or UHID"
 msgstr "মোবাইল, নাম বা UHID দিয়ে খুঁজুন"
 
@@ -2306,6 +2369,9 @@ msgstr ""
 
 msgid "Stock has been updated."
 msgstr ""
+
+msgid "Stock on the shelf"
+msgstr "তাকে থাকা স্টক"
 
 msgid "Stock value at cost"
 msgstr ""
@@ -2497,6 +2563,9 @@ msgstr "ফেরতযোগ্য"
 msgid "To billing"
 msgstr "বিলিংয়ে"
 
+msgid "To correct a line, open the batch and void it, then enter it again."
+msgstr "কোনো লাইন ঠিক করতে ব্যাচ খুলে সেটি বাতিল করুন, তারপর আবার লিখুন।"
+
 msgid "To import"
 msgstr "ইমপোর্ট হবে"
 
@@ -2542,6 +2611,9 @@ msgstr "টিউব ফিড"
 
 msgid "Two computers gave out the same bed while offline."
 msgstr "অফলাইনে থাকার সময় দুটি কম্পিউটার একই বেড দিয়েছে।"
+
+msgid "Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself."
+msgstr "বাক্সে ছাপা নাম লিখুন। GST হার, HSN কোড ও ড্রাগ শিডিউল নিজে দিন।"
 
 msgid "Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received."
 msgstr "বাক্সে ছাপা নামটি লিখুন। GST হার, HSN কোড ও ওষুধের শিডিউল নিজে দিন; MRP মাল আসার সময় দেওয়া হয়।"
@@ -2798,6 +2870,9 @@ msgstr "এর মধ্যে"
 msgid "optional"
 msgstr "ঐচ্ছিক"
 
+msgid "optional, before GST"
+msgstr "ঐচ্ছিক, GST-র আগে"
+
 msgid "order"
 msgstr ""
 
@@ -2821,6 +2896,9 @@ msgstr "রোগীরা একই মোবাইল ভাগ করেন"
 
 msgid "per"
 msgstr ""
+
+msgid "per pack"
+msgstr "প্রতি প্যাক"
 
 msgid "per pack of"
 msgstr "প্রতি প্যাকে"
@@ -2848,6 +2926,9 @@ msgstr "এখনও দিতে বাকি"
 
 msgid "tablet, ml, piece …"
 msgstr "ট্যাবলেট, ml, পিস …"
+
+msgid "tablets, ml or pieces"
+msgstr "ট্যাবলেট, ml বা পিস"
 
 msgid "taken back"
 msgstr ""

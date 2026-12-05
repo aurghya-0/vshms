@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Opening stock') }}{% endblock %}
+{% block back %}/stock{% endblock %}
+{% macro text(id, label, value='', req=False, hint='', extra='') -%}
+<label for="{{ id }}">{{ label }}{% if req %} <span class="req">*</span>{% endif %}</label><input id="{{ id }}" class="input" name="{{ id }}" value="{{ value }}" autocomplete="off" {{ extra|safe }}>{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+{%- endmacro %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Opening stock') }}</h1>
+  <p>{{ _('Enter the stock already on the shelves, one batch at a time. A medicine picked from the catalogue is added to VSHMS at the same time.') }} <a href="/stock/opening">{{ _('Import a CSV file instead') }}</a></p></div>
+{{ flash(done, problem) }}
+
+{% if not store %}
+<section class="panel rx"><div class="rx__body"><p>{{ _('Add a store first, on the Medicines and suppliers screen.') }}</p></div></section>
+{% else %}
+<section class="panel panel--open rx"><div class="rx__body">
+  <form method="get" action="/stock/opening/enter" class="grid">
+    <div class="field c6"><label for="store">{{ _('Into which store') }}</label>
+      <select id="store" class="input" name="store" x-data @change="$el.form.submit()">{% for s in stores %}<option value="{{ s.id }}" {% if s.id == store.id %}selected{% endif %}>{{ s.name }} ({{ s.code }})</option>{% endfor %}</select></div>
+    <noscript><p><button class="btn" type="submit">{{ _('Change store') }}</button></p></noscript>
+  </form>
+
+  {% if not item and not new %}
+  <form id="find-form" method="get" action="/stock/opening/enter" role="search">
+    <input type="hidden" name="store" value="{{ store.id }}">
+    <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
+      <label for="find-q">{{ _('Find the medicine') }}</label>
+      <div class="search" style="max-width: none">{{ icon('search') }}
+        <input id="find-q" class="input" type="search" name="q" value="{{ q }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
+               placeholder="{{ _('Brand or generic name, like Paracip or paracetamol 500') }}"
+               hx-get="/stock/opening/enter/find" hx-include="#find-form" hx-trigger="input changed delay:150ms" hx-target="#suggest" hx-sync="this:replace"></div>
+      <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Medicines') }}"></div>
+    </div>
+    <p class="hint">{{ _('Medicines already in VSHMS are listed first, then the medicine catalogue (Jan Aushadhi and the National List of Essential Medicines 2022).') }}</p>
+  </form>
+
+  {% else %}
+  <form method="post" action="/stock/opening/enter" novalidate>
+    <input type="hidden" name="store" value="{{ store.id }}">
+    <input type="hidden" name="item" value="{{ item.id if item else '' }}">
+    <input type="hidden" name="pick" value="{{ picked.id if picked else '' }}">
+    <input type="hidden" name="catalogue_code" value="{{ v.get('catalogue_code', '') }}">
+    {% if item %}
+    <div class="notice notice--ok" role="status"><div class="notice__body">
+      <p><b>{{ item.name }}</b> ({{ item.code }}){% if item.generic_name %} · {{ item.generic_name }}{% endif %} · {{ item.pack_size }} {{ item.unit }} {{ _('per pack') }}. <a href="/stock/opening/enter?store={{ store.id }}">{{ _('Change') }}</a></p>
+    </div></div>
+    {% else %}
+    <h2 style="margin-top: 16px">{{ _('New medicine') }}</h2>
+    {% if picked %}<div class="notice notice--ok" role="status"><div class="notice__body">
+      <p><b>{{ _('From the catalogue') }}:</b> {{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/opening/enter?store={{ store.id }}">{{ _('Change') }}</a></p>
+      <p>{{ _('Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself.') }}</p>
+    </div></div>
+    {% else %}<p><a href="/stock/opening/enter?store={{ store.id }}">{{ _('Search again') }}</a></p>{% endif %}
+    <div class="grid">
+      <div class="field c6">{{ text('name', _('Medicine name'), v.get('name', ''), True, _('As printed on the box, like Crocin 500'), 'maxlength="120"' ~ (' autofocus x-data x-init="$el.focus(); $el.select()"' if not problem else '')) }}</div>
+      <div class="field c6">{{ text('composition', _('Generic composition'), v.get('composition', ''), store.kind == 'pharmacy', '', 'maxlength="250"') }}</div>
+      <div class="field c3">{{ text('unit', _('Unit'), v.get('unit', 'tablet'), False, _('tablet, ml, piece …')) }}</div>
+      <div class="field c3">{{ text('pack_size', _('Units in one pack'), v.get('pack_size', '10'), False, '', 'inputmode="numeric"') }}</div>
+      <div class="field c2"><label for="schedule">{{ _('Drug schedule') }}</label><select id="schedule" class="input" name="schedule">{% for s in schedules %}<option value="{{ '' if s.value == 'none' else s.value }}" {% if v.get('schedule', '') == s.value %}selected{% endif %}>{{ _('None') if s.value == 'none' else s.value }}</option>{% endfor %}</select></div>
+      <div class="field c2">{{ text('gst_percent', _('GST rate %'), v.get('gst_percent', ''), False, '', 'inputmode="decimal"') }}</div>
+      <div class="field c2">{{ text('hsn_code', _('HSN code'), v.get('hsn_code', ''), False, '', 'maxlength="8"') }}</div>
+    </div>
+    <h2 style="margin-top: 20px">{{ _('Stock on the shelf') }}</h2>
+    {% endif %}
+    <div class="grid">
+      <div class="field c3">{{ text('batch_no', _('Batch number'), v.get('batch_no', ''), True, '', 'maxlength="40"' ~ (' autofocus' if item or problem else '')) }}</div>
+      <div class="field c3">{{ text('expiry', _('Expiry'), v.get('expiry', ''), True, _('As printed: 03/2028 or 31-03-2028'), 'placeholder="MM/YYYY"') }}</div>
+      <div class="field c2">{{ text('quantity', _('Loose units'), v.get('quantity', ''), True, (item.unit if item else _('tablets, ml or pieces')), 'inputmode="numeric"') }}</div>
+      <div class="field c2">{{ text('mrp', _('MRP ₹ per pack'), v.get('mrp', ''), store.kind == 'pharmacy', '', 'inputmode="decimal"') }}</div>
+      <div class="field c2">{{ text('purchase_rate', _('Cost ₹ per pack'), v.get('purchase_rate', ''), False, _('optional, before GST'), 'inputmode="decimal"') }}</div>
+    </div>
+    <p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add to stock') }}</button> <a class="btn btn--ghost" href="/stock/opening/enter?store={{ store.id }}">{{ _('Cancel') }}</a></p>
+  </form>
+  {% endif %}
+</div></section>
+
+<section class="panel" style="margin-top: 20px">
+  <h2 style="padding: 12px 16px 0">{{ _('Opening stock in this store') }}</h2>
+  {% if recent %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Medicine') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th><th scope="col" class="num">{{ _('Loose units') }}</th><th scope="col">{{ _('Entered') }}</th></tr></thead>
+  <tbody>{% for m, b, i in recent %}<tr><td><a href="/stock/batches/{{ b.id }}?store={{ store.id }}"><b>{{ i.name }}</b></a> <span class="hint">{{ i.code }}</span></td><td>{{ b.batch_no }}</td><td>{{ b.expiry|dmy }}</td><td class="num">{{ m.quantity|inr(0) }}</td><td>{{ m.occurred_at|dmy }}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="hint" style="padding: 12px 16px">{{ _('To correct a line, open the batch and void it, then enter it again.') }}</p>
+  {% else %}<div class="empty"><p>{{ _('Nothing entered yet.') }}</p></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

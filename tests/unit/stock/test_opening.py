@@ -381,3 +381,106 @@ def test_the_sample_file_imports_cleanly(session: Session, pharmacy: Store) -> N
     result = load(session, pharmacy, opening.SAMPLE)
 
     assert result.refused == [] and len(result.imported) == 4 and result.new_items == 3
+
+
+# ---------------------------------------------------------------- one batch typed on screen
+
+BATCH = {"batch_no": "pc9", "expiry": "03/2028", "quantity": "120", "mrp": "20.50"}
+
+
+def test_a_batch_of_a_medicine_already_in_vshms_is_entered(
+    session: Session, pharmacy: Store
+) -> None:
+    item = make_item(session, "PARA500")
+
+    row = opening.enter_line(session, store_id=pharmacy.id, values=BATCH, item_id=item.id,
+                             actor_id=USER, now=NOW)  # fmt: skip
+
+    move = session.scalars(select(StockMovement)).one()
+    assert (row.item_code, row.batch_no, row.new_item) == ("PARA500", "PC9", False)
+    assert (move.kind, move.quantity, move.reason) == (
+        MovementKind.OPENING, 120, "Opening stock entered by hand")  # fmt: skip
+    event = session.scalars(
+        select(AuditEvent).where(AuditEvent.action == "stock.opening_entered")
+    ).one()
+    assert json.loads(event.detail)["reference"] == move.reference
+
+
+def test_a_catalogue_medicine_is_added_with_its_stock_in_one_step(
+    session: Session, pharmacy: Store
+) -> None:
+    values = {"name": "Paracip 500", "composition": "Paracetamol 500 mg", "unit": "tablet",
+              "pack_size": "10", "catalogue_code": "PMBJP:23", "schedule": "", **BATCH}  # fmt: skip
+
+    row = opening.enter_line(session, store_id=pharmacy.id, values=values, actor_id=USER, now=NOW)
+
+    item = session.scalars(select(Item)).one()
+    assert row.new_item and item.catalogue_code == "PMBJP:23"
+    assert (item.name, item.generic_name, item.pack_size) == (
+        "Paracip 500",
+        "Paracetamol 500 mg",
+        10,
+    )
+    assert on_hand(session, pharmacy) == 120
+
+
+def test_a_batch_already_entered_is_refused_and_nothing_is_added(
+    session: Session, pharmacy: Store
+) -> None:
+    item = make_item(session, "PARA500")
+    opening.enter_line(session, store_id=pharmacy.id, values=BATCH, item_id=item.id,
+                       actor_id=USER, now=NOW)  # fmt: skip
+
+    with pytest.raises(ValueError, match="already in the store"):
+        opening.enter_line(session, store_id=pharmacy.id, values=BATCH, item_id=item.id,
+                           actor_id=USER, now=NOW)  # fmt: skip
+
+    assert on_hand(session, pharmacy) == 120
+
+
+def test_the_chosen_medicine_wins_over_a_typed_name_and_pack_size(
+    session: Session, pharmacy: Store
+) -> None:
+    item = make_item(session, "PARA500", pack_size=10)
+    values = {**BATCH, "name": "Something else", "pack_size": "15"}
+
+    row = opening.enter_line(session, store_id=pharmacy.id, values=values, item_id=item.id,
+                             actor_id=USER, now=NOW)  # fmt: skip
+
+    assert (
+        row.item_code == "PARA500" and session.scalar(select(func.count()).select_from(Item)) == 1
+    )
+
+
+def test_a_medicine_from_the_other_kind_of_store_cannot_be_entered(
+    session: Session, pharmacy: Store
+) -> None:
+    gloves = make_item(session, "GLOVE", kind=StoreKind.HOSPITAL)
+
+    with pytest.raises(ValueError, match="not kept in a pharmacy store"):
+        opening.enter_line(session, store_id=pharmacy.id, values=BATCH, item_id=gloves.id,
+                           actor_id=USER, now=NOW)  # fmt: skip
+
+
+@pytest.mark.parametrize(("store_id", "item_id"), [("nope", ""), (None, "nope")])
+def test_an_unknown_store_or_medicine_is_refused(
+    session: Session, pharmacy: Store, store_id: str | None, item_id: str
+) -> None:
+    with pytest.raises(OpeningStockError):
+        opening.enter_line(session, store_id=store_id or pharmacy.id, values=BATCH,
+                           item_id=item_id, actor_id=USER, now=NOW)  # fmt: skip
+
+
+def test_recent_lines_list_this_stores_opening_stock_newest_first(
+    session: Session, pharmacy: Store
+) -> None:
+    item = make_item(session, "PARA500")
+    for batch in ("A1", "A2"):
+        opening.enter_line(session, store_id=pharmacy.id, values={**BATCH, "batch_no": batch},
+                           item_id=item.id, actor_id=USER, now=NOW)  # fmt: skip
+    other = services.create_store(session, code="PH2", name="Ward", kind=StoreKind.PHARMACY)
+
+    lines = opening.recent_lines(session, pharmacy.id)
+
+    assert [b.batch_no for _, b, _ in lines] == ["A2", "A1"]
+    assert opening.recent_lines(session, other.id) == []

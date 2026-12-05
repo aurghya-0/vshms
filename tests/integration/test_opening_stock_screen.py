@@ -154,3 +154,113 @@ def test_the_link_is_hidden_from_someone_who_cannot_import(app: FastAPI, ui: Tes
     page = ui.get("/stock/masters")
 
     assert page.status_code == 200 and 'href="/stock/opening"' not in page.text
+
+
+# ---------------------------------------------------------------- typing it in
+
+BATCH = {"batch_no": "PC9", "expiry": "03/2028", "quantity": "120", "mrp": "20.50"}
+
+
+def add_medicine(app: FastAPI) -> str:
+    with app.state.session_factory() as session:
+        item = services.create_item(session, code="PARA500", name="Paracip 500",
+                                    store_kind=StoreKind.PHARMACY, unit="tablet", pack_size=10,
+                                    generic_name="Paracetamol 500 mg")  # fmt: skip
+        session.commit()
+        return item.id
+
+
+def test_the_sidebar_offers_opening_stock_to_those_who_may_enter_it(
+    app: FastAPI, ui: TestClient
+) -> None:
+    allowed = ui.get("/stock").text
+    restrict(app, "stock.view", "stock.masters")
+    denied = ui.get("/stock").text
+
+    assert 'href="/stock/opening/enter"' in allowed
+    assert 'href="/stock/opening/enter"' not in denied
+
+
+def test_finding_lists_medicines_in_vshms_then_the_catalogue(app: FastAPI, ui: TestClient) -> None:
+    add_medicine(app)
+
+    found = ui.get("/stock/opening/enter/find", params={"store": store_id(app), "q": "paracetamol"})
+
+    assert found.status_code == 200
+    assert found.text.index("Already in VSHMS") < found.text.index("From the medicine catalogue")
+    assert 'name="item"' in found.text and 'name="pick"' in found.text
+    assert "Not listed: add a new medicine by hand" in found.text
+
+
+def test_a_catalogue_pick_adds_the_medicine_and_its_stock_together(
+    app: FastAPI, ui: TestClient
+) -> None:
+    found = ui.get(
+        "/stock/opening/enter/find", params={"store": store_id(app), "q": "paracetamol 500"}
+    )
+    pick = re.search(r'name="pick" value="(\d+)"', found.text).group(1)  # type: ignore[union-attr]
+    form = ui.get("/stock/opening/enter", params={"store": store_id(app), "pick": pick}).text
+    code = re.search(r'name="catalogue_code" value="([^"]+)"', form).group(1)  # type: ignore[union-attr]
+
+    medicine = {"name": "Paracip 500", "composition": "Paracetamol 500 mg", "unit": "tablet",
+                "pack_size": "10", "catalogue_code": code}  # fmt: skip
+    saved = ui.post(
+        "/stock/opening/enter", data={"store": store_id(app), "pick": pick, **medicine, **BATCH}
+    )
+
+    assert saved.status_code == 303 and "new%20medicine" in saved.headers["location"]
+    with app.state.session_factory() as session:
+        item = session.scalars(select(Item)).one()
+        assert (item.name, item.catalogue_code) == ("Paracip 500", code)
+        assert session.scalars(select(StockMovement.quantity)).all() == [120]
+    page = ui.get(saved.headers["location"]).text
+    assert "Paracip 500, batch PC9: 120 added" in page and "Opening stock in this store" in page
+
+
+def test_a_medicine_already_in_vshms_needs_only_the_batch(app: FastAPI, ui: TestClient) -> None:
+    item = add_medicine(app)
+    form = ui.get("/stock/opening/enter", params={"store": store_id(app), "item": item}).text
+
+    saved = ui.post("/stock/opening/enter", data={"store": store_id(app), "item": item, **BATCH})
+
+    assert "Paracip 500" in form and 'name="composition"' not in form
+    assert saved.status_code == 303
+    assert count(app, Item) == 1 and count(app, StockMovement) == 1
+
+
+def test_a_refused_entry_says_why_and_keeps_what_was_typed(app: FastAPI, ui: TestClient) -> None:
+    item = add_medicine(app)
+
+    typed = {"store": store_id(app), "item": item, **BATCH, "expiry": "13/2028"}
+
+    page = ui.post("/stock/opening/enter", data=typed)
+
+    assert page.status_code == 422
+    assert "13/2028 is not a real date" in page.text
+    assert 'value="PC9"' in page.text and 'value="120"' in page.text
+    assert count(app, StockMovement) == 0
+
+
+@pytest.mark.parametrize("held", [("stock.masters",), ("stock.adjust",)])
+def test_entering_needs_both_masters_and_adjust(
+    app: FastAPI, ui: TestClient, held: tuple[str, ...]
+) -> None:
+    item = add_medicine(app)
+    restrict(app, "stock.view", *held)
+
+    assert ui.get("/stock/opening/enter").status_code == 403
+    assert ui.get("/stock/opening/enter/find", params={"q": "para"}).status_code == 403
+    posted = ui.post("/stock/opening/enter", data={"store": store_id(app), "item": item, **BATCH})
+    assert posted.status_code == 403 and count(app, StockMovement) == 0
+
+
+def test_names_starting_with_the_search_come_first(app: FastAPI, ui: TestClient) -> None:
+    with app.state.session_factory() as session:
+        for code, name in (("A1", "Augmentin 625"), ("M1", "Mox 500")):
+            services.create_item(session, code=code, name=name, store_kind=StoreKind.PHARMACY,
+                                 generic_name="Amoxicillin 500 mg")  # fmt: skip
+        session.commit()
+
+    found = ui.get("/stock/opening/enter/find", params={"store": store_id(app), "q": "mox"}).text
+
+    assert found.index("Mox 500") < found.index("Augmentin 625")

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 12:25+0530\n"
+"POT-Creation-Date: 2026-12-05 12:42+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -194,6 +194,9 @@ msgid ""
 " an item before you receive it."
 msgstr ""
 
+msgid "Add to stock"
+msgstr ""
+
 msgid "Add ward"
 msgstr ""
 
@@ -272,6 +275,9 @@ msgstr ""
 msgid "Already admitted"
 msgstr ""
 
+msgid "Already in VSHMS"
+msgstr ""
+
 msgid "Alternate mobile"
 msgstr ""
 
@@ -303,6 +309,9 @@ msgid "Approve order"
 msgstr ""
 
 msgid "As printed on the box, like Crocin 500"
+msgstr ""
+
+msgid "As printed: 03/2028 or 31-03-2028"
 msgstr ""
 
 msgid ""
@@ -371,6 +380,9 @@ msgid "Balance ₹"
 msgstr ""
 
 msgid "Batch"
+msgstr ""
+
+msgid "Batch number"
 msgstr ""
 
 msgid "Batch of"
@@ -453,6 +465,9 @@ msgstr ""
 msgid "Blood sugar mg/dL"
 msgstr ""
 
+msgid "Brand or generic name, like Paracip or paracetamol 500"
+msgstr ""
+
 msgid "Breathing"
 msgstr ""
 
@@ -513,6 +528,9 @@ msgid "Change PIN"
 msgstr ""
 
 msgid "Change my PIN"
+msgstr ""
+
+msgid "Change store"
 msgstr ""
 
 msgid ""
@@ -644,6 +662,9 @@ msgid "Copy type"
 msgstr ""
 
 msgid "Correct"
+msgstr ""
+
+msgid "Cost ₹ per pack"
 msgstr ""
 
 msgid "Counted on the shelf"
@@ -822,11 +843,25 @@ msgstr ""
 msgid "Enter all 4 digits of the PIN."
 msgstr ""
 
+msgid "Enter one batch at a time instead"
+msgstr ""
+
+msgid "Enter opening stock"
+msgstr ""
+
 #, python-format
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr ""
 
 msgid "Enter the stay"
+msgstr ""
+
+msgid ""
+"Enter the stock already on the shelves, one batch at a time. A medicine "
+"picked from the catalogue is added to VSHMS at the same time."
+msgstr ""
+
+msgid "Entered"
 msgstr ""
 
 msgid "Entered after the event"
@@ -932,6 +967,9 @@ msgid ""
 "token from the search result."
 msgstr ""
 
+msgid "Find the medicine"
+msgstr ""
+
 msgid "Find this patient"
 msgstr ""
 
@@ -994,6 +1032,9 @@ msgid "From 5 pm"
 msgstr ""
 
 msgid "From the catalogue"
+msgstr ""
+
+msgid "From the medicine catalogue (adds a new medicine)"
 msgstr ""
 
 msgid "From the rate list"
@@ -1136,6 +1177,9 @@ msgid "If found, please return to the hospital above."
 msgstr ""
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr ""
+
+msgid "Import a CSV file instead"
 msgstr ""
 
 msgid "Import another file"
@@ -1404,6 +1448,11 @@ msgstr ""
 msgid "Medicines"
 msgstr ""
 
+msgid ""
+"Medicines already in VSHMS are listed first, then the medicine catalogue "
+"(Jan Aushadhi and the National List of Essential Medicines 2022)."
+msgstr ""
+
 msgid "Medicines and suppliers"
 msgstr ""
 
@@ -1508,6 +1557,9 @@ msgid "New confusion"
 msgstr ""
 
 msgid "New indent"
+msgstr ""
+
+msgid "New medicine"
 msgstr ""
 
 msgid "New medicines"
@@ -1655,6 +1707,9 @@ msgstr ""
 msgid "Not in the catalogue"
 msgstr ""
 
+msgid "Not listed: add a new medicine by hand"
+msgstr ""
+
 msgid "Not recorded"
 msgstr ""
 
@@ -1692,6 +1747,9 @@ msgid "Notes and handover"
 msgstr ""
 
 msgid "Nothing charted on this day."
+msgstr ""
+
+msgid "Nothing entered yet."
 msgstr ""
 
 msgid "Nothing here"
@@ -1792,7 +1850,13 @@ msgstr ""
 msgid "Open Staff"
 msgstr ""
 
+msgid "Opening stock"
+msgstr ""
+
 msgid "Opening stock imported"
+msgstr ""
+
+msgid "Opening stock in this store"
 msgstr ""
 
 msgid "Optional"
@@ -2237,6 +2301,9 @@ msgid ""
 "automatically."
 msgstr ""
 
+msgid "Search again"
+msgstr ""
+
 msgid "Search by mobile, name or UHID"
 msgstr ""
 
@@ -2407,6 +2474,9 @@ msgid "Stock count"
 msgstr ""
 
 msgid "Stock has been updated."
+msgstr ""
+
+msgid "Stock on the shelf"
 msgstr ""
 
 msgid "Stock value at cost"
@@ -2607,6 +2677,9 @@ msgstr ""
 msgid "To billing"
 msgstr ""
 
+msgid "To correct a line, open the batch and void it, then enter it again."
+msgstr ""
+
 msgid "To import"
 msgstr ""
 
@@ -2651,6 +2724,11 @@ msgid "Tube feed"
 msgstr ""
 
 msgid "Two computers gave out the same bed while offline."
+msgstr ""
+
+msgid ""
+"Type the name printed on the box. Set the GST rate, HSN code and drug "
+"schedule yourself."
 msgstr ""
 
 msgid ""
@@ -2912,6 +2990,9 @@ msgstr ""
 msgid "optional"
 msgstr ""
 
+msgid "optional, before GST"
+msgstr ""
+
 msgid "order"
 msgstr ""
 
@@ -2934,6 +3015,9 @@ msgid "patients share the mobile"
 msgstr ""
 
 msgid "per"
+msgstr ""
+
+msgid "per pack"
 msgstr ""
 
 msgid "per pack of"
@@ -2961,6 +3045,9 @@ msgid "still to pay"
 msgstr ""
 
 msgid "tablet, ml, piece …"
+msgstr ""
+
+msgid "tablets, ml or pieces"
 msgstr ""
 
 msgid "taken back"

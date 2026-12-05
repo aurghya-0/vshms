@@ -2,9 +2,9 @@
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
 {% block title %}{{ _('Import opening stock') }}{% endblock %}
-{% block back %}/stock/masters{% endblock %}
+{% block back %}/stock/opening/enter{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Import opening stock') }}</h1><p>{{ _('Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file.') }}</p></div>
+<div class="page-head"><h1>{{ _('Import opening stock') }}</h1><p>{{ _('Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file.') }} <a href="/stock/opening/enter">{{ _('Enter one batch at a time instead') }}</a></p></div>
 {{ flash('', problem) }}
 
 {% if result and done %}
