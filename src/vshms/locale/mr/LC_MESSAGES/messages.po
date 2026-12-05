@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 14:21+0530\n"
+"POT-Creation-Date: 2026-12-05 16:35+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -523,6 +523,9 @@ msgstr "रक्तदाब mmHg"
 msgid "Blood sugar mg/dL"
 msgstr "रक्तशर्करा mg/dL"
 
+msgid "Branch"
+msgstr ""
+
 msgid "Brand or generic name, like Paracip or paracetamol 500"
 msgstr "ब्रँड किंवा जेनेरिक नाव, जसे Paracip किंवा paracetamol 500"
 
@@ -737,6 +740,9 @@ msgstr "नंतर येणार"
 msgid "Composition missing"
 msgstr "घटक लिहिलेले नाहीत"
 
+msgid "Computer"
+msgstr ""
+
 msgid "Computer generated"
 msgstr "संगणकाद्वारे तयार"
 
@@ -745,6 +751,12 @@ msgstr "संगणकाद्वारे तयार केलेले ब
 
 msgid "Confirm"
 msgstr "निश्चित करा"
+
+msgid "Connect"
+msgstr ""
+
+msgid "Connect this computer"
+msgstr ""
 
 msgid "Consciousness (ACVPU)"
 msgstr "शुद्ध (ACVPU)"
@@ -1172,6 +1184,18 @@ msgstr ""
 "नोंदवा. शुल्क, औषधे आणि अंतिम बिल पुढील पानावर."
 
 msgid ""
+"For example \"Reception PC\" or \"Ward 2 nurses\". The administrator sees"
+" it in the list of computers."
+msgstr ""
+
+msgid ""
+"For online sync through the VSHMS cloud. If your provider has given you "
+"an address and a hospital code, save them here. After VSHMS starts again,"
+" a hospital administrator connects this computer with the hospital "
+"password."
+msgstr ""
+
+msgid ""
 "For someone who has left. They cannot sign in; their past work keeps "
 "their name. Nothing is deleted."
 msgstr ""
@@ -1300,6 +1324,9 @@ msgstr "उच्च"
 msgid "Home"
 msgstr "मुख्यपृष्ठ"
 
+msgid "Hospital"
+msgstr ""
+
 msgid "Hospital code"
 msgstr "रुग्णालय कोड"
 
@@ -1308,6 +1335,9 @@ msgstr "कागदावर रुग्णालयाची माहित�
 
 msgid "Hospital name"
 msgstr "रुग्णालयाचे नाव"
+
+msgid "Hospital password"
+msgstr ""
 
 msgid "House, street, village or locality"
 msgstr "घर, रस्ता, गाव किंवा परिसर"
@@ -1740,6 +1770,9 @@ msgstr "नाव"
 msgid "Name and roles"
 msgstr "नाव आणि भूमिका"
 
+msgid "Name for this computer"
+msgstr ""
+
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
 
@@ -1769,6 +1802,9 @@ msgstr "नवीन PIN"
 
 msgid "New PIN again"
 msgstr "नवीन पिन पुन्हा"
+
+msgid "New UHIDs and bill numbers made here start with these codes."
+msgstr ""
 
 msgid "New bed"
 msgstr "नवी खाट"
@@ -2076,14 +2112,6 @@ msgstr ""
 
 msgid "Online sync"
 msgstr "ऑनलाइन सिंक"
-
-msgid ""
-"Online sync through the VSHMS cloud is not available yet. If your "
-"provider has given you an address and a hospital code, they can be saved "
-"now for when it is."
-msgstr ""
-"VSHMS क्लाउडद्वारे ऑनलाइन सिंक अजून उपलब्ध नाही. तुमच्या पुरवठादाराने "
-"पत्ता आणि रुग्णालय कोड दिला असल्यास ते आत्ता जतन करता येतात."
 
 msgid "Only"
 msgstr ""
@@ -2438,6 +2466,9 @@ msgstr ""
 
 msgid "Relation"
 msgstr "नाते"
+
+msgid "Relay"
+msgstr ""
 
 msgid "Remove"
 msgstr "काढा"
@@ -2956,6 +2987,11 @@ msgid "The final bill is made after the discharge is entered."
 msgstr "डिस्चार्ज नोंदवल्यानंतर अंतिम बिल होते."
 
 msgid ""
+"The hospital has several branches. Choose the one this computer is in, "
+"and type the password again."
+msgstr ""
+
+msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"
 " matched before the name."
 msgstr "VSHMS मधील आयटम कोड, औषध आधीच असल्यास. ऐच्छिक; नावाआधी याने जुळवले जाते."
@@ -2996,6 +3032,21 @@ msgstr "हा पिन कोड या संगणकावरील पि�
 
 msgid "This adds the remaining bed days and locks the stay."
 msgstr "यामुळे उरलेले खाट दिवस जोडले जातात आणि मुक्काम बंद होतो."
+
+msgid ""
+"This computer already has records. It can join only as the first computer"
+" of its branch, and its records will be uploaded to the hospital."
+msgstr ""
+
+msgid "This computer is connected"
+msgstr ""
+
+msgid ""
+"This computer is set up for online sync, so it must be connected to the "
+"hospital once before it is used. A hospital administrator types the "
+"hospital password given by your VSHMS provider. It is checked online and "
+"is not saved here."
+msgstr ""
 
 msgid "This hospital does not use this part of VSHMS."
 msgstr "हे रुग्णालय VSHMS चा हा भाग वापरत नाही."
@@ -3317,6 +3368,9 @@ msgstr "खाटा"
 msgid "chart day"
 msgstr ""
 
+msgid "code"
+msgstr ""
+
 msgid "days"
 msgstr "दिवस"
 
@@ -3552,4 +3606,16 @@ msgstr "वर्षे"
 
 #~ msgid "Wrong username or password."
 #~ msgstr "वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे."
+
+#~ msgid ""
+#~ "Online sync through the VSHMS cloud "
+#~ "is not available yet. If your "
+#~ "provider has given you an address "
+#~ "and a hospital code, they can be"
+#~ " saved now for when it is."
+#~ msgstr ""
+#~ "VSHMS क्लाउडद्वारे ऑनलाइन सिंक अजून "
+#~ "उपलब्ध नाही. तुमच्या पुरवठादाराने पत्ता "
+#~ "आणि रुग्णालय कोड दिला असल्यास ते "
+#~ "आत्ता जतन करता येतात."
 

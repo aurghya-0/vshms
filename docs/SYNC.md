@@ -137,7 +137,7 @@ Each part is small, tested, and merged after the full check.
    - confirm D1 limits: size per database, how many D1 bindings one Worker may have, the Asia-Pacific location hint, and point-in-time restore (Time Travel);
    - TypeScript vs Python Workers.
 2. **Done (05-12-2026). Local PIN table and cloud settings:** move the PIN to `core_device_pin`, add `VSHMS_CLOUD_URL` and `VSHMS_HOSPITAL_CODE`, and switch modes by them. Offline installs behave exactly as today.
-3. **Relay: control database and enrolment.** Also the provider script and the "Connect this computer" screen.
+3. **Done (05-12-2026). Relay: control database and enrolment.** The Worker lives in `relay/` (tests: `npm test`, also run by the main gate). Device codes are numbers unique across the hospital, because document numbers carry no branch code; an install that joins with records keeps its code if free. Enrolment locks for 15 minutes after 5 wrong hospital passwords. Also the provider script and the "Connect this computer" screen.
 4. **Online sign-in:** password the first time, then a device PIN; temporary passwords; staff password reset; device revoke.
 5. **Push:** the outbox job, back-fill, and the status in the sidebar.
 6. **Pull:** inbox, merge rules, branch scoping, and setting up a new device from the cloud.

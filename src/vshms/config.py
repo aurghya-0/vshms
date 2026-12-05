@@ -56,7 +56,11 @@ class Settings(BaseSettings):
     device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
     # Online sync (docs/SYNC.md). The relay's address switches an install to online mode (see
     # ``online``). Empty means a fully offline install that signs in with PINs only (ADR 0007).
-    cloud_url: str = Field(default="", pattern=r"^(https://[^\s]+)?$")
+    # HTTPS only, except the relay run on this computer for development (``npm run dev``).
+    cloud_url: str = Field(
+        default="",
+        pattern=r"^(https://[^\s]+|http://(127\.0\.0\.1|localhost)(:[0-9]+)?(/[^\s]*)?)?$",
+    )
     hospital_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
     # default for a shared reception computer, not a legal value; hospitals may change it.

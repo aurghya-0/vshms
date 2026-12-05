@@ -1,0 +1,13 @@
+# The VSHMS relay (docs/SYNC.md). Hospital bindings below the marker are added by
+# `npm run add-hospital`; never edit them by hand.
+name = "vshms-relay"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "CONTROL"
+database_name = "vshms-control"
+database_id = "00000000-0000-0000-0000-000000000000"  # set when the relay is first deployed
+migrations_dir = "migrations/control"
+
+# ---- hospitals (added by scripts/add-hospital.mjs) ----

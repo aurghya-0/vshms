@@ -63,3 +63,20 @@ def test_a_person_without_a_pin_on_this_computer_is_not_offered(session: Session
 @pytest.mark.parametrize(("url", "online"), [("", False), ("https://relay.example.test", True)])
 def test_the_cloud_address_switches_an_install_online(url: str, online: bool) -> None:
     assert Settings(cloud_url=url).online is online
+
+
+@pytest.mark.parametrize(
+    ("url", "allowed"),
+    [("https://relay.example.test", True), ("http://127.0.0.1:8788", True),
+     ("http://localhost:8788/", True), ("http://relay.example.test", False),
+     ("http://127.0.0.1.example.test", False)],
+)  # fmt: skip
+def test_the_cloud_address_must_be_https_except_on_this_computer(url: str, allowed: bool) -> None:
+    try:
+        Settings(cloud_url=url)
+    except ValueError:
+        accepted = False
+    else:
+        accepted = True
+
+    assert accepted is allowed

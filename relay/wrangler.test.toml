@@ -1,0 +1,19 @@
+# Used only by the tests (vitest + Miniflare, local D1): a control database and two hospitals.
+name = "vshms-relay-test"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "CONTROL"
+database_name = "test-control"
+database_id = "00000000-0000-0000-0000-0000000000c0"
+
+[[d1_databases]]
+binding = "H_ONE"
+database_name = "test-h-one"
+database_id = "00000000-0000-0000-0000-0000000000a1"
+
+[[d1_databases]]
+binding = "H_TWO"
+database_name = "test-h-two"
+database_id = "00000000-0000-0000-0000-0000000000a2"

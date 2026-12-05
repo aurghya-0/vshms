@@ -1,0 +1,19 @@
+{
+  "name": "vshms-relay",
+  "private": true,
+  "description": "The VSHMS cloud relay: a Cloudflare Worker with one control D1 and one D1 per hospital (docs/SYNC.md).",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "add-hospital": "node scripts/add-hospital.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.0.0"
+  }
+}

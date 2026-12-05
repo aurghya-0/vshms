@@ -1,0 +1,58 @@
+{#- Connect this computer to its hospital's cloud sync (vshms.ui.connect_routes, docs/SYNC.md). -#}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ _('Connect this computer') }} · VSHMS</title>
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+</head>
+<body>
+  {% include "partials/_sprite.html" %}
+  {% from "partials/_icon.html" import icon %}
+  <main class="bare">
+    <div class="login login--wide">
+      <div class="login__brand">
+        <span class="brand__mark" aria-hidden="true">V</span>
+        <div class="brand__name"><strong style="font-size: var(--text-md)">VSHMS</strong><span>{{ _('Online sync') }}</span></div>
+      </div>
+      {% if enrolment %}
+      <div class="login__panel" role="status">
+        <h1>{{ icon('check') }} {{ _('This computer is connected') }}</h1>
+        <dl class="sbar">
+          <dt>{{ _('Hospital') }}</dt><dd>{{ enrolment.hospital_name }} ({{ enrolment.hospital_code }})</dd>
+          <dt>{{ _('Branch') }}</dt><dd>{{ enrolment.site_name }} ({{ enrolment.site_code }})</dd>
+          <dt>{{ _('Computer') }}</dt><dd>{{ enrolment.label }} · {{ _('code') }} {{ enrolment.device_code }}</dd>
+        </dl>
+        <p class="hint">{{ _('New UHIDs and bill numbers made here start with these codes.') }}</p>
+        <p><a class="btn btn--primary" href="/">{{ _('Continue') }}</a></p>
+      </div>
+      {% else %}
+      <form class="login__panel" method="post" action="/connect" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div>
+          <h1>{{ _('Connect this computer') }}</h1>
+          <p class="muted">{{ _('This computer is set up for online sync, so it must be connected to the hospital once before it is used. A hospital administrator types the hospital password given by your VSHMS provider. It is checked online and is not saved here.') }}</p>
+        </div>
+        {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
+        {% if has_records %}<p class="hint" role="note">{{ icon('alert') }} {{ _('This computer already has records. It can join only as the first computer of its branch, and its records will be uploaded to the hospital.') }}</p>{% endif %}
+        <fieldset class="grid">
+          <div class="field c4"><label for="hospital">{{ _('Hospital code') }}</label><input id="hospital" class="input" name="hospital" value="{{ values.hospital }}" maxlength="16" autocomplete="off" required{% if not sites and not error %} autofocus{% endif %}></div>
+          <div class="field c8"><label for="password">{{ _('Hospital password') }}</label><input id="password" class="input" type="password" name="password" autocomplete="off" required{% if error %} autofocus{% endif %}></div>
+          <div class="field c12"><label for="label">{{ _('Name for this computer') }}</label><input id="label" class="input" name="label" value="{{ values.label }}" maxlength="60" required><p class="hint">{{ _('For example "Reception PC" or "Ward 2 nurses". The administrator sees it in the list of computers.') }}</p></div>
+          {% if sites %}
+          <div class="field c12"><label for="site">{{ _('Branch') }}</label>
+            <select id="site" class="input" name="site" autofocus>{% for site in sites %}<option value="{{ site.code }}" {{ 'selected' if values.site == site.code }}>{{ site.name }} ({{ site.code }})</option>{% endfor %}</select>
+            <p class="hint">{{ _('The hospital has several branches. Choose the one this computer is in, and type the password again.') }}</p></div>
+          {% endif %}
+        </fieldset>
+        <div class="login__actions">
+          <button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Connect') }}</button>
+        </div>
+        <p class="hint">{{ _('Relay') }}: <code>{{ relay_url }}</code></p>
+      </form>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>
