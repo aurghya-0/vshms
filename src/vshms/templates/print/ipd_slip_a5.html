@@ -1,0 +1,53 @@
+{% extends "print/_frame.html" %}
+{% set a = o.state.admission %}
+{% set b = o.final_bill %}
+{% set kinds = {'normal': _('Discharged normally'), 'lama': _('Left against medical advice (LAMA)'), 'referred': _('Referred elsewhere'), 'absconded': _('Absconded'), 'death': _('Death')} %}
+{% set item_names = {'bill': _('Final bill made'), 'balance': _('Balance settled'), 'medicines': _('Unused medicines returned to the pharmacy'), 'nursing': _('Nursing clearance'), 'belongings': _("Patient's belongings handed over")} %}
+{% block title %}{{ _('Discharge slip') }} {{ a.number }}{% endblock %}
+{% block page_rule %}@page { size: 148mm 210mm; margin: 9mm 10mm 8mm; }{% endblock %}
+{% block heading %}{{ _('Discharge slip') }} {{ a.number }} · A5{% endblock %}
+{% block options %}<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--a5" aria-label="{{ _('Discharge slip') }} {{ a.number }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _('DISCHARGE SLIP') }}</strong><span class="k">{{ a.number }}</span></div>
+  </header>
+
+  <section class="box">
+    <div class="k">{{ _('Patient') }}</div><div class="v" style="font-weight: 700">{{ patient.name }}</div>
+    <div class="k">{{ _('Age / sex') }}</div><div class="v">{{ patient.age_label }} / {{ sex_word }}</div>
+    <div class="k">{{ _('UHID') }}</div><div class="v">{{ patient.uhid }}</div>
+    {% if o.doctor %}<div class="k">{{ _('Doctor') }}</div><div class="v">{{ o.doctor }}</div>{% endif %}
+    <div class="k">{{ _('Admitted') }}</div><div class="v">{{ o.stays[0].start|dmy }}, {{ o.stays[0].start|hm }}</div>
+    <div class="k">{{ _('Discharged') }}</div><div class="v">{{ o.discharged_at|dmy }}, {{ o.discharged_at|hm }}</div>
+    <div class="k">{{ _('How the patient left') }}</div><div class="v" style="font-weight: 700">{{ kinds[o.state.discharge.kind] }}</div>
+    <div class="k">{{ _('Bed') }}</div><div class="v">{% for s in o.stays %}{{ s.bed }}{{ ', ' if not loop.last }}{% endfor %}</div>
+    {% if b %}<div class="k">{{ _('Final bill') }}</div><div class="v">{{ b.number }} · ₹{{ b.total_paise|paise }}</div>{% endif %}
+  </section>
+
+  <table class="tbl tbl--dense">
+    <thead><tr><th>{{ _('Clearance') }}</th><th>{{ _('By, when') }}</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr><td>{{ item_names[it.code] }}{% if it.row and it.row.override %}<br><span class="k">{{ _('Let go') }}: {{ it.row.note }}</span>{% endif %}</td>
+        <td class="nw">{% if it.row %}{{ names.get(it.row.cleared_by_id, '') }}<br><span class="k">{{ it.when|dmy }} {{ it.when|hm }}</span>{% else %}✓{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="grow"></div>
+
+  <section class="sign-row">
+    <div class="sign k">{{ _('Patient or attendant') }}</div>
+    <div class="sign k">{{ _('Nurse in charge') }}</div>
+    <div class="sign k">{{ _('Billing') }}</div>
+  </section>
+
+  <footer class="foot">
+    <span class="k">{{ _('Show this slip at the gate.') }}</span>
+    <span class="k">{{ a.number }} · {{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }}</span>
+  </footer>
+</article>
+{% endblock %}

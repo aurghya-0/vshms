@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 23:52+0530\n"
+"POT-Creation-Date: 2026-12-05 06:12+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -302,6 +302,9 @@ msgstr ""
 msgid "Balance due"
 msgstr ""
 
+msgid "Balance settled"
+msgstr ""
+
 msgid "Balance ₹"
 msgstr ""
 
@@ -383,6 +386,9 @@ msgid "Bring back into service"
 msgstr ""
 
 msgid "Bring this receipt and your card."
+msgstr ""
+
+msgid "By, when"
 msgstr ""
 
 msgid "CANCELLED"
@@ -476,6 +482,9 @@ msgstr ""
 msgid "Clear, close or go back"
 msgstr ""
 
+msgid "Clearance"
+msgstr ""
+
 msgid "Clinical Establishment Reg. No."
 msgstr ""
 
@@ -524,6 +533,9 @@ msgstr ""
 msgid "Cut-off hour (0 to 23)"
 msgstr ""
 
+msgid "DISCHARGE SLIP"
+msgstr ""
+
 msgid "DUPLICATE"
 msgstr ""
 
@@ -567,6 +579,12 @@ msgid "Deposits received"
 msgstr ""
 
 msgid "Discharge"
+msgstr ""
+
+msgid "Discharge clearance"
+msgstr ""
+
+msgid "Discharge slip"
 msgstr ""
 
 msgid "Discharged"
@@ -731,6 +749,9 @@ msgid "Filter by doctor"
 msgstr ""
 
 msgid "Final"
+msgstr ""
+
+msgid "Final bill"
 msgstr ""
 
 msgid "Final bill made"
@@ -1010,6 +1031,12 @@ msgstr ""
 msgid "Left blank, one is made for you."
 msgstr ""
 
+msgid "Let go"
+msgstr ""
+
+msgid "Let go anyway"
+msgstr ""
+
 msgid "Let this person sign in again with their PIN."
 msgstr ""
 
@@ -1047,6 +1074,9 @@ msgid "Make an interim bill"
 msgstr ""
 
 msgid "Make the final bill"
+msgstr ""
+
+msgid "Make the final bill first"
 msgstr ""
 
 msgid "Makes bills and refunds"
@@ -1291,6 +1321,9 @@ msgstr ""
 msgid "Not used"
 msgstr ""
 
+msgid "Not yet"
+msgstr ""
+
 msgid "Not yet chosen"
 msgstr ""
 
@@ -1318,7 +1351,13 @@ msgstr ""
 msgid "Nurse"
 msgstr ""
 
+msgid "Nurse in charge"
+msgstr ""
+
 msgid "Nursing"
+msgstr ""
+
+msgid "Nursing clearance"
 msgstr ""
 
 msgid "Nursing per day (₹)"
@@ -1447,6 +1486,9 @@ msgstr ""
 msgid "Patient or attendant"
 msgstr ""
 
+msgid "Patient's belongings handed over"
+msgstr ""
+
 msgid "Patients found"
 msgstr ""
 
@@ -1511,6 +1553,9 @@ msgid "Print patient card"
 msgstr ""
 
 msgid "Print receipt (80 mm)"
+msgstr ""
+
+msgid "Print the discharge slip"
 msgstr ""
 
 msgid "Printed"
@@ -1808,6 +1853,9 @@ msgstr ""
 msgid "Show or hide this list"
 msgstr ""
 
+msgid "Show this slip at the gate."
+msgstr ""
+
 msgid "Showing the first"
 msgstr ""
 
@@ -1956,6 +2004,9 @@ msgstr ""
 msgid "That PIN is not right. 1 try left."
 msgstr ""
 
+msgid "The discharge slip can be printed once every item is cleared."
+msgstr ""
+
 msgid "The final bill is made after the discharge is entered."
 msgstr ""
 
@@ -1993,7 +2044,13 @@ msgstr ""
 msgid "This page has expired"
 msgstr ""
 
+msgid "Tick"
+msgstr ""
+
 msgid "Tick every job this person does."
+msgstr ""
+
+msgid "Ticked by"
 msgstr ""
 
 msgid "Time"
@@ -2056,6 +2113,9 @@ msgstr ""
 msgid "UPI or card reference"
 msgstr ""
 
+msgid "Undo"
+msgstr ""
+
 msgid "Undo the discharge"
 msgstr ""
 
@@ -2066,6 +2126,9 @@ msgid "Unit"
 msgstr ""
 
 msgid "Units in one pack"
+msgstr ""
+
+msgid "Unused medicines returned to the pharmacy"
 msgstr ""
 
 msgid "Usable in store"
@@ -2141,6 +2204,9 @@ msgid "Why it is entered now"
 msgstr ""
 
 msgid "Why it was wrong"
+msgstr ""
+
+msgid "Why the patient may leave without this"
 msgstr ""
 
 msgid "With doctor"
@@ -2260,6 +2326,9 @@ msgstr ""
 msgid "sold singly"
 msgstr ""
 
+msgid "still to pay"
+msgstr ""
+
 msgid "tablet, ml, piece …"
 msgstr ""
 
@@ -2273,6 +2342,9 @@ msgid "the queue"
 msgstr ""
 
 msgid "to"
+msgstr ""
+
+msgid "to give back"
 msgstr ""
 
 msgid "to now"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 23:52+0530\n"
+"POT-Creation-Date: 2026-12-05 06:12+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -313,6 +313,9 @@ msgstr "বাকি"
 msgid "Balance due"
 msgstr "বাকি পাওনা"
 
+msgid "Balance settled"
+msgstr "বকেয়া মেটানো হয়েছে"
+
 msgid "Balance ₹"
 msgstr "বাকি ₹"
 
@@ -397,6 +400,9 @@ msgstr "আবার চালু করুন"
 
 msgid "Bring this receipt and your card."
 msgstr "এই রসিদ ও আপনার কার্ড সঙ্গে আনুন।"
+
+msgid "By, when"
+msgstr "কে, কখন"
 
 msgid "CANCELLED"
 msgstr "বাতিল"
@@ -495,6 +501,9 @@ msgstr ""
 msgid "Clear, close or go back"
 msgstr "মুছুন, বন্ধ করুন বা পিছনে যান"
 
+msgid "Clearance"
+msgstr "ক্লিয়ারেন্স"
+
 msgid "Clinical Establishment Reg. No."
 msgstr "ক্লিনিক্যাল এস্টাবলিশমেন্ট নিবন্ধন নং"
 
@@ -543,6 +552,9 @@ msgstr ""
 msgid "Cut-off hour (0 to 23)"
 msgstr "নির্দিষ্ট সময় (0 থেকে 23)"
 
+msgid "DISCHARGE SLIP"
+msgstr "ছুটির স্লিপ"
+
 msgid "DUPLICATE"
 msgstr "ডুপ্লিকেট"
 
@@ -587,6 +599,12 @@ msgstr "জমা পাওয়া গেছে"
 
 msgid "Discharge"
 msgstr "ছুটি দিন"
+
+msgid "Discharge clearance"
+msgstr "ছুটির ক্লিয়ারেন্স"
+
+msgid "Discharge slip"
+msgstr "ছুটির স্লিপ"
 
 msgid "Discharged"
 msgstr "ছুটি"
@@ -755,6 +773,9 @@ msgstr "ডাক্তার অনুযায়ী ছাঁকুন"
 
 msgid "Final"
 msgstr "চূড়ান্ত"
+
+msgid "Final bill"
+msgstr "চূড়ান্ত বিল"
 
 msgid "Final bill made"
 msgstr "চূড়ান্ত বিল হয়েছে"
@@ -1045,6 +1066,12 @@ msgstr "চিকিৎসকের পরামর্শের বিরুদ�
 msgid "Left blank, one is made for you."
 msgstr "ফাঁকা রাখলে নিজে থেকেই তৈরি হবে।"
 
+msgid "Let go"
+msgstr "ছাড় দেওয়া হয়েছে"
+
+msgid "Let go anyway"
+msgstr "তবুও ছাড় দিন"
+
 msgid "Let this person sign in again with their PIN."
 msgstr "এই ব্যক্তিকে তাঁর PIN দিয়ে আবার সাইন ইন করতে দিন।"
 
@@ -1083,6 +1110,9 @@ msgstr "অন্তর্বর্তী বিল করুন"
 
 msgid "Make the final bill"
 msgstr "চূড়ান্ত বিল করুন"
+
+msgid "Make the final bill first"
+msgstr "আগে চূড়ান্ত বিল করুন"
 
 msgid "Makes bills and refunds"
 msgstr "বিল ও ফেরত দেন"
@@ -1332,6 +1362,9 @@ msgstr "চালু নেই"
 msgid "Not used"
 msgstr "ব্যবহার হয়নি"
 
+msgid "Not yet"
+msgstr "এখনও হয়নি"
+
 msgid "Not yet chosen"
 msgstr "এখনও বাছা হয়নি"
 
@@ -1359,8 +1392,14 @@ msgstr "কিছুই সংরক্ষণ করা হয়নি।"
 msgid "Nurse"
 msgstr "নার্স"
 
+msgid "Nurse in charge"
+msgstr "দায়িত্বপ্রাপ্ত নার্স"
+
 msgid "Nursing"
 msgstr "নার্সিং"
+
+msgid "Nursing clearance"
+msgstr "নার্সিং ক্লিয়ারেন্স"
 
 msgid "Nursing per day (₹)"
 msgstr "নার্সিং প্রতি দিন (₹)"
@@ -1488,6 +1527,9 @@ msgstr ""
 msgid "Patient or attendant"
 msgstr "রোগী বা সঙ্গী"
 
+msgid "Patient's belongings handed over"
+msgstr "রোগীর জিনিসপত্র ফেরত দেওয়া হয়েছে"
+
 msgid "Patients found"
 msgstr "পাওয়া রোগী"
 
@@ -1553,6 +1595,9 @@ msgstr "রোগীর কার্ড প্রিন্ট করুন"
 
 msgid "Print receipt (80 mm)"
 msgstr "রসিদ প্রিন্ট করুন (৮০ মিমি)"
+
+msgid "Print the discharge slip"
+msgstr "ছুটির স্লিপ ছাপুন"
 
 msgid "Printed"
 msgstr "প্রিন্ট করা হয়েছে"
@@ -1851,6 +1896,9 @@ msgstr "শর্টকাট"
 msgid "Show or hide this list"
 msgstr "এই তালিকা দেখান বা লুকান"
 
+msgid "Show this slip at the gate."
+msgstr "এই স্লিপ গেটে দেখান।"
+
 msgid "Showing the first"
 msgstr "প্রথম দেখানো হচ্ছে"
 
@@ -1999,6 +2047,9 @@ msgstr "এই পিনটি সঠিক নয়। আর %(left)d বা�
 msgid "That PIN is not right. 1 try left."
 msgstr "এই পিনটি সঠিক নয়। আর ১ বার চেষ্টা করা যাবে।"
 
+msgid "The discharge slip can be printed once every item is cleared."
+msgstr "সব বিষয় ক্লিয়ার হলে ছুটির স্লিপ ছাপা যাবে।"
+
 msgid "The final bill is made after the discharge is entered."
 msgstr "ছুটি লেখার পরে চূড়ান্ত বিল হয়।"
 
@@ -2038,8 +2089,14 @@ msgstr "এটি আগে থেকে নথিভুক্ত রোগী �
 msgid "This page has expired"
 msgstr "এই পেজের মেয়াদ শেষ হয়েছে"
 
+msgid "Tick"
+msgstr "টিক দিন"
+
 msgid "Tick every job this person does."
 msgstr "এই ব্যক্তি যে সব কাজ করেন, সবগুলিতে টিক দিন।"
+
+msgid "Ticked by"
+msgstr "টিক দিয়েছেন"
 
 msgid "Time"
 msgstr "সময়"
@@ -2103,6 +2160,9 @@ msgstr ""
 msgid "UPI or card reference"
 msgstr "UPI বা কার্ড রেফারেন্স"
 
+msgid "Undo"
+msgstr "বাতিল করুন"
+
 msgid "Undo the discharge"
 msgstr "ছুটি বাতিল করুন"
 
@@ -2114,6 +2174,9 @@ msgstr "একক"
 
 msgid "Units in one pack"
 msgstr "এক প্যাকে একক"
+
+msgid "Unused medicines returned to the pharmacy"
+msgstr "অব্যবহৃত ওষুধ ফার্মেসিতে ফেরত"
 
 msgid "Usable in store"
 msgstr ""
@@ -2189,6 +2252,9 @@ msgstr "এখন কেন লেখা হচ্ছে"
 
 msgid "Why it was wrong"
 msgstr "ভুলটা কী ছিল"
+
+msgid "Why the patient may leave without this"
+msgstr "এটা ছাড়া রোগী কেন যেতে পারেন"
 
 msgid "With doctor"
 msgstr "ডাক্তারের কাছে"
@@ -2307,6 +2373,9 @@ msgstr "ফল"
 msgid "sold singly"
 msgstr ""
 
+msgid "still to pay"
+msgstr "এখনও দিতে বাকি"
+
 msgid "tablet, ml, piece …"
 msgstr "ট্যাবলেট, ml, পিস …"
 
@@ -2321,6 +2390,9 @@ msgstr "সারি"
 
 msgid "to"
 msgstr "থেকে"
+
+msgid "to give back"
+msgstr "ফেরত দিতে হবে"
 
 msgid "to now"
 msgstr "থেকে এখন পর্যন্ত"

@@ -89,6 +89,7 @@ CATALOGUE: dict[str, str] = {
     "ipd.charge": "Add charges to an inpatient's account",
     "ipd.deposit": "Take deposits from inpatients' families",
     "ipd.bill": "Make interim and final inpatient bills",
+    "ipd.clear": "Tick discharge clearance items (medicines, nursing, belongings)",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
 }
@@ -110,13 +111,15 @@ _COUNTER = {"pharmacy.dispense", "stock.view"}
 # manager (and the administrator) may.
 _IPD_DESK = {"ipd.view", "ipd.admit", "ipd.transfer"}
 # Refunds and cancelling inpatient receipts or bills reuse "billing.refund", as for OPD bills.
+# Discharge clearance is ticked on the ward and at the desk ("ipd.clear"); letting a patient go
+# with an item not met (an unpaid balance, say) is the manager's call ("ipd.enter_late").
 
 # Role code -> (display name, permission codes). One user can hold several roles.
 DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view", "ipd.deposit"} | _COUNTER | _IPD_DESK),
+                   "billing.view", "ipd.deposit", "ipd.clear"} | _COUNTER | _IPD_DESK),
     ),
     "doctor": (
         "Doctor",
@@ -124,7 +127,8 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     ),
     "nurse": (
         "Nurse",
-        frozenset({"patient.view", "indent.request", "ipd.charge"} | _COUNTER | _IPD_DESK),
+        frozenset({"patient.view", "indent.request", "ipd.charge", "ipd.clear"} | _COUNTER
+                  | _IPD_DESK),
     ),
     "pharmacist": ("Pharmacist", frozenset(_PHARMACY | {"ipd.view"})),
     "manager": (
@@ -136,7 +140,7 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "billing": (
         "Billing",
         frozenset({"patient.view", "billing.create", "billing.view", "billing.refund",
-                   "ipd.view", "ipd.charge", "ipd.deposit", "ipd.bill"}),
+                   "ipd.view", "ipd.charge", "ipd.deposit", "ipd.bill", "ipd.clear"}),
     ),
     "admin": ("Administrator", frozenset(CATALOGUE)),
 }  # fmt: skip

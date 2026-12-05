@@ -123,7 +123,7 @@ class IpdVoid(SyncBase, Base):
     __tablename__ = "ipd_void"
 
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
-    # admission | bed_move | discharge | receipt | bill
+    # admission | bed_move | discharge | receipt | bill | clearance
     target_kind: Mapped[str] = mapped_column(String(16))
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -254,3 +254,21 @@ class IpdBillLine(SyncBase, Base):
     amount_paise: Mapped[int] = mapped_column(Integer)
     gst_rate_bp: Mapped[int] = mapped_column(Integer, default=0)
     gst_paise: Mapped[int] = mapped_column(Integer, default=0)
+
+
+# ---- discharge clearance (docs/IPD.md, part 7) --------------------------------------------------
+
+
+@append_only
+class IpdClearance(SyncBase, Base):
+    """One discharge clearance item ticked, or (``override``) let go unmet by a manager with a
+    reason. A tick made by mistake is undone by an ``IpdVoid`` row (``target_kind`` 'clearance')."""
+
+    __tablename__ = "ipd_clearance"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    item: Mapped[str] = mapped_column(String(16))  # see vshms.ipd.clearance.ITEMS
+    override: Mapped[bool] = mapped_column(Boolean, default=False)
+    note: Mapped[str] = mapped_column(Text, default="")  # an override's reason
+    cleared_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    cleared_by_id: Mapped[str] = mapped_column(String(36), default="")

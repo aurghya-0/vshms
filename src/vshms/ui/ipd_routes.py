@@ -14,8 +14,8 @@ from vshms.billing import services as billing
 from vshms.core.clock import INDIA
 from vshms.core.permissions import Principal
 from vshms.ipd import admissions as adm
-from vshms.ipd import beds, bills, board, charges, deposits, medicines, overview
-from vshms.ipd.models import BillingMode, BillKind, ChargeKind, DischargeKind
+from vshms.ipd import beds, bills, board, charges, clearance, deposits, medicines, overview
+from vshms.ipd.models import BillingMode, BillKind, ChargeKind, DischargeKind, IpdClearance
 from vshms.opd import services as opd
 from vshms.patients import services as patients
 from vshms.pharmacy.services import DispenseRequest, Prescriber
@@ -183,7 +183,7 @@ Mover = Annotated[Principal, Depends(require_ui("ipd.transfer"))]
 Discharger = Annotated[Principal, Depends(require_ui("ipd.discharge"))]
 Canceller = Annotated[Principal, Depends(require_ui("ipd.enter_late"))]
 REFUSED = (adm.AdmissionError, charges.ChargeError, deposits.DepositError, bills.BillError,
-           beds.WardError, medicines.MedicineError)  # fmt: skip
+           beds.WardError, medicines.MedicineError, clearance.ClearanceError)  # fmt: skip
 DISCHARGE_KINDS = ("normal", "lama", "referred", "absconded", "death")
 
 
@@ -216,6 +216,9 @@ def admission_page(
         "time_now": local.strftime("%H:%M"), "services": billing.list_services(db, limit=500),
         "free_beds": overview.transfer_beds(db), "pay_modes": MODES,
         "stores": pharmacy_stores(db),
+        "clearance": (items := clearance.checklist(db, admission_id, as_of=now,
+                                                   room_gst=room_gst(request))),
+        "cleared": clearance.all_cleared(items), "cleared_by": clearance.cleared_by(db, items),
         "discharge_kinds": DISCHARGE_KINDS,
         "done": request.query_params.get("done", ""),
         "problem": request.query_params.get("problem", ""),
@@ -542,3 +545,63 @@ async def enter_stay(
         db.rollback()
         return _stay_page(request, db, values, moves, str(error), 422)
     return _page(admission.id, done=f"Stay entered: {admission.number}", anchor="#charges")
+
+
+# ---- discharge clearance and the discharge slip -------------------------------------------------
+
+Clearer = Annotated[Principal, Depends(require_ui("ipd.clear"))]
+
+
+@router.post("/ipd/admissions/{admission_id}/clearance/{item}/tick")
+def tick_clearance(
+    db: DbSession, user: Clearer, now: Now, admission_id: str, item: str
+) -> Response:
+    return _carry_out(db, admission_id, "Cleared", "#clearance", lambda: clearance.tick(
+        db, admission_id=admission_id, item=item, entry=entry_for(user, now)))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/clearance/{item}/override")
+async def override_clearance(
+    request: Request, db: DbSession, user: Canceller, now: Now, admission_id: str, item: str
+) -> Response:
+    reason = formparse.text(await request.form(), "reason")
+    return _carry_out(db, admission_id, "Let go with a reason", "#clearance", lambda: (
+        clearance.override(db, admission_id=admission_id, item=item, reason=reason,
+                           entry=entry_for(user, now), as_of=now, room_gst=room_gst(request))
+    ))  # fmt: skip
+
+
+@router.post("/ipd/admissions/{admission_id}/clearance/{clearance_id}/undo")
+async def undo_clearance(
+    request: Request, db: DbSession, user: Clearer, now: Now, admission_id: str,
+    clearance_id: str,
+) -> Response:  # fmt: skip
+    reason = formparse.text(await request.form(), "reason")
+
+    def act() -> None:
+        row = db.get(IpdClearance, clearance_id)
+        if row is not None and row.override and "ipd.enter_late" not in user.permissions:
+            raise clearance.ClearanceError("Only a manager can take back a manager's decision")
+        clearance.undo(db, clearance_id=clearance_id, reason=reason, entry=entry_for(user, now))
+
+    return _carry_out(db, admission_id, "Undone", "#clearance", act)
+
+
+@router.get("/ipd/admissions/{admission_id}/slip", response_class=HTMLResponse)
+def discharge_slip(
+    request: Request, db: DbSession, store: Desk, _: Viewer, now: Now, admission_id: str
+) -> Response:
+    found = overview.overview(db, admission_id, as_of=now, room_gst=room_gst(request))
+    patient = store.get(found.patient.uhid) if found else None
+    if found is None or patient is None:
+        return Response("Admission not found.", status_code=404)
+    if found.in_bed:
+        return _page(admission_id, problem="Enter the discharge first", anchor="#clearance")
+    items = clearance.checklist(db, admission_id, as_of=now, room_gst=room_gst(request))
+    if not clearance.all_cleared(items):
+        return _page(admission_id, problem="Clear every item before printing the discharge slip",
+                     anchor="#clearance")  # fmt: skip
+    ctx = context(request, f"/ipd/admissions/{admission_id}", o=found, patient=patient,
+                  sex_word=SEX_WORDS.get(patient.sex, patient.sex), items=items,
+                  names=clearance.cleared_by(db, items))  # fmt: skip
+    return render(request, "print/ipd_slip_a5.html", ctx)
