@@ -5,14 +5,17 @@ on the screen (``pin1`` to ``pin4``). There are no passwords on the local app.
 """
 
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
 
+from vshms.admin import staff
 from vshms.api.deps import DbSession, Now
 from vshms.core import accounts, auth
 from vshms.core.clock import INDIA
-from vshms.core.permissions import Principal, current_user
+from vshms.core.permissions import CATALOGUE, Principal, current_user
 from vshms.i18n import LANGUAGES, t
 from vshms.ui import formparse
 from vshms.ui.routes import render
@@ -115,3 +118,51 @@ async def change_language(
         accounts.set_language(db, user_id=user.user_id, language=language)
         db.commit()
     return RedirectResponse(safe_next(formparse.text(form, "next")), status_code=303)
+
+
+# ---- my profile ----------------------------------------------------------------------------------
+
+Me = Annotated[Principal, Depends(current_user)]
+
+
+@router.get("/account", response_class=HTMLResponse)
+def my_profile(request: Request, db: DbSession, user: Me) -> Response:
+    """Each person's own page: who they are, what they may do, their language and PIN."""
+    person = db.get(accounts.User, user.user_id)
+    if person is None:  # pragma: no cover - a signed-in user always exists
+        return RedirectResponse("/login", status_code=303)
+    roles = {r.code: r.name for r in db.scalars(select(accounts.Role))}
+    return render(request, "account/profile.html", {
+        "person": person, "nav": "account",
+        "roles": [roles.get(code, code) for code in accounts.role_codes_for(db, user.user_id)],
+        "can_do": sorted(CATALOGUE[p] for p in user.permissions if p in CATALOGUE),
+        "doctor": staff.doctor_for(db, user.user_id), "languages": LANGUAGES,
+        "done": request.query_params.get("done", ""),
+        "problem": request.query_params.get("problem", ""),
+    })  # fmt: skip
+
+
+@router.post("/account/pin")
+async def change_my_pin(request: Request, db: DbSession, user: Me, now: Now) -> Response:
+    form = await request.form()
+    new, again = formparse.text(form, "new"), formparse.text(form, "again")
+    if new != again:
+        return _account(problem="The two new PINs do not match")
+    try:
+        auth.change_own_pin(db, request.app.state.hasher, user_id=user.user_id,
+                            current=formparse.text(form, "current"), new=new, now=now)  # fmt: skip
+    except auth.SignInError as error:
+        db.commit()  # keep the failed try: it counts towards the lockout
+        if error.reason == "locked":
+            return _account(problem="Too many wrong PINs. Try again later")
+        return _account(problem="The current PIN is wrong")
+    except auth.AuthError as error:
+        db.rollback()
+        return _account(problem=str(error))
+    db.commit()
+    return _account(done="Your PIN is changed")
+
+
+def _account(done: str = "", problem: str = "") -> Response:
+    query = f"problem={quote(problem)}" if problem else f"done={quote(done)}"
+    return RedirectResponse(f"/account?{query}", status_code=303)

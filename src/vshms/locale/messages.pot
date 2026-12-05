@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 08:27+0530\n"
+"POT-Creation-Date: 2026-12-05 08:42+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,6 +75,9 @@ msgid "A vomit or stool not measured can be charted without an amount."
 msgstr ""
 
 msgid "A ward or department asks the store for stock with an indent."
+msgstr ""
+
+msgid "ABHA"
 msgstr ""
 
 msgid "ABHA number or address"
@@ -192,7 +195,13 @@ msgstr ""
 msgid "Administrator"
 msgstr ""
 
+msgid "Admission"
+msgstr ""
+
 msgid "Admission no."
+msgstr ""
+
+msgid "Admissions"
 msgstr ""
 
 msgid "Admit"
@@ -262,6 +271,9 @@ msgid "Amount ₹"
 msgstr ""
 
 msgid "An administrator can turn it on under Modules."
+msgstr ""
+
+msgid "An administrator changes these in Settings → Staff."
 msgstr ""
 
 msgid "An admission more than 30 minutes ago must be entered by a manager."
@@ -471,6 +483,12 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
+msgid "Change PIN"
+msgstr ""
+
+msgid "Change my PIN"
+msgstr ""
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
@@ -590,6 +608,9 @@ msgstr ""
 msgid "Create order"
 msgstr ""
 
+msgid "Current PIN"
+msgstr ""
+
 msgid "Cut-off hour (0 to 23)"
 msgstr ""
 
@@ -645,6 +666,9 @@ msgid "Deposits"
 msgstr ""
 
 msgid "Deposits received"
+msgstr ""
+
+msgid "Details"
 msgstr ""
 
 msgid "Diagnosis, history, what has been done"
@@ -877,6 +901,9 @@ msgid ""
 "their name. Nothing is deleted."
 msgstr ""
 
+msgid "Four digits, not repeated or running (like 1111 or 1234)."
+msgstr ""
+
 msgid "Free"
 msgstr ""
 
@@ -1008,6 +1035,9 @@ msgstr ""
 msgid "IPD bill"
 msgstr ""
 
+msgid "IPD bills are on each admission."
+msgstr ""
+
 msgid "IPD chart"
 msgstr ""
 
@@ -1030,6 +1060,9 @@ msgid "In bed"
 msgstr ""
 
 msgid "In credit"
+msgstr ""
+
+msgid "In hospital"
 msgstr ""
 
 msgid "In packs"
@@ -1297,6 +1330,12 @@ msgstr ""
 msgid "My paper has a letterhead"
 msgstr ""
 
+msgid "My profile"
+msgstr ""
+
+msgid "My screens are in"
+msgstr ""
+
 msgid "NEWS2 needs all seven signs"
 msgstr ""
 
@@ -1321,7 +1360,13 @@ msgstr ""
 msgid "Net amount ₹"
 msgstr ""
 
+msgid "Never admitted."
+msgstr ""
+
 msgid "New PIN"
+msgstr ""
+
+msgid "New PIN again"
 msgstr ""
 
 msgid "New bed"
@@ -1349,6 +1394,12 @@ msgid "New sale"
 msgstr ""
 
 msgid "Newest first."
+msgstr ""
+
+msgid "No OPD bills yet."
+msgstr ""
+
+msgid "No OPD visits yet."
 msgstr ""
 
 msgid "No backup yet"
@@ -1420,6 +1471,9 @@ msgid "No patients in this ward."
 msgstr ""
 
 msgid "No pharmacy store is set up"
+msgstr ""
+
+msgid "No role yet"
 msgstr ""
 
 msgid "No service matches"
@@ -1517,6 +1571,9 @@ msgstr ""
 msgid "Nothing was saved."
 msgstr ""
 
+msgid "Nothing yet. Ask an administrator to give you a role."
+msgstr ""
+
 msgid "Nurse"
 msgstr ""
 
@@ -1550,6 +1607,9 @@ msgstr ""
 msgid "OPD billing"
 msgstr ""
 
+msgid "OPD bills"
+msgstr ""
+
 msgid "OPD queue"
 msgstr ""
 
@@ -1557,6 +1617,9 @@ msgid "OPD today"
 msgstr ""
 
 msgid "OPD token"
+msgstr ""
+
+msgid "OPD visits"
 msgstr ""
 
 msgid "Occupied"
@@ -1875,6 +1938,9 @@ msgid ""
 "medicines"
 msgstr ""
 
+msgid "Registration"
+msgstr ""
+
 msgid "Registration number"
 msgstr ""
 
@@ -1924,6 +1990,9 @@ msgid "Reverse"
 msgstr ""
 
 msgid "Roles"
+msgstr ""
+
+msgid "Roles and permissions are set by an administrator."
 msgstr ""
 
 msgid "Room"
@@ -2460,6 +2529,9 @@ msgstr ""
 msgid "Usable now"
 msgstr ""
 
+msgid "Username"
+msgstr ""
+
 msgid "Usual billing"
 msgstr ""
 
@@ -2515,6 +2587,9 @@ msgid "Wards and beds"
 msgstr ""
 
 msgid "What"
+msgstr ""
+
+msgid "What I can do"
 msgstr ""
 
 msgid "What happened"

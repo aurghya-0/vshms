@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% set pt = p.patient %}
+{% block title %}{{ pt.name }} · {{ pt.uhid }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ pt.name }}</h1>
+  <p>{{ pt.uhid }} · {{ p.age }}{% if p.age %} · {% endif %}{{ pt.sex }}{% if pt.guardian_name %} · {{ pt.guardian_relation }} {{ pt.guardian_name }}{% endif %}</p></div>
+  <div class="row-actions">
+    <a class="btn" href="/patients/{{ pt.uhid }}/card">{{ icon('printer') }}{{ _('Print card') }}</a>
+    {% if 'billing.create' in can and 'opd' in modules_on %}<a class="btn" href="/billing/new?uhid={{ pt.uhid }}">{{ _('Bill now') }}</a>{% endif %}
+  </div>
+</div>
+{% if pt.allergy %}<p><span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ pt.allergy }}</span></p>{% endif %}
+
+<div class="grid">
+<section class="panel rx c6" aria-labelledby="details-title"><div class="rx__body">
+  <h2 id="details-title">{{ _('Details') }}</h2>
+  <dl class="sbar">
+    <dt>{{ _('Mobile') }}</dt><dd>{{ pt.mobile }}{% if pt.alt_mobile %}, {{ pt.alt_mobile }}{% endif %}</dd>
+    {% if pt.dob %}<dt>{{ _('Date of birth') }}</dt><dd>{{ pt.dob|dmy }}</dd>{% endif %}
+    {% if pt.address or pt.district %}<dt>{{ _('Address') }}</dt><dd>{{ [pt.address, pt.district, pt.state, pt.pin]|select|join(', ') }}</dd>{% endif %}
+    <dt>{{ _('Category') }}</dt><dd>{{ pt.category }}</dd>
+    {% if p.abha %}<dt>{{ _('ABHA') }}</dt><dd>{{ p.abha }}</dd>{% endif %}
+    <dt>{{ _('Registered') }}</dt><dd>{{ pt.registered_on|dmy }}</dd>
+  </dl>
+</div></section>
+
+<section class="panel rx c6" aria-labelledby="visits-title"><div class="rx__body">
+  <h2 id="visits-title">{{ _('OPD visits') }}</h2>
+  {% if p.visits %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Token') }}</th><th>{{ _('Doctor') }}</th><th>{{ _('Status') }}</th></tr></thead>
+    <tbody>{% for v in p.visits %}<tr><td class="nowrap">{{ v.day|dmy }}</td><td>{{ v.token }}</td><td>{{ v.doctor }}</td><td>{{ _(statuses.get(v.status, v.status)) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="hint">{{ _('No OPD visits yet.') }}</p>{% endif %}
+</div></section>
+</div>
+
+{% if 'ipd.view' in can and 'ipd' in modules_on %}
+<section class="panel rx" style="margin-top: 20px" aria-labelledby="stays-title"><div class="rx__body">
+  <h2 id="stays-title">{{ _('Admissions') }}</h2>
+  {% if p.stays %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{{ _('Admission') }}</th><th>{{ _('Admitted') }}</th><th>{{ _('Discharged') }}</th></tr></thead>
+    <tbody>{% for s in p.stays %}<tr>
+      <td><a href="/ipd/admissions/{{ s.id }}">{{ s.number }}</a></td>
+      <td class="nowrap">{{ local(s.admitted_at)|dmy }} {{ local(s.admitted_at)|hm }}</td>
+      <td class="nowrap">{% if s.discharged_at %}{{ local(s.discharged_at)|dmy }} {{ local(s.discharged_at)|hm }}{% else %}<span class="badge badge--ok">{{ _('In hospital') }}</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="hint">{{ _('Never admitted.') }}</p>{% endif %}
+</div></section>
+{% endif %}
+
+{% if 'billing.view' in can and 'opd' in modules_on %}
+<section class="panel rx" style="margin-top: 20px" aria-labelledby="bills-title"><div class="rx__body">
+  <h2 id="bills-title">{{ _('OPD bills') }}</h2>
+  {% if p.bills %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{{ _('Bill') }}</th><th>{{ _('Date') }}</th><th class="num">{{ _('Amount ₹') }}</th><th></th></tr></thead>
+    <tbody>{% for b in p.bills %}<tr>
+      <td><a href="/billing/bills/{{ b.id }}">{{ b.number }}</a></td><td class="nowrap">{{ b.day|dmy }}</td>
+      <td class="num">{{ b.net_paise|paise }}</td>
+      <td>{% if b.cancelled %}<span class="badge badge--warn">{{ _('Cancelled') }}</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="hint">{{ _('No OPD bills yet.') }}</p>{% endif %}
+  <p class="hint">{{ _('IPD bills are on each admission.') }}</p>
+</div></section>
+{% endif %}
+{% endblock %}

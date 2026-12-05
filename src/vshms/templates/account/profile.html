@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('My profile') }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ person.full_name }}</h1>
+  <p>{{ _('Username') }}: {{ person.username }} · {{ roles|join(', ') or _('No role yet') }}</p></div>
+{{ flash(done, problem) }}
+
+<div class="grid">
+<section class="panel rx c6" aria-labelledby="pin-title"><div class="rx__body">
+  <h2 id="pin-title">{{ _('Change my PIN') }}</h2>
+  <form method="post" action="/account/pin" novalidate autocomplete="off">
+    <div class="field"><label for="pin-current">{{ _('Current PIN') }}</label><input id="pin-current" class="input" type="password" name="current" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
+    <div class="field" style="margin-top: 12px"><label for="pin-new">{{ _('New PIN') }}</label><input id="pin-new" class="input" type="password" name="new" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    <div class="field" style="margin-top: 12px"><label for="pin-again">{{ _('New PIN again') }}</label><input id="pin-again" class="input" type="password" name="again" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    <p class="hint">{{ _('Four digits, not repeated or running (like 1111 or 1234).') }}</p>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Change PIN') }}</button></p>
+  </form>
+</div></section>
+
+<section class="panel rx c6" aria-labelledby="lang-title"><div class="rx__body">
+  <h2 id="lang-title">{{ _('Language') }}</h2>
+  <form method="post" action="/account/language">
+    <input type="hidden" name="next" value="/account">
+    <div class="field"><label for="my-lang">{{ _('My screens are in') }}</label>
+      <select id="my-lang" class="input" name="lang">{% for code, label in languages.items() %}<option value="{{ code }}" lang="{{ code }}" {{ 'selected' if code == lang }}>{{ label }}</option>{% endfor %}</select></div>
+    <p style="margin-top: 12px"><button class="btn" type="submit">{{ icon('check') }}{{ _('Save') }}</button></p>
+  </form>
+  {% if doctor %}
+  <h2 style="margin-top: 20px">{{ _('Doctor details') }}</h2>
+  <dl class="sbar">
+    {% if doctor.qualification %}<dt>{{ _('Qualification') }}</dt><dd>{{ doctor.qualification }}</dd>{% endif %}
+    {% if doctor.registration_number %}<dt>{{ _('Registration') }}</dt><dd>{{ doctor.council }} {{ doctor.registration_number }}</dd>{% endif %}
+  </dl>
+  <p class="hint">{{ _('An administrator changes these in Settings → Staff.') }}</p>
+  {% endif %}
+</div></section>
+</div>
+
+<section class="panel rx" style="margin-top: 20px" aria-labelledby="can-title"><div class="rx__body">
+  <h2 id="can-title">{{ _('What I can do') }}</h2>
+  {% if can_do %}<ul class="can-do">{% for line in can_do %}<li>{{ icon('check') }}{{ line }}</li>{% endfor %}</ul>
+  {% else %}<p class="hint">{{ _('Nothing yet. Ask an administrator to give you a role.') }}</p>{% endif %}
+  <p class="hint">{{ _('Roles and permissions are set by an administrator.') }}</p>
+</div></section>
+{% endblock %}

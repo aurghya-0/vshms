@@ -164,6 +164,7 @@ def _attempt(
     *,
     method: str,
     now: datetime,
+    success_action: str = "login.success",
 ) -> accounts.User:
     def fail(reason: str, actor: str = "") -> None:
         audit.record(
@@ -194,9 +195,29 @@ def _attempt(
     user.pin_failures = 0
     user.pin_locked_until = None
     audit.record(
-        session, action="login.success", now=now, actor_id=user.id, entity_type="user",
+        session, action=success_action, now=now, actor_id=user.id, entity_type="user",
         entity_id=user.id, detail={"method": method},
     )  # fmt: skip
+    return user
+
+
+def change_own_pin(
+    session: Session,
+    hasher: PasswordHasher,
+    *,
+    user_id: str,
+    current: str,
+    new: str,
+    now: datetime,
+) -> accounts.User:
+    """A person changes their own PIN. The current PIN is checked like a sign-in, so wrong
+    guesses count towards the lockout. Raises ``SignInError`` for a wrong current PIN and
+    ``AuthError`` for an unusable new one; the caller commits either way (the failure count)."""
+    user = _attempt(session, hasher, session.get(accounts.User, user_id), current, method="pin",
+                    now=now, success_action="user.pin_checked")  # fmt: skip
+    if new == current:
+        raise AuthError("Choose a PIN different from the current one")
+    set_pin(session, hasher, user, new, now=now, actor_id=user.id)
     return user
 
 

@@ -97,6 +97,11 @@ def _voided(session: Session) -> set[str]:
     return set(session.scalars(select(IpdVoid.target_id)))
 
 
+def voided_ids(session: Session) -> set[str]:
+    """Ids of every cancelled IPD record (admissions, moves, discharges, bills)."""
+    return _voided(session)
+
+
 def final_bill(session: Session, admission_id: str) -> IpdBill | None:
     """The admission's final bill, if one stands (not cancelled)."""
     voided = _voided(session)

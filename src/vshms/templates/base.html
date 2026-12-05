@@ -78,7 +78,7 @@
       </div>
 
       {% if user %}
-      <a class="who" href="/login" title="{{ _('Switch user') }}: {{ user.name }}">
+      <a class="who" href="/account" title="{{ _('My profile') }}: {{ user.name }}" {% if nav == 'account' %}aria-current="page"{% endif %}>
         <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
         <span><b>{{ user.name }}</b><small>{{ user.role_label }}</small></span>
       </a>
@@ -93,6 +93,7 @@
           </label>
           <noscript><button class="btn btn--ghost btn--sm" type="submit">{{ _('Change') }}</button></noscript>
         </form>
+        <a class="btn btn--ghost btn--sm rail__switch" href="/login" title="{{ _('Switch user') }}" aria-label="{{ _('Switch user') }}">{{ icon('switch') }}</a>
         <form method="post" action="/logout">
           <button class="btn btn--ghost btn--sm" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>
         </form>
