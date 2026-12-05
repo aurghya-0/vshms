@@ -63,13 +63,13 @@ class Pulled:
     error: str = ""
 
 
-class _CannotApply(Exception):
+class CannotApply(Exception):
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
         self.reason = reason
 
 
-def _models() -> dict[str, tuple[Table, type[SyncBase]]]:
+def synced_models() -> dict[str, tuple[Table, type[SyncBase]]]:
     found: dict[str, tuple[Table, type[SyncBase]]] = {}
     for mapper in Base.registry.mappers:
         if issubclass(mapper.class_, SyncBase):
@@ -99,23 +99,23 @@ def _value(column: Any, raw: Any) -> Any:
     return raw
 
 
-def _decode(table: Table, snapshot: str) -> dict[str, Any]:
+def decode_snapshot(table: Table, snapshot: str) -> dict[str, Any]:
     try:
         data = json.loads(snapshot)
         return {key: _value(table.c[key], raw) for key, raw in data.items() if key in table.c}
     except (ValueError, TypeError, KeyError) as error:
-        raise _CannotApply("bad_row") from error
+        raise CannotApply("bad_row") from error
 
 
 def apply_change(session: Session, change: dict[str, Any], my_site: str) -> str:
-    """Apply one pulled change. Returns ``applied`` or ``skipped``; raises ``_CannotApply``."""
-    known = _models().get(str(change["tbl"]))
+    """Apply one pulled change. Returns ``applied`` or ``skipped``; raises ``CannotApply``."""
+    known = synced_models().get(str(change["tbl"]))
     if known is None:
-        raise _CannotApply("unknown_table")
+        raise CannotApply("unknown_table")
     table, model = known
-    values = _decode(table, str(change["snapshot"]))
+    values = decode_snapshot(table, str(change["snapshot"]))
     if values.get("id") != change["row_id"]:
-        raise _CannotApply("bad_row")
+        raise CannotApply("bad_row")
     if not scope.receives(table.name, str(values.get("site_id", "")), my_site):
         return SKIPPED
     connection = session.connection()
@@ -134,7 +134,7 @@ def apply_change(session: Session, change: dict[str, Any], my_site: str) -> str:
                     update(table).where(table.c.id == change["row_id"]).values(**changed)
                 )
     except IntegrityError as error:
-        raise _CannotApply("clash") from error
+        raise CannotApply("clash") from error
     return APPLIED
 
 
@@ -145,7 +145,7 @@ def _try(session: Session, change: dict[str, Any], my_site: str, clock: HybridCl
         return "bad_row"
     try:
         apply_change(session, change, my_site)
-    except _CannotApply as refused:
+    except CannotApply as refused:
         return refused.reason
     return ""
 
@@ -156,7 +156,7 @@ def _park(session: Session, change: dict[str, Any], reason: str, now: datetime) 
                        snapshot=str(change["snapshot"]), reason=reason, parked_at=now))  # fmt: skip
 
 
-def _retry_parked(session: Session, my_site: str, clock: HybridClock) -> int:
+def retry_parked(session: Session, my_site: str, clock: HybridClock) -> int:
     done = 0
     for parked in session.scalars(select(Parked).order_by(Parked.id)).all():
         change = {"seq": parked.relay_seq, "tbl": parked.table_name, "row_id": parked.row_id,
@@ -178,7 +178,7 @@ def pull_pending(
     if enrolment is None or enrolment.revoked_at is not None:
         return Pulled(0, 0, "not_connected")
     my_site = enrolment.site_code
-    applied = _retry_parked(session, my_site, clock)
+    applied = retry_parked(session, my_site, clock)
     parked = 0
     session.commit()
     while True:

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 19:20+0530\n"
+"POT-Creation-Date: 2026-12-05 19:40+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -339,6 +339,12 @@ msgstr ""
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr ""
 
+msgid ""
+"Another computer made something with a code this computer had already "
+"used. Give the one made here a new code; the other one is then saved "
+"here, and every computer gets the new code."
+msgstr ""
+
 msgid "Approve"
 msgstr ""
 
@@ -365,6 +371,9 @@ msgid "Ask the store for stock. Quantities are in tablets, ml or pieces."
 msgstr ""
 
 msgid "Ask which store"
+msgstr ""
+
+msgid "Ask your VSHMS provider: this code is used to sign in or to give access."
 msgstr ""
 
 msgid "Assessment"
@@ -587,6 +596,9 @@ msgstr ""
 msgid "Change PIN"
 msgstr ""
 
+msgid "Change code"
+msgstr ""
+
 msgid "Change my PIN"
 msgstr ""
 
@@ -715,6 +727,9 @@ msgid "Code"
 msgstr ""
 
 msgid "Code for this computer"
+msgstr ""
+
+msgid "Codes used on two computers"
 msgstr ""
 
 msgid "Collected today"
@@ -1226,6 +1241,9 @@ msgstr ""
 msgid "From the medicine catalogue (adds a new medicine)"
 msgstr ""
 
+msgid "From the other computer"
+msgstr ""
+
 msgid "From the rate list"
 msgstr ""
 
@@ -1272,6 +1290,9 @@ msgid "Give handover"
 msgstr ""
 
 msgid "Give money back"
+msgstr ""
+
+msgid "Give ours a new code"
 msgstr ""
 
 msgid "Given by your VSHMS provider."
@@ -1639,6 +1660,9 @@ msgstr ""
 msgid "MRP, GST included."
 msgstr ""
 
+msgid "Made here"
+msgstr ""
+
 msgid "Main"
 msgstr ""
 
@@ -1805,6 +1829,10 @@ msgid "New bed"
 msgstr ""
 
 msgid "New category"
+msgstr ""
+
+#, python-format
+msgid "New code for %(name)s"
 msgstr ""
 
 msgid "New confusion"
@@ -2547,6 +2575,9 @@ msgstr ""
 msgid "Revoked"
 msgstr ""
 
+msgid "Role"
+msgstr ""
+
 msgid "Roles"
 msgstr ""
 
@@ -2853,6 +2884,9 @@ msgstr ""
 msgid "Staff"
 msgstr ""
 
+msgid "Staff member"
+msgstr ""
+
 msgid "Standard dose times"
 msgstr ""
 
@@ -2896,6 +2930,9 @@ msgid "Stock count"
 msgstr ""
 
 msgid "Stock has been updated."
+msgstr ""
+
+msgid "Stock item"
 msgstr ""
 
 msgid "Stock on the shelf"
@@ -3047,6 +3084,12 @@ msgid "The batch number printed on the strip."
 msgstr ""
 
 msgid "The chart day starts at"
+msgstr ""
+
+msgid "The code is changed and the other computer's record is saved here."
+msgstr ""
+
+msgid "The code is changed. The other record is saved at the next sync."
 msgstr ""
 
 msgid "The computer is revoked."
