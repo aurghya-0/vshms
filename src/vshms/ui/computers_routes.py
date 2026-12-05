@@ -12,7 +12,7 @@ from vshms.api.deps import DbSession, Now
 from vshms.core import accounts
 from vshms.core.permissions import Principal
 from vshms.i18n import t
-from vshms.sync import device, inbox, logins
+from vshms.sync import clashes, device, inbox, logins
 from vshms.ui import relay_words
 from vshms.ui.access import require_ui
 from vshms.ui.connect_routes import relay_for
@@ -39,7 +39,7 @@ def computers_page(
         error = relay_words.message(request, refused.code, refused.until)
     return render(request, "settings/computers.html",
                   {"computers": found, "enrolment": enrolment, "error": error, "done": done,
-                   "parked": inbox.parked_reasons(db),
+                   "parked": inbox.parked_reasons(db), "clashes": clashes.clashes(db),
                    "problem": problem, "nav": "computers"})  # fmt: skip
 
 
@@ -61,3 +61,28 @@ def revoke_computer(
     db.commit()
     return RedirectResponse(f"{PATH}?done={quote(t(request, 'The computer is revoked.'))}",
                             status_code=303)  # fmt: skip
+
+
+@router.post(PATH + "/clashes/{parked_id}")
+def rename_clash(
+    request: Request, db: DbSession, admin: Admin, now: Now, parked_id: int,
+    new_code: Annotated[str, Form()] = "",
+) -> Response:  # fmt: skip
+    """Give the row made here a new code, so the other computer's row with that code fits."""
+    try:
+        fitted = clashes.rename_ours(db, parked_id=parked_id, new_code=new_code,
+                                     clock=request.app.state.hlc, actor_id=admin.user_id,
+                                     now=now)  # fmt: skip
+    except clashes.ClashError as refused:
+        db.rollback()
+        return RedirectResponse(f"{PATH}?problem={quote(t(request, str(refused)))}",
+                                status_code=303)  # fmt: skip
+    db.commit()
+    runner = getattr(request.app.state, "sync_runner", None)
+    if runner is not None:
+        runner.wake()  # send the new code to the other computers now
+    if fitted:
+        done = t(request, "The code is changed and the other computer's record is saved here.")
+    else:
+        done = t(request, "The code is changed. The other record is saved at the next sync.")
+    return RedirectResponse(f"{PATH}?done={quote(done)}", status_code=303)

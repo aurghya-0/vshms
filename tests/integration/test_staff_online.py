@@ -201,3 +201,63 @@ def test_an_offline_install_never_says_no_pin_here_yet(app: FastAPI) -> None:
     page = client.get("/settings/staff").text
 
     assert "No PIN here yet" not in page
+
+
+def set_aside_department(online: FastAPI) -> int:
+    """This computer has department TGEN; another computer's TGEN is set aside."""
+    import json
+
+    from vshms.admin.models import Department
+    from vshms.core.hlc import HybridClock
+
+    theirs = {"id": "0190a000-0000-7000-8000-00000000d001", "code": "TGEN",
+              "name": "Test general (theirs)", "active": True, "site_id": "A",
+              "device_id": "9", "created_at": "2026-12-01T10:00:00+00:00",
+              "updated_hlc": "", "deleted": False}  # fmt: skip
+    with online.state.session_factory() as session:
+        session.add(Department(code="TGEN", name="Test general (ours)"))
+        parked = inbox.Parked(relay_seq=1, table_name="master_department", row_id=theirs["id"],
+                              hlc=HybridClock("9").now().encode(), op="insert",
+                              snapshot=json.dumps(theirs), reason="clash")  # fmt: skip
+        session.add(parked)
+        session.commit()
+        return parked.id
+
+
+def test_a_code_used_on_two_computers_is_listed_and_renamed(
+    admin: TestClient, online: FastAPI
+) -> None:
+    from vshms.admin.models import Department
+
+    parked_id = set_aside_department(online)
+    page = admin.get("/settings/computers").text
+
+    done = admin.post(f"/settings/computers/clashes/{parked_id}", data={"new_code": "tgen2"})
+
+    assert "Codes used on two computers" in page and "Test general (theirs)" in page
+    assert done.status_code == 303 and "record is saved here" in where(done)
+    with online.state.session_factory() as session:
+        names = {d.code: d.name for d in session.scalars(select(Department))}
+        assert names == {"TGEN": "Test general (theirs)", "TGEN2": "Test general (ours)"}
+        assert inbox.parked_count(session) == 0
+
+
+def test_a_new_code_already_used_is_refused(admin: TestClient, online: FastAPI) -> None:
+    parked_id = set_aside_department(online)
+
+    refused = admin.post(f"/settings/computers/clashes/{parked_id}", data={"new_code": "TGEN"})
+
+    assert refused.status_code == 303 and "different code" in where(refused)
+    with online.state.session_factory() as session:
+        assert inbox.parked_count(session) == 1
+
+
+def test_renaming_a_clash_needs_the_masters_permission(admin: TestClient, online: FastAPI) -> None:
+    parked_id = set_aside_department(online)
+    restrict(online, "patient.view")
+
+    refused = admin.post(f"/settings/computers/clashes/{parked_id}", data={"new_code": "TGEN2"})
+
+    assert refused.status_code == 403
+    with online.state.session_factory() as session:
+        assert inbox.parked_count(session) == 1

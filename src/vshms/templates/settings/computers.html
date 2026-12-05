@@ -11,6 +11,30 @@
 {% if parked %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ _("%(n)d changes from the hospital's other computers could not be saved on this computer yet. They are tried again at every sync.") % {'n': parked.values() | sum} }}
   {% if parked.clash %}{{ _('Some use a code or number this computer also used (for example the same role code or username); change one of them.') }}{% endif %}
   {% if parked.unknown_table %}{{ _('Some come from a newer version of VSHMS; update this computer.') }}{% endif %}</span></p>{% endif %}
+{% if clashes %}
+{% set kinds = {'Department': _('Department'), 'Service': _('Service'), 'Stock item': _('Stock item'), 'Store': _('Store'), 'Staff member': _('Staff member'), 'Role': _('Role')} %}
+<section class="panel" style="margin-bottom: 20px" aria-labelledby="clashes-head">
+<h2 id="clashes-head">{{ _('Codes used on two computers') }}</h2>
+<p class="hint">{{ _('Another computer made something with a code this computer had already used. Give the one made here a new code; the other one is then saved here, and every computer gets the new code.') }}</p>
+<div class="table-wrap"><table class="table"><thead><tr>
+  <th scope="col">{{ _('What') }}</th><th scope="col">{{ _('Code') }}</th><th scope="col">{{ _('From the other computer') }}</th><th scope="col">{{ _('Made here') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th>
+</tr></thead><tbody>
+{% for c in clashes %}<tr>
+  <td>{{ kinds.get(c.kind, c.kind) }}</td>
+  <td><code>{{ c.value }}</code></td>
+  <td>{{ c.theirs_name or '—' }}</td>
+  <td>{{ c.ours_name or '—' }}</td>
+  <td>{% if c.can_rename %}
+    <details class="act"><summary class="btn btn--sm">{{ _('Give ours a new code') }}</summary>
+      <form method="post" action="/settings/computers/clashes/{{ c.parked_id }}">
+        <div class="field"><label for="code-{{ c.parked_id }}">{{ _('New code for %(name)s') % {'name': c.ours_name} }}</label><input id="code-{{ c.parked_id }}" class="input" name="new_code" required autocomplete="off"></div>
+        <p><button class="btn btn--primary" type="submit">{{ _('Change code') }}</button></p>
+      </form></details>
+  {% else %}<span class="hint">{{ _('Ask your VSHMS provider: this code is used to sign in or to give access.') }}</span>{% endif %}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endif %}
 <section class="panel">
 {% if computers %}
 <div class="table-wrap"><table class="table"><thead><tr>
