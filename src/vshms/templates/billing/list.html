@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Bills') }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Bills') }}</h1><p>{{ _('Earlier OPD and IPD bills, newest first. Open one to see or reprint it.') }}</p></div>
+<section class="panel rx"><div class="rx__body">
+  <form method="get" action="/billing/bills" class="grid" role="search" style="align-items: end">
+    <div class="field c5"><label for="b-q">{{ _('Bill number, patient name or UHID') }}</label>
+      <div class="search" style="flex: none; max-width: none">{{ icon('search') }}<input id="b-q" class="input" type="search" name="q" value="{{ q }}" autocomplete="off" autofocus></div></div>
+    <div class="field c3"><label for="b-start">{{ _('From') }}</label><input id="b-start" class="input" type="date" name="start" value="{{ start.isoformat() }}"></div>
+    <div class="field c3"><label for="b-end">{{ _('To') }}</label><input id="b-end" class="input" type="date" name="end" value="{{ end.isoformat() }}"></div>
+    <div class="field c1"><button class="btn btn--primary" type="submit">{{ _('Show') }}</button></div>
+  </form>
+</div></section>
+
+<section class="panel" style="margin-top: 20px">
+  {% if found.rows %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Bill') }}</th><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Patient') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Open') }}</span></th></tr></thead>
+    <tbody>{% for r in found.rows %}<tr{% if r.cancelled %} class="struck"{% endif %}>
+      <td><span class="nowrap"><b>{{ r.number }}</b></span> <span class="badge">{{ _(kinds[r.kind]) }}</span>{% if r.cancelled %} <span class="badge badge--warn">{{ _('Cancelled') }}</span>{% endif %}</td>
+      <td class="nowrap">{{ r.day|dmy }}</td>
+      <td><a href="/patients/{{ r.uhid }}">{{ r.patient }}</a> <span class="hint">{{ r.uhid }}</span></td>
+      <td class="num">{{ r.amount_paise|paise }}</td>
+      <td><a class="btn btn--sm" href="{{ r.link }}">{{ icon('receipt') }}{{ _('Open') }}</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="hint" style="padding: 12px 16px">{{ _('Bills shown') }}: {{ found.rows|length }} · {{ _('Total, leaving out cancelled bills') }}: ₹{{ found.total_paise|paise }}{% if found.more %} · {{ _('More bills match: narrow the dates or search.') }}{% endif %}</p>
+  {% else %}<div class="empty"><p>{{ _('No bills in these dates.') }}</p></div>{% endif %}
+</section>
+{% endblock %}

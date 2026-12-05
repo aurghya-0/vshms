@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 13:48+0530\n"
+"POT-Creation-Date: 2026-12-05 14:21+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -472,6 +472,9 @@ msgstr ""
 msgid "Bill number"
 msgstr ""
 
+msgid "Bill number, patient name or UHID"
+msgstr ""
+
 msgid "Bill saved"
 msgstr ""
 
@@ -485,6 +488,9 @@ msgid "Billing"
 msgstr ""
 
 msgid "Bills"
+msgstr ""
+
+msgid "Bills shown"
 msgstr ""
 
 msgid "Blood"
@@ -911,6 +917,9 @@ msgstr ""
 msgid "Each person can change their own."
 msgstr ""
 
+msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
+msgstr ""
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
 
@@ -1127,6 +1136,9 @@ msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
+msgstr ""
+
+msgid "From"
 msgstr ""
 
 msgid "From 5 pm"
@@ -1616,6 +1628,9 @@ msgstr ""
 msgid "Modules"
 msgstr ""
 
+msgid "More bills match: narrow the dates or search."
+msgstr ""
+
 msgid "Move"
 msgstr ""
 
@@ -1730,6 +1745,9 @@ msgid "No batches in this view."
 msgstr ""
 
 msgid "No beds in this ward yet."
+msgstr ""
+
+msgid "No bills in these dates."
 msgstr ""
 
 msgid "No charges entered yet."
@@ -1994,6 +2012,9 @@ msgid "Only"
 msgstr ""
 
 msgid "Only new sales use the new rate; past bills keep theirs."
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open Modules"
@@ -2595,6 +2616,9 @@ msgstr ""
 msgid "Shortcuts"
 msgstr ""
 
+msgid "Show"
+msgstr ""
+
 msgid "Show or hide this list"
 msgstr ""
 
@@ -2954,6 +2978,9 @@ msgid "Total before GST"
 msgstr ""
 
 msgid "Total ₹"
+msgstr ""
+
+msgid "Total, leaving out cancelled bills"
 msgstr ""
 
 msgid "Transcribe an order"
