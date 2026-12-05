@@ -1563,6 +1563,22 @@ a.tab[aria-current="page"] {
   background: var(--surface);
   box-shadow: var(--shadow-pop);
 }
+/* The reason box sits under its label and stays inside the form, also in a narrow table cell. */
+.take-back form label {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.take-back form .input {
+  width: 100%;
+  min-width: 0;
+}
+td .take-back form {
+  width: 260px;
+  max-width: none;
+  text-align: left;
+  white-space: normal;
+}
 .summary h3 {
   margin: 20px 0 8px;
   font-size: var(--text-md);
