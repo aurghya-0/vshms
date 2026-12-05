@@ -122,3 +122,21 @@ def test_ward_and_desk_roles_get_the_clearance_permission(
     engine.dispose()
     assert held == {"nurse": {"ipd.clear"}, "reception": set(), "billing": {"ipd.clear"},
                     "doctor": set()}  # fmt: skip
+
+
+def test_nurses_get_the_charting_permission(alembic_config: Config, settings: Settings) -> None:
+    command.upgrade(alembic_config, "355ec647381c")
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        for code in ("nurse", "doctor"):
+            session.add(accounts.Role(code=code, name=code.title()))
+        session.commit()
+    engine.dispose()
+
+    command.upgrade(alembic_config, "03ba8e4952be")
+
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        held = {c: granted(session, c) for c in ("nurse", "doctor")}
+    engine.dispose()
+    assert held == {"nurse": {"nursing.chart"}, "doctor": set()}
