@@ -21,9 +21,10 @@ jobs:
   installer:
     runs-on: windows-latest
     timeout-minutes: 30
-    env:
-      VSHMS_DATA_DIR: ${{ runner.temp }}\vshms-data
     steps:
+      - name: Use a throwaway data folder
+        shell: pwsh
+        run: '"VSHMS_DATA_DIR=$env:RUNNER_TEMP\vshms-data" >> $env:GITHUB_ENV'
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
