@@ -133,6 +133,40 @@ def create_item(
     return item
 
 
+def set_item_tax(
+    session: Session,
+    *,
+    item_id: str,
+    gst_rate_bp: int | None,
+    hsn_code: str,
+    actor_id: str,
+    now: datetime,
+) -> Item:
+    """Change a medicine's GST rate and HSN code (stock.masters: administrator, pharmacist).
+
+    Only future sales use the new rate: every sale line keeps the rate it was priced at. The
+    old and new values are audited.
+    """
+    item = session.get(Item, item_id)
+    if item is None or item.deleted:
+        raise StockError("Unknown item")
+    if gst_rate_bp is not None and not 0 <= gst_rate_bp <= 10_000:
+        raise StockError("GST rate must be between 0% and 100%")
+    hsn = hsn_code.strip()
+    if len(hsn) > 8 or (hsn and not hsn.isdigit()):
+        raise StockError("HSN code is up to 8 digits")
+    before = {"gst_rate_bp": item.gst_rate_bp, "hsn_code": item.hsn_code}
+    item.gst_rate_bp = gst_rate_bp
+    item.hsn_code = hsn
+    session.flush()
+    audit.record(
+        session, action="stock.item_tax_changed", now=now, actor_id=actor_id,
+        entity_type="stock_item", entity_id=item.id,
+        detail={"before": before, "after": {"gst_rate_bp": gst_rate_bp, "hsn_code": hsn}},
+    )  # fmt: skip
+    return item
+
+
 def list_stores(session: Session, *, pharmacy_first: bool = False) -> list[Store]:
     """Active stores by code; screens pass ``pharmacy_first`` to default to the pharmacy."""
     query = select(Store).where(Store.active.is_(True))
