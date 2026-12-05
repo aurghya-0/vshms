@@ -45,6 +45,14 @@ Linux, macOS, WSL or Git Bash:
 ./scripts/setup.sh --run
 ```
 
+**On the first start** there is no `.env` settings file yet, so the script asks a few questions first:
+- the hospital's name, address, phones, email, registration number and GSTIN (press Enter to skip any);
+- a code for this computer (1 to 4 letters or digits, different on every computer, because it is part of every bill and UHID number);
+- the screen language, and the minutes before the screen locks;
+- optionally, cloud sync details from your provider (sync itself is not available yet).
+
+Each answer is checked straight away. A wrong one is explained and asked again. The answers are saved to `.env` in the project folder, and the questions are never asked again once it exists. To change something later, edit `.env` in a text editor and restart. To ask the questions without starting the app, run `uv run vshms setup-env`.
+
 The browser opens at http://127.0.0.1:8710 and you should see the reception home screen. Stop the app with `Ctrl+C` in its window.
 
 ### Starting the app later (Windows)
@@ -55,6 +63,7 @@ The browser opens at http://127.0.0.1:8710 and you should see the reception home
 |---|---|
 | Use another port (the default 8710 is busy) | `-Port 8711` |
 | Do not open the browser | `-NoBrowser` |
+| Skip the first-start questions (start with default settings) | `-NoQuestions` |
 | Restart the app when you save a Python file (developers) | `-Reload` |
 
 - If VSHMS is already running, the script just opens it.

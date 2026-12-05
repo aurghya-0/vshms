@@ -1,5 +1,6 @@
 """The ``vshms`` command: maintenance commands run from a terminal.
 
+uv run vshms setup-env        ask a few questions and write the .env settings file (first start)
 uv run vshms create-admin     first-run setup: the default roles and the first administrator
 uv run vshms set-pin NAME     set (or reset) a person's 4-digit PIN (for example a locked-out admin)
 uv run vshms audit verify     check the audit log's hash chain
@@ -21,6 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
+from vshms import envfile
 from vshms.config import Settings, get_settings
 from vshms.core import accounts, audit, auth, backup
 from vshms.core.clock import system_clock
@@ -209,6 +211,8 @@ def main(argv: list[str] | None = None) -> int:
     audit_cmd = commands.add_parser("audit", help="audit log tools")
     audit_sub = audit_cmd.add_subparsers(dest="action", required=True)
     audit_sub.add_parser("verify", help="check the hash chain")
+    env_cmd = commands.add_parser("setup-env", help="ask questions and write the .env file")
+    env_cmd.add_argument("--path", default=".env", help="where to write it (default .env)")
     admin_cmd = commands.add_parser("create-admin", help="first-run setup")
     admin_cmd.add_argument("--username", required=True)
     admin_cmd.add_argument("--name", required=True, help="full name, as shown on screen")
@@ -231,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
     masters_sub.add_parser("list", help="show what is loaded")
     args = parser.parse_args(argv)
 
+    if args.command == "setup-env":  # runs before the settings exist, so it reads none
+        return envfile.setup_env(Path(args.path))
     # These work on the database file itself, so they must not hold it open through an engine.
     if args.command == "backup":
         return backup_now(get_settings(), to=args.to)

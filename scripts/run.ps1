@@ -7,6 +7,8 @@
     http://127.0.0.1:8710/. Press Ctrl+C in this window to stop it.
 
     If uv is not installed yet (a brand-new machine), it runs scripts\setup.ps1 first.
+    If there is no .env settings file yet, it asks a few questions (hospital name, address, a
+    code for this computer, language) and writes one; see "uv run vshms setup-env".
     Packages are brought up to date from the lock file on every start, which takes a second.
     Full guide: docs\SETUP.md
 
@@ -15,6 +17,9 @@
 
 .PARAMETER NoBrowser
     Do not open the browser.
+
+.PARAMETER NoQuestions
+    Do not ask the first-start questions when .env is missing; start with the default settings.
 
 .PARAMETER Reload
     Restart the app whenever you save a Python file (for developers).
@@ -27,6 +32,7 @@
 param(
     [int]$Port = 8710,
     [switch]$NoBrowser,
+    [switch]$NoQuestions,
     [switch]$Reload
 )
 
@@ -76,6 +82,16 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     if (Test-Path $uvDir) { $env:Path = "$uvDir;$env:Path" }
     if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
         Stop-Run 'uv is installed but not on PATH. Open a new window and run this script again.'
+    }
+}
+
+# First start: no settings file yet. Ask a few questions and write .env before the app reads it.
+if (-not (Test-Path '.env')) {
+    if ($NoQuestions -or [Console]::IsInputRedirected) {
+        Write-Host 'No .env settings file: starting with the default settings. To create one: uv run vshms setup-env'
+    } else {
+        & uv run --locked vshms setup-env
+        if ($LASTEXITCODE -ne 0) { Stop-Run 'No settings file was written. Start VSHMS again to answer the questions, or see docs\SETUP.md.' }
     }
 }
 

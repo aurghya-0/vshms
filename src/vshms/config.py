@@ -54,6 +54,10 @@ class Settings(BaseSettings):
     # Names this hospital in synced data (up to 16 letters/digits); empty until sites are paired.
     site_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
+    # Online sync (docs/SYNC.md). The relay's address switches an install to online mode once
+    # sync is built; until then these are only kept. Empty means a fully offline install.
+    cloud_url: str = Field(default="", pattern=r"^(https://[^\s]+)?$")
+    hospital_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
     # Minutes without a click before the screen locks and the PIN is asked for again. A workflow
     # default for a shared reception computer, not a legal value; hospitals may change it.
     idle_lock_minutes: int = Field(default=10, ge=1, le=480)
