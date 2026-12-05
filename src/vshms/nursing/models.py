@@ -21,6 +21,8 @@ class NursingPolicy(SyncBase, Base):
     __tablename__ = "nursing_policy"
 
     temp_unit: Mapped[str] = mapped_column(String(1))  # 'C' or 'F', for entry and display
+    # The hour (Indian time) a chart day starts: intake and output are totalled from it.
+    day_start_hour: Mapped[int] = mapped_column(Integer, default=8, server_default="8")
 
 
 @append_only
@@ -62,13 +64,29 @@ class Spo2Scale(SyncBase, Base):
 
 
 @append_only
+class FluidEntry(SyncBase, Base):
+    """One intake or output. ``volume_ml`` is ``None`` for an output that was not measured (a
+    vomit or a stool), which is then counted as an episode."""
+
+    __tablename__ = "nursing_fluid"
+
+    admission_id: Mapped[str] = mapped_column(ForeignKey("ipd_admission.id"), index=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    kind: Mapped[str] = mapped_column(String(16))  # fluids.Kind
+    volume_ml: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str] = mapped_column(Text, default="")
+    entered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entered_by_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+@append_only
 class NursingVoid(SyncBase, Base):
     """Strikes out one nursing record charted by mistake."""
 
     __tablename__ = "nursing_void"
 
     target_id: Mapped[str] = mapped_column(String(36), unique=True)
-    target_kind: Mapped[str] = mapped_column(String(16))  # vitals | spo2_scale
+    target_kind: Mapped[str] = mapped_column(String(16))  # vitals | spo2_scale | fluid
     reason: Mapped[str] = mapped_column(Text)
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")
