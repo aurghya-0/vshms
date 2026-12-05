@@ -36,6 +36,8 @@ from vshms.ui.routes import render
 router = APIRouter(dependencies=[Depends(require_module("stock"))])
 
 View = Annotated[Principal, Depends(require_ui("stock.view"))]
+# The batch stock card is every movement with its quantity, so it needs the quantities too.
+Quantities = Annotated[Principal, Depends(require_ui("stock.quantities"))]
 Adjust = Annotated[Principal, Depends(require_ui("stock.adjust"))]
 IssueP = Annotated[Principal, Depends(require_ui("stock.issue"))]
 Void = Annotated[Principal, Depends(require_ui("stock.void"))]
@@ -76,6 +78,7 @@ class Overview:
     batches: list[queries.BatchStock] = field(default_factory=list)
     low: list[tuple[queries.ReorderRow, Item]] = field(default_factory=list)
     expired_by_item: dict[str, queries.BatchStock] = field(default_factory=dict)
+    low_item_ids: set[str] = field(default_factory=set)  # at or below the reorder level
 
 
 def build_overview(db: Session, store_id: str, view: str, query: str, today: date) -> Overview:
@@ -95,6 +98,7 @@ def build_overview(db: Session, store_id: str, view: str, query: str, today: dat
         "expired": len(expired),
     }
     overview.value_paise = queries.stock_value_paise(db, store.id, today=today)
+    overview.low_item_ids = {row.item_id for row in low}
     needle = overview.query.lower()
     chosen = {"all": everything, "near": near, "expired": expired}.get(view, [])
     overview.batches = [b for b in chosen if not needle or needle in b.item_name.lower()]
@@ -109,27 +113,29 @@ def build_overview(db: Session, store_id: str, view: str, query: str, today: dat
 
 
 def _overview_response(
-    request: Request, name: str, overview: Overview, today: date, **extra: Any
+    request: Request, name: str, overview: Overview, today: date, user: Principal, **extra: Any
 ) -> Response:
-    return render(request, name, {"o": overview, "on": today, "nav": "stock", **extra})
+    return render(request, name, {"o": overview, "on": today, "nav": "stock",
+                                  "numbers": "stock.quantities" in user.permissions,
+                                  **extra})  # fmt: skip
 
 
 @router.get("/stock", response_class=HTMLResponse)
 def stock_page(
-    request: Request, db: DbSession, _: View, today: Today, store: str = "", view: str = "all",
+    request: Request, db: DbSession, user: View, today: Today, store: str = "", view: str = "all",
     q: str = "",
 ) -> Response:  # fmt: skip
     overview = build_overview(db, store, view, q, today)
-    return _overview_response(request, "stock/overview.html", overview, today)
+    return _overview_response(request, "stock/overview.html", overview, today, user)
 
 
 @router.get("/stock/table", response_class=HTMLResponse)
 def stock_table(
-    request: Request, db: DbSession, _: View, today: Today, store: str = "", view: str = "all",
+    request: Request, db: DbSession, user: View, today: Today, store: str = "", view: str = "all",
     q: str = "",
 ) -> Response:  # fmt: skip
     overview = build_overview(db, store, view, q, today)
-    return _overview_response(request, "stock/_table.html", overview, today)
+    return _overview_response(request, "stock/_table.html", overview, today, user)
 
 
 # ---------------------------------------------------------------- batch stock card
@@ -143,7 +149,7 @@ class CardRow:
 
 @router.get("/stock/batches/{batch_id}", response_class=HTMLResponse)
 def batch_card(
-    request: Request, db: DbSession, _: View, today: Today, batch_id: str, store: str = "",
+    request: Request, db: DbSession, _: Quantities, today: Today, batch_id: str, store: str = "",
     done: str = "", problem: str = "",
 ) -> Response:  # fmt: skip
     batch = db.get(Batch, batch_id)

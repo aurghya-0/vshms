@@ -162,3 +162,24 @@ def test_an_existing_nursing_setting_gets_the_8_am_chart_day(
         ).one()
     engine.dispose()
     assert tuple(row) == ("C", 8)
+
+
+def test_pharmacists_and_managers_keep_seeing_stock_numbers(
+    alembic_config: Config, settings: Settings
+) -> None:
+    command.upgrade(alembic_config, "107ad2a32db9")
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        for code in ("pharmacist", "manager", "nurse"):
+            session.add(accounts.Role(code=code, name=code.title()))
+        session.commit()
+    engine.dispose()
+
+    command.upgrade(alembic_config, "d8d79d299d88")
+
+    engine = make_engine(settings)
+    with make_session_factory(engine)() as session:
+        held = {c: "stock.quantities" in granted(session, c) for c in ("pharmacist", "manager",
+                                                                       "nurse")}  # fmt: skip
+    engine.dispose()
+    assert held == {"pharmacist": True, "manager": True, "nurse": False}

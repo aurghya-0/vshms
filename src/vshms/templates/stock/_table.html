@@ -1,5 +1,10 @@
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import expiry_badge %}
+{% macro stock_status(available, low=True) -%}
+{% if not available %}<span class="badge badge--danger">{{ icon('x') }}{{ _('Out of stock') }}</span>
+{%- elif low %}<span class="badge badge--warn">{{ icon('alert') }}{{ _('Low stock') }}</span>
+{%- else %}<span class="badge badge--ok">{{ icon('check') }}{{ _('In stock') }}</span>{% endif %}
+{%- endmacro %}
 {% set tabs = [('all', _('All stock')), ('low', _('Low stock')), ('near', _('Expiring within 90 days')), ('expired', _('Expired'))] %}
 <nav class="tabs" aria-label="{{ _('Stock views') }}">
   {% for key, label in tabs %}
@@ -9,7 +14,13 @@
 </nav>
 <section class="panel">
 {% if o.view == 'low' %}
-  {% if o.low %}
+  {% if o.low and not numbers %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+    <tbody>{% for row, item in o.low %}<tr>
+      <td><div class="cell-name"><b>{{ item.name }}</b><span>{{ item.generic_name }}</span></div></td>
+      <td>{{ stock_status(row.on_hand > 0) }}</td></tr>{% endfor %}</tbody></table></div>
+  {% elif o.low %}
   <div class="table-wrap"><table class="table">
     <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col" class="num">{{ _('Usable now') }}</th><th scope="col" class="num">{{ _('Reorder at') }}</th><th scope="col" class="num">{{ _('Short by') }}</th></tr></thead>
     <tbody>{% for row, item in o.low %}<tr>
@@ -24,14 +35,15 @@
   {% if o.batches %}
   <div class="table-wrap"><table class="table">
     <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th>
-      <th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value at cost ₹') }}</th></tr></thead>
+      {% if numbers %}<th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value at cost ₹') }}</th>{% else %}<th scope="col">{{ _('Status') }}</th>{% endif %}</tr></thead>
     <tbody>{% for b in o.batches %}<tr>
-      <td><div class="cell-name"><b><a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a></b></div></td>
+      <td><div class="cell-name"><b>{% if numbers %}<a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a>{% else %}{{ b.item_name }}{% endif %}</b></div></td>
       <td>{{ b.batch_no }}</td>
       <td>{{ expiry_badge(b.expiry, on) }}</td>
-      <td class="num">{{ b.on_hand }}<small class="unit">{% if b.pack_size > 1 %}{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}{% else %}{{ b.unit }}{% endif %}</small></td>
+      {% if numbers %}<td class="num">{{ b.on_hand }}<small class="unit">{% if b.pack_size > 1 %}{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}{% else %}{{ b.unit }}{% endif %}</small></td>
       <td class="num">{{ b.mrp_paise|paise }}</td>
-      <td class="num">{{ ((b.on_hand * b.purchase_rate_paise) // b.pack_size)|paise }}</td></tr>{% endfor %}</tbody></table></div>
+      <td class="num">{{ ((b.on_hand * b.purchase_rate_paise) // b.pack_size)|paise }}</td>
+      {%- else %}<td>{{ stock_status(b.on_hand > 0, b.item_id in o.low_item_ids) }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>
   {% else %}
   <div class="empty"><h2>{% if o.query %}{{ _('Nothing matches') }} “{{ o.query }}”{% elif o.view == 'all' %}{{ _('No stock yet') }}{% else %}{{ _('Nothing here') }}{% endif %}</h2>
     <p>{% if o.view == 'all' and not o.query %}{{ _('Receive a delivery to start the stock book.') }} <a href="/stock/receive">{{ _('Receive goods') }}</a>{% else %}{{ _('No batches in this view.') }}{% endif %}</p></div>
