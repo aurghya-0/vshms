@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 from vshms.core import audit
 from vshms.core.clock import INDIA
 from vshms.ipd import admissions as adm
+from vshms.nursing.models import NURSING_POLICY_ID as POLICY_ID
 from vshms.nursing.models import DoseRecord, DrugOrder, DrugOrderStop, NursingPolicy, NursingVoid
 from vshms.nursing.vitals import DEFAULT_TEMP_UNIT, VitalsError, check_moment, live
 
@@ -166,7 +167,7 @@ def set_dose_times(
         raise VitalsError("A dose shows as overdue 5 to 360 minutes after its time")
     row = _policy(session)
     if row is None:
-        row = NursingPolicy(temp_unit=DEFAULT_TEMP_UNIT)
+        row = NursingPolicy(id=POLICY_ID, temp_unit=DEFAULT_TEMP_UNIT)
         session.add(row)
     row.dose_times = _encode(clean)
     row.dose_window_min = window_min

@@ -16,6 +16,7 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from vshms.core import audit
 from vshms.core.append_only import append_only
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -130,7 +131,9 @@ def set_enabled(
             raise ModuleError("At least one module must stay on")
     setting = session.scalars(select(ModuleSetting).where(ModuleSetting.code == code)).first()
     if setting is None:
-        session.add(ModuleSetting(code=code, enabled=enabled, changed_by=actor_id, changed_at=now))
+        same_everywhere = fixed_id(f"module_setting:{code}")
+        session.add(ModuleSetting(id=same_everywhere, code=code, enabled=enabled,
+                                  changed_by=actor_id, changed_at=now))  # fmt: skip
     else:
         setting.enabled, setting.changed_by, setting.changed_at = enabled, actor_id, now
     session.add(ModuleChange(code=code, enabled=enabled, actor_id=actor_id, occurred_at=now))

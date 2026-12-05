@@ -300,3 +300,48 @@ def test_a_pull_without_internet_is_noted(a: Computer, relay: FakeRelay) -> None
     with a.session() as session:
         enrolment = device.current(session)
         assert enrolment is not None and enrolment.offline_since is not None
+
+
+# ---- settings the hospital has one of -----------------------------------------------------------
+
+
+def test_a_one_row_setting_made_on_two_computers_becomes_one_row(a: Computer, b: Computer) -> None:
+    from vshms.nursing import vitals
+    from vshms.nursing.models import NursingPolicy
+
+    with a.session() as session:
+        vitals.change_temp_unit(session, unit="C", actor_id="", now=T0)
+        session.commit()
+    with b.session() as session:
+        vitals.change_temp_unit(session, unit="F", actor_id="", now=T0)  # later
+        session.commit()
+
+    for c in (a, b, a):
+        c.sync()
+
+    for c in (a, b):
+        with c.session() as session:
+            rows = session.scalars(select(NursingPolicy)).all()
+            assert [r.temp_unit for r in rows] == ["F"]
+            assert inbox.parked_count(session) == 0
+
+
+def test_a_module_switched_on_two_computers_is_one_setting(a: Computer, b: Computer) -> None:
+    from vshms.core import modules
+
+    for c, steps in ((a, [False]), (b, [False, True])):  # b's last change is the later one
+        for on in steps:
+            with c.session() as session:
+                modules.set_enabled(session, code="pharmacy", enabled=on, actor_id="", now=T0)
+                session.commit()
+
+    for c in (a, b, a):
+        c.sync()
+
+    for c in (a, b):
+        with c.session() as session:
+            rows = session.scalars(
+                select(modules.ModuleSetting).where(modules.ModuleSetting.code == "pharmacy")
+            ).all()
+            assert [r.enabled for r in rows] == [True]
+            assert inbox.parked_count(session) == 0

@@ -32,6 +32,7 @@ from vshms.ipd.models import (
     IpdCharge,
     IpdPolicy,
 )
+from vshms.ipd.models import IPD_POLICY_ID as POLICY_ID
 
 MAX_QTY = 999
 MAX_RATE_PAISE = 10_000_000 * 100  # one crore: anything above is a typing mistake
@@ -106,7 +107,7 @@ def change_settings(
         raise ChargeError("The grace period is between 0 and 23 hours")
     row = session.scalars(select(IpdPolicy).where(IpdPolicy.deleted.is_(False))).first()
     if row is None:
-        row = IpdPolicy()
+        row = IpdPolicy(id=POLICY_ID)
         session.add(row)
     row.count_rule = CountRule(policy.rule).value
     row.cutoff_hour = policy.cutoff_hour

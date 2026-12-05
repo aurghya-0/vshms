@@ -151,7 +151,7 @@ To check and fix before the first hospital goes live:
 
 - **Fixed (05-12-2026): screens filter by branch.** The OPD queue, the bed board and ward settings show this branch's rows only. OPD tokens are unique per branch and day; the first computer of a branch issues plain tokens (A-07), the others add their code (A2-07), so tokens never clash even offline (owner's choice).
 - **Codes made on two computers clash.** Roles, usernames, item, store, department and service codes are unique. If two computers make the same code while apart, the second is set aside; there is no screen to resolve it yet (PLAN M14 conflict review).
-- **One-row settings.** IPD and nursing policies are "one row for the hospital"; if two computers each make the first row, both exist and the app reads either.
+- **Fixed (05-12-2026): one-row settings.** The IPD and nursing policies and each module's on/off switch have a fixed id (`core.ids.fixed_id`), the same on every computer, so two computers that each make one make the same row and the later edit wins. Migration `e1a5c4d7f6b8` re-keys existing rows and their unsent outbox copies.
 - **Seeded rows.** Default roles are made with random ids at first start. Only one computer may join bringing data, which avoids most clashes, but a computer that ran first-start before connecting has its own roles.
 - **Fixed (05-12-2026): rows made before connecting** take the branch code the install joined (rows and unsent outbox copies), so its wards and stock belong to that branch. Their `device_id` keeps the old code; it is informational only.
 - **The relay address is stored at connection.** If the relay's address changes, connected computers keep the old one.

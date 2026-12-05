@@ -10,8 +10,11 @@ from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Tex
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
+
+NURSING_POLICY_ID = fixed_id("nursing_policy")  # one row for the hospital, the same id everywhere
 
 
 class NursingPolicy(SyncBase, Base):
