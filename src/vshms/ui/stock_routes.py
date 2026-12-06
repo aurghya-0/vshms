@@ -42,6 +42,7 @@ Adjust = Annotated[Principal, Depends(require_ui("stock.adjust"))]
 IssueP = Annotated[Principal, Depends(require_ui("stock.issue"))]
 Void = Annotated[Principal, Depends(require_ui("stock.void"))]
 Receive = Annotated[Principal, Depends(require_ui("stock.receive"))]
+Masters = Annotated[Principal, Depends(require_ui("stock.masters"))]
 
 VIEWS = ("all", "low", "near", "expired")
 KIND_LABELS = {
@@ -214,6 +215,26 @@ async def count_batch(
     return _back(batch_id, store_id, done=message)
 
 
+@router.post("/stock/batches/{batch_id}/mrp")
+async def set_batch_mrp(
+    request: Request, db: DbSession, user: Masters, now: Now, batch_id: str
+) -> Response:
+    """Give a batch its MRP, or correct one; past sales keep the MRP they were sold at."""
+    form = await request.form()
+    store_id = formparse.text(form, "store")
+    try:
+        mrp = stockfmt.parse_paise(formparse.text(form, "mrp"))
+        changed = services.set_batch_mrp(
+            db, batch_id=batch_id, mrp_paise=mrp, reason=formparse.text(form, "reason"),
+            actor_id=user.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except (StockError, ValueError) as error:
+        db.rollback()
+        return _back(batch_id, store_id, problem=str(error))
+    return _back(batch_id, store_id, done="MRP saved." if changed else "No changes.")
+
+
 @router.post("/stock/batches/{batch_id}/write-off")
 async def write_off_batch(
     request: Request, db: DbSession, user: Adjust, now: Now, batch_id: str
@@ -366,8 +387,10 @@ def _default_row(db: Session, item: Item, today: date) -> ReceiveRow:
     )
     row = ReceiveRow(item)
     if latest is not None:
-        row.mrp = f"{stockfmt.paise_to_rupees(latest.mrp_paise)}"
-        row.rate = f"{stockfmt.paise_to_rupees(latest.purchase_rate_paise)}"
+        # An unpriced batch leaves the box empty rather than suggesting "0.00".
+        row.mrp = f"{stockfmt.paise_to_rupees(latest.mrp_paise)}" if latest.mrp_paise else ""
+        if latest.purchase_rate_paise:
+            row.rate = f"{stockfmt.paise_to_rupees(latest.purchase_rate_paise)}"
     return row
 
 
@@ -482,8 +505,8 @@ def validate_receive(db: Session, form: ReceiveForm, today: date) -> list[servic
             expiry = stockfmt.parse_expiry(row.expiry)
             packs = stockfmt.parse_count(row.packs)
             free = stockfmt.parse_count(row.free or "0", minimum=0)
-            mrp = stockfmt.parse_paise(row.mrp)
-            rate = stockfmt.parse_paise(row.rate)
+            mrp = stockfmt.parse_paise(row.mrp, default=0)  # optional: blank is "no MRP yet"
+            rate = stockfmt.parse_paise(row.rate, default=0)
         except ValueError as error:
             row.error = str(error)
             continue

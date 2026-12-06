@@ -62,11 +62,15 @@ class DispensedLine:
     batch_no: str
     expiry: date
     quantity: int
-    mrp_paise_per_pack: int
+    mrp_paise_per_pack: int  # 0: the batch has no MRP yet
     pack_size: int
-    amount_paise: int  # MRP for this quantity, GST-inclusive
-    gst_rate_bp: int
+    amount_paise: int  # MRP for this quantity, GST-inclusive; 0 when not priced
+    gst_rate_bp: int | None  # None only on a line that is not priced
     movement_id: str
+
+    @property
+    def priced(self) -> bool:
+        return self.mrp_paise_per_pack > 0
 
 
 @dataclass
@@ -76,7 +80,12 @@ class Dispense:
 
     @property
     def total_paise(self) -> int:
+        """The priced lines only: a line not priced has no amount."""
         return sum(line.amount_paise for line in self.lines)
+
+    @property
+    def priced(self) -> bool:
+        return any(line.priced for line in self.lines)
 
 
 def _store(session: Session, store_id: str) -> Store:
@@ -99,6 +108,7 @@ def dispense(
     prescription_ref: str = "",
     second_signer_id: str = "",
     may_dispense_scheduled: bool,
+    priced_only: bool = False,
 ) -> Dispense:
     """Sell or dispense medicines, earliest-expiry batch first.
 
@@ -106,6 +116,9 @@ def dispense(
     patient, a prescriber and a prescription reference; NDPS also needs a second signer.
     ``may_dispense_scheduled`` says whether the person dispensing may hand out scheduled drugs at
     all (the ``pharmacy.dispense_scheduled`` permission; pharmacists by default).
+    A batch without an MRP is dispensed with no amount, unless ``priced_only`` (an inpatient
+    bill must never carry an unpriced medicine). The item's GST rate is needed only when a
+    priced batch is used.
     Everything is checked before any stock moves, and a failure rolls nothing back by itself:
     the caller rolls back the session on any ``StockError``.
     """
@@ -122,7 +135,10 @@ def dispense(
             raise StockError("Unknown or inactive item")
         if request.quantity <= 0:
             raise StockError(f"{item.name}: quantity must be positive")
-        if item.gst_rate_bp is None:
+        unpriced, priced = _batches_to_use(session, store_id, item, request.quantity, today)
+        if priced_only and unpriced:
+            raise StockError(f"{item.name}: set the MRP for batch {unpriced[0]} first")
+        if priced and item.gst_rate_bp is None:
             raise StockError(f"{item.name}: set the GST rate in the item master before selling")
         if item.schedule != DrugSchedule.NONE and not may_dispense_scheduled:
             raise StockError(
@@ -168,8 +184,26 @@ def dispense(
     return result
 
 
+def _batches_to_use(
+    session: Session, store_id: str, item: Item, quantity: int, today: date
+) -> tuple[list[str], list[str]]:
+    """The batch numbers FEFO would draw this quantity from, split into (not priced, priced)."""
+    from vshms.stock.services import usable_batches
+
+    unpriced: list[str] = []
+    priced: list[str] = []
+    remaining = quantity
+    for batch, on_hand in usable_batches(session, store_id, item.id, today):
+        if remaining <= 0:
+            break
+        (priced if batch.mrp_paise else unpriced).append(batch.batch_no)
+        remaining -= on_hand
+    return unpriced, priced
+
+
 def _line(item: Item, batch: Batch, allocation: Allocation) -> DispensedLine:
-    assert item.gst_rate_bp is not None  # noqa: S101 - checked before any stock moved
+    if batch.mrp_paise:
+        assert item.gst_rate_bp is not None  # noqa: S101 - checked before any stock moved
     return DispensedLine(
         item_id=item.id,
         item_name=item.name,
@@ -180,7 +214,7 @@ def _line(item: Item, batch: Batch, allocation: Allocation) -> DispensedLine:
         mrp_paise_per_pack=batch.mrp_paise,
         pack_size=item.pack_size,
         amount_paise=unit_price_paise(batch.mrp_paise, item.pack_size, allocation.quantity),
-        gst_rate_bp=item.gst_rate_bp,
+        gst_rate_bp=item.gst_rate_bp if batch.mrp_paise else None,
         movement_id=allocation.movement_id,
     )
 
@@ -329,6 +363,7 @@ class QuoteLine:
     usable: int
     amount_paise: int  # GST-inclusive MRP, priced batch by batch as FEFO would pick them
     batches: list[tuple[str, date, int]]  # (batch no, expiry, units) in FEFO order
+    unpriced: int = 0  # units drawn from batches that have no MRP yet (no amount for them)
 
     @property
     def short(self) -> bool:
@@ -347,7 +382,7 @@ def quote_dispense(
         if item is None or request.quantity <= 0:
             continue
         remaining = request.quantity
-        amount = 0
+        amount = unpriced = 0
         used: list[tuple[str, date, int]] = []
         batches = usable_batches(session, store_id, item.id, today)
         for batch, on_hand in batches:
@@ -355,9 +390,11 @@ def quote_dispense(
             if take <= 0:
                 break
             amount += unit_price_paise(batch.mrp_paise, item.pack_size, take)
+            unpriced += 0 if batch.mrp_paise else take
             used.append((batch.batch_no, batch.expiry, take))
             remaining -= take
-        quote.append(QuoteLine(item, request.quantity, sum(q for _, q in batches), amount, used))
+        usable = sum(q for _, q in batches)
+        quote.append(QuoteLine(item, request.quantity, usable, amount, used, unpriced))
     return quote
 
 
@@ -369,10 +406,11 @@ class SaleLine:
     expiry: date
     quantity: int
     returned: int
-    amount_paise: int
+    amount_paise: int  # 0 when the batch had no MRP at the time of sale
     pack_size: int
     when: datetime
     sold_by: str
+    priced: bool = True
 
 
 def sale_lines(session: Session, dispense_id: str) -> list[SaleLine]:
@@ -397,11 +435,14 @@ def sale_lines(session: Session, dispense_id: str) -> list[SaleLine]:
             )
         )
         units = -sale.quantity
+        # The MRP the sale was made at; older sales did not store it, but their batch's MRP
+        # could not change then, so the batch still has it.
+        mrp = batch.mrp_paise if sale.mrp_paise is None else sale.mrp_paise
         lines.append(
             SaleLine(
                 sale.id, item.name, batch.batch_no, batch.expiry, units, returned,
-                unit_price_paise(batch.mrp_paise, item.pack_size, units), item.pack_size,
-                sale.occurred_at, sale.actor_id,
+                unit_price_paise(mrp, item.pack_size, units), item.pack_size,
+                sale.occurred_at, sale.actor_id, priced=mrp > 0,
             )
         )  # fmt: skip
     return lines

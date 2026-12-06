@@ -37,10 +37,10 @@ class DispensedLineOut(BaseModel):
     batch_no: str
     expiry: date
     quantity: int
-    mrp_paise_per_pack: int
+    mrp_paise_per_pack: int  # 0: not priced
     pack_size: int
     amount_paise: int
-    gst_rate_bp: int
+    gst_rate_bp: int | None  # None on a line whose batch has no MRP yet (no amount)
     movement_id: str
 
 

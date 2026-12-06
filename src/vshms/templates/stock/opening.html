@@ -72,7 +72,7 @@
     <tr><td><code>batch_no</code> <span class="req">*</span></td><td>{{ _('The batch number printed on the strip.') }}</td></tr>
     <tr><td><code>expiry</code> <span class="req">*</span></td><td>{{ _('31-03-2028, or a month such as 03/2028 (read as the last day of the month).') }}</td></tr>
     <tr><td><code>quantity</code> <span class="req">*</span></td><td>{{ _('Loose units on the shelf: tablets, ml or pieces. Two strips of 10 is 20.') }}</td></tr>
-    <tr><td><code>mrp</code></td><td>{{ _('MRP in rupees for one pack, as printed. Needed for a pharmacy store.') }}</td></tr>
+    <tr><td><code>mrp</code></td><td>{{ _('MRP in rupees for one pack, as printed. Optional: a batch without one is given with no amount until its MRP is set on the stock card.') }}</td></tr>
     <tr><td><code>purchase_rate</code></td><td>{{ _('What one pack cost, before GST. Optional.') }}</td></tr>
     <tr><td><code>code</code></td><td>{{ _('The item code in VSHMS, if the medicine is already there. Optional; it is matched before the name.') }}</td></tr>
     <tr><td><code>composition</code></td><td>{{ _('For a new medicine: what is in it, such as Paracetamol 500 mg. Needed for a new pharmacy medicine.') }}</td></tr>

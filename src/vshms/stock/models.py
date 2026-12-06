@@ -111,7 +111,7 @@ class Batch(SyncBase, Base):
     item_id: Mapped[str] = mapped_column(ForeignKey("stock_item.id"), index=True)
     batch_no: Mapped[str] = mapped_column(String(40))
     expiry: Mapped[date] = mapped_column(Date)  # last day the batch may be used
-    mrp_paise: Mapped[int] = mapped_column(Integer, default=0)  # per pack
+    mrp_paise: Mapped[int] = mapped_column(Integer, default=0)  # per pack; 0 = not priced yet
     purchase_rate_paise: Mapped[int] = mapped_column(Integer, default=0)  # per pack, before GST
 
     item: Mapped[Item] = relationship(back_populates="batches")
@@ -140,6 +140,10 @@ class StockMovement(SyncBase, Base):
     amends_id: Mapped[str | None] = mapped_column(
         ForeignKey("stock_movement.id"), nullable=True, unique=True
     )
+    # A sale's MRP per pack as it was when sold (0: the batch had no MRP yet), so setting or
+    # correcting a batch's MRP later never changes a past sale. Empty on other kinds and on
+    # sales recorded before this column existed (their batch's MRP could not change then).
+    mrp_paise: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 @append_only

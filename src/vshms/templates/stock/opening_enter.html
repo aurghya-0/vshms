@@ -67,7 +67,7 @@
       <div class="field c3">{{ text('batch_no', _('Batch number'), v.get('batch_no', ''), True, '', 'maxlength="40"' ~ (' autofocus' if item or problem else '')) }}</div>
       <div class="field c3">{{ text('expiry', _('Expiry'), v.get('expiry', ''), True, _('As printed: 03/2028 or 31-03-2028'), 'placeholder="MM/YYYY"') }}</div>
       <div class="field c2">{{ text('quantity', _('Loose units'), v.get('quantity', ''), True, (item.unit if item else _('tablets, ml or pieces')), 'inputmode="numeric"') }}</div>
-      <div class="field c2">{{ text('mrp', _('MRP ₹ per pack'), v.get('mrp', ''), store.kind == 'pharmacy', '', 'inputmode="decimal"') }}</div>
+      <div class="field c2">{{ text('mrp', _('MRP ₹ per pack'), v.get('mrp', ''), False, _('Leave empty if not known yet.'), 'inputmode="decimal"') }}</div>
       <div class="field c2">{{ text('purchase_rate', _('Cost ₹ per pack'), v.get('purchase_rate', ''), False, _('optional, before GST'), 'inputmode="decimal"') }}</div>
     </div>
     <p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add to stock') }}</button> <a class="btn btn--ghost" href="/stock/opening/enter?store={{ store.id }}">{{ _('Cancel') }}</a></p>

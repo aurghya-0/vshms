@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 09:25+0530\n"
+"POT-Creation-Date: 2026-12-06 09:49+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -800,6 +800,9 @@ msgstr ""
 msgid "Correct"
 msgstr ""
 
+msgid "Correct the MRP"
+msgstr ""
+
 msgid "Cost ₹ per pack"
 msgstr ""
 
@@ -1543,6 +1546,9 @@ msgstr ""
 msgid "Issued"
 msgstr ""
 
+msgid "Issued without prices: these medicines had no MRP."
+msgstr ""
+
 msgid ""
 "It cannot be undone; the computer must be connected again with the "
 "hospital password."
@@ -1613,6 +1619,9 @@ msgid ""
 "set."
 msgstr ""
 
+msgid "Leave empty if not known yet."
+msgstr ""
+
 msgid "Leave empty if the hospital is not registered."
 msgstr ""
 
@@ -1641,6 +1650,9 @@ msgid "Lines already entered for days that no longer apply are reversed then."
 msgstr ""
 
 msgid "Lines sold"
+msgstr ""
+
+msgid "Lines without an MRP have no amount."
 msgstr ""
 
 msgid ""
@@ -1672,10 +1684,15 @@ msgstr ""
 msgid "MRP"
 msgstr ""
 
-msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
+msgid ""
+"MRP in rupees for one pack, as printed. Optional: a batch without one is "
+"given with no amount until its MRP is set on the stock card."
 msgstr ""
 
 msgid "MRP of"
+msgstr ""
+
+msgid "MRP per pack"
 msgstr ""
 
 msgid "MRP ₹"
@@ -1752,6 +1769,11 @@ msgid ""
 msgstr ""
 
 msgid "Medicines on this sale"
+msgstr ""
+
+msgid ""
+"Medicines without an MRP are given with no amount. Set the MRP on the "
+"stock card."
 msgstr ""
 
 msgid "Medium"
@@ -1896,6 +1918,12 @@ msgid "New sale"
 msgstr ""
 
 msgid "Newest first."
+msgstr ""
+
+msgid "No MRP when it was given"
+msgstr ""
+
+msgid "No MRP yet"
 msgstr ""
 
 msgid "No OPD bills yet."
@@ -2206,6 +2234,9 @@ msgid "Online sync"
 msgstr ""
 
 msgid "Only"
+msgstr ""
+
+msgid "Only later sales use it. Past sales keep the MRP they were sold at."
 msgstr ""
 
 msgid "Only new sales use the new rate; past bills keep theirs."
@@ -2668,6 +2699,9 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
+msgid "Save MRP"
+msgstr ""
+
 msgid "Save PIN and sign in"
 msgstr ""
 
@@ -2807,6 +2841,9 @@ msgid "Services"
 msgstr ""
 
 msgid "Services on this bill"
+msgstr ""
+
+msgid "Set MRP"
 msgstr ""
 
 msgid "Set PIN"
@@ -3367,6 +3404,9 @@ msgid ""
 "the internet. Then you choose a PIN for this computer."
 msgstr ""
 
+msgid "Typed wrong at receiving"
+msgstr ""
+
 msgid "UHID"
 msgstr ""
 
@@ -3842,6 +3882,9 @@ msgid "usable"
 msgstr ""
 
 msgid "waiting"
+msgstr ""
+
+msgid "without MRP"
 msgstr ""
 
 msgid "years"

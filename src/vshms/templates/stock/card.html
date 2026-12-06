@@ -26,7 +26,16 @@
   </section>
   <aside class="summary" aria-label="{{ _('Actions') }}">
     <dl><div class="row net"><dt>{{ _('On hand') }}</dt><dd>{{ on_hand }} {{ item.unit }}</dd></div>
-      {% if item.pack_size > 1 %}<div class="row"><dt>{{ _('In packs') }}</dt><dd>{{ on_hand|pack_text(item.pack_size) or _('loose') }}</dd></div>{% endif %}</dl>
+      {% if item.pack_size > 1 %}<div class="row"><dt>{{ _('In packs') }}</dt><dd>{{ on_hand|pack_text(item.pack_size) or _('loose') }}</dd></div>{% endif %}
+      {% if store.kind == 'pharmacy' %}<div class="row"><dt>{{ _('MRP per pack') }}</dt><dd>{% if batch.mrp_paise %}₹{{ batch.mrp_paise|paise }}{% else %}<span class="badge">{{ _('No MRP yet') }}</span>{% endif %}</dd></div>{% endif %}</dl>
+    {% if store.kind == 'pharmacy' and can_manage_masters %}
+    <form method="post" action="/stock/batches/{{ batch.id }}/mrp"><input type="hidden" name="store" value="{{ store.id }}">
+      <h3>{{ _('Set MRP') if not batch.mrp_paise else _('Correct the MRP') }}</h3>
+      <div class="field"><label for="mrp">{{ _('MRP ₹ per pack') }}</label><input id="mrp" class="input input--num" name="mrp" inputmode="decimal" required value="{{ batch.mrp_paise|paise if batch.mrp_paise }}"></div>
+      {% if batch.mrp_paise %}<div class="field"><label for="mrp-reason">{{ _('Reason') }}</label><input id="mrp-reason" class="input" name="reason" required maxlength="200" placeholder="{{ _('Typed wrong at receiving') }}"></div>{% endif %}
+      <p class="hint">{{ _('Only later sales use it. Past sales keep the MRP they were sold at.') }}</p>
+      <button class="btn btn--sm btn--primary" type="submit">{{ _('Save MRP') }}</button></form>
+    {% endif %}
     <form method="post" action="/stock/batches/{{ batch.id }}/count"><input type="hidden" name="store" value="{{ store.id }}">
       <h3>{{ _('Stock count') }}</h3>
       <div class="field"><label for="counted">{{ _('Counted on the shelf') }} ({{ item.unit }})</label><input id="counted" class="input input--num" name="counted" inputmode="numeric" required></div>

@@ -57,6 +57,7 @@ def issue(
             patient=pharmacy.PatientRef(patient.id, patient.name, patient.address),
             prescriber=prescriber, prescription_ref=prescription_ref,
             second_signer_id=second_signer_id, may_dispense_scheduled=may_dispense_scheduled,
+            priced_only=True,  # an inpatient bill never carries a medicine without a price
         )  # fmt: skip
     except StockError as error:
         raise MedicineError(str(error)) from error

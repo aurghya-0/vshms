@@ -267,6 +267,7 @@ def record_movement(
         reason=reason,
         reference=reference,
         amends_id=amends_id,
+        mrp_paise=batch.mrp_paise if kind == MovementKind.SALE else None,
     )
     session.add(movement)
     session.flush()
@@ -299,9 +300,46 @@ def get_or_create_batch(
         return batch
     if batch.expiry != expiry:
         raise StockError(f"Batch {batch_no} already exists with a different expiry date")
-    if batch.mrp_paise != mrp_paise:
-        raise StockError(f"Batch {batch_no} already exists with a different MRP")
+    if mrp_paise and not batch.mrp_paise:
+        batch.mrp_paise = mrp_paise  # the first MRP for a batch received without one
+    elif mrp_paise and batch.mrp_paise != mrp_paise:
+        raise StockError(
+            f"Batch {batch_no} already exists with a different MRP; correct it on the stock "
+            "card first if the old one was wrong"
+        )
     return batch
+
+
+MAX_PRICE_REASON = 200
+
+
+def set_batch_mrp(
+    session: Session, *, batch_id: str, mrp_paise: int, reason: str, actor_id: str, now: datetime
+) -> bool:
+    """Give a batch its MRP (per pack), or correct one. Past sales keep the MRP they were sold at
+    (``StockMovement.mrp_paise``) and IPD bills keep their own amounts, so only later sales use
+    it. Changing an MRP that was already set needs a reason. Returns False when nothing changed."""
+    batch = session.get(Batch, batch_id)
+    if batch is None:
+        raise StockError("Unknown batch")
+    if mrp_paise <= 0:
+        raise StockError("Type an MRP above 0")
+    why = " ".join(reason.split())
+    if len(why) > MAX_PRICE_REASON:
+        raise StockError(f"Keep the reason under {MAX_PRICE_REASON} characters")
+    if batch.mrp_paise == mrp_paise:
+        return False
+    if batch.mrp_paise and not why:
+        raise StockError("Say why the MRP is being changed")
+    before = batch.mrp_paise
+    batch.mrp_paise = mrp_paise
+    session.flush()
+    audit.record(
+        session, action="stock.batch_mrp_set", now=now, actor_id=actor_id,
+        entity_type="stock_batch", entity_id=batch.id,
+        detail={"from_paise": before, "to_paise": mrp_paise, "reason": why},
+    )  # fmt: skip
+    return True
 
 
 def receive_goods(

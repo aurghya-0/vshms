@@ -42,7 +42,7 @@
             <td>{{ line.item_name }}</td>
             <td>{{ line.batch_no }} <span class="muted">· {{ line.expiry|expiry_mmyy }}</span></td>
             <td class="num">{{ line.quantity }}{% if line.returned %}<br><span class="badge">{{ icon('undo') }}{{ line.returned }} {{ _('taken back') }}</span>{% endif %}</td>
-            <td class="num"><strong>{{ line.amount_paise|paise }}</strong></td>
+            <td class="num">{% if line.priced %}<strong>{{ line.amount_paise|paise }}</strong>{% else %}<span class="faint" title="{{ _('No MRP when it was given') }}" aria-label="{{ _('not priced') }}">–</span>{% endif %}</td>
             <td class="actions">
               {% if line.quantity - line.returned > 0 %}
               <details class="take-back">
@@ -67,8 +67,12 @@
   </section>
 
   <aside class="summary" aria-label="{{ _('Sale total') }}">
+    {% if lines|selectattr('priced')|list %}
     <dl><div class="row net"><dt>{{ _('Total') }}</dt><dd>₹{{ total_paise|paise }}</dd></div></dl>
-    <p class="hint" style="margin: 0">{{ _('MRP, GST included.') }}</p>
+    <p class="hint" style="margin: 0">{{ _('MRP, GST included.') }}{% if lines|rejectattr('priced')|list %} {{ _('Lines without an MRP have no amount.') }}{% endif %}</p>
+    {% else %}
+    <p class="hint" style="margin: 0">{{ _('Issued without prices: these medicines had no MRP.') }}</p>
+    {% endif %}
     <a class="btn btn--primary" href="/pharmacy">{{ icon('pill') }}{{ _('New sale') }}</a>
     <a class="btn btn--ghost" href="/stock">{{ icon('boxes') }}{{ _('View stock') }}</a>
   </aside>

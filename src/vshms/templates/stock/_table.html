@@ -41,7 +41,7 @@
       <td>{{ b.batch_no }}</td>
       <td>{{ expiry_badge(b.expiry, on) }}</td>
       {% if numbers %}<td class="num">{{ b.on_hand }}<small class="unit">{% if b.pack_size > 1 %}{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}{% else %}{{ b.unit }}{% endif %}</small></td>
-      <td class="num">{{ b.mrp_paise|paise }}</td>
+      <td class="num">{% if b.mrp_paise %}{{ b.mrp_paise|paise }}{% else %}<span class="faint" title="{{ _('No MRP yet') }}" aria-label="{{ _('No MRP yet') }}">–</span>{% endif %}</td>
       <td class="num">{{ ((b.on_hand * b.purchase_rate_paise) // b.pack_size)|paise }}</td>
       {%- else %}<td>{{ stock_status(b.on_hand > 0, b.item_id in o.low_item_ids) }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>
   {% else %}

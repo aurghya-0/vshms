@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 09:25+0530\n"
+"POT-Creation-Date: 2026-12-06 09:49+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -833,6 +833,9 @@ msgstr "प्रतीचा प्रकार"
 msgid "Correct"
 msgstr ""
 
+msgid "Correct the MRP"
+msgstr "एमआरपी दुरुस्त करा"
+
 msgid "Cost ₹ per pack"
 msgstr "किंमत ₹ प्रति पॅक"
 
@@ -1609,6 +1612,9 @@ msgstr "टोकन द्या"
 msgid "Issued"
 msgstr ""
 
+msgid "Issued without prices: these medicines had no MRP."
+msgstr "किंमतीशिवाय दिली: या औषधांची एमआरपी नव्हती."
+
 msgid ""
 "It cannot be undone; the computer must be connected again with the "
 "hospital password."
@@ -1683,6 +1689,9 @@ msgstr ""
 "अजून माहीत नसल्यास रिकामे ठेवा. दर ठरेपर्यंत विक्रीत वस्तूची किंमत लावली "
 "जाणार नाही."
 
+msgid "Leave empty if not known yet."
+msgstr "अजून माहीत नसल्यास रिकामे ठेवा."
+
 msgid "Leave empty if the hospital is not registered."
 msgstr "रुग्णालय नोंदणीकृत नसल्यास रिकामे ठेवा."
 
@@ -1712,6 +1721,9 @@ msgstr "आता लागू नसलेल्या दिवसांच्
 
 msgid "Lines sold"
 msgstr ""
+
+msgid "Lines without an MRP have no amount."
+msgstr "एमआरपी नसलेल्या ओळींना रक्कम नाही."
 
 msgid ""
 "Load the stock already on your shelves from a CSV file, saved from Excel "
@@ -1745,11 +1757,18 @@ msgstr "कमी–मध्यम: एका लक्षणात 3"
 msgid "MRP"
 msgstr "एमआरपी"
 
-msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
-msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
+msgid ""
+"MRP in rupees for one pack, as printed. Optional: a batch without one is "
+"given with no amount until its MRP is set on the stock card."
+msgstr ""
+"एका पॅकची छापील एमआरपी, रुपयांत. ऐच्छिक: एमआरपी नसलेली बॅच स्टॉक कार्डवर "
+"एमआरपी भरेपर्यंत रकमेशिवाय दिली जाते."
 
 msgid "MRP of"
 msgstr ""
+
+msgid "MRP per pack"
+msgstr "प्रति पॅक एमआरपी"
 
 msgid "MRP ₹"
 msgstr ""
@@ -1830,6 +1849,11 @@ msgstr ""
 
 msgid "Medicines on this sale"
 msgstr ""
+
+msgid ""
+"Medicines without an MRP are given with no amount. Set the MRP on the "
+"stock card."
+msgstr "एमआरपी नसलेली औषधे रकमेशिवाय दिली जातात. स्टॉक कार्डवर एमआरपी भरा."
 
 msgid "Medium"
 msgstr "मध्यम"
@@ -1974,6 +1998,12 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "No MRP when it was given"
+msgstr "देताना एमआरपी नव्हती"
+
+msgid "No MRP yet"
+msgstr "अजून एमआरपी नाही"
 
 msgid "No OPD bills yet."
 msgstr "अद्याप ओपीडी बिल नाही."
@@ -2288,6 +2318,11 @@ msgstr "ऑनलाइन सिंक"
 
 msgid "Only"
 msgstr ""
+
+msgid "Only later sales use it. Past sales keep the MRP they were sold at."
+msgstr ""
+"ही फक्त पुढील विक्रीला लागू होईल. मागील विक्री ज्या एमआरपीने झाली तीच "
+"राहील."
 
 msgid "Only new sales use the new rate; past bills keep theirs."
 msgstr ""
@@ -2751,6 +2786,9 @@ msgstr ""
 msgid "Save"
 msgstr "जतन करा"
 
+msgid "Save MRP"
+msgstr "एमआरपी जतन करा"
+
 msgid "Save PIN and sign in"
 msgstr "PIN सेव्ह करा आणि साइन इन करा"
 
@@ -2894,6 +2932,9 @@ msgstr "सेवा"
 
 msgid "Services on this bill"
 msgstr "या बिलावरील सेवा"
+
+msgid "Set MRP"
+msgstr "एमआरपी भरा"
 
 msgid "Set PIN"
 msgstr "PIN सेट करा"
@@ -3484,6 +3525,9 @@ msgstr ""
 "तुमचे युजरनेम आणि पासवर्ड टाका. ते ऑनलाइन तपासले जातात, म्हणून इंटरनेट "
 "लागते. मग तुम्ही या संगणकासाठी PIN निवडाल."
 
+msgid "Typed wrong at receiving"
+msgstr "माल घेताना चुकीची लिहिली"
+
 msgid "UHID"
 msgstr "UHID"
 
@@ -3966,6 +4010,9 @@ msgstr "वापरण्यायोग्य"
 msgid "waiting"
 msgstr "प्रतीक्षेत"
 
+msgid "without MRP"
+msgstr "एमआरपीशिवाय"
+
 msgid "years"
 msgstr "वर्षे"
 
@@ -3992,6 +4039,9 @@ msgstr "वर्षे"
 #~ " Only the administrator can change "
 #~ "them later."
 #~ msgstr "PIN, पासवर्ड किंवा दोन्ही द्या. नंतर फक्त प्रशासक ते बदलू शकतो."
+
+#~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
+#~ msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
 
 #~ msgid "No one has a PIN yet. Sign in with your password."
 #~ msgstr "अजून कोणाचाही पिन नाही. तुमच्या पासवर्डने साइन इन करा."

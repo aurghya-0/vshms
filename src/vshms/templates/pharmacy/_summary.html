@@ -11,11 +11,14 @@
     </select>
   </div>
   {% endif %}
+  {% set unpriced_lines = c.lines|rejectattr('short')|selectattr('unpriced')|list %}
+  {% set priced_any = c.lines|rejectattr('short')|selectattr('amount_paise')|list %}
   <dl>
     <div class="row"><dt>{{ _('Medicines') }}</dt><dd>{{ c.lines|length }}</dd></div>
-    <div class="row net"><dt>{{ _('Total') }}</dt><dd>₹{{ c.total_paise|paise }}</dd></div>
+    {% if priced_any or not unpriced_lines %}<div class="row net"><dt>{{ _('Total') }}</dt><dd>₹{{ c.total_paise|paise }}</dd></div>{% endif %}
   </dl>
-  <p class="hint" style="margin: 0">{{ _('Prices are the printed MRP, GST included.') }}</p>
+  {% if priced_any or not unpriced_lines %}<p class="hint" style="margin: 0">{{ _('Prices are the printed MRP, GST included.') }}</p>{% endif %}
+  {% if unpriced_lines %}<p class="hint" style="margin: 0">{{ _('Medicines without an MRP are given with no amount. Set the MRP on the stock card.') }}</p>{% endif %}
 
   {% if short_lines %}
   <div class="notice notice--danger" role="alert">

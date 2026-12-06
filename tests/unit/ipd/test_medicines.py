@@ -60,6 +60,20 @@ def test_issued_medicines_leave_stock_and_appear_on_the_account(
     assert charges.total_paise(session, admission.id) == 3000
 
 
+def test_a_medicine_without_an_mrp_is_not_charged_to_an_inpatient(
+    session: Session, admission: Admission, pharmacy: Store, supplier: Supplier
+) -> None:
+    """The bill never carries a hidden 0 medicine line (owner's decision, 06-12-2026)."""
+    item = make_item(session, "NOPRICE")
+    receive(session, pharmacy, supplier, item, quantity=100, batch_no="N1", mrp_paise=0)
+
+    with pytest.raises(medicines.MedicineError, match="set the MRP for batch N1 first"):
+        issue(session, admission, pharmacy, item, 10)
+
+    assert queries.on_hand(session, pharmacy.id, item.id) == 100
+    assert charges.total_paise(session, admission.id) == 0
+
+
 def test_scheduled_drugs_still_need_a_pharmacist_and_a_prescription(
     session: Session, admission: Admission, pharmacy: Store, supplier: Supplier
 ) -> None:

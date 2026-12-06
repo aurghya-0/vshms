@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 09:25+0530\n"
+"POT-Creation-Date: 2026-12-06 09:49+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -829,6 +829,9 @@ msgstr "কপির ধরন"
 msgid "Correct"
 msgstr ""
 
+msgid "Correct the MRP"
+msgstr "এমআরপি ঠিক করুন"
+
 msgid "Cost ₹ per pack"
 msgstr "খরচ ₹ প্রতি প্যাক"
 
@@ -1600,6 +1603,9 @@ msgstr "টোকেন দিন"
 msgid "Issued"
 msgstr ""
 
+msgid "Issued without prices: these medicines had no MRP."
+msgstr "দাম ছাড়া দেওয়া হয়েছে: এই ওষুধগুলির এমআরপি ছিল না।"
+
 msgid ""
 "It cannot be undone; the computer must be connected again with the "
 "hospital password."
@@ -1676,6 +1682,9 @@ msgstr ""
 "এখনও জানা না থাকলে ফাঁকা রাখুন। হার নির্ধারণ না হওয়া পর্যন্ত বিক্রিতে "
 "দাম ধরা হবে না।"
 
+msgid "Leave empty if not known yet."
+msgstr "এখনও জানা না থাকলে ফাঁকা রাখুন।"
+
 msgid "Leave empty if the hospital is not registered."
 msgstr "হাসপাতাল নিবন্ধিত না হলে ফাঁকা রাখুন।"
 
@@ -1705,6 +1714,9 @@ msgstr "যে দিনগুলো আর প্রযোজ্য নয়, 
 
 msgid "Lines sold"
 msgstr ""
+
+msgid "Lines without an MRP have no amount."
+msgstr "যে লাইনের এমআরপি নেই, তার কোনো টাকা ধরা হয়নি।"
 
 msgid ""
 "Load the stock already on your shelves from a CSV file, saved from Excel "
@@ -1738,11 +1750,18 @@ msgstr "কম–মাঝারি: একটি লক্ষণে 3"
 msgid "MRP"
 msgstr "এমআরপি"
 
-msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
-msgstr "এক প্যাকের MRP টাকায়, যেমন ছাপা আছে। ফার্মেসি স্টোরের জন্য দরকার।"
+msgid ""
+"MRP in rupees for one pack, as printed. Optional: a batch without one is "
+"given with no amount until its MRP is set on the stock card."
+msgstr ""
+"এক প্যাকের ছাপা এমআরপি, টাকায়। ঐচ্ছিক: এমআরপি ছাড়া ব্যাচ স্টক কার্ডে "
+"এমআরপি না বসানো পর্যন্ত টাকা ছাড়াই দেওয়া হয়।"
 
 msgid "MRP of"
 msgstr ""
+
+msgid "MRP per pack"
+msgstr "প্রতি প্যাক এমআরপি"
 
 msgid "MRP ₹"
 msgstr ""
@@ -1823,6 +1842,11 @@ msgstr ""
 
 msgid "Medicines on this sale"
 msgstr ""
+
+msgid ""
+"Medicines without an MRP are given with no amount. Set the MRP on the "
+"stock card."
+msgstr "এমআরপি ছাড়া ওষুধ টাকা ছাড়াই দেওয়া হয়। স্টক কার্ডে এমআরপি বসান।"
 
 msgid "Medium"
 msgstr "মাঝারি"
@@ -1967,6 +1991,12 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "No MRP when it was given"
+msgstr "দেওয়ার সময় এমআরপি ছিল না"
+
+msgid "No MRP yet"
+msgstr "এখনও এমআরপি নেই"
 
 msgid "No OPD bills yet."
 msgstr "এখনও কোনো ওপিডি বিল নেই।"
@@ -2281,6 +2311,11 @@ msgstr "অনলাইন সিঙ্ক"
 
 msgid "Only"
 msgstr ""
+
+msgid "Only later sales use it. Past sales keep the MRP they were sold at."
+msgstr ""
+"এটি শুধু পরের বিক্রিতে লাগবে। আগের বিক্রি যে এমআরপিতে হয়েছিল, তাতেই "
+"থাকবে।"
 
 msgid "Only new sales use the new rate; past bills keep theirs."
 msgstr ""
@@ -2742,6 +2777,9 @@ msgstr ""
 msgid "Save"
 msgstr "সংরক্ষণ"
 
+msgid "Save MRP"
+msgstr "এমআরপি সেভ করুন"
+
 msgid "Save PIN and sign in"
 msgstr "PIN সেভ করে সাইন ইন করুন"
 
@@ -2885,6 +2923,9 @@ msgstr "পরিষেবাসমূহ"
 
 msgid "Services on this bill"
 msgstr "এই বিলের পরিষেবা"
+
+msgid "Set MRP"
+msgstr "এমআরপি বসান"
 
 msgid "Set PIN"
 msgstr "PIN নির্ধারণ করুন"
@@ -3479,6 +3520,9 @@ msgstr ""
 "আপনার ইউজারনেম ও পাসওয়ার্ড লিখুন। এগুলি অনলাইনে যাচাই হয়, তাই ইন্টারনেট"
 " দরকার। তারপর আপনি এই কম্পিউটারের জন্য PIN বেছে নেবেন।"
 
+msgid "Typed wrong at receiving"
+msgstr "মাল নেওয়ার সময় ভুল লেখা হয়েছিল"
+
 msgid "UHID"
 msgstr "UHID"
 
@@ -3963,6 +4007,9 @@ msgstr "ব্যবহারযোগ্য"
 msgid "waiting"
 msgstr "অপেক্ষমাণ"
 
+msgid "without MRP"
+msgstr "এমআরপি ছাড়া"
+
 msgid "years"
 msgstr "বছর"
 
@@ -3989,6 +4036,9 @@ msgstr "বছর"
 #~ " Only the administrator can change "
 #~ "them later."
 #~ msgstr "PIN, পাসওয়ার্ড বা দুটোই দিন। পরে শুধু প্রশাসক এগুলি বদলাতে পারেন।"
+
+#~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
+#~ msgstr "এক প্যাকের MRP টাকায়, যেমন ছাপা আছে। ফার্মেসি স্টোরের জন্য দরকার।"
 
 #~ msgid "No one has a PIN yet. Sign in with your password."
 #~ msgstr "এখনও কারও পিন নেই। আপনার পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
