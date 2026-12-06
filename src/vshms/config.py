@@ -61,10 +61,12 @@ class Settings(BaseSettings):
     ipd_room_gst_rate_bp: int = Field(default=500, ge=0, le=2800)
     # Hospital accent on printouts. Strictly a #RRGGBB colour: it goes into a stylesheet.
     hospital_accent: str = Field(default="#0b5d4b", pattern=r"^#[0-9a-fA-F]{6}$")
-    # Letters and digits only, up to 4: part of every document number made on this device.
     # Names this hospital in synced data (up to 16 letters/digits); empty until sites are paired.
     site_code: str = Field(default="", pattern=r"^[A-Za-z0-9]{0,16}$")
-    device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,4}$")
+    # This computer's code: letters and digits, up to 3. It is part of every bill and document
+    # number, which GST caps at 16 characters (CGST Rules 2017, rule 46(b)): "H" + code +
+    # "/26-27/" + 5 digits leaves room for 3. Set as VSHMS_DEVICE_CODE in .env.
+    device_code: str = Field(default="1", pattern=r"^[A-Za-z0-9]{1,3}$")
     # Online sync (docs/SYNC.md). The relay's address switches an install to online mode (see
     # ``online``). Empty means a fully offline install that signs in with PINs only (ADR 0007).
     # HTTPS only, except the relay run on this computer for development (``npm run dev``).
