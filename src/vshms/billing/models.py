@@ -81,3 +81,27 @@ class InvoiceVoid(SyncBase, Base):
     reason: Mapped[str] = mapped_column(Text)
     voided_by_id: Mapped[str] = mapped_column(String(36), default="")
     voided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+@append_only
+class DayClosing(SyncBase, Base):
+    """One computer's day-end closing (docs/CLOSING.md): what it took that day by mode, copied in
+    when closed, and the cash counted. Closing again (money taken after closing, a recount) adds
+    a new row that ``supersedes`` the last; the newest is the closing. Its ``device_id`` names
+    the computer whose takings it covers."""
+
+    __tablename__ = "billing_day_closing"
+
+    closing_date: Mapped[date] = mapped_column(Date, index=True)  # the hospital's (IST) day
+    cash_paise: Mapped[int] = mapped_column(Integer)  # cash expected: taken less given back
+    upi_paise: Mapped[int] = mapped_column(Integer)
+    card_paise: Mapped[int] = mapped_column(Integer)
+    entries: Mapped[int] = mapped_column(Integer)  # how many money entries it covers
+    cash_counted_paise: Mapped[int] = mapped_column(Integer)
+    difference_paise: Mapped[int] = mapped_column(Integer)  # counted less expected
+    reason: Mapped[str] = mapped_column(Text, default="")  # for a difference, or closing again
+    supersedes_id: Mapped[str | None] = mapped_column(
+        ForeignKey("billing_day_closing.id"), nullable=True, unique=True
+    )
+    closed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    closed_by_id: Mapped[str] = mapped_column(String(36), default="")

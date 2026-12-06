@@ -101,6 +101,11 @@ def this_site(session: Session) -> str:
     return str(session.info.get("site_id", ""))
 
 
+def this_device(session: Session) -> str:
+    """The computer this session's new rows come from (their ``device_id``)."""
+    return str(session.info.get("device_id", ""))
+
+
 def get_session(request: Request) -> Iterator[Session]:
     """FastAPI dependency: one session per request. Services commit explicitly."""
     factory: sessionmaker[Session] = request.app.state.session_factory
