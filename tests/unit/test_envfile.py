@@ -8,8 +8,8 @@ import pytest
 from vshms import cli, envfile
 from vshms.config import Settings
 
-HOSPITAL = ['Asha "Seva" Nursing Home', "12 Station Road, #3, Barasat", "033 0000 0000", "", "",
-            "CE/0000/2026", ""]  # fmt: skip
+HOSPITAL = ["", 'Asha "Seva" Nursing Home', "12 Station Road, #3, Barasat", "033 0000 0000", "", "",
+            "CE/0000/2026", ""]  # fmt: skip  # first: what it is used for (the default, hospital)
 COMPUTER = ["", "", ""]  # keep the defaults: device 1, English, 10 minutes
 
 
@@ -46,7 +46,7 @@ def test_the_answers_are_written_and_read_back_by_the_app(tmp_path: Path) -> Non
 
 def test_empty_answers_are_left_out_so_defaults_apply(tmp_path: Path) -> None:
     path = tmp_path / ".env"
-    ask, said = scripted(*[""] * 7, *COMPUTER, "")
+    ask, said = scripted(*[""] * 8, *COMPUTER, "")
 
     envfile.setup_env(path, ask, said.append)
 
@@ -132,8 +132,9 @@ def test_screen_answers_are_tidied_checked_and_given_their_defaults() -> None:
     )
 
     assert problems == {}
-    assert answers == {"hospital_name": "Asha Nursing Home", "device_code": "1",
-                       "default_language": "en", "idle_lock_minutes": "10"}  # fmt: skip
+    assert answers == {"edition": "hospital", "hospital_name": "Asha Nursing Home",
+                       "device_code": "1", "default_language": "en",
+                       "idle_lock_minutes": "10"}  # fmt: skip
 
 
 def test_screen_answers_that_break_a_rule_say_why_in_plain_words() -> None:
@@ -161,3 +162,13 @@ def test_a_posted_form_cannot_set_anything_but_the_questions() -> None:
     )
 
     assert not {"database_url", "data_dir", "debug"} & set(answers)
+
+
+def test_a_pharmacy_only_install_can_be_chosen_at_the_first_questions(tmp_path: Path) -> None:
+    path = tmp_path / ".env"
+    ask, said = scripted("shop", "pharmacy", *HOSPITAL[1:], *COMPUTER, "n")
+
+    envfile.setup_env(path, ask, said.append)
+
+    assert load(path).edition == "pharmacy"
+    assert any("type hospital or pharmacy" in line for line in said)

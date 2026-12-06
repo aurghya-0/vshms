@@ -6,6 +6,22 @@
 {% block content %}
 <div class="page-head"><h1>{{ _('Modules') }}</h1><p>{{ _('Choose which parts of VSHMS this hospital uses. Turned-off parts disappear from the menu and cannot be opened.') }}</p></div>
 {{ flash(done, problem) }}
+{% set preset_words = {
+  'hospital': (_('Whole hospital'), _('Reception and OPD, the pharmacy and stock. IPD stays as it is.')),
+  'pharmacy': (_('Pharmacy and stock only'), _('The pharmacy counter, stock and purchasing. Reception, OPD and IPD are turned off.')),
+} %}
+<section class="panel" style="margin-bottom: 12px" aria-labelledby="presets-title">
+  <div class="panel__head"><h2 id="presets-title">{{ _('Quick choice') }}</h2></div>
+  <div class="presets">
+    {% for p in presets %}
+    <form method="post" action="/settings/modules/preset" class="preset">
+      <input type="hidden" name="preset" value="{{ p.code }}">
+      <div><b>{{ preset_words[p.code][0] }}</b><small>{{ preset_words[p.code][1] }}</small></div>
+      <button class="btn" type="submit">{{ _('Use this') }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
 <form method="post" action="/settings/modules">
   <section class="panel">
     <ul class="modules">

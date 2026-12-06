@@ -100,6 +100,54 @@ def enabled_codes(session: Session) -> frozenset[str]:
     )
 
 
+@dataclass(frozen=True)
+class Preset:
+    """A whole set-up in one click (its words are on the Modules screen, for translation)."""
+
+    code: str
+    on: tuple[str, ...]
+    off: tuple[str, ...] = ()  # anything not named is left as it is (IPD in "hospital")
+
+
+PRESETS: tuple[Preset, ...] = (
+    Preset("hospital", on=("opd", "pharmacy", "stock")),
+    Preset("pharmacy", on=("pharmacy", "stock"), off=("opd", "ipd")),
+)
+PRESET_BY_CODE = {p.code: p for p in PRESETS}
+
+
+def apply_preset(session: Session, *, code: str, actor_id: str, now: datetime) -> int:
+    """Turn modules on and off to match a preset, in an order the dependencies allow (what is
+    needed goes on first and off last). Returns how many modules changed."""
+    preset = PRESET_BY_CODE.get(code)
+    if preset is None:
+        raise ModuleError("Unknown choice")
+    turn_on = sorted(preset.on, key=lambda c: len(BY_CODE[c].requires))
+    turn_off = sorted(preset.off, key=lambda c: sum(c in m.requires for m in REGISTRY))
+    changed = 0
+    for module in turn_on:
+        changed += set_enabled(session, code=module, enabled=True, actor_id=actor_id, now=now)
+    for module in turn_off:
+        changed += set_enabled(session, code=module, enabled=False, actor_id=actor_id, now=now)
+    return changed
+
+
+def start_as(session: Session, *, edition: str, now: datetime) -> bool:
+    """A new install's first choice of modules (``Settings.edition``). Applied only while nobody
+    has chosen any module yet, so it never undoes the administrator's choices or another
+    computer's (module choices sync). Returns True when it changed something."""
+    if edition != "pharmacy":
+        return False
+    try:
+        chosen = session.scalars(select(ModuleChange.id).limit(1)).first()
+    except DBAPIError:
+        session.rollback()
+        return False  # no tables yet: the database is set up before the app starts
+    if chosen is not None:
+        return False
+    return apply_preset(session, code="pharmacy", actor_id="system", now=now) > 0
+
+
 def landing_path(enabled: frozenset[str]) -> str:
     for module in REGISTRY:
         if module.code in enabled:

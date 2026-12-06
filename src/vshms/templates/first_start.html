@@ -12,6 +12,7 @@
   {% include "partials/_sprite.html" %}
   {% from "partials/_icon.html" import icon %}
   {% set rules = {
+    'edition': _('Choose whole hospital or pharmacy and stock only.'),
     'device_code': _('Use 1 to 4 letters or digits, with no spaces or dashes.'),
     'default_language': _('Choose one of the languages in the list.'),
     'idle_lock_minutes': _('Type a whole number of minutes from 1 to 480.'),
@@ -22,7 +23,7 @@
   {% if problems.get(key) %}<p class="error" role="alert" id="{{ key }}-problem">{{ icon('alert') }}<span>{{ rules.get(key) or problems[key] }}</span></p>{% endif %}
   {%- endmacro %}
   {#- After a refused save, the cursor goes to the first answer to fix. -#}
-  {% set first_bad = ['device_code', 'default_language', 'idle_lock_minutes', 'cloud_url', 'hospital_code'] | select('in', problems) | first %}
+  {% set first_bad = ['edition', 'device_code', 'default_language', 'idle_lock_minutes', 'cloud_url', 'hospital_code'] | select('in', problems) | first %}
   {% macro bad(key) %}{% if problems.get(key) %} aria-invalid="true" aria-describedby="{{ key }}-problem"{% if key == first_bad %} autofocus{% endif %}{% endif %}{% endmacro %}
   <main class="bare">
     <div class="login login--wide">
@@ -40,6 +41,12 @@
 
         <fieldset class="grid">
           <legend><h2>{{ _('About the hospital') }}</h2></legend>
+          <fieldset class="field c12"><legend class="label">{{ _('What VSHMS is used for here') }}</legend>
+            <div class="seg">
+              <label><input type="radio" name="edition" value="hospital" {{ 'checked' if values.edition != 'pharmacy' }}>{{ _('Whole hospital') }}</label>
+              <label><input type="radio" name="edition" value="pharmacy" {{ 'checked' if values.edition == 'pharmacy' }}>{{ _('Pharmacy and stock only') }}</label>
+            </div>
+            <p class="hint">{{ _('The administrator can change this later under Modules.') }}</p>{{ problem('edition') }}</fieldset>
           <div class="field c12"><label for="hospital_name">{{ _('Hospital name') }}</label><input id="hospital_name" class="input" name="hospital_name" value="{{ values.hospital_name }}" autocomplete="organization"{% if not problems %} autofocus{% endif %}><p class="hint">{{ _('Printed on bills, receipts and cards.') }}</p></div>
           <div class="field c12"><label for="hospital_address">{{ _('Address') }}</label><input id="hospital_address" class="input" name="hospital_address" value="{{ values.hospital_address }}" autocomplete="street-address"></div>
           <div class="field c6"><label for="hospital_phone">{{ _('Phone') }}</label><input id="hospital_phone" class="input" name="hospital_phone" value="{{ values.hospital_phone }}" inputmode="tel"></div>

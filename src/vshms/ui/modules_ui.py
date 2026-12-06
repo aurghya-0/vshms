@@ -42,6 +42,7 @@ def modules_page(request: Request, _: Manager, done: str = "", problem: str = ""
         request, "settings/modules.html",
         {
             "registry": modules.REGISTRY, "by_code": modules.BY_CODE, "on": on, "done": done,
+            "presets": modules.PRESETS,
             "problem": problem, "nav": "settings",
         },
     )  # fmt: skip
@@ -66,6 +67,23 @@ async def modules_save(request: Request, db: DbSession, user: Manager, now: Now)
             changed |= modules.set_enabled(
                 db, code=module.code, enabled=False, actor_id=user.user_id, now=now
             )
+        db.commit()
+    except modules.ModuleError as error:
+        db.rollback()
+        return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
+    message = "Saved." if changed else "No changes."
+    return RedirectResponse(f"/settings/modules?done={quote(message)}", status_code=303)
+
+
+@router.post("/settings/modules/preset")
+async def modules_preset(request: Request, db: DbSession, user: Manager, now: Now) -> Response:
+    """One click for a whole set-up: the whole hospital, or the pharmacy and stock only."""
+    form = await request.form()
+    code = form.get("preset")
+    try:
+        changed = modules.apply_preset(
+            db, code=code if isinstance(code, str) else "", actor_id=user.user_id, now=now
+        )
         db.commit()
     except modules.ModuleError as error:
         db.rollback()

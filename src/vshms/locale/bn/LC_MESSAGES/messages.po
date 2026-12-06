@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 08:54+0530\n"
+"POT-Creation-Date: 2026-12-06 09:25+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -711,6 +711,9 @@ msgid ""
 msgstr ""
 "এই হাসপাতাল VSHMS-এর কোন কোন অংশ ব্যবহার করে তা বেছে নিন। বন্ধ করা অংশ "
 "মেনু থেকে সরে যায় এবং খোলা যায় না।"
+
+msgid "Choose whole hospital or pharmacy and stock only."
+msgstr "পুরো হাসপাতাল অথবা শুধু ফার্মেসি ও স্টক বেছে নিন।"
 
 msgid "Choose your name"
 msgstr "আপনার নাম বেছে নিন"
@@ -2447,6 +2450,9 @@ msgstr "ফার্মেসি"
 msgid "Pharmacy and stock"
 msgstr "ফার্মেসি ও স্টক"
 
+msgid "Pharmacy and stock only"
+msgstr "শুধু ফার্মেসি ও স্টক"
+
 msgid "Pharmacy counter"
 msgstr "ফার্মেসি কাউন্টার"
 
@@ -2531,6 +2537,9 @@ msgstr "পরিমাণ:"
 msgid "Queue"
 msgstr "সারি"
 
+msgid "Quick choice"
+msgstr "দ্রুত বাছাই"
+
 msgid "RECEIPT"
 msgstr "রসিদ"
 
@@ -2583,6 +2592,9 @@ msgstr "প্রাপ্ত ₹"
 
 msgid "Reception"
 msgstr "রিসেপশন"
+
+msgid "Reception and OPD, the pharmacy and stock. IPD stays as it is."
+msgstr "রিসেপশন ও ওপিডি, ফার্মেসি ও স্টক। আইপিডি যেমন আছে তেমনই থাকে।"
 
 msgid "Recommendation"
 msgstr "সুপারিশ"
@@ -3207,6 +3219,9 @@ msgstr "এই পিনটি সঠিক নয়। আর ১ বার �
 msgid "The address must start with https:// and have no spaces."
 msgstr "ঠিকানা https:// দিয়ে শুরু হতে হবে এবং তাতে ফাঁকা জায়গা থাকবে না।"
 
+msgid "The administrator can change this later under Modules."
+msgstr "প্রশাসক পরে মডিউল-এ গিয়ে এটি বদলাতে পারেন।"
+
 msgid "The batch number printed on the strip."
 msgstr "স্ট্রিপে ছাপা ব্যাচ নম্বর।"
 
@@ -3285,6 +3300,13 @@ msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
 msgstr "রোগীকে জানানো হয়েছে তাঁর তথ্য কীভাবে ব্যবহার হয় এবং তিনি সম্মত।"
+
+msgid ""
+"The pharmacy counter, stock and purchasing. Reception, OPD and IPD are "
+"turned off."
+msgstr ""
+"ফার্মেসি কাউন্টার, স্টক ও কেনাকাটা। রিসেপশন, ওপিডি ও আইপিডি বন্ধ হয়ে "
+"যায়।"
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
@@ -3506,6 +3528,9 @@ msgstr ""
 msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
 msgstr "১ থেকে ৪টি অক্ষর বা সংখ্যা দিন, ফাঁকা জায়গা বা ড্যাশ ছাড়া।"
 
+msgid "Use this"
+msgstr "এটি বেছে নিন"
+
 msgid "Use up to 16 letters or digits, with no spaces."
 msgstr "১৬টি পর্যন্ত অক্ষর বা সংখ্যা দিন, ফাঁকা জায়গা ছাড়া।"
 
@@ -3585,6 +3610,9 @@ msgstr "কী"
 msgid "What I can do"
 msgstr "আমি কী করতে পারি"
 
+msgid "What VSHMS is used for here"
+msgstr "এখানে VSHMS কী কাজে লাগবে"
+
 msgid "What happened"
 msgstr ""
 
@@ -3626,6 +3654,9 @@ msgstr "এই কম্পিউটার কে ব্যবহার কর�
 
 msgid "Who stopped it, and why"
 msgstr ""
+
+msgid "Whole hospital"
+msgstr "পুরো হাসপাতাল"
 
 msgid "Whose decision, and why"
 msgstr "কার সিদ্ধান্ত, এবং কেন"

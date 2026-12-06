@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 08:54+0530\n"
+"POT-Creation-Date: 2026-12-06 09:25+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -717,6 +717,9 @@ msgid ""
 msgstr ""
 "चुनें कि यह अस्पताल VSHMS के कौन-से हिस्से इस्तेमाल करता है। बंद हिस्से "
 "मेनू से हट जाते हैं और खोले नहीं जा सकते।"
+
+msgid "Choose whole hospital or pharmacy and stock only."
+msgstr "पूरा अस्पताल या केवल फ़ार्मेसी और स्टॉक चुनें।"
 
 msgid "Choose your name"
 msgstr "अपना नाम चुनें"
@@ -2456,6 +2459,9 @@ msgstr "फ़ार्मेसी"
 msgid "Pharmacy and stock"
 msgstr "फ़ार्मेसी और स्टॉक"
 
+msgid "Pharmacy and stock only"
+msgstr "केवल फ़ार्मेसी और स्टॉक"
+
 msgid "Pharmacy counter"
 msgstr "फ़ार्मेसी काउंटर"
 
@@ -2540,6 +2546,9 @@ msgstr "मात्रा:"
 msgid "Queue"
 msgstr "कतार"
 
+msgid "Quick choice"
+msgstr "झटपट चुनाव"
+
 msgid "RECEIPT"
 msgstr "रसीद"
 
@@ -2594,6 +2603,9 @@ msgstr "प्राप्त ₹"
 
 msgid "Reception"
 msgstr "रिसेप्शन"
+
+msgid "Reception and OPD, the pharmacy and stock. IPD stays as it is."
+msgstr "रिसेप्शन और ओपीडी, फ़ार्मेसी और स्टॉक। आईपीडी जैसा है वैसा रहता है।"
 
 msgid "Recommendation"
 msgstr "सिफ़ारिश"
@@ -3216,6 +3228,9 @@ msgstr "यह पिन सही नहीं है। 1 प्रयास �
 msgid "The address must start with https:// and have no spaces."
 msgstr "पता https:// से शुरू होना चाहिए और उसमें खाली जगह नहीं होनी चाहिए।"
 
+msgid "The administrator can change this later under Modules."
+msgstr "प्रशासक इसे बाद में मॉड्यूल में बदल सकते हैं।"
+
 msgid "The batch number printed on the strip."
 msgstr "स्ट्रिप पर छपा बैच नंबर।"
 
@@ -3295,6 +3310,13 @@ msgstr ""
 msgid "The patient has been told how their data is used and agrees."
 msgstr ""
 "मरीज़ को बता दिया गया है कि उनके डेटा का उपयोग कैसे होता है, और वे सहमत "
+"हैं।"
+
+msgid ""
+"The pharmacy counter, stock and purchasing. Reception, OPD and IPD are "
+"turned off."
+msgstr ""
+"फ़ार्मेसी काउंटर, स्टॉक और खरीद। रिसेप्शन, ओपीडी और आईपीडी बंद हो जाते "
 "हैं।"
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
@@ -3521,6 +3543,9 @@ msgstr ""
 msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
 msgstr "1 से 4 अक्षर या अंक लिखें, बिना खाली जगह या डैश के।"
 
+msgid "Use this"
+msgstr "यह चुनें"
+
 msgid "Use up to 16 letters or digits, with no spaces."
 msgstr "16 तक अक्षर या अंक लिखें, बिना खाली जगह के।"
 
@@ -3600,6 +3625,9 @@ msgstr "क्या"
 msgid "What I can do"
 msgstr "मैं क्या कर सकता/सकती हूँ"
 
+msgid "What VSHMS is used for here"
+msgstr "यहाँ VSHMS किस काम के लिए है"
+
 msgid "What happened"
 msgstr ""
 
@@ -3641,6 +3669,9 @@ msgstr "यह कंप्यूटर कौन इस्तेमाल क�
 
 msgid "Who stopped it, and why"
 msgstr ""
+
+msgid "Whole hospital"
+msgstr "पूरा अस्पताल"
 
 msgid "Whose decision, and why"
 msgstr "किसका निर्णय, और क्यों"

@@ -33,6 +33,14 @@ class Question:
 
 
 HOSPITAL = [
+    Question(
+        "edition",
+        "What VSHMS is used for here (hospital or pharmacy)",
+        default="hospital",
+        hint="hospital: every part. pharmacy: the pharmacy counter and stock only. The "
+        "administrator can change this later under Modules.",
+        rule="type hospital or pharmacy",
+    ),
     Question("hospital_name", "Hospital name", hint="Printed on bills, receipts and cards."),
     Question("hospital_address", "Address"),
     Question("hospital_phone", "Phone"),

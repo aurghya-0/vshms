@@ -2376,3 +2376,28 @@ p.dose {
   left: 0;
   box-shadow: var(--shadow-pop);
 }
+
+/* Settings > Modules: one-click set-ups above the module list. */
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+.preset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 10px;
+}
+.preset + .preset {
+  border-left: 1px solid var(--line);
+}
+.preset > div {
+  flex: 1;
+  min-width: 0;
+}
+.preset small {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}

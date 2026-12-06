@@ -93,3 +93,77 @@ def test_landing_is_the_first_module_that_is_on() -> None:
     assert modules.landing_path(ALL_BUILT) == "/"
     assert modules.landing_path(frozenset({"pharmacy", "stock"})) == "/pharmacy"
     assert modules.landing_path(frozenset({"stock"})) == "/stock"
+
+
+# --- quick choices and the pharmacy-only edition ------------------------------------------------
+
+
+def test_the_pharmacy_choice_leaves_only_the_pharmacy_and_stock_on(session: Session) -> None:
+    switch(session, "ipd", True)
+
+    changed = modules.apply_preset(session, code="pharmacy", actor_id="admin-1", now=NOW)
+
+    assert changed == 2
+    assert modules.enabled_codes(session) == {"pharmacy", "stock"}
+    assert modules.landing_path(modules.enabled_codes(session)) == "/pharmacy"
+
+
+def test_the_whole_hospital_choice_turns_back_on_what_the_pharmacy_choice_turned_off(
+    session: Session,
+) -> None:
+    modules.apply_preset(session, code="pharmacy", actor_id="admin-1", now=NOW)
+    switch(session, "stock", True)  # already on: nothing changes
+
+    modules.apply_preset(session, code="hospital", actor_id="admin-1", now=NOW)
+
+    assert modules.enabled_codes(session) == ALL_BUILT  # IPD stays as it was: off
+
+
+def test_a_quick_choice_works_whatever_was_switched_off_before(session: Session) -> None:
+    """Pharmacy needs stock: with both off, the choice turns stock on before the pharmacy."""
+    switch(session, "pharmacy", False)
+    switch(session, "stock", False)
+
+    modules.apply_preset(session, code="pharmacy", actor_id="admin-1", now=NOW)
+
+    assert modules.enabled_codes(session) == {"pharmacy", "stock"}
+
+
+def test_choosing_what_is_already_set_changes_nothing(session: Session) -> None:
+    assert modules.apply_preset(session, code="hospital", actor_id="admin-1", now=NOW) == 0
+
+
+def test_an_unknown_quick_choice_is_refused(session: Session) -> None:
+    with pytest.raises(modules.ModuleError, match="Unknown choice"):
+        modules.apply_preset(session, code="clinic", actor_id="admin-1", now=NOW)
+
+
+def test_a_new_pharmacy_install_starts_with_only_the_pharmacy_and_stock(session: Session) -> None:
+    changed = modules.start_as(session, edition="pharmacy", now=NOW)
+
+    assert changed and modules.enabled_codes(session) == {"pharmacy", "stock"}
+    records = session.scalars(select(modules.ModuleChange)).all()
+    assert {r.actor_id for r in records} == {"system"}
+
+
+def test_the_edition_never_undoes_a_choice_already_made(session: Session) -> None:
+    """Applied only while no module has ever been switched, here or on another computer."""
+    switch(session, "ipd", True)
+
+    changed = modules.start_as(session, edition="pharmacy", now=NOW)
+
+    assert not changed and "opd" in modules.enabled_codes(session)
+
+
+def test_the_edition_is_applied_once_only(session: Session) -> None:
+    modules.start_as(session, edition="pharmacy", now=NOW)
+    switch(session, "opd", True)  # the administrator turns OPD back on
+
+    again = modules.start_as(session, edition="pharmacy", now=NOW)
+
+    assert not again and "opd" in modules.enabled_codes(session)
+
+
+def test_a_hospital_install_is_left_as_it_is(session: Session) -> None:
+    assert not modules.start_as(session, edition="hospital", now=NOW)
+    assert modules.enabled_codes(session) == ALL_BUILT

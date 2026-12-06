@@ -16,7 +16,8 @@ from vshms import __version__, i18n
 from vshms.admin.setup import mount_admin
 from vshms.api.deps import install_error_handlers
 from vshms.config import Settings, get_settings
-from vshms.core import auth
+from vshms.core import auth, modules
+from vshms.core.clock import system_clock
 from vshms.core.hlc import HybridClock
 from vshms.db import make_engine, make_session_factory
 from vshms.pharmacy.routes import router as pharmacy_router
@@ -49,7 +50,12 @@ from vshms.ui.ward_routes import router as ward_ui_router
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """An online install syncs in the background while the app runs."""
+    """A new pharmacy-only install turns its modules to match (``Settings.edition``) once; an
+    online install syncs in the background while the app runs."""
+    with app.state.session_factory() as session:
+        if modules.start_as(session, edition=app.state.settings.edition,
+                             now=getattr(app.state, "clock", system_clock)()):  # fmt: skip
+            session.commit()
     runner = SyncRunner(app.state) if app.state.settings.online else None
     app.state.sync_runner = runner
     if runner is not None:

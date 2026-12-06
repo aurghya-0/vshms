@@ -18,10 +18,21 @@ class Mode(StrEnum):
     RELAY = "relay"  # cloud relay on PostgreSQL
 
 
+class Edition(StrEnum):
+    """What a new install starts as (see ``Settings.edition``)."""
+
+    HOSPITAL = "hospital"  # every module
+    PHARMACY = "pharmacy"  # the pharmacy counter and stock only
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="VSHMS_", env_file=".env", extra="ignore")
 
     mode: Mode = Mode.SOLO
+    # "pharmacy" starts a new install with only the pharmacy counter and stock turned on. It is
+    # applied once, to a database whose modules nobody has chosen yet; after that the
+    # administrator changes them under Settings > Modules. A workflow choice, not a legal value.
+    edition: Edition = Edition.HOSPITAL
     debug: bool = False
     data_dir: Path = Path.home() / ".vshms"
     # Leave empty to use an SQLite file inside data_dir.

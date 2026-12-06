@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 08:54+0530\n"
+"POT-Creation-Date: 2026-12-06 09:25+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -683,6 +683,9 @@ msgstr ""
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
 "disappear from the menu and cannot be opened."
+msgstr ""
+
+msgid "Choose whole hospital or pharmacy and stock only."
 msgstr ""
 
 msgid "Choose your name"
@@ -2373,6 +2376,9 @@ msgstr ""
 msgid "Pharmacy and stock"
 msgstr ""
 
+msgid "Pharmacy and stock only"
+msgstr ""
+
 msgid "Pharmacy counter"
 msgstr ""
 
@@ -2457,6 +2463,9 @@ msgstr ""
 msgid "Queue"
 msgstr ""
 
+msgid "Quick choice"
+msgstr ""
+
 msgid "RECEIPT"
 msgstr ""
 
@@ -2508,6 +2517,9 @@ msgid "Received ₹"
 msgstr ""
 
 msgid "Reception"
+msgstr ""
+
+msgid "Reception and OPD, the pharmacy and stock. IPD stays as it is."
 msgstr ""
 
 msgid "Recommendation"
@@ -3119,6 +3131,9 @@ msgstr ""
 msgid "The address must start with https:// and have no spaces."
 msgstr ""
 
+msgid "The administrator can change this later under Modules."
+msgstr ""
+
 msgid "The batch number printed on the strip."
 msgstr ""
 
@@ -3184,6 +3199,11 @@ msgid ""
 msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
+msgstr ""
+
+msgid ""
+"The pharmacy counter, stock and purchasing. Reception, OPD and IPD are "
+"turned off."
 msgstr ""
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
@@ -3394,6 +3414,9 @@ msgstr ""
 msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
 msgstr ""
 
+msgid "Use this"
+msgstr ""
+
 msgid "Use up to 16 letters or digits, with no spaces."
 msgstr ""
 
@@ -3471,6 +3494,9 @@ msgstr ""
 msgid "What I can do"
 msgstr ""
 
+msgid "What VSHMS is used for here"
+msgstr ""
+
 msgid "What happened"
 msgstr ""
 
@@ -3511,6 +3537,9 @@ msgid "Who is using this computer?"
 msgstr ""
 
 msgid "Who stopped it, and why"
+msgstr ""
+
+msgid "Whole hospital"
 msgstr ""
 
 msgid "Whose decision, and why"

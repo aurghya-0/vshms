@@ -26,6 +26,9 @@
             <li role="none"><button role="menuitem" type="button" @click="close(); $dispatch('find-patient')">{{ icon('search') }}<span>{{ _('Find patient') }}</span><kbd>F3</kbd></button></li>
             <li role="separator"></li>
             {% endif %}
+            {% if 'pharmacy' in modules %}<li role="none"><a role="menuitem" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
+            {% if 'stock' in modules %}<li role="none"><a role="menuitem" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>{% endif %}
+            {% if 'pharmacy' in modules or 'stock' in modules %}<li role="separator"></li>{% endif %}
             <li role="none"><button role="menuitem" type="button" @click="close(); window.print()">{{ icon('receipt') }}<span>{{ _('Print this page') }}</span><kbd>Ctrl+P</kbd></button></li>
             {% if user %}
             <li role="separator"></li>
@@ -79,6 +82,14 @@
                {% if live_search %}hx-get="/patients/search" hx-target="#work" hx-trigger="input changed delay:150ms, search" hx-sync="this:replace"{% endif %}>
       </form>
     </div>
+    {% elif 'pharmacy' in modules or 'stock' in modules %}
+    <div class="toolbar" role="toolbar" aria-label="{{ _('Tools') }}">
+      {% if 'pharmacy' in modules %}<a class="tool" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a>{% endif %}
+      {% if 'stock' in modules %}
+      <a class="tool" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a>
+      <a class="tool" href="/stock">{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a>
+      {% endif %}
+    </div>
     {% endif %}
 
     <div class="frame">
@@ -119,8 +130,10 @@
             {% if can_manage_people %}
             <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
             {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
+            {% if 'opd' in modules or 'ipd' in modules %}
             <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
             <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
+            {% endif %}
             {% if 'ipd' in modules %}<li><a href="/settings/nursing" title="{{ _('Nursing') }}" {% if nav == 'nursing-settings' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Nursing') }}</span></a></li>{% endif %}
             {% endif %}
             {% if can_manage_modules %}

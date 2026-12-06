@@ -185,3 +185,22 @@ def test_after_a_refused_save_the_cursor_goes_to_the_answer_to_fix(fresh: FastAP
     assert (
         page.count("autofocus") == 1 and 'aria-describedby="device_code-problem" autofocus' in page
     )
+
+
+def test_a_pharmacy_only_install_can_be_chosen_on_the_screen(
+    fresh: FastAPI, env_path: Path
+) -> None:
+    client = local(fresh)
+    page = client.get("/first-start").text
+
+    done = answer(client, action="save", edition="pharmacy", hospital_name="Asha Medical Hall")
+
+    assert 'name="edition" value="pharmacy"' in page and "Pharmacy and stock only" in page
+    assert done.status_code == 200
+    assert Settings(_env_file=env_path).edition == "pharmacy"  # type: ignore[call-arg]
+
+
+def test_an_unknown_use_is_refused_on_the_screen(fresh: FastAPI, env_path: Path) -> None:
+    refused = answer(local(fresh), action="save", edition="clinic")
+
+    assert "Choose whole hospital or pharmacy" in refused.text and not env_path.exists()
