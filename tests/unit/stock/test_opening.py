@@ -152,8 +152,6 @@ def test_the_same_batch_twice_in_one_file_is_taken_once(session: Session, pharma
         ("Paracip,Paracetamol,tablet,10,B1,soon,10,20,", "expiry must be a date"),
         ("Paracip,Paracetamol,tablet,10,B1,03/2028,0,20,", "quantity must be a whole number"),
         ("Paracip,Paracetamol,tablet,10,B1,03/2028,2.5,20,", "quantity must be a whole number"),
-        ("Paracip,Paracetamol,tablet,10,B1,03/2028,10,,", "MRP is empty"),
-        ("Paracip,Paracetamol,tablet,10,B1,03/2028,10,0,", "MRP cannot be 0"),
         ("Paracip,Paracetamol,tablet,10,B1,03/2028,10,20.555,", "MRP must be an amount"),
         ("Paracip,Paracetamol,tablet,10,B1,03/2028,10,20,-4", "purchase rate must be an amount"),
         ("Paracip,,tablet,10,B1,03/2028,10,20,", "needs its generic composition"),
@@ -171,6 +169,21 @@ def test_a_row_that_cannot_be_used_is_refused_with_the_reason(
     assert why in result.refused[0].problem
     assert session.scalar(select(func.count()).select_from(Item)) == 0
     assert session.scalar(select(func.count()).select_from(StockMovement)) == 0
+
+
+@pytest.mark.parametrize("mrp", ["", "0"])
+def test_a_medicine_without_an_mrp_goes_in_unpriced(
+    session: Session, pharmacy: Store, mrp: str
+) -> None:
+    """MRP is optional (owner's decision, 06-12-2026): the batch is stocked with no price and
+    dispensed with no amount until an MRP is set on its stock card."""
+    row = f"Paracip,Paracetamol,tablet,10,B1,03/2028,10,{mrp},\n"
+
+    result = load(session, pharmacy, HEADER + row)
+
+    assert [r.line for r in result.imported] == [2] and result.refused == []
+    batch = session.scalars(select(Batch)).one()
+    assert batch.mrp_paise == 0 and on_hand(session, pharmacy) == 10
 
 
 def test_a_known_medicine_with_another_pack_size_is_refused(

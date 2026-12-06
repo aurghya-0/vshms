@@ -37,7 +37,6 @@ from vshms.stock.models import (
     MovementKind,
     StockMovement,
     Store,
-    StoreKind,
 )
 
 MAX_BYTES = 2_000_000
@@ -304,12 +303,10 @@ def _post_row(
     row.expiry = parse_expiry(v.get("expiry", ""))
     row.quantity = _whole(v.get("quantity", ""), "quantity", least=1)
     mrp_raw, rate_raw = v.get("mrp", ""), v.get("purchase_rate", "")
-    if not mrp_raw and store.kind == StoreKind.PHARMACY:
-        raise ValueError("the MRP is empty")
+    # Both are optional: a batch without an MRP is dispensed with no amount until one is set
+    # on its stock card (docs/STOCK.md, optional prices).
     mrp = parse_rupees(mrp_raw or "0", "MRP")
     rate = parse_rupees(rate_raw or "0", "purchase rate")
-    if store.kind == StoreKind.PHARMACY and mrp == 0:
-        raise ValueError("the MRP cannot be 0")
 
     if chosen is not None and chosen.store_kind != store.kind:
         raise ValueError(f"{chosen.name} is not kept in a {store.kind} store")
