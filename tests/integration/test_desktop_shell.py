@@ -133,3 +133,23 @@ def test_lists_get_their_translated_open_and_sort_words(app: FastAPI) -> None:
     page = client.get("/stock").text
 
     assert 'data-open-word="Open"' in page and 'data-sort-hint="Click to sort"' in page
+
+
+def test_master_lists_create_and_change_through_keys_that_open_boxes(app: FastAPI) -> None:
+    seed_opd(app)
+    client = signed_in_client(app)
+
+    staff = client.get("/settings/staff").text
+    doctors = client.get("/settings/doctors").text
+
+    assert 'data-key="Alt+C"' in staff and "dialog === 'person'" in staff
+    assert 'action="/settings/staff"' in staff  # the box posts where the old form did
+    assert 'data-key="Alt+C"' in doctors and "dialog === 'doctor'" in doctors
+
+
+def test_a_refused_new_staff_member_reopens_the_box(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    page = client.get("/settings/staff?problem=Type+a+name").text
+
+    assert "openDialog('person')" in page

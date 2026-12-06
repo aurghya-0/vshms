@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:02+0530\n"
+"POT-Creation-Date: 2026-12-06 11:13+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -164,13 +164,6 @@ msgstr "पहले बिस्तर श्रेणी जोड़ें।
 msgid "Add a charge"
 msgstr "शुल्क जोड़ें"
 
-msgid ""
-"Add a doctor above, or a staff member with the Doctor role, to start "
-"issuing OPD tokens."
-msgstr ""
-"OPD टोकन देना शुरू करने के लिए ऊपर डॉक्टर जोड़ें, या डॉक्टर भूमिका वाला "
-"कर्मचारी जोड़ें।"
-
 msgid "Add a medicine"
 msgstr ""
 
@@ -246,13 +239,6 @@ msgstr "भंडार जोड़ें"
 msgid "Add supplier"
 msgstr "आपूर्तिकर्ता जोड़ें"
 
-msgid ""
-"Add the medicines, supplies, suppliers and stores this hospital uses. Add"
-" an item before you receive it."
-msgstr ""
-"इस अस्पताल में इस्तेमाल होने वाली दवाएँ, सामान, आपूर्तिकर्ता और भंडार "
-"जोड़ें। सामान प्राप्त करने से पहले उसे जोड़ें।"
-
 msgid "Add to drug chart"
 msgstr ""
 
@@ -261,9 +247,6 @@ msgstr "स्टॉक में जोड़ें"
 
 msgid "Add ward"
 msgstr "वार्ड जोड़ें"
-
-msgid "Add your first medicine above."
-msgstr "ऊपर अपनी पहली दवा जोड़ें।"
 
 msgid "Address"
 msgstr "पता"
@@ -622,7 +605,7 @@ msgid "Change"
 msgstr "बदलें"
 
 msgid "Change GST"
-msgstr ""
+msgstr "GST बदलें"
 
 msgid "Change PIN"
 msgstr "पिन बदलें"
@@ -2595,6 +2578,16 @@ msgid "Prescription, for scheduled drugs"
 msgstr "पर्चा, शेड्यूल दवाओं के लिए"
 
 msgid ""
+"Press Alt+C to add a visiting doctor, or add a staff member with the "
+"Doctor role, to start issuing OPD tokens."
+msgstr ""
+"OPD टोकन देना शुरू करने के लिए Alt+C दबाकर विज़िटिंग डॉक्टर जोड़ें, या "
+"डॉक्टर भूमिका वाला कर्मचारी जोड़ें।"
+
+msgid "Press Alt+C to add your first medicine."
+msgstr "पहली दवा जोड़ने के लिए Alt+C दबाएँ।"
+
+msgid ""
 "Press a letter, or move with the arrow keys and press Enter. Esc here "
 "closes VSHMS."
 msgstr ""
@@ -3971,6 +3964,9 @@ msgstr "चालू नहीं है"
 msgid "issued"
 msgstr "जारी"
 
+msgid "items"
+msgstr "सामान"
+
 msgid "latest"
 msgstr "नवीनतम"
 
@@ -4072,6 +4068,12 @@ msgstr ""
 msgid "still to pay"
 msgstr "अभी देना बाकी"
 
+msgid "stores"
+msgstr "भंडार"
+
+msgid "suppliers"
+msgstr "आपूर्तिकर्ता"
+
 msgid "tablet, ml, piece …"
 msgstr "टैबलेट, ml, नग …"
 
@@ -4126,14 +4128,36 @@ msgstr "वर्ष"
 #~ msgid "Add a doctor above to start issuing OPD tokens."
 #~ msgstr "OPD टोकन जारी करने के लिए ऊपर डॉक्टर जोड़ें।"
 
+#~ msgid ""
+#~ "Add a doctor above, or a staff "
+#~ "member with the Doctor role, to "
+#~ "start issuing OPD tokens."
+#~ msgstr ""
+#~ "OPD टोकन देना शुरू करने के लिए "
+#~ "ऊपर डॉक्टर जोड़ें, या डॉक्टर भूमिका "
+#~ "वाला कर्मचारी जोड़ें।"
+
 #~ msgid "Add a service to the bill"
 #~ msgstr "बिल में सेवा जोड़ें"
 
 #~ msgid "Add a user"
 #~ msgstr "उपयोगकर्ता जोड़ें"
 
+#~ msgid ""
+#~ "Add the medicines, supplies, suppliers "
+#~ "and stores this hospital uses. Add "
+#~ "an item before you receive it."
+#~ msgstr ""
+#~ "इस अस्पताल में इस्तेमाल होने वाली "
+#~ "दवाएँ, सामान, आपूर्तिकर्ता और भंडार "
+#~ "जोड़ें। सामान प्राप्त करने से पहले "
+#~ "उसे जोड़ें।"
+
 #~ msgid "Add user"
 #~ msgstr "उपयोगकर्ता जोड़ें"
+
+#~ msgid "Add your first medicine above."
+#~ msgstr "ऊपर अपनी पहली दवा जोड़ें।"
 
 #~ msgid "Clear, close or go back"
 #~ msgstr "साफ़ करें, बंद करें या वापस जाएँ"

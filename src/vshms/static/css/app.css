@@ -2771,3 +2771,20 @@ html.busy * {
 .ledger__hint {
   margin-top: 6px;
 }
+
+/* Boxes opened by a key: a wider one for longer forms; a tall form scrolls inside the box */
+.dialog__box--wide {
+  width: min(52rem, calc(100vw - 32px));
+}
+.dialog form.dialog__box {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+}
+.dialog form.dialog__box .dialog__body {
+  overflow-y: auto;
+}
+.listsearch {
+  max-width: 28rem;
+  margin-bottom: 10px;
+}

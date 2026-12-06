@@ -1148,3 +1148,14 @@ def test_the_card_actions_are_keys_that_open_boxes_which_come_back_to_the_card(
     assert all(f'data-key="{k}"' in card for k in ("Alt+M", "Alt+C", "Alt+W", "Alt+X"))
     assert "dialog === 'writeoff'" in card and 'data-void="/stock/movements/' in card
     assert f'name="batch" value="{batch}"' in card  # voiding returns to this card
+
+
+def test_medicines_and_suppliers_is_a_list_with_boxes_for_adding_and_changing(
+    app: FastAPI, ui: TestClient
+) -> None:
+    page = ui.get("/stock/masters").text
+
+    assert all(f'data-key="{k}"' in page for k in ("Alt+C", "Alt+E", "Alt+S", "Alt+R"))
+    assert f'data-tax="/stock/masters/items/{item_id(app, "PARA500")}/tax"' in page
+    assert "openDialog('item')" not in page  # opens by itself only for a catalogue pick
+    assert "openDialog('item')" in ui.get("/stock/masters?cq=para").text

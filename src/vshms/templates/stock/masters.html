@@ -1,31 +1,54 @@
+{#- Medicines and suppliers, as Tally keeps masters: the list of items is the screen; creating or
+    changing one is a key that opens a box (Alt+C item, Alt+S supplier, Alt+R store, Alt+E GST). -#}
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_dialog.html" import dialog_form with context %}
 {% from "stock/_macros.html" import flash %}
 {% block title %}{{ _('Medicines and suppliers') }}{% endblock %}
 {% block back %}/stock{% endblock %}
+{% block keys %}
+{{ key('Alt+C', _('Add a medicine or item'), click="openDialog('item')", primary=True) }}
+{{ key('Alt+E', _('Change GST'), click="rowDialog('tax')") }}
+{{ key('Alt+S', _('Add a supplier'), click="openDialog('supplier')") }}
+{{ key('Alt+R', _('Add a store'), click="openDialog('store')") }}
+{% if can_import %}{{ key('Alt+N', _('Enter opening stock'), href='/stock/opening/enter') }}
+{{ key('Alt+I', _('Import opening stock from a CSV file'), href='/stock/opening') }}{% endif %}
+{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Medicines and suppliers') }}</h1><p>{{ _('Add the medicines, supplies, suppliers and stores this hospital uses. Add an item before you receive it.') }}</p>
-  {% if can_import %}<p><a class="btn btn--ghost" href="/stock/opening/enter">{{ icon('boxes') }}{{ _('Enter opening stock') }}</a> <a class="btn btn--ghost" href="/stock/opening">{{ icon('inbox') }}{{ _('Import opening stock from a CSV file') }}</a></p>{% endif %}</div>
+<div class="page-head"><h1>{{ _('Medicines and suppliers') }}</h1><p>{{ total }} {{ _('items') }} · {{ suppliers|length }} {{ _('suppliers') }} · {{ stores|length }} {{ _('stores') }}</p></div>
 {{ flash(done, problem) }}
-<section class="panel rx"><div class="rx__body">
-  <h2>{{ _('Add a medicine or item') }}</h2>
-  <form id="catalogue-form" method="get" action="/stock/masters" role="search">
-    <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
-      <label for="svc-q">{{ _('Find it in the medicine catalogue') }}</label>
-      <div class="search" style="max-width: none">{{ icon('search') }}
-        <input id="svc-q" class="input" type="search" name="cq" value="{{ cq }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"
-               placeholder="{{ _('Generic name and strength, like amoxicillin 500') }}"
-               hx-get="/stock/masters/catalogue" hx-trigger="input changed delay:150ms" hx-target="#suggest" hx-sync="this:replace"{% if not picked %} autofocus{% endif %}></div>
-      <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Catalogue medicines') }}">{% if cq.strip() and not picked %}{% include "stock/_catalogue.html" %}{% endif %}</div>
-    </div>
-    <p class="hint">{{ _('Government generics from the Jan Aushadhi list and the National List of Essential Medicines 2022. Not listed? Fill in the form below by hand.') }}</p>
-  </form>
+<form method="get" action="/stock/masters" class="search listsearch" role="search"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}" autofocus></form>
+<section class="panel">
+  {% if items %}
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Code') }}</th><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Kept in') }}</th><th scope="col" class="num">{{ _('Pack') }}</th><th scope="col">{{ _('Schedule') }}</th><th scope="col" class="num">{{ _('GST') }}</th></tr></thead>
+  <tbody>{% for i in items %}<tr data-tax="/stock/masters/items/{{ i.id }}/tax" data-tax-name="{{ i.name }}" data-gst="{{ '' if i.gst_rate_bp is none else ((i.gst_rate_bp / 100)|round(2)|string).removesuffix('.0') }}" data-hsn="{{ i.hsn_code }}">
+    <td>{{ i.code }}</td><td><b>{{ i.name }}</b>{% if i.generic_name %}<br><span class="hint">{{ i.generic_name }}</span>{% elif i.store_kind == 'pharmacy' %}<br><span class="badge badge--warn">{{ _('Composition missing') }}</span>{% endif %}</td><td>{{ _('Pharmacy') if i.store_kind == 'pharmacy' else _('General store') }}</td><td class="num">{{ i.pack_size }} {{ i.unit }}</td><td>{{ '–' if i.schedule == 'none' else i.schedule }}</td>
+    <td class="num">{% if i.gst_rate_bp is none %}<span class="badge badge--warn">{{ _('Not set') }}</span>{% else %}{{ (i.gst_rate_bp / 100)|round(2) }}%{% endif %}{% if i.hsn_code %}<br><span class="hint">{{ _('HSN') }} {{ i.hsn_code }}</span>{% endif %}<button type="button" class="visually-hidden" tabindex="-1" @click="rowDialog('tax', $el.closest('tr'))">{{ _('Change GST') }}: {{ i.name }}</button></td></tr>{% endfor %}</tbody></table></div>
+  {% if total > shown_limit %}<p class="hint" style="padding: 12px">{{ _('Showing the first') }} {{ shown_limit }} {{ _('of') }} {{ total }}. {{ _('Search to narrow the list.') }}</p>{% endif %}
+  {% else %}<div class="empty"><h2>{{ _('No items yet') }}</h2><p>{{ _('Press Alt+C to add your first medicine.') }}</p></div>{% endif %}
+</section>
+
+{#- The catalogue lookup is its own small form (a pick reloads the page with the box filled in);
+    its fields sit in the box but belong to this form. -#}
+<form id="catalogue-form" method="get" action="/stock/masters" role="search"></form>
+{% if picked or cq.strip() %}<div x-init="openDialog('item')"></div>{% endif %}
+{% call dialog_form('item', _('Add a medicine or item'), '/stock/masters/items', wide=True, ok=_('Add item')) %}
+  <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">
+    <label for="svc-q">{{ _('Find it in the medicine catalogue') }}</label>
+    <div class="search" style="max-width: none">{{ icon('search') }}
+      <input id="svc-q" class="input" type="search" name="cq" form="catalogue-form" value="{{ cq }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest"
+             placeholder="{{ _('Generic name and strength, like amoxicillin 500') }}"
+             hx-get="/stock/masters/catalogue" hx-trigger="input changed delay:150ms" hx-target="#suggest" hx-sync="this:replace"{% if not picked %} autofocus{% endif %}></div>
+    <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Catalogue medicines') }}">{% if cq.strip() and not picked %}{% include "stock/_catalogue.html" %}{% endif %}</div>
+  </div>
+  <p class="hint">{{ _('Government generics from the Jan Aushadhi list and the National List of Essential Medicines 2022. Not listed? Fill in the form below by hand.') }}</p>
   {% if picked %}<div class="notice notice--ok" role="status"><div class="notice__body">
     <p><b>{{ _('From the catalogue') }}:</b> {{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/masters">{{ _('Clear') }}</a></p>
     <p>{{ _('Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received.') }}</p>
     {% if same %}<p><span class="badge badge--warn">{{ _('Already added') }}</span> {% for i in same %}{{ i.name }} ({{ i.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
   </div></div>{% endif %}
-  <form method="post" action="/stock/masters/items" novalidate><div class="grid">
+  <div class="grid">
     <input type="hidden" name="catalogue_code" value="{{ picked.key if picked else '' }}">
     <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ picked.composition if picked else '' }}"{% if picked %} autofocus x-data x-init="$el.focus(); $el.select()"{% endif %}></div>
     <div class="field c6"><label for="generic_name">{{ _('Generic composition') }} <span class="hint">{{ _('required for pharmacy medicines') }}</span></label><input id="generic_name" class="input" name="generic_name" autocomplete="off" maxlength="250" value="{{ picked.composition if picked else '' }}"></div>
@@ -37,37 +60,24 @@
     <div class="field c4"><label for="hsn_code">{{ _('HSN code') }} <span class="hint">{{ _('optional') }}</span></label><input id="hsn_code" class="input" name="hsn_code" autocomplete="off"></div>
     <div class="field c4"><label for="reorder_level">{{ _('Reorder level (units)') }}</label><input id="reorder_level" class="input input--num" name="reorder_level" inputmode="numeric" value="0"></div>
     <div class="field c4"><label for="code">{{ _('Item code') }} <span class="hint">{{ _('optional') }}</span></label><input id="code" class="input" name="code" autocomplete="off"><p class="hint">{{ _('Left blank, one is made for you.') }}</p></div>
-  </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add item') }}</button></p></form>
-</div></section>
-<div class="grid" style="margin-top: 20px">
-  <section class="panel rx c6"><div class="rx__body"><h2>{{ _('Add a supplier') }}</h2>
-    <form method="post" action="/stock/masters/suppliers" novalidate>
+  </div>
+{% endcall %}
+{% call dialog_form('supplier', _('Add a supplier'), '/stock/masters/suppliers', ok=_('Add supplier')) %}
       <div class="field"><label for="s-name">{{ _('Supplier name') }} <span class="req">*</span></label><input id="s-name" class="input" name="name" required autocomplete="off"></div>
       <div class="field"><label for="gstin">{{ _('GSTIN') }} <span class="hint">{{ _('optional') }}</span></label><input id="gstin" class="input" name="gstin" autocomplete="off"></div>
       <div class="field"><label for="licence">{{ _('Drug licence number') }} <span class="hint">{{ _('optional') }}</span></label><input id="licence" class="input" name="drug_licence_no" autocomplete="off"></div>
       <div class="field"><label for="phone">{{ _('Phone') }} <span class="hint">{{ _('optional') }}</span></label><input id="phone" class="input" name="phone" inputmode="tel" autocomplete="off"></div>
-      <p><button class="btn" type="submit">{{ icon('plus') }}{{ _('Add supplier') }}</button></p>
-      {% if suppliers %}<p class="hint">{{ _('Existing') }}: {% for s in suppliers %}{{ s.name }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}</form></div></section>
-  <section class="panel rx c6"><div class="rx__body"><h2>{{ _('Add a store') }}</h2>
-    <form method="post" action="/stock/masters/stores" novalidate>
+  {% if suppliers %}<p class="hint">{{ _('Existing') }}: {% for s in suppliers %}{{ s.name }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+{% endcall %}
+{% call dialog_form('store', _('Add a store'), '/stock/masters/stores', ok=_('Add store')) %}
       <div class="field"><label for="st-name">{{ _('Store name') }} <span class="req">*</span></label><input id="st-name" class="input" name="name" required autocomplete="off" placeholder="{{ _('Pharmacy counter') }}"></div>
       <div class="field"><label for="st-code">{{ _('Store code') }} <span class="req">*</span></label><input id="st-code" class="input" name="code" required autocomplete="off" placeholder="PH1"></div>
       <div class="field"><label for="st-kind">{{ _('Kind') }}</label><select id="st-kind" class="input" name="kind"><option value="pharmacy">{{ _('Pharmacy') }}</option><option value="hospital">{{ _('General store') }}</option></select></div>
-      <p><button class="btn" type="submit">{{ icon('plus') }}{{ _('Add store') }}</button></p>
-      {% if stores %}<p class="hint">{{ _('Existing') }}: {% for s in stores %}{{ s.name }} ({{ s.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}</form></div></section>
-</div>
-<section class="panel" style="margin-top: 20px">
-  <form method="get" action="/stock/masters" class="search" role="search" style="padding: 12px"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}"></form>
-  {% if items %}
-  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Code') }}</th><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Kept in') }}</th><th scope="col">{{ _('Pack') }}</th><th scope="col">{{ _('Schedule') }}</th><th scope="col">{{ _('GST') }}</th><th scope="col"><span class="visually-hidden">{{ _('Change') }}</span></th></tr></thead>
-  <tbody>{% for i in items %}<tr><td>{{ i.code }}</td><td><b>{{ i.name }}</b>{% if i.generic_name %}<br><span class="hint">{{ i.generic_name }}</span>{% elif i.store_kind == 'pharmacy' %}<br><span class="badge badge--warn">{{ _('Composition missing') }}</span>{% endif %}</td><td>{{ _('Pharmacy') if i.store_kind == 'pharmacy' else _('General store') }}</td><td class="num">{{ i.pack_size }} {{ i.unit }}</td><td>{{ '–' if i.schedule == 'none' else i.schedule }}</td><td class="num">{% if i.gst_rate_bp is none %}<span class="badge badge--warn">{{ _('Not set') }}</span>{% else %}{{ (i.gst_rate_bp / 100)|round(2) }}%{% endif %}{% if i.hsn_code %}<br><span class="hint">{{ _('HSN') }} {{ i.hsn_code }}</span>{% endif %}</td>
-    <td class="actions"><details class="take-back"><summary class="btn btn--ghost btn--sm" aria-label="{{ _('Change GST') }}: {{ i.name }}">{{ _('Change GST') }}</summary>
-      <form method="post" action="/stock/masters/items/{{ i.id }}/tax" novalidate>
-        <div class="field"><label>{{ _('GST rate %') }}<input class="input input--num" name="gst_rate" inputmode="decimal" autocomplete="off" value="{{ '' if i.gst_rate_bp is none else ((i.gst_rate_bp / 100)|round(2)|string).removesuffix('.0') }}"></label></div>
-        <div class="field"><label>{{ _('HSN code') }}<input class="input" name="hsn_code" maxlength="8" inputmode="numeric" autocomplete="off" value="{{ i.hsn_code }}"></label><p class="hint">{{ _('Only new sales use the new rate; past bills keep theirs.') }}</p></div>
-        <button class="btn btn--primary btn--sm" type="submit">{{ _('Save') }}</button>
-      </form></details></td></tr>{% endfor %}</tbody></table></div>
-  {% if total > shown_limit %}<p class="hint" style="padding: 12px">{{ _('Showing the first') }} {{ shown_limit }} {{ _('of') }} {{ total }}. {{ _('Search to narrow the list.') }}</p>{% endif %}
-  {% else %}<div class="empty"><h2>{{ _('No items yet') }}</h2><p>{{ _('Add your first medicine above.') }}</p></div>{% endif %}
-</section>
+  {% if stores %}<p class="hint">{{ _('Existing') }}: {% for s in stores %}{{ s.name }} ({{ s.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+{% endcall %}
+{% call dialog_form('tax', _('Change GST'), bind_action='dialogData.tax', ok=_('Save')) %}
+  <p><strong x-text="dialogData.taxName"></strong></p>
+  <div class="field"><label for="tax-gst">{{ _('GST rate %') }}</label><input id="tax-gst" class="input input--num" name="gst_rate" inputmode="decimal" autocomplete="off" :value="dialogData.gst"></div>
+  <div class="field"><label for="tax-hsn">{{ _('HSN code') }}</label><input id="tax-hsn" class="input" name="hsn_code" maxlength="8" inputmode="numeric" autocomplete="off" :value="dialogData.hsn"><p class="hint">{{ _('Only new sales use the new rate; past bills keep theirs.') }}</p></div>
+{% endcall %}
 {% endblock %}

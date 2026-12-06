@@ -2,13 +2,16 @@
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
 {% from "settings/_staff_fields.html" import role_boxes, role_name, doctor_fields %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_dialog.html" import dialog_form with context %}
 {% block title %}{{ _('Staff') }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}{{ key('Alt+C', _('Add a staff member'), click="openDialog('person')", primary=True) }}{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('Staff') }}</h1><p>{{ _('Everyone who uses VSHMS. Each person signs in by choosing their name and typing their 4-digit PIN.') }}</p></div>
 {{ flash(done, problem) }}
-<section class="panel rx"><div class="rx__body" x-data="{ doctor: false }"><h2>{{ _('Add a staff member') }}</h2>
-  <form method="post" action="/settings/staff" novalidate><div class="grid">
+{% if problem %}<div x-init="openDialog('person')"></div>{% endif %}
+{% call dialog_form('person', _('Add a staff member'), '/settings/staff', wide=True, ok=_('Add staff member')) %}<div x-data="{ doctor: false }"><div class="grid">
     <div class="field c8"><label for="full_name">{{ _('Full name') }} <span class="req">*</span></label><input id="full_name" class="input" name="full_name" required autocomplete="off"></div>
     {% if online %}
     <div class="field c4"><label for="temporary">{{ _('Temporary password') }} <span class="req">*</span></label><input id="temporary" class="input" name="temporary" required minlength="8" autocomplete="off"><p class="hint">{{ _('At least 8 characters. Tell it to the person: they sign in with it the first time, then choose their own password and a PIN.') }}</p></div>
@@ -21,16 +24,15 @@
   <fieldset class="grid" x-show="doctor" x-cloak style="margin-top: 12px"><legend class="label c12">{{ _('Doctor details') }} <span class="hint">{{ _('printed on tokens, prescriptions and bills') }}</span></legend>
     {{ doctor_fields(departments) }}
   </fieldset>
-  <p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add staff member') }}</button></p></form>
-</div></section>
-<section class="panel" style="margin-top: 20px">
+</div>{% endcall %}
+<section class="panel">
 {% if people %}
 <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Roles') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
 <tbody>{% for p in people %}<tr>
 <td><b>{{ p.user.full_name }}</b><br><span class="hint">{{ p.user.username }}</span></td>
 <td>{% for r in roles if r.code in p.role_codes %}<span class="badge">{{ role_name(r) }}</span> {% endfor %}</td>
 <td>{% if not p.user.active %}<span class="badge badge--danger">{{ _('Switched off') }}</span>{% elif p.locked_until %}<span class="badge badge--warn">{{ _('May be locked out') }}</span>{% elif online and not p.has_pin %}<span class="badge" title="{{ _('Signs in with their password the first time on this computer, then chooses a PIN') }}">{{ _('No PIN here yet') }}</span>{% else %}<span class="badge badge--ok">{{ _('Can sign in') }}</span>{% endif %}</td>
-<td><a class="btn btn--sm" href="/settings/staff/{{ p.user.id }}">{{ icon('user') }}{{ _('Change') }}</a></td></tr>{% endfor %}</tbody></table></div>
+<td class="actions"><a class="btn btn--sm" href="/settings/staff/{{ p.user.id }}">{{ _('Change') }}</a></td></tr>{% endfor %}</tbody></table></div>
 {% else %}<div class="empty"><h2>{{ _('No staff yet') }}</h2></div>{% endif %}
 </section>
 {% endblock %}

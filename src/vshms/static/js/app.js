@@ -172,6 +172,19 @@ document.addEventListener("alpine:init", () => {
     openDialog(name, data = {}) {
       this.dialogData = data;
       this.dialog = name;
+      // Once it shows, the cursor goes to the field marked autofocus, or the first field.
+      // (Alpine shows the box on a later frame, so wait until it is on screen.)
+      const focusIn = (tries) => {
+        const box = document.querySelector(`.dialog[data-dialog="${name}"]`);
+        if (!box || this.dialog !== name) return;
+        if (!box.getClientRects().length) {
+          if (tries < 20) requestAnimationFrame(() => focusIn(tries + 1));
+          return;
+        }
+        const field = box.querySelector('[autofocus], input:not([type="hidden"]), select, textarea');
+        if (field) field.focus();
+      };
+      requestAnimationFrame(() => focusIn(0));
     },
     // A box about the chosen list row (Alt+X Void line): the row's data-<name> attributes go to
     // the box. With no row chosen, the last row is chosen first; the box says which line it is.
@@ -216,6 +229,11 @@ document.addEventListener("alpine:init", () => {
     // Ctrl+A accepts, as in Tally: the screen's save key, or the default button of the form
     // the cursor is in. Returns true if something was accepted.
     accept(el) {
+      const box = el && el.closest && el.closest(".dialog form");
+      if (box) {
+        box.requestSubmit(); // a box accepts itself, not the screen behind it
+        return true;
+      }
       if (pressKey("F5")) return true;
       const form = el && el.closest && el.closest("form");
       const button = form && form.querySelector('[type="submit"].btn--primary, [type="submit"]');

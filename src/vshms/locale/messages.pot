@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 11:02+0530\n"
+"POT-Creation-Date: 2026-12-06 11:13+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -149,11 +149,6 @@ msgstr ""
 msgid "Add a charge"
 msgstr ""
 
-msgid ""
-"Add a doctor above, or a staff member with the Doctor role, to start "
-"issuing OPD tokens."
-msgstr ""
-
 msgid "Add a medicine"
 msgstr ""
 
@@ -229,11 +224,6 @@ msgstr ""
 msgid "Add supplier"
 msgstr ""
 
-msgid ""
-"Add the medicines, supplies, suppliers and stores this hospital uses. Add"
-" an item before you receive it."
-msgstr ""
-
 msgid "Add to drug chart"
 msgstr ""
 
@@ -241,9 +231,6 @@ msgid "Add to stock"
 msgstr ""
 
 msgid "Add ward"
-msgstr ""
-
-msgid "Add your first medicine above."
 msgstr ""
 
 msgid "Address"
@@ -2506,6 +2493,14 @@ msgid "Prescription, for scheduled drugs"
 msgstr ""
 
 msgid ""
+"Press Alt+C to add a visiting doctor, or add a staff member with the "
+"Doctor role, to start issuing OPD tokens."
+msgstr ""
+
+msgid "Press Alt+C to add your first medicine."
+msgstr ""
+
+msgid ""
 "Press a letter, or move with the arrow keys and press Enter. Esc here "
 "closes VSHMS."
 msgstr ""
@@ -3826,6 +3821,9 @@ msgstr ""
 msgid "issued"
 msgstr ""
 
+msgid "items"
+msgstr ""
+
 msgid "latest"
 msgstr ""
 
@@ -3925,6 +3923,12 @@ msgid "sold singly"
 msgstr ""
 
 msgid "still to pay"
+msgstr ""
+
+msgid "stores"
+msgstr ""
+
+msgid "suppliers"
 msgstr ""
 
 msgid "tablet, ml, piece …"
