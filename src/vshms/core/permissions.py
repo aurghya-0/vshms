@@ -69,6 +69,7 @@ CATALOGUE: dict[str, str] = {
     "billing.create": "Make OPD bills and take payment",
     "billing.view": "Open and reprint bills",
     "billing.refund": "Refund or cancel a bill",
+    "billing.close": "Close the day's takings on this computer",
     "stock.view": "See stock, batches and alerts",
     "stock.quantities": "See stock quantities, prices and values (else status and expiry only)",
     "stock.masters": "Create items, stores and suppliers",
@@ -126,7 +127,7 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "reception": (
         "Reception",
         frozenset({"patient.register", "patient.view", "queue.manage", "billing.create",
-                   "billing.view", "ipd.deposit", "ipd.clear", "opd.triage"}
+                   "billing.view", "billing.close", "ipd.deposit", "ipd.clear", "opd.triage"}
                   | _COUNTER | _IPD_DESK),
     ),
     "doctor": (
@@ -151,7 +152,8 @@ DEFAULT_ROLES: dict[str, tuple[str, frozenset[str]]] = {
     "billing": (
         "Billing",
         frozenset({"patient.view", "billing.create", "billing.view", "billing.refund",
-                   "ipd.view", "ipd.charge", "ipd.deposit", "ipd.bill", "ipd.clear"}),
+                   "billing.close", "ipd.view", "ipd.charge", "ipd.deposit", "ipd.bill",
+                   "ipd.clear"}),
     ),
     "admin": ("Administrator", frozenset(CATALOGUE)),
 }  # fmt: skip
