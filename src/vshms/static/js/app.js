@@ -8,13 +8,81 @@ function applyZoom() {
 }
 applyZoom();
 
+// The key as the key bar names it: "F5", "Ctrl+A", "Alt+C", "Esc".
+function keyName(e) {
+  let key = e.key === "Escape" ? "Esc" : e.key;
+  if (key.length === 1) key = key.toUpperCase();
+  const mods = [];
+  if (e.ctrlKey || e.metaKey) mods.push("Ctrl");
+  if (e.altKey) mods.push("Alt");
+  if (e.shiftKey && key.length > 1 && key !== "Shift") mods.push("Shift");
+  return [...mods, key].join("+");
+}
+
+// Press the key bar's button for this key, if the screen shows one. Returns true if pressed.
+function pressKey(name) {
+  const key = document.querySelector(`.keybar [data-key="${name}"]`);
+  if (!key || key.disabled) return false;
+  key.click();
+  return true;
+}
+
+// A form someone has typed into and not saved. Esc and the Back key ask before leaving it.
+function dirtyForm() {
+  return document.querySelector('#main form[data-dirty="1"]');
+}
+
 document.addEventListener("alpine:init", () => {
   Alpine.data("shell", () => ({
     help: false,
     about: false,
+    question: "",
+    answerWith: null,
 
     init() {
       this.$el.addEventListener("find-patient", () => this.findPatient());
+    },
+
+    // A Yes/No box like Tally's ("Quit? Yes or No"): resolves true for Yes. Y or Enter answers
+    // yes, N or Esc answers no.
+    ask(text) {
+      this.question = text;
+      return new Promise((resolve) => (this.answerWith = resolve));
+    },
+    answer(yes) {
+      const resolve = this.answerWith;
+      this.question = "";
+      this.answerWith = null;
+      if (resolve) resolve(yes);
+    },
+
+    async goBack() {
+      if (dirtyForm() && !(await this.ask(document.body.dataset.leave))) return;
+      const back = document.body.dataset.back;
+      if (back && window.location.pathname + window.location.search !== back) {
+        window.location.assign(back);
+      }
+    },
+
+    fullScreen() {
+      if (window.pywebview && window.pywebview.api) {
+        window.pywebview.api.toggle_full_screen();
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        document.documentElement.requestFullscreen();
+      }
+    },
+
+    // Ctrl+A accepts, as in Tally: the screen's save key, or the default button of the form
+    // the cursor is in. Returns true if something was accepted.
+    accept(el) {
+      if (pressKey("F5")) return true;
+      const form = el && el.closest && el.closest("form");
+      const button = form && form.querySelector('[type="submit"].btn--primary, [type="submit"]');
+      if (!button) return false;
+      form.requestSubmit(button);
+      return true;
     },
 
     findPatient() {
@@ -32,6 +100,15 @@ document.addEventListener("alpine:init", () => {
     onKey(e) {
       const el = e.target;
       const inSuggest = el.closest && el.closest("#suggest");
+      const name = keyName(e);
+
+      if (this.question) {
+        // The Yes/No box takes every key while it is open.
+        e.preventDefault();
+        if (name === "Y" || name === "Enter") this.answer(true);
+        else if (name === "N" || name === "Esc") this.answer(false);
+        return;
+      }
 
       // Service suggestions on the billing screen: arrows move, Enter picks, Esc closes.
       if (el.id === "svc-q") {
@@ -70,13 +147,23 @@ document.addEventListener("alpine:init", () => {
         }
         return;
       }
+      if (name === "F11") {
+        e.preventDefault();
+        this.fullScreen();
+        return;
+      }
+      if (name === "Ctrl+A") {
+        if (this.accept(el)) e.preventDefault();
+        return;
+      }
+      // A key the screen shows on its key bar (Esc is handled below: it also closes things).
+      if (name !== "Esc" && pressKey(name)) {
+        e.preventDefault();
+        return;
+      }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       switch (e.key) {
-        case "F2":
-          e.preventDefault();
-          window.location.assign("/patients/new");
-          break;
         case "F3":
           e.preventDefault();
           this.findPatient();
@@ -118,9 +205,10 @@ document.addEventListener("alpine:init", () => {
           } else if (el.id === "global-search" && el.value) {
             el.value = "";
             el.dispatchEvent(new Event("input", { bubbles: true }));
-          } else if (!this.isTyping(el)) {
-            const back = document.body.dataset.back;
-            if (back && window.location.pathname !== back) window.location.assign(back);
+          } else if (this.isTyping(el)) {
+            el.blur(); // first Esc leaves the field; the next one goes back
+          } else {
+            this.goBack();
           }
           break;
       }
@@ -143,6 +231,8 @@ document.addEventListener("alpine:init", () => {
         if (e.key === "F10" || (e.key === "Alt" && !e.repeat)) {
           e.preventDefault();
           this.altDown = true;
+        } else if (e.key !== "Alt") {
+          this.altDown = false; // Alt+C and the like are keys, not "open the menus"
         }
       });
       window.addEventListener("keyup", (e) => {
@@ -260,3 +350,89 @@ document.addEventListener("submit", (e) => {
   field.value = token;
   form.appendChild(field);
 }, true);
+
+// Tally's Enter: in a form that saves something, Enter moves to the next field instead of
+// submitting half a form. From the last field it moves to the Save button, so Enter again (or
+// Ctrl+A) saves. Search boxes, suggestion lists and text areas keep their own Enter.
+const FIELDS = 'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button[type="submit"]:not([disabled])';
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
+  if (["submit", "button", "search", "file"].includes(el.type)) return;
+  if (el.getAttribute("role") === "combobox" || el.closest(".combo")) return;
+  const form = el.form;
+  if (!form || form.method.toLowerCase() !== "post" || form.dataset.enter === "submit") return;
+  const fields = Array.from(form.querySelectorAll(FIELDS)).concat(
+    Array.from(document.querySelectorAll(`[form="${form.id}"]`)).filter((x) => x.matches(FIELDS)),
+  ).filter((x) => x.offsetParent !== null);
+  const next = fields[fields.indexOf(el) + 1];
+  if (!next) return;
+  e.preventDefault();
+  el.dispatchEvent(new Event("change", { bubbles: true })); // as leaving the field would
+  next.focus();
+  if (next.select && next instanceof HTMLInputElement) next.select();
+}, true);
+
+// Remember which forms have unsaved typing, so leaving them asks first.
+document.addEventListener("input", (e) => {
+  const form = e.target.form || (e.target.closest && e.target.closest("form"));
+  if (form && form.method.toLowerCase() === "post" && form.closest("#main") && e.target.type !== "search") {
+    form.dataset.dirty = "1";
+  }
+});
+
+// Busy cursor: while the computer is saving or fetching, the pointer waits and a form cannot be
+// sent twice.
+document.addEventListener("submit", (e) => {
+  const form = e.target;
+  if (!(form instanceof HTMLFormElement) || e.defaultPrevented) return;
+  delete form.dataset.dirty;
+  document.documentElement.classList.add("busy");
+  // After this tick, so the pressed button's own name and value are still sent.
+  setTimeout(() => form.querySelectorAll('[type="submit"]:not([disabled])').forEach((b) => {
+    b.disabled = true;
+    b.dataset.busy = "1";
+  }));
+});
+document.addEventListener("htmx:beforeRequest", () => document.documentElement.classList.add("busy"));
+document.addEventListener("htmx:afterRequest", () => document.documentElement.classList.remove("busy"));
+window.addEventListener("pageshow", () => {
+  document.documentElement.classList.remove("busy"); // coming back to a page from history
+  document.querySelectorAll('[data-busy="1"]').forEach((b) => {
+    b.disabled = false;
+    delete b.dataset.busy;
+  });
+});
+
+// "Saved." and similar messages go to the status bar for a few seconds, as a program shows
+// them, instead of a banner on the page. Problems stay on the page.
+document.addEventListener("DOMContentLoaded", () => {
+  const note = document.querySelector("[data-statusbar]");
+  const cell = document.querySelector(".statusbar__message");
+  if (note && cell) {
+    cell.textContent = note.textContent.trim();
+    cell.hidden = false;
+    note.remove();
+    setTimeout(() => (cell.hidden = true), 6000);
+  }
+  // The desktop window opens at "/login?resume=1"; once signed in, the first screen is the one
+  // this person last used on this computer. Messages in the address are not part of it.
+  const params = new URLSearchParams(window.location.search);
+  ["done", "problem", "registered", "issued", "returned"].forEach((k) => params.delete(k));
+  const here = window.location.pathname + (params.size ? "?" + params : "");
+  if (params.has("resume")) sessionStorage.setItem("vshms.resume", "1");
+  params.delete("resume");
+  const who = document.body.dataset.user;
+  if (!who || !document.querySelector(".statusbar")) return;
+  const store = `vshms.last.${who}`;
+  if (sessionStorage.getItem("vshms.resume")) {
+    sessionStorage.removeItem("vshms.resume");
+    const last = localStorage.getItem(store);
+    if (last && last !== here) {
+      window.location.replace(last);
+      return;
+    }
+  }
+  if (!/\/(print|login|logout)/.test(here)) localStorage.setItem(store, here);
+});

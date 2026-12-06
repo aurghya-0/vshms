@@ -1,4 +1,5 @@
 {% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -10,7 +11,7 @@
   <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
   <script defer src="{{ static('vendor/htmx.min.js') }}"></script>
 </head>
-<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}">
+<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}" data-leave="{{ _('Leave without saving what you typed?') }}"{% if user %} data-user="{{ user.user_id }}"{% endif %}>
   {% include "partials/_sprite.html" %}
   <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
 
@@ -45,6 +46,7 @@
             <li role="none"><button role="menuitem" type="button" @click="zoom(1)"><span class="menu__noicon"></span><span>{{ _('Larger text') }}</span><kbd>Ctrl++</kbd></button></li>
             <li role="none"><button role="menuitem" type="button" @click="zoom(-1)"><span class="menu__noicon"></span><span>{{ _('Smaller text') }}</span><kbd>Ctrl+-</kbd></button></li>
             <li role="none"><button role="menuitem" type="button" @click="zoom(0)"><span class="menu__noicon"></span><span>{{ _('Normal size') }}</span><kbd>Ctrl+0</kbd></button></li>
+            <li role="none"><button role="menuitem" type="button" @click="close(); fullScreen()"><span class="menu__noicon"></span><span>{{ _('Full screen') }}</span><kbd>F11</kbd></button></li>
             <li role="separator"></li>
             <li role="none"><button role="menuitem" type="button" @click="close(); location.reload()"><span class="menu__noicon"></span><span>{{ _('Refresh') }}</span><kbd>Ctrl+R</kbd></button></li>
             {% if user %}
@@ -146,11 +148,27 @@
       <main id="main" class="page" tabindex="-1">
         {% block content %}{% endblock %}
       </main>
+
+      {#- Tally-style key bar: this screen's keys, then the jobs every screen can jump to. -#}
+      <aside class="keybar" aria-label="{{ _('Keys') }}">
+        <div class="keybar__group" role="group" aria-label="{{ _('This screen') }}">{% block keys %}{% endblock %}</div>
+        <div class="keybar__group" role="group" aria-label="{{ _('Go to') }}">
+          {% if 'opd' in modules %}{{ key('F2', _('New patient'), href='/patients/new') }}{% endif %}
+          {% if 'stock' in modules %}{{ key('F6', _('Receive goods'), href='/stock/receive') }}{% endif %}
+          {% if 'pharmacy' in modules %}{{ key('F7', _('Pharmacy counter'), href='/pharmacy') }}{% endif %}
+          {% if 'stock' in modules %}{{ key('F8', _('Stock'), href='/stock') }}{% endif %}
+        </div>
+        <div class="keybar__group keybar__group--end" role="group" aria-label="{{ _('Window') }}">
+          {{ key('F1', _('Help'), click='help = !help') }}
+          {{ key('Esc', _('Back'), click='goBack()') }}
+        </div>
+      </aside>
     </div>
 
     <footer class="statusbar" role="status">
       <span class="statusbar__cell">{{ icon('drive') }}{{ device.mode }}</span>
       <span class="statusbar__cell">{{ device.backup }}</span>
+      <span class="statusbar__message" role="status" hidden></span>
       <span class="statusbar__fill"></span>
       <span class="statusbar__cell">{{ hospital_name }}</span>
       <span class="statusbar__cell">{{ _('Computer') }} {{ device_code }}</span>
@@ -162,12 +180,20 @@
   <div id="help" class="help" x-show="help" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="{{ _('Keyboard shortcuts') }}" @click.outside="help = false">
     <h2>{{ _('Keyboard shortcuts') }}</h2>
     <dl>
+      <dt><kbd class="kbd">Enter</kbd></dt><dd>{{ _('Next field') }}</dd>
+      <dt><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">A</kbd></dt><dd>{{ _('Accept: save this screen') }}</dd>
+      <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Leave the field, close, or go back') }}</dd>
+      {% if 'opd' in modules %}
       <dt><kbd class="kbd">F2</kbd></dt><dd>{{ _('New patient') }}</dd>
       <dt><kbd class="kbd">F3</kbd></dt><dd>{{ _('Search patients') }}</dd>
-      <dt><kbd class="kbd">F4</kbd></dt><dd>{{ _('Add a service to the bill') }}</dd>
-      <dt><kbd class="kbd">F5</kbd></dt><dd>{{ _('Save the bill') }}</dd>
-      <dt><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">S</kbd></dt><dd>{{ _('Save the registration') }}</dd>
-      <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Clear, close or go back') }}</dd>
+      {% endif %}
+      <dt><kbd class="kbd">F4</kbd></dt><dd>{{ _('Find or add an item on this screen') }}</dd>
+      <dt><kbd class="kbd">F5</kbd></dt><dd>{{ _('Save, dispense or accept') }}</dd>
+      {% if 'stock' in modules %}<dt><kbd class="kbd">F6</kbd></dt><dd>{{ _('Receive goods') }}</dd>{% endif %}
+      {% if 'pharmacy' in modules %}<dt><kbd class="kbd">F7</kbd></dt><dd>{{ _('Pharmacy counter') }}</dd>{% endif %}
+      {% if 'stock' in modules %}<dt><kbd class="kbd">F8</kbd></dt><dd>{{ _('Stock') }}</dd>{% endif %}
+      <dt><kbd class="kbd">Alt</kbd> / <kbd class="kbd">F10</kbd></dt><dd>{{ _('Open the menus') }}</dd>
+      <dt><kbd class="kbd">F11</kbd></dt><dd>{{ _('Full screen on or off') }}</dd>
       <dt><kbd class="kbd">F1</kbd></dt><dd>{{ _('Show or hide this list') }}</dd>
     </dl>
   </div>
@@ -180,6 +206,15 @@
         <p class="muted">{{ _('Hospital management that works without the internet.') }}</p>
       </div>
       <div class="dialog__buttons"><button type="button" class="btn btn--primary" @click="about = false">{{ _('OK') }}</button></div>
+    </div>
+  </div>
+  <div class="dialog" x-show="question" x-cloak role="alertdialog" aria-modal="true" aria-labelledby="ask-text">
+    <div class="dialog__box dialog__box--ask">
+      <div class="dialog__body"><p id="ask-text" x-text="question"></p></div>
+      <div class="dialog__buttons">
+        <button type="button" class="btn btn--primary" @click="answer(true)" x-effect="question && $nextTick(() => $el.focus())">{{ _('Yes') }}<kbd class="kbd">Y</kbd></button>
+        <button type="button" class="btn" @click="answer(false)">{{ _('No') }}<kbd class="kbd">N</kbd></button>
+      </div>
     </div>
   </div>
 </body>

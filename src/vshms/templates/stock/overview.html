@@ -1,7 +1,14 @@
 {% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% block title %}{{ _('Stock') }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}
+{{ key('F4', _('Find an item'), focus='stock-q') }}
+{{ key('Alt+O', _('Purchase orders'), href='/stock/orders') }}
+{{ key('Alt+I', _('Indents'), href='/stock/indents') }}
+{% if can_enter_opening %}{{ key('Alt+N', _('Opening stock'), href='/stock/opening/enter') }}{% endif %}
+{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>{{ _('Stock') }}</h1>

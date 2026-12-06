@@ -1,8 +1,12 @@
 {% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
 {% block title %}{{ _('Opening stock') }}{% endblock %}
 {% block back %}/stock{% endblock %}
+{% block keys %}
+{{ key('F4', _('Find a medicine'), focus='find-q') }}
+{% endblock %}
 {% macro text(id, label, value='', req=False, hint='', extra='') -%}
 <label for="{{ id }}">{{ label }}{% if req %} <span class="req">*</span>{% endif %}</label><input id="{{ id }}" class="input" name="{{ id }}" value="{{ value }}" autocomplete="off" {{ extra|safe }}>{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
 {%- endmacro %}

@@ -3,7 +3,7 @@
 {% if problem %}
 <div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ problem }}</strong></div></div>
 {% elif done %}
-<div class="notice notice--ok" role="status" style="margin-bottom: 20px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ done }}</strong></div></div>
+<div class="notice notice--ok" role="status" data-statusbar style="margin-bottom: 20px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ done }}</strong></div></div>
 {% endif %}
 {% endmacro %}
 

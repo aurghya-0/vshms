@@ -192,7 +192,8 @@ def window_title(hospital_name: str) -> str:
 
 
 class WindowApi:
-    """What the page may ask of the window (``window.pywebview.api`` in app.js): only to close."""
+    """What the page may ask of the window (``window.pywebview.api`` in app.js): to close, and
+    to switch full screen on or off (F11)."""
 
     def __init__(self) -> None:
         self.window: object | None = None
@@ -201,6 +202,16 @@ class WindowApi:
         destroy = getattr(self.window, "destroy", None)
         if destroy is not None:
             destroy()
+
+    def toggle_full_screen(self) -> None:
+        toggle = getattr(self.window, "toggle_fullscreen", None)
+        if toggle is not None:
+            toggle()
+
+
+def start_url(server_url: str) -> str:
+    """Where the window opens: sign-in, then the screen this person last used (app.js)."""
+    return f"{server_url}/login?resume=1"
 
 
 def open_window(  # pragma: no cover - needs a display
@@ -211,8 +222,8 @@ def open_window(  # pragma: no cover - needs a display
     api = WindowApi()
     api.window = webview.create_window(
         title, url, js_api=api, width=1366, height=768, min_size=(1024, 640), maximized=True,
-        background_color=WINDOW_COLOUR, zoomable=False,
-    )  # fmt: skip
+        fullscreen=True, background_color=WINDOW_COLOUR, zoomable=False,
+    )  # fmt: skip  # full screen like a counter program; F11 or View > Full screen leaves it
     # A kept profile (in the data folder) remembers the text size; sign-in still ends with the
     # window, because the session cookie has no expiry date.
     storage = str(data_dir / "window") if data_dir else None
@@ -259,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
     existing = running_instance(settings.data_dir)
     if existing is not None:
         # A second start shows the same hospital data, not a second server.
-        open_window(existing, window_title(settings.hospital_name), settings.data_dir)
+        open_window(start_url(existing), window_title(settings.hospital_name), settings.data_dir)
         return 0
     if not prepare_database(settings, tell=tell_user):
         return 1
@@ -274,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
             tell_user(translate(tables, settings.default_language, dbupgrade.START_FAILED))
             return 1
         record_instance(settings.data_dir, url)
-        open_window(url, window_title(settings.hospital_name), settings.data_dir)
+        open_window(start_url(url), window_title(settings.hospital_name), settings.data_dir)
     finally:
         forget_instance(settings.data_dir)
         server.stop()

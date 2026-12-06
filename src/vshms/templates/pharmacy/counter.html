@@ -1,7 +1,13 @@
 {% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% block title %}{{ _('Pharmacy counter') }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}
+{{ key('F4', _('Find a medicine'), focus='svc-q') }}
+{{ key('F5', _('Dispense'), form='bill-form', primary=True) }}
+{{ key('Alt+C', _('Clear sale'), href='/pharmacy') }}
+{% endblock %}
 
 {% block content %}
 <div class="page-head">
@@ -34,7 +40,6 @@
           <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
                  placeholder="{{ _('Add a medicine: name, generic name or barcode') }}"
                  hx-get="/pharmacy/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
-          <kbd class="kbd" aria-hidden="true">F4</kbd>
         </div>
         <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Medicines') }}"></div>
       </div>

@@ -1,7 +1,12 @@
 {% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% block title %}{{ _('New purchase order') }}{% endblock %}
 {% block back %}/stock/orders{% endblock %}
+{% block keys %}
+{{ key('F4', _('Add an item'), focus='svc-q') }}
+{{ key('F5', _('Create order'), form='doc-form', primary=True) }}
+{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('New purchase order') }}</h1><p>{{ _('Quantities are in packs, as the supplier sells them.') }}</p></div>
 {% if f.page_error %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ f.page_error }}</strong></div></div>{% endif %}

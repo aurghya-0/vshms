@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 09:49+0530\n"
+"POT-Creation-Date: 2026-12-06 10:14+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -149,6 +149,9 @@ msgstr "या संगणकाबद्दल"
 msgid "Absconded"
 msgstr "न सांगता निघून गेले"
 
+msgid "Accept: save this screen"
+msgstr "स्वीकारा: ही स्क्रीन जतन करा"
+
 msgid "Account"
 msgstr "खाते"
 
@@ -177,14 +180,14 @@ msgstr "औषध किंवा वस्तू जोडा"
 msgid "Add a medicine: name, generic name or barcode"
 msgstr ""
 
+msgid "Add a service"
+msgstr "सेवा जोडा"
+
 msgid "Add a service or test"
 msgstr "सेवा किंवा चाचणी जोडा"
 
 msgid "Add a service or test: consultation, CBC, dressing"
 msgstr "सेवा किंवा चाचणी जोडा: सल्ला, CBC, ड्रेसिंग"
-
-msgid "Add a service to the bill"
-msgstr "बिलात सेवा जोडा"
 
 msgid "Add a staff member"
 msgstr "कर्मचारी जोडा"
@@ -205,7 +208,7 @@ msgid "Add a ward"
 msgstr "वॉर्ड जोडा"
 
 msgid "Add an item"
-msgstr ""
+msgstr "वस्तू जोडा"
 
 msgid "Add an item from the delivery"
 msgstr ""
@@ -732,10 +735,7 @@ msgid "Clear"
 msgstr "काढा"
 
 msgid "Clear sale"
-msgstr ""
-
-msgid "Clear, close or go back"
-msgstr "पुसा, बंद करा किंवा मागे जा"
+msgstr "विक्री साफ करा"
 
 msgid "Clearance"
 msgstr "क्लिअरन्स"
@@ -846,7 +846,7 @@ msgid "Create an order from the low-stock list, or start a blank one."
 msgstr ""
 
 msgid "Create order"
-msgstr ""
+msgstr "ऑर्डर तयार करा"
 
 msgid "Current PIN"
 msgstr "सध्याचा पिन"
@@ -939,7 +939,7 @@ msgid "Discount ₹"
 msgstr "सवलत ₹"
 
 msgid "Dispense"
-msgstr ""
+msgstr "औषध द्या"
 
 msgid "Dispenses ordinary medicines, sees stock, asks the store for stock"
 msgstr "साधी औषधे देतात, साठा पाहतात, भांडारातून साठा मागवतात"
@@ -1178,7 +1178,7 @@ msgid "Find a medicine"
 msgstr "औषध शोधा"
 
 msgid "Find an item"
-msgstr ""
+msgstr "वस्तू शोधा"
 
 msgid "Find an item by name"
 msgstr ""
@@ -1188,6 +1188,9 @@ msgstr "नाव, UHID किंवा मोबाईलने शोधा"
 
 msgid "Find it in the medicine catalogue"
 msgstr "औषध यादीत शोधा"
+
+msgid "Find or add an item on this screen"
+msgstr "या स्क्रीनवर वस्तू शोधा किंवा जोडा"
 
 msgid "Find patient"
 msgstr "रुग्ण शोधा"
@@ -1332,6 +1335,12 @@ msgstr "पुढचा भाग"
 msgid "Full name"
 msgstr "पूर्ण नाव"
 
+msgid "Full screen"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "Full screen on or off"
+msgstr "पूर्ण स्क्रीन चालू किंवा बंद"
+
 msgid "G-01 and 4 beds adds G-01, G-02, G-03 and G-04."
 msgstr "G-01 आणि 4 खाटा दिल्यास G-01, G-02, G-03 आणि G-04 जोडल्या जातात."
 
@@ -1379,6 +1388,9 @@ msgstr "तुमच्या VSHMS पुरवठादाराने दि�
 
 msgid "Given out twice"
 msgstr "दोनदा दिली"
+
+msgid "Go to"
+msgstr "येथे जा"
 
 msgid "Goods received"
 msgstr ""
@@ -1654,6 +1666,9 @@ msgstr "ठेवले जाते"
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
+msgid "Keys"
+msgstr "कळा"
+
 msgid "Kind"
 msgstr "प्रकार"
 
@@ -1697,6 +1712,12 @@ msgstr "रुग्णालय नोंदणीकृत नसल्या�
 
 msgid "Leave out what was not taken."
 msgstr "जे घेतले नाही ते रिकामे ठेवा."
+
+msgid "Leave the field, close, or go back"
+msgstr "रकान्यातून बाहेर पडा, बंद करा किंवा मागे जा"
+
+msgid "Leave without saving what you typed?"
+msgstr "जे लिहिले ते जतन न करता बाहेर पडायचे?"
 
 msgid "Left against medical advice (LAMA)"
 msgstr "वैद्यकीय सल्ल्याविरुद्ध गेले (LAMA)"
@@ -1998,6 +2019,12 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "Next field"
+msgstr "पुढचा रकाना"
+
+msgid "No"
+msgstr "नाही"
 
 msgid "No MRP when it was given"
 msgstr "देताना एमआरपी नव्हती"
@@ -2335,6 +2362,9 @@ msgstr "मॉड्यूल उघडा"
 
 msgid "Open Staff"
 msgstr "कर्मचारी उघडा"
+
+msgid "Open the menus"
+msgstr "मेनू उघडा"
 
 msgid "Opening stock"
 msgstr "सुरुवातीचा स्टॉक"
@@ -2808,7 +2838,7 @@ msgid "Save dose times"
 msgstr ""
 
 msgid "Save goods received"
-msgstr ""
+msgstr "आलेला माल जतन करा"
 
 msgid "Save only"
 msgstr "फक्त जतन करा"
@@ -2822,11 +2852,8 @@ msgstr "दर जतन करा"
 msgid "Save settings"
 msgstr "सेटिंग्ज जतन करा"
 
-msgid "Save the bill"
-msgstr "बिल जतन करा"
-
-msgid "Save the registration"
-msgstr "नोंदणी जतन करा"
+msgid "Save, dispense or accept"
+msgstr "जतन करा, औषध द्या किंवा स्वीकारा"
 
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
@@ -2922,7 +2949,7 @@ msgid "Self pay"
 msgstr "स्वतः भरणा"
 
 msgid "Send indent"
-msgstr ""
+msgstr "इंडेंट पाठवा"
 
 msgid "Service"
 msgstr "सेवा"
@@ -3416,6 +3443,9 @@ msgstr "हा रुग्ण आधीच नोंदलेला दिस�
 msgid "This page has expired"
 msgstr "या पानाची मुदत संपली आहे"
 
+msgid "This screen"
+msgstr "ही स्क्रीन"
+
 msgid "Tick"
 msgstr "टिक करा"
 
@@ -3723,6 +3753,9 @@ msgstr "याशिवाय रुग्ण का जाऊ शकतो"
 msgid "Will be refused"
 msgstr "नाकारल्या जातील"
 
+msgid "Window"
+msgstr "विंडो"
+
 msgid "With doctor"
 msgstr "डॉक्टरांकडे"
 
@@ -4022,11 +4055,17 @@ msgstr "वर्षे"
 #~ msgid "Add a doctor above to start issuing OPD tokens."
 #~ msgstr "OPD टोकन देण्यासाठी वर डॉक्टर जोडा."
 
+#~ msgid "Add a service to the bill"
+#~ msgstr "बिलात सेवा जोडा"
+
 #~ msgid "Add a user"
 #~ msgstr "वापरकर्ता जोडा"
 
 #~ msgid "Add user"
 #~ msgstr "वापरकर्ता जोडा"
+
+#~ msgid "Clear, close or go back"
+#~ msgstr "पुसा, बंद करा किंवा मागे जा"
 
 #~ msgid "Doctors shown in the OPD queue and on tokens and bills."
 #~ msgstr "OPD रांग, टोकन आणि बिलांवर दिसणारे डॉक्टर."
@@ -4069,6 +4108,12 @@ msgstr "वर्षे"
 
 #~ msgid "Password"
 #~ msgstr "पासवर्ड"
+
+#~ msgid "Save the bill"
+#~ msgstr "बिल जतन करा"
+
+#~ msgid "Save the registration"
+#~ msgstr "नोंदणी जतन करा"
 
 #~ msgid "Shortcuts"
 #~ msgstr "शॉर्टकट"

@@ -1,10 +1,14 @@
 {% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% from "partials/_ui.html" import error, invalid %}
 {% set nav = "register" %}
 {% set age_mode = 'dob' if values.get('age_mode') == 'dob' else 'age' %}
 {% block title %}{{ _('New patient') }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}
+{{ key('Ctrl+S', _('Save and issue token'), click="document.getElementById('reg-form').requestSubmit(document.getElementById('save-token'))", primary=True) }}
+{% endblock %}
 
 {% block content %}
 <div class="page-head">

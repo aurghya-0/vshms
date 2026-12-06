@@ -1,0 +1,20 @@
+{#- The key bar down the right edge (Tally-style): each key is a button or link that the global
+    key handler in app.js presses when its key is typed. ``k`` is the key as shown and matched:
+    "F5", "Ctrl+A", "Alt+C", "Esc". A disabled key stays visible, greyed, so people learn where
+    things are. Use one of:
+      key("F5", _("Dispense"), form="bill-form")        submits that form
+      key("F6", _("Receive goods"), href="/stock/receive")
+      key("F4", _("Find a medicine"), focus="svc-q")     moves the cursor to that field
+      key("Alt+C", _("Clear"), click="...")              runs an Alpine expression -#}
+{% macro key(k, label, href='', form='', focus='', click='', disabled=False, primary=False) -%}
+{%- set cls = 'key' ~ (' key--primary' if primary else '') -%}
+{%- if href and not disabled -%}
+<a class="{{ cls }}" href="{{ href }}" data-key="{{ k }}" title="{{ label }} ({{ k }})"><kbd>{{ k }}</kbd><span>{{ label }}</span></a>
+{%- else -%}
+<button class="{{ cls }}" type="{{ 'submit' if form else 'button' }}" data-key="{{ k }}" title="{{ label }} ({{ k }})"
+  {%- if form %} form="{{ form }}"{% endif %}
+  {%- if focus %} @click="document.getElementById('{{ focus }}')?.focus()"{% endif %}
+  {%- if click %} @click="{{ click }}"{% endif %}
+  {%- if disabled %} disabled{% endif %}><kbd>{{ k }}</kbd><span>{{ label }}</span></button>
+{%- endif -%}
+{%- endmacro %}

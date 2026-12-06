@@ -35,3 +35,45 @@ def test_the_window_title_names_the_page_then_the_hospital(app: FastAPI) -> None
     html = client.get("/stock").text
 
     assert " - Sunrise Nursing Home - VSHMS</title>" in html
+
+
+def keybar(page: str) -> str:
+    return page.split('class="keybar"')[1].split("</aside>")[0]
+
+
+def test_each_screen_shows_its_own_keys_in_the_key_bar(app: FastAPI) -> None:
+    seed_opd(app)
+    client = signed_in_client(app)
+
+    counter = keybar(client.get("/pharmacy").text)
+    billing = keybar(client.get("/billing/new?uhid=KM1-002871").text)
+
+    assert 'data-key="F5"' in counter and "Dispense" in counter and 'form="bill-form"' in counter
+    assert 'data-key="F4"' in billing and "Save bill" in billing
+
+
+def test_the_go_to_keys_follow_the_modules_that_are_on(app: FastAPI) -> None:
+    seed_opd(app)
+    client = signed_in_client(app)
+    client.post("/settings/modules/preset", data={"preset": "pharmacy"})
+
+    keys = keybar(client.get("/stock").text)
+
+    assert 'data-key="F7"' in keys and 'data-key="F6"' in keys and 'data-key="F8"' in keys
+    assert 'data-key="F2"' not in keys  # no registration without OPD
+
+
+def test_a_saved_message_is_marked_for_the_status_bar(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    page = client.get("/settings/modules?done=Saved.").text
+
+    assert "data-statusbar" in page and 'class="statusbar__message"' in page
+
+
+def test_the_page_knows_who_is_signed_in_for_remembering_their_last_screen(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    page = client.get("/stock").text
+
+    assert 'data-user="' in page and "data-leave=" in page

@@ -109,3 +109,22 @@ def test_exit_closes_the_window_and_does_nothing_before_it_exists() -> None:
     api.quit()
 
     assert closed == [True]
+
+
+def test_the_window_opens_at_sign_in_and_then_resumes_the_last_screen() -> None:
+    assert launcher.start_url("http://127.0.0.1:8710") == "http://127.0.0.1:8710/login?resume=1"
+
+
+def test_f11_switches_full_screen_and_does_nothing_before_the_window_exists() -> None:
+    switched: list[bool] = []
+
+    class Window:
+        def toggle_fullscreen(self) -> None:
+            switched.append(True)
+
+    api = launcher.WindowApi()
+    api.toggle_full_screen()
+    api.window = Window()
+    api.toggle_full_screen()
+
+    assert switched == [True]
