@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:53+0530\n"
+"POT-Creation-Date: 2026-12-06 00:21+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -3192,6 +3192,25 @@ msgstr ""
 msgid "The computer is revoked."
 msgstr ""
 
+msgid "The database could not be set up."
+msgstr "डेटाबेस तैयार नहीं हो सका।"
+
+#, python-format
+msgid ""
+"The database could not be updated. A copy from before is in %(copy)s; "
+"your VSHMS provider can restore it."
+msgstr ""
+"डेटाबेस अपडेट नहीं हो सका। पहले की एक कॉपी %(copy)s में है; आपका VSHMS "
+"प्रदाता उसे वापस ला सकता है।"
+
+#, python-format
+msgid ""
+"The database in %(folder)s was not made by this program, so it cannot be "
+"updated safely. Ask your VSHMS provider."
+msgstr ""
+"%(folder)s में रखा डेटाबेस इस प्रोग्राम ने नहीं बनाया है, इसलिए उसे "
+"सुरक्षित रूप से अपडेट नहीं किया जा सकता। अपने VSHMS प्रदाता से पूछें।"
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "सभी मद क्लियर होने पर छुट्टी पर्ची छप सकती है।"
 
@@ -3289,6 +3308,9 @@ msgstr ""
 "अस्पताल से जोड़ना ज़रूरी है। अस्पताल के एडमिनिस्ट्रेटर आपके VSHMS प्रदाता"
 " से मिला अस्पताल का पासवर्ड डालें। इसकी जाँच ऑनलाइन होती है और यह यहाँ "
 "सेव नहीं होता।"
+
+msgid "This copy of VSHMS is incomplete. Install it again."
+msgstr "VSHMS की यह कॉपी अधूरी है। इसे फिर से इंस्टॉल करें।"
 
 msgid "This hospital does not use this part of VSHMS."
 msgstr "यह अस्पताल VSHMS के इस हिस्से का उपयोग नहीं करता।"
@@ -3465,6 +3487,16 @@ msgstr "यूज़रनेम"
 
 msgid "Usual billing"
 msgstr "सामान्य बिलिंग"
+
+msgid ""
+"VSHMS could not copy the database before updating it, so nothing was "
+"changed. Check that the disk has free space."
+msgstr ""
+"अपडेट से पहले VSHMS डेटाबेस की कॉपी नहीं बना सका, इसलिए कुछ नहीं बदला "
+"गया। देखें कि डिस्क में खाली जगह है।"
+
+msgid "VSHMS could not start. Close it and try again."
+msgstr "VSHMS शुरू नहीं हो सका। इसे बंद करके फिर से कोशिश करें।"
 
 msgid "Value at cost ₹"
 msgstr ""
@@ -3906,6 +3938,18 @@ msgstr "वर्ष"
 #~ msgid "On"
 #~ msgstr "चालू"
 
+#~ msgid ""
+#~ "Online sync through the VSHMS cloud "
+#~ "is not available yet. If your "
+#~ "provider has given you an address "
+#~ "and a hospital code, they can be"
+#~ " saved now for when it is."
+#~ msgstr ""
+#~ "VSHMS क्लाउड से ऑनलाइन सिंक अभी "
+#~ "उपलब्ध नहीं है। अगर आपके प्रदाता "
+#~ "ने पता और अस्पताल कोड दिया है, "
+#~ "तो उन्हें अभी सहेज सकते हैं।"
+
 #~ msgid "Paracetamol 500 mg tablet"
 #~ msgstr "पैरासिटामोल 500 mg टैबलेट"
 
@@ -3938,16 +3982,4 @@ msgstr "वर्ष"
 
 #~ msgid "Wrong username or password."
 #~ msgstr "उपयोगकर्ता नाम या पासवर्ड गलत है।"
-
-#~ msgid ""
-#~ "Online sync through the VSHMS cloud "
-#~ "is not available yet. If your "
-#~ "provider has given you an address "
-#~ "and a hospital code, they can be"
-#~ " saved now for when it is."
-#~ msgstr ""
-#~ "VSHMS क्लाउड से ऑनलाइन सिंक अभी "
-#~ "उपलब्ध नहीं है। अगर आपके प्रदाता "
-#~ "ने पता और अस्पताल कोड दिया है, "
-#~ "तो उन्हें अभी सहेज सकते हैं।"
 

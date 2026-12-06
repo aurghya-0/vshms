@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 22:53+0530\n"
+"POT-Creation-Date: 2026-12-06 00:21+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3095,6 +3095,21 @@ msgstr ""
 msgid "The computer is revoked."
 msgstr ""
 
+msgid "The database could not be set up."
+msgstr ""
+
+#, python-format
+msgid ""
+"The database could not be updated. A copy from before is in %(copy)s; "
+"your VSHMS provider can restore it."
+msgstr ""
+
+#, python-format
+msgid ""
+"The database in %(folder)s was not made by this program, so it cannot be "
+"updated safely. Ask your VSHMS provider."
+msgstr ""
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr ""
 
@@ -3173,6 +3188,9 @@ msgid ""
 "hospital once before it is used. A hospital administrator types the "
 "hospital password given by your VSHMS provider. It is checked online and "
 "is not saved here."
+msgstr ""
+
+msgid "This copy of VSHMS is incomplete. Install it again."
 msgstr ""
 
 msgid "This hospital does not use this part of VSHMS."
@@ -3341,6 +3359,14 @@ msgid "Username"
 msgstr ""
 
 msgid "Usual billing"
+msgstr ""
+
+msgid ""
+"VSHMS could not copy the database before updating it, so nothing was "
+"changed. Check that the disk has free space."
+msgstr ""
+
+msgid "VSHMS could not start. Close it and try again."
 msgstr ""
 
 msgid "Value at cost ₹"

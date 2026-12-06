@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 22:53+0530\n"
+"POT-Creation-Date: 2026-12-06 00:21+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -3183,6 +3183,25 @@ msgstr ""
 msgid "The computer is revoked."
 msgstr ""
 
+msgid "The database could not be set up."
+msgstr "ডেটাবেস তৈরি করা যায়নি।"
+
+#, python-format
+msgid ""
+"The database could not be updated. A copy from before is in %(copy)s; "
+"your VSHMS provider can restore it."
+msgstr ""
+"ডেটাবেস আপডেট করা যায়নি। আগের একটি কপি %(copy)s-এ আছে; আপনার VSHMS "
+"প্রদানকারী সেটি ফিরিয়ে আনতে পারবেন।"
+
+#, python-format
+msgid ""
+"The database in %(folder)s was not made by this program, so it cannot be "
+"updated safely. Ask your VSHMS provider."
+msgstr ""
+"%(folder)s-এর ডেটাবেস এই প্রোগ্রাম তৈরি করেনি, তাই নিরাপদে আপডেট করা যাবে"
+" না। আপনার VSHMS প্রদানকারীকে জিজ্ঞাসা করুন।"
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "সব বিষয় ক্লিয়ার হলে ছুটির স্লিপ ছাপা যাবে।"
 
@@ -3276,6 +3295,9 @@ msgstr ""
 "হাসপাতালের সঙ্গে যুক্ত করতে হবে। হাসপাতালের অ্যাডমিনিস্ট্রেটর আপনার VSHMS"
 " প্রদানকারীর দেওয়া হাসপাতালের পাসওয়ার্ড লিখবেন। এটি অনলাইনে যাচাই হয় "
 "এবং এখানে সেভ হয় না।"
+
+msgid "This copy of VSHMS is incomplete. Install it again."
+msgstr "VSHMS-এর এই কপিটি অসম্পূর্ণ। আবার ইনস্টল করুন।"
 
 msgid "This hospital does not use this part of VSHMS."
 msgstr "এই হাসপাতাল VSHMS-এর এই অংশটি ব্যবহার করে না।"
@@ -3450,6 +3472,16 @@ msgstr "ইউজারনেম"
 
 msgid "Usual billing"
 msgstr "সাধারণ বিলিং"
+
+msgid ""
+"VSHMS could not copy the database before updating it, so nothing was "
+"changed. Check that the disk has free space."
+msgstr ""
+"আপডেটের আগে VSHMS ডেটাবেসের কপি করতে পারেনি, তাই কিছুই বদলানো হয়নি। "
+"ডিস্কে খালি জায়গা আছে কিনা দেখুন।"
+
+msgid "VSHMS could not start. Close it and try again."
+msgstr "VSHMS চালু হতে পারেনি। বন্ধ করে আবার চেষ্টা করুন।"
 
 msgid "Value at cost ₹"
 msgstr ""
@@ -3891,6 +3923,18 @@ msgstr "বছর"
 #~ msgid "On"
 #~ msgstr "চালু"
 
+#~ msgid ""
+#~ "Online sync through the VSHMS cloud "
+#~ "is not available yet. If your "
+#~ "provider has given you an address "
+#~ "and a hospital code, they can be"
+#~ " saved now for when it is."
+#~ msgstr ""
+#~ "VSHMS ক্লাউডের মাধ্যমে অনলাইন সিঙ্ক এখনও"
+#~ " চালু হয়নি। আপনার প্রদানকারী ঠিকানা "
+#~ "ও হাসপাতাল কোড দিয়ে থাকলে এখনই "
+#~ "সেগুলি রাখা যায়।"
+
 #~ msgid "Paracetamol 500 mg tablet"
 #~ msgstr "প্যারাসিটামল ৫০০ mg ট্যাবলেট"
 
@@ -3917,16 +3961,4 @@ msgstr "বছর"
 
 #~ msgid "Wrong username or password."
 #~ msgstr "ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।"
-
-#~ msgid ""
-#~ "Online sync through the VSHMS cloud "
-#~ "is not available yet. If your "
-#~ "provider has given you an address "
-#~ "and a hospital code, they can be"
-#~ " saved now for when it is."
-#~ msgstr ""
-#~ "VSHMS ক্লাউডের মাধ্যমে অনলাইন সিঙ্ক এখনও"
-#~ " চালু হয়নি। আপনার প্রদানকারী ঠিকানা "
-#~ "ও হাসপাতাল কোড দিয়ে থাকলে এখনই "
-#~ "সেগুলি রাখা যায়।"
 
