@@ -3004,3 +3004,208 @@ html.busy * {
     line-height: 16px;
   }
 }
+
+/* ---- Screens as Tally draws them (mouse and keyboard; touch screens keep the larger form) ----
+   The work area is one white sheet: sections are separated by rules, not cards. Forms read
+   "Label : value", two panes side by side, with flat fields; the field the cursor is in gets
+   the yellow bar, as the chosen line of a list does. */
+@media (pointer: fine) {
+  :root {
+    --ctl: 24px;
+  }
+  .page {
+    background: var(--surface);
+    padding: 8px 14px 16px;
+  }
+  .page-head {
+    margin: -8px -14px 8px;
+  }
+
+  /* Sections */
+  .panel {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .panel + .panel,
+  .panel + section,
+  .ipd-grid {
+    margin-top: 10px !important;
+  }
+  .panel__head {
+    min-height: 24px;
+    padding: 2px 0;
+    background: transparent;
+    border-bottom: 1px solid var(--ink-3);
+  }
+  .panel__head h2,
+  .rx__body > h2,
+  .form-section > h2 {
+    font-size: var(--text-md);
+    font-weight: 700;
+  }
+  .rx__body {
+    gap: 8px;
+    padding: 6px 0 10px;
+  }
+  .rx__body > h2 {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--ink-3);
+  }
+  .form-section {
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .panel .table-wrap,
+  .panel__pad {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .empty {
+    padding: 10px 0;
+    text-align: left;
+  }
+  .empty h2 {
+    font-size: var(--text-md);
+  }
+
+  /* Forms: "Label : value" in two panes */
+  .grid {
+    /* Two panes where there is room for them, one where there is not (a side panel, a box) */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 4px 28px;
+  }
+  .grid > :is(.c2, .c3, .c4, .c5, .c6, .c7, .c8),
+  .grid > .contents > :is(.c2, .c3, .c4, .c5, .c6, .c7, .c8) {
+    grid-column: span 1;
+  }
+  .grid > .c12,
+  .grid > .contents > .c12 {
+    grid-column: 1 / -1;
+  }
+  .field:not(fieldset) {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 1px;
+    align-items: center;
+  }
+  .field:not(fieldset) > * {
+    grid-column: 2;
+  }
+  .field:not(fieldset) > label:first-child,
+  .field:not(fieldset) > .label:first-child {
+    grid-column: 1;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  .field:not(fieldset) > label:first-child:not(.check)::after,
+  .field:not(fieldset) > .label:first-child::after {
+    content: " :";
+    color: var(--ink-3);
+  }
+  .field:not(fieldset) > label.check,
+  .field:not(fieldset) > label.visually-hidden {
+    grid-column: 1 / -1;
+  }
+  .field:not(fieldset) > label.visually-hidden + * {
+    grid-column: 1 / -1;
+  }
+  .field .hint,
+  .field .error {
+    font-size: var(--text-xs);
+  }
+  fieldset.field {
+    gap: 4px;
+  }
+  .field > textarea.input {
+    align-self: start;
+  }
+
+  /* Flat fields; the one being typed in is under the yellow bar */
+  .page .input,
+  .dialog .input {
+    min-height: 22px;
+    padding: 0 6px;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+  }
+  .page textarea.input,
+  .dialog textarea.input {
+    border: 1px solid var(--line);
+    padding: 4px 6px;
+  }
+  .page .input:hover,
+  .dialog .input:hover {
+    border-bottom-color: var(--ink-3);
+  }
+  .page .input:focus,
+  .page .input:focus-visible,
+  .dialog .input:focus,
+  .dialog .input:focus-visible {
+    outline: none;
+    background: var(--bar);
+    border-bottom-color: var(--ink);
+  }
+  .page .search,
+  .dialog .search {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .page .search .input,
+  .dialog .search .input {
+    border-bottom: 0;
+    padding-left: 30px;
+  }
+  .check input {
+    width: 15px;
+    height: 15px;
+  }
+  .check {
+    gap: 8px;
+    min-height: 22px;
+    align-items: center;
+  }
+
+  /* Choices and views: plain words, the chosen one under the bar */
+  .seg label {
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 0;
+  }
+  .seg label:has(input:checked) {
+    background: var(--bar);
+    border-color: var(--ink-3);
+    color: var(--ink);
+  }
+  .tabs {
+    gap: 0;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .tab {
+    min-height: 24px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  a.tab[aria-current="page"],
+  .tab[aria-selected="true"] {
+    background: var(--bar);
+    font-weight: 600;
+  }
+
+  /* Buttons stay square and small */
+  .btn {
+    border-radius: 0;
+  }
+  .notice {
+    border-radius: 0;
+    padding: 6px 10px;
+  }
+  .dialog__box {
+    border-radius: 0;
+  }
+}
