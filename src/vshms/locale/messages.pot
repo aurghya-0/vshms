@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 00:21+0530\n"
+"POT-Creation-Date: 2026-12-06 08:54+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,6 +120,9 @@ msgid "ABHA"
 msgstr ""
 
 msgid "ABHA number or address"
+msgstr ""
+
+msgid "About VSHMS"
 msgstr ""
 
 msgid "About the hospital"
@@ -709,6 +712,9 @@ msgstr ""
 msgid "Clinical Establishment registration number"
 msgstr ""
 
+msgid "Close"
+msgstr ""
+
 msgid ""
 "Close VSHMS and start it again to use them. Until then it runs with the "
 "default settings."
@@ -1063,6 +1069,9 @@ msgstr ""
 msgid "Existing records are kept when a part is turned off."
 msgstr ""
 
+msgid "Exit"
+msgstr ""
+
 msgid "Expected"
 msgstr ""
 
@@ -1102,6 +1111,9 @@ msgstr ""
 msgid "Female ward"
 msgstr ""
 
+msgid "File"
+msgstr ""
+
 msgid "Fill in the form by hand."
 msgstr ""
 
@@ -1130,6 +1142,9 @@ msgid "Find by name, UHID or mobile"
 msgstr ""
 
 msgid "Find it in the medicine catalogue"
+msgstr ""
+
+msgid "Find patient"
 msgstr ""
 
 msgid ""
@@ -1335,6 +1350,9 @@ msgstr ""
 msgid "Handover sheet"
 msgstr ""
 
+msgid "Help"
+msgstr ""
+
 msgid "High"
 msgstr ""
 
@@ -1348,6 +1366,9 @@ msgid "Hospital code"
 msgstr ""
 
 msgid "Hospital details missing from the paper"
+msgstr ""
+
+msgid "Hospital management that works without the internet."
 msgstr ""
 
 msgid "Hospital name"
@@ -1565,6 +1586,9 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
+msgid "Larger text"
+msgstr ""
+
 #, python-format
 msgid "Last backup %(when)s"
 msgstr ""
@@ -1728,6 +1752,9 @@ msgid "Medicines on this sale"
 msgstr ""
 
 msgid "Medium"
+msgstr ""
+
+msgid "Menu"
 msgstr ""
 
 msgid "Midnights: one day for each midnight in a bed"
@@ -2001,6 +2028,9 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+msgid "Normal size"
+msgstr ""
+
 msgid "Not 0000 or 1234. Tell it to the person; they can sign in straight away."
 msgstr ""
 
@@ -2110,6 +2140,9 @@ msgid "Nursing settings"
 msgstr ""
 
 msgid "O2"
+msgstr ""
+
+msgid "OK"
 msgstr ""
 
 msgid "OPD BILL"
@@ -2388,6 +2421,9 @@ msgstr ""
 msgid "Print the discharge slip"
 msgstr ""
 
+msgid "Print this page"
+msgstr ""
+
 msgid "Printed"
 msgstr ""
 
@@ -2481,6 +2517,9 @@ msgid "Record count"
 msgstr ""
 
 msgid "Referred elsewhere"
+msgstr ""
+
+msgid "Refresh"
 msgstr ""
 
 msgid "Refund"
@@ -2804,9 +2843,6 @@ msgstr ""
 msgid "Short by"
 msgstr ""
 
-msgid "Shortcuts"
-msgstr ""
-
 msgid "Show"
 msgstr ""
 
@@ -2853,6 +2889,9 @@ msgstr ""
 msgid ""
 "Skipping writes nothing; these questions come back the next time VSHMS "
 "starts."
+msgstr ""
+
+msgid "Smaller text"
 msgstr ""
 
 msgid "Solo · works offline"
@@ -3263,6 +3302,9 @@ msgstr ""
 msgid "Too many wrong tries. This account is locked until %(time)s."
 msgstr ""
 
+msgid "Tools"
+msgstr ""
+
 msgid "Total"
 msgstr ""
 
@@ -3370,6 +3412,9 @@ msgid "VSHMS could not start. Close it and try again."
 msgstr ""
 
 msgid "Value at cost ₹"
+msgstr ""
+
+msgid "View"
 msgstr ""
 
 msgid "View bill"

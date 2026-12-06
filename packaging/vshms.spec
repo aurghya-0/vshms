@@ -29,6 +29,6 @@ a = Analysis(["../desktop/launcher.py"], pathex=["../src", ".."], datas=datas,
 pyz = PYZ(a.pure)
 # A windowed program (no console), as hospitals will run it: start-up problems go to a message
 # box and to <data folder>/logs/launcher.log. VSHMS_CONSOLE=1 builds a console one for debugging.
-exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="VSHMS",
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="VSHMS", icon="vshms.ico",
           console=bool(os.environ.get("VSHMS_CONSOLE")))
 coll = COLLECT(exe, a.binaries, a.datas, name="VSHMS")

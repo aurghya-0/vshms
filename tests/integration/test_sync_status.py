@@ -1,4 +1,4 @@
-"""The sidebar says how this computer syncs (docs/SYNC.md, part 5). Synthetic data only."""
+"""The status bar says how this computer syncs (docs/SYNC.md, part 5). Synthetic data only."""
 
 from datetime import UTC, datetime, timedelta
 
@@ -13,7 +13,7 @@ from vshms.sync import device
 
 def status(client: TestClient) -> str:
     page = client.get("/").text
-    return page[page.index('class="status"') :].split("</div>")[0]
+    return page[page.index('class="statusbar"') :].split("</footer>")[0]
 
 
 def set_enrolment(app: FastAPI, **values: object) -> None:

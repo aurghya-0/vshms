@@ -48,11 +48,18 @@ SETTINGS_WRONG = "VSHMS could not read its settings file. Ask your VSHMS provide
 log = logging.getLogger("vshms.launcher")
 
 
-def free_port() -> int:
-    """A port the operating system has just confirmed is free."""
-    with socket.socket() as probe:
-        probe.bind((HOST, 0))
-        return int(probe.getsockname()[1])
+def free_port(preferred: int = 0) -> int:
+    """``preferred`` if it is free, else a port the operating system has just confirmed is free.
+    The same port every start keeps the window's saved choices (text size), which belong to the
+    page's address."""
+    for port in ([preferred] if preferred else []) + [0]:
+        with socket.socket() as probe:
+            try:
+                probe.bind((HOST, port))
+            except OSError:
+                continue
+            return int(probe.getsockname()[1])
+    raise OSError("no free port")  # pragma: no cover - port 0 always binds
 
 
 def healthy(url: str, *, timeout: float = 1.0) -> bool:
@@ -175,11 +182,41 @@ def tell_user(message: str) -> None:  # pragma: no cover - needs a display
         print(message, file=sys.stderr)
 
 
-def open_window(url: str) -> None:  # pragma: no cover - needs a display
+# The window's own colour (the app's --bg), shown while a page loads instead of a white flash.
+WINDOW_COLOUR = "#F2F3F5"
+
+
+def window_title(hospital_name: str) -> str:
+    """Hospital first, as Windows programs name the open document before the program."""
+    return f"{hospital_name} - {TITLE}" if hospital_name.strip() else TITLE
+
+
+class WindowApi:
+    """What the page may ask of the window (``window.pywebview.api`` in app.js): only to close."""
+
+    def __init__(self) -> None:
+        self.window: object | None = None
+
+    def quit(self) -> None:
+        destroy = getattr(self.window, "destroy", None)
+        if destroy is not None:
+            destroy()
+
+
+def open_window(  # pragma: no cover - needs a display
+    url: str, title: str = TITLE, data_dir: Path | None = None
+) -> None:
     import webview  # type: ignore[import-not-found,unused-ignore]
 
-    webview.create_window(TITLE, url, width=1366, height=768, min_size=(1024, 640))
-    webview.start()  # returns when the last window closes
+    api = WindowApi()
+    api.window = webview.create_window(
+        title, url, js_api=api, width=1366, height=768, min_size=(1024, 640), maximized=True,
+        background_color=WINDOW_COLOUR, zoomable=False,
+    )  # fmt: skip
+    # A kept profile (in the data folder) remembers the text size; sign-in still ends with the
+    # window, because the session cookie has no expiry date.
+    storage = str(data_dir / "window") if data_dir else None
+    webview.start(private_mode=storage is None, storage_path=storage)  # returns when closed
 
 
 def check(result_file: Path, settings: Settings) -> int:
@@ -221,11 +258,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
         return check(Path(args[1]), settings)
     existing = running_instance(settings.data_dir)
     if existing is not None:
-        open_window(existing)  # a second start shows the same hospital data, not a second server
+        # A second start shows the same hospital data, not a second server.
+        open_window(existing, window_title(settings.hospital_name), settings.data_dir)
         return 0
     if not prepare_database(settings, tell=tell_user):
         return 1
-    port = free_port()
+    port = free_port(settings.port)
     url = f"http://{HOST}:{port}"
     server = Server(settings, port, first_start_env=env_for_this_start())
     server.start()
@@ -236,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
             tell_user(translate(tables, settings.default_language, dbupgrade.START_FAILED))
             return 1
         record_instance(settings.data_dir, url)
-        open_window(url)
+        open_window(url, window_title(settings.hospital_name), settings.data_dir)
     finally:
         forget_instance(settings.data_dir)
         server.stop()

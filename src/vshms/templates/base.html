@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Home{% endblock %} · VSHMS</title>
+  <title>{% block title %}Home{% endblock %} - {{ hospital_name }} - VSHMS</title>
   <link rel="stylesheet" href="{{ static('css/app.css') }}">
   <script src="{{ static('js/app.js') }}"></script>
   <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
@@ -15,116 +15,135 @@
   <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
 
   <div class="app">
-    <aside class="rail" aria-label="{{ _('Main') }}">
-      <div class="brand">
-        <span class="brand__mark" aria-hidden="true">V</span>
-        <span class="brand__name"><strong>{{ hospital_name }}</strong><span>VSHMS</span></span>
-      </div>
-
-      <nav aria-label="{{ _('Sections') }}">
-        {% if 'opd' in modules %}
-        <ul class="nav">
-          <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
-          <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
-          <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
-          {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
-        </ul>
-        {% endif %}
-        {% if 'ipd' in modules %}
-        <p class="nav__group">{{ _('Inpatients') }}</p>
-        <ul class="nav">
-          <li><a href="/ipd" title="{{ _('Bed board') }}" {% if nav == 'ipd' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Bed board') }}</span></a></li>
-          <li><a href="/ipd/admit" title="{{ _('Admit a patient') }}" {% if nav == 'ipd-admit' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Admit a patient') }}</span></a></li>
-          <li><a href="/ipd/stay" title="{{ _('Enter a past stay') }}" {% if nav == 'ipd-stay' %}aria-current="page"{% endif %}>{{ icon('clock') }}<span>{{ _('Enter a past stay') }}</span></a></li>
-        </ul>
-        {% endif %}
-        {% if 'pharmacy' in modules or 'stock' in modules %}
-        {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
-        <ul class="nav">
-          {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Pharmacy counter') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
-          {% if 'stock' in modules %}
-          <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
-          <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
-          {% if can_enter_opening %}<li><a href="/stock/opening/enter" title="{{ _('Opening stock') }}" {% if nav == 'opening' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Opening stock') }}</span></a></li>{% endif %}
-          <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
-          {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicines and suppliers') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicines and suppliers') }}</span></a></li>{% endif %}
-          <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>
-          {% endif %}
-        </ul>
-        {% endif %}
-        {% if can_manage_people or can_manage_modules %}
-        <ul class="nav nav--end">
-          {% if can_manage_people %}
-          <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
-          {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
-          <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
-          <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
-          {% if 'ipd' in modules %}<li><a href="/settings/nursing" title="{{ _('Nursing') }}" {% if nav == 'nursing-settings' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Nursing') }}</span></a></li>{% endif %}
-          {% endif %}
-          {% if can_manage_modules %}
-          <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>{% endif %}
-        </ul>
-        {% endif %}
-      </nav>
-
-      <div class="rail__spacer"></div>
-
-      <button class="btn btn--ghost btn--sm" type="button" @click="help = !help" :aria-expanded="help" aria-controls="help" title="{{ _('Keyboard shortcuts') }}">
-        {{ icon('keyboard') }}<span>{{ _('Shortcuts') }}</span><kbd class="kbd">?</kbd>
-      </button>
-
-      <div class="status" role="status">
-        <strong>{{ icon('drive') }}<span>{{ device.mode }}</span></strong>
-        <span>{{ device.backup }}</span>
-        <span class="status__short" aria-hidden="true">{{ device.short }}</span>
-        <span class="status__short" aria-hidden="true">{{ device.short_backup }}</span>
-      </div>
-
+    <header class="menubar" x-data="menubar" @keydown="onMenuKey($event)" @click.outside="close()" aria-label="{{ _('Menu') }}">
+      <span class="menubar__mark" aria-hidden="true">V</span>
+      <ul class="menus" role="menubar">
+        <li class="menu" role="none" data-menu="file">
+          <button class="menu__title" type="button" role="menuitem" aria-haspopup="true" :aria-expanded="open === 'file'" @click="toggle('file')" @mouseenter="hover('file')">{{ _('File') }}</button>
+          <ul class="menu__list" role="menu" x-show="open === 'file'" x-cloak>
+            {% if 'opd' in modules %}
+            <li role="none"><a role="menuitem" href="/patients/new">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span><kbd>F2</kbd></a></li>
+            <li role="none"><button role="menuitem" type="button" @click="close(); $dispatch('find-patient')">{{ icon('search') }}<span>{{ _('Find patient') }}</span><kbd>F3</kbd></button></li>
+            <li role="separator"></li>
+            {% endif %}
+            <li role="none"><button role="menuitem" type="button" @click="close(); window.print()">{{ icon('receipt') }}<span>{{ _('Print this page') }}</span><kbd>Ctrl+P</kbd></button></li>
+            {% if user %}
+            <li role="separator"></li>
+            <li role="none"><a role="menuitem" href="/login">{{ icon('switch') }}<span>{{ _('Switch user') }}</span></a></li>
+            <li role="none"><form method="post" action="/logout"><button role="menuitem" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button></form></li>
+            {% endif %}
+            <li role="separator" x-show="desktop" x-cloak></li>
+            <li role="none" x-show="desktop" x-cloak><button role="menuitem" type="button" @click="quit()"><span class="menu__noicon"></span><span>{{ _('Exit') }}</span><kbd>Alt+F4</kbd></button></li>
+          </ul>
+        </li>
+        <li class="menu" role="none" data-menu="view">
+          <button class="menu__title" type="button" role="menuitem" aria-haspopup="true" :aria-expanded="open === 'view'" @click="toggle('view')" @mouseenter="hover('view')">{{ _('View') }}</button>
+          <ul class="menu__list" role="menu" x-show="open === 'view'" x-cloak>
+            <li role="none"><button role="menuitem" type="button" @click="zoom(1)"><span class="menu__noicon"></span><span>{{ _('Larger text') }}</span><kbd>Ctrl++</kbd></button></li>
+            <li role="none"><button role="menuitem" type="button" @click="zoom(-1)"><span class="menu__noicon"></span><span>{{ _('Smaller text') }}</span><kbd>Ctrl+-</kbd></button></li>
+            <li role="none"><button role="menuitem" type="button" @click="zoom(0)"><span class="menu__noicon"></span><span>{{ _('Normal size') }}</span><kbd>Ctrl+0</kbd></button></li>
+            <li role="separator"></li>
+            <li role="none"><button role="menuitem" type="button" @click="close(); location.reload()"><span class="menu__noicon"></span><span>{{ _('Refresh') }}</span><kbd>Ctrl+R</kbd></button></li>
+            {% if user %}
+            <li role="separator"></li>
+            {% for code, label in languages.items() %}
+            <li role="none"><form method="post" action="/account/language"><input type="hidden" name="next" value="{{ request.url.path }}"><input type="hidden" name="lang" value="{{ code }}"><button role="menuitemradio" type="submit" aria-checked="{{ 'true' if code == lang else 'false' }}" lang="{{ code }}">{% if code == lang %}{{ icon('check') }}{% else %}<span class="menu__noicon"></span>{% endif %}<span>{{ label }}</span></button></form></li>
+            {% endfor %}
+            {% endif %}
+          </ul>
+        </li>
+        <li class="menu" role="none" data-menu="help">
+          <button class="menu__title" type="button" role="menuitem" aria-haspopup="true" :aria-expanded="open === 'help'" @click="toggle('help')" @mouseenter="hover('help')">{{ _('Help') }}</button>
+          <ul class="menu__list" role="menu" x-show="open === 'help'" x-cloak>
+            <li role="none"><button role="menuitem" type="button" @click="close(); help = true">{{ icon('keyboard') }}<span>{{ _('Keyboard shortcuts') }}</span><kbd>F1</kbd></button></li>
+            <li role="none"><button role="menuitem" type="button" @click="close(); about = true"><span class="menu__noicon"></span><span>{{ _('About VSHMS') }}</span></button></li>
+          </ul>
+        </li>
+      </ul>
       {% if user %}
-      <a class="who" href="/account" title="{{ _('My profile') }}: {{ user.name }}" {% if nav == 'account' %}aria-current="page"{% endif %}>
-        <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
-        <span><b>{{ user.name }}</b><small>{{ user.role_label }}</small></span>
+      <a class="menubar__who" href="/account" title="{{ _('My profile') }}" {% if nav == 'account' %}aria-current="page"{% endif %}>
+        <span class="avatar" aria-hidden="true">{{ user.initials }}</span><span>{{ user.name }}</span><small>{{ user.role_label }}</small>
       </a>
-      <div class="rail__actions">
-        <form method="post" action="/account/language">
-          <input type="hidden" name="next" value="{{ request.url.path }}">
-          <label class="lang-pick" title="{{ _('Language') }}">
-            {{ icon('globe') }}
-            <select name="lang" aria-label="{{ _('Language') }}" @change="$el.form.requestSubmit()">
-              {% for code, label in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == lang %} selected{% endif %}>{{ label }}</option>{% endfor %}
-            </select>
-          </label>
-          <noscript><button class="btn btn--ghost btn--sm" type="submit">{{ _('Change') }}</button></noscript>
-        </form>
-        <a class="btn btn--ghost btn--sm rail__switch" href="/login" title="{{ _('Switch user') }}" aria-label="{{ _('Switch user') }}">{{ icon('switch') }}</a>
-        <form method="post" action="/logout">
-          <button class="btn btn--ghost btn--sm" type="submit">{{ icon('lock') }}<span>{{ _('Sign out') }}</span></button>
-        </form>
-      </div>
       {% endif %}
-    </aside>
+    </header>
 
-    <div class="main">
-      {% if 'opd' in modules %}
-      <header class="topbar">
-        <form class="search" action="/" method="get" role="search">
-          {{ icon('search') }}
-          <label class="visually-hidden" for="global-search">{{ _('Search patients') }}</label>
-          <input id="global-search" class="input" type="search" name="q" value="{{ query|default('') }}"
-                 placeholder="{{ _('Search by mobile, name or UHID') }}" autocomplete="off"
-                 {% if live_search %}hx-get="/patients/search" hx-target="#work" hx-trigger="input changed delay:150ms, search" hx-sync="this:replace"{% endif %}>
-          <kbd class="kbd" aria-hidden="true">F3</kbd>
-        </form>
-        <div class="topbar__actions">
-          <a class="btn btn--primary" href="/patients/new">{{ icon('user-plus') }}{{ _('New patient') }}<kbd class="kbd" aria-hidden="true">F2</kbd></a>
-        </div>
-      </header>
-      {% endif %}
+    {% if 'opd' in modules %}
+    <div class="toolbar" role="toolbar" aria-label="{{ _('Tools') }}">
+      <a class="tool" href="/patients/new" title="{{ _('New patient') }} (F2)">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span></a>
+      <span class="toolbar__sep" aria-hidden="true"></span>
+      <form class="search" action="/" method="get" role="search">
+        {{ icon('search') }}
+        <label class="visually-hidden" for="global-search">{{ _('Search patients') }}</label>
+        <input id="global-search" class="input" type="search" name="q" value="{{ query|default('') }}"
+               placeholder="{{ _('Search by mobile, name or UHID') }} (F3)" autocomplete="off"
+               {% if live_search %}hx-get="/patients/search" hx-target="#work" hx-trigger="input changed delay:150ms, search" hx-sync="this:replace"{% endif %}>
+      </form>
+    </div>
+    {% endif %}
+
+    <div class="frame">
+      <aside class="rail" aria-label="{{ _('Main') }}">
+        <nav aria-label="{{ _('Sections') }}">
+          {% if 'opd' in modules %}
+          <ul class="nav">
+            <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
+            <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
+            <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
+            {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
+          </ul>
+          {% endif %}
+          {% if 'ipd' in modules %}
+          <p class="nav__group">{{ _('Inpatients') }}</p>
+          <ul class="nav">
+            <li><a href="/ipd" title="{{ _('Bed board') }}" {% if nav == 'ipd' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Bed board') }}</span></a></li>
+            <li><a href="/ipd/admit" title="{{ _('Admit a patient') }}" {% if nav == 'ipd-admit' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Admit a patient') }}</span></a></li>
+            <li><a href="/ipd/stay" title="{{ _('Enter a past stay') }}" {% if nav == 'ipd-stay' %}aria-current="page"{% endif %}>{{ icon('clock') }}<span>{{ _('Enter a past stay') }}</span></a></li>
+          </ul>
+          {% endif %}
+          {% if 'pharmacy' in modules or 'stock' in modules %}
+          {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
+          <ul class="nav">
+            {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Pharmacy counter') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
+            {% if 'stock' in modules %}
+            <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
+            <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
+            {% if can_enter_opening %}<li><a href="/stock/opening/enter" title="{{ _('Opening stock') }}" {% if nav == 'opening' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Opening stock') }}</span></a></li>{% endif %}
+            <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
+            {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicines and suppliers') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicines and suppliers') }}</span></a></li>{% endif %}
+            <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>
+            {% endif %}
+          </ul>
+          {% endif %}
+          {% if can_manage_people or can_manage_modules %}
+          <ul class="nav nav--end">
+            {% if can_manage_people %}
+            <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
+            {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
+            <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
+            <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
+            {% if 'ipd' in modules %}<li><a href="/settings/nursing" title="{{ _('Nursing') }}" {% if nav == 'nursing-settings' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Nursing') }}</span></a></li>{% endif %}
+            {% endif %}
+            {% if can_manage_modules %}
+            <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>{% endif %}
+          </ul>
+          {% endif %}
+        </nav>
+      </aside>
 
       <main id="main" class="page" tabindex="-1">
         {% block content %}{% endblock %}
       </main>
     </div>
+
+    <footer class="statusbar" role="status">
+      <span class="statusbar__cell">{{ icon('drive') }}{{ device.mode }}</span>
+      <span class="statusbar__cell">{{ device.backup }}</span>
+      <span class="statusbar__fill"></span>
+      <span class="statusbar__cell">{{ hospital_name }}</span>
+      <span class="statusbar__cell">{{ _('Computer') }} {{ device_code }}</span>
+      <span class="statusbar__cell">{{ today.strftime('%d-%m-%Y') }}</span>
+      <span class="statusbar__cell">VSHMS {{ version }}</span>
+    </footer>
   </div>
 
   <div id="help" class="help" x-show="help" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="{{ _('Keyboard shortcuts') }}" @click.outside="help = false">
@@ -136,8 +155,19 @@
       <dt><kbd class="kbd">F5</kbd></dt><dd>{{ _('Save the bill') }}</dd>
       <dt><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">S</kbd></dt><dd>{{ _('Save the registration') }}</dd>
       <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Clear, close or go back') }}</dd>
-      <dt><kbd class="kbd">?</kbd></dt><dd>{{ _('Show or hide this list') }}</dd>
+      <dt><kbd class="kbd">F1</kbd></dt><dd>{{ _('Show or hide this list') }}</dd>
     </dl>
+  </div>
+  <div class="dialog" x-show="about" x-cloak role="dialog" aria-modal="true" aria-labelledby="about-title" @keydown.escape.window="about = false">
+    <div class="dialog__box" @click.outside="about = false">
+      <div class="dialog__title"><span id="about-title">{{ _('About VSHMS') }}</span><button type="button" class="dialog__close" @click="about = false" aria-label="{{ _('Close') }}">&#x2715;</button></div>
+      <div class="dialog__body">
+        <p><strong>VSHMS {{ version }}</strong></p>
+        <p>{{ hospital_name }} &middot; {{ _('Computer') }} {{ device_code }}</p>
+        <p class="muted">{{ _('Hospital management that works without the internet.') }}</p>
+      </div>
+      <div class="dialog__buttons"><button type="button" class="btn btn--primary" @click="about = false">{{ _('OK') }}</button></div>
+    </div>
   </div>
 </body>
 </html>

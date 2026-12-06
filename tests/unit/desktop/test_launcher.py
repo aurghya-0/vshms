@@ -72,3 +72,40 @@ def test_check_mode_starts_the_server_and_records_the_result(tmp_path: Path) -> 
 
     assert code == 0
     assert result.read_text().startswith("ok start_seconds=")
+
+
+def test_the_same_port_is_used_each_start_when_it_is_free() -> None:
+    preferred = launcher.free_port()
+
+    assert launcher.free_port(preferred) == preferred
+
+
+def test_another_port_is_used_when_the_usual_one_is_taken() -> None:
+    with socket.socket() as busy:
+        busy.bind((launcher.HOST, 0))
+        busy.listen()
+        taken = busy.getsockname()[1]
+
+        port = launcher.free_port(taken)
+
+    assert port != taken
+
+
+def test_the_window_is_named_after_the_hospital() -> None:
+    assert launcher.window_title("Sunrise Nursing Home") == "Sunrise Nursing Home - VSHMS"
+    assert launcher.window_title("  ") == "VSHMS"
+
+
+def test_exit_closes_the_window_and_does_nothing_before_it_exists() -> None:
+    closed: list[bool] = []
+
+    class Window:
+        def destroy(self) -> None:
+            closed.append(True)
+
+    api = launcher.WindowApi()
+    api.quit()
+    api.window = Window()
+    api.quit()
+
+    assert closed == [True]

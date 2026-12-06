@@ -15,6 +15,7 @@ from fastapi.datastructures import FormData
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
+from vshms import __version__
 from vshms.api.deps import enabled_for, require_module
 from vshms.billing.services import BillingError
 from vshms.core import modules
@@ -74,6 +75,8 @@ def render(
         "languages": LANGUAGES,
         "today": now,
         "device": device_status(request, now),
+        "device_code": request.app.state.settings.device_code,
+        "version": __version__,
         "status_labels": STATUS_LABELS,
         "Status": Status,
         "modules": enabled_for(request),

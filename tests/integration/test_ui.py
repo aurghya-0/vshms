@@ -406,17 +406,17 @@ def test_a_missing_bill_is_a_404(ui: TestClient) -> None:
     assert ui.get("/billing/bills/9999").status_code == 404
 
 
-def test_the_rail_keeps_readable_names_and_a_short_status_for_narrow_screens(
+def test_the_status_bar_says_how_it_syncs_and_when_it_was_last_backed_up(
     app: FastAPI, ui: TestClient
 ) -> None:
     app.state.settings.backup_dir.mkdir(parents=True)
     (app.state.settings.backup_dir / "vshms-20261203-041200.db").write_bytes(b"x")  # 2 h ago
     page = ui.get("/").text
+    bar = page[page.index('class="statusbar"') :].split("</footer>")[0]
 
-    assert 'title="Register patient"' in page
-    assert 'class="status__short"' in page
-    assert "Works offline" in page
-    assert "Backup 2 h ago" in page
+    assert 'title="Register patient"' in page  # the narrow navigation pane's tooltip
+    assert "Solo · works offline" in bar
+    assert "Last backup 2 h ago" in bar
 
 
 # --- login ----------------------------------------------------------------------------------

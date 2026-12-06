@@ -26,6 +26,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Windows 10 or later.
 MinVersion=10.0
 UninstallDisplayIcon={app}\VSHMS.exe
+SetupIconFile=vshms.ico
 ; Ask a running VSHMS to close before its files are replaced.
 CloseApplications=yes
 RestartApplications=no

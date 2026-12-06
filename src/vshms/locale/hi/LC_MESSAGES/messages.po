@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 00:21+0530\n"
+"POT-Creation-Date: 2026-12-06 08:54+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -136,6 +136,9 @@ msgstr "ABHA"
 
 msgid "ABHA number or address"
 msgstr "ABHA नंबर या पता"
+
+msgid "About VSHMS"
+msgstr "VSHMS के बारे में"
 
 msgid "About the hospital"
 msgstr "अस्पताल के बारे में"
@@ -742,6 +745,9 @@ msgstr "क्लिनिकल एस्टैब्लिशमेंट प�
 msgid "Clinical Establishment registration number"
 msgstr "क्लिनिकल एस्टैब्लिशमेंट पंजीकरण संख्या"
 
+msgid "Close"
+msgstr "बंद करें"
+
 msgid ""
 "Close VSHMS and start it again to use them. Until then it runs with the "
 "default settings."
@@ -1106,6 +1112,9 @@ msgstr "मौजूदा"
 msgid "Existing records are kept when a part is turned off."
 msgstr "कोई हिस्सा बंद करने पर मौजूदा रिकॉर्ड सुरक्षित रहते हैं।"
 
+msgid "Exit"
+msgstr "बाहर निकलें"
+
 msgid "Expected"
 msgstr ""
 
@@ -1145,6 +1154,9 @@ msgstr "महिला"
 msgid "Female ward"
 msgstr "महिला वार्ड"
 
+msgid "File"
+msgstr "फ़ाइल"
+
 msgid "Fill in the form by hand."
 msgstr "फ़ॉर्म हाथ से भरें।"
 
@@ -1174,6 +1186,9 @@ msgstr "नाम, UHID या मोबाइल से खोजें"
 
 msgid "Find it in the medicine catalogue"
 msgstr "दवा सूची में खोजें"
+
+msgid "Find patient"
+msgstr "मरीज़ खोजें"
 
 msgid ""
 "Find the existing patient instead of registering again; you can issue a "
@@ -1401,6 +1416,9 @@ msgstr ""
 msgid "Handover sheet"
 msgstr "हैंडओवर शीट"
 
+msgid "Help"
+msgstr "सहायता"
+
 msgid "High"
 msgstr "उच्च"
 
@@ -1415,6 +1433,9 @@ msgstr "अस्पताल कोड"
 
 msgid "Hospital details missing from the paper"
 msgstr "कागज़ से अस्पताल का विवरण गायब है"
+
+msgid "Hospital management that works without the internet."
+msgstr "अस्पताल प्रबंधन जो बिना इंटरनेट के चलता है।"
 
 msgid "Hospital name"
 msgstr "अस्पताल का नाम"
@@ -1635,6 +1656,9 @@ msgstr "प्रयोगशाला"
 msgid "Language"
 msgstr "भाषा"
 
+msgid "Larger text"
+msgstr "बड़े अक्षर"
+
 #, python-format
 msgid "Last backup %(when)s"
 msgstr "अंतिम बैकअप %(when)s"
@@ -1808,6 +1832,9 @@ msgstr ""
 
 msgid "Medium"
 msgstr "मध्यम"
+
+msgid "Menu"
+msgstr "मेन्यू"
 
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "आधी रातें: बिस्तर पर बिताई हर आधी रात का एक दिन"
@@ -2082,6 +2109,9 @@ msgstr "क्रमांक"
 msgid "None"
 msgstr "कोई नहीं"
 
+msgid "Normal size"
+msgstr "सामान्य आकार"
+
 msgid "Not 0000 or 1234. Tell it to the person; they can sign in straight away."
 msgstr "0000 या 1234 नहीं। व्यक्ति को PIN बताएँ; वे तुरंत साइन इन कर सकते हैं।"
 
@@ -2192,6 +2222,9 @@ msgstr "नर्सिंग सेटिंग्स"
 
 msgid "O2"
 msgstr "O2"
+
+msgid "OK"
+msgstr "ठीक है"
 
 msgid "OPD BILL"
 msgstr "OPD बिल"
@@ -2471,6 +2504,9 @@ msgstr "रसीद प्रिंट करें (80 मिमी)"
 msgid "Print the discharge slip"
 msgstr "छुट्टी पर्ची छापें"
 
+msgid "Print this page"
+msgstr "यह पेज प्रिंट करें"
+
 msgid "Printed"
 msgstr "प्रिंट किया गया"
 
@@ -2567,6 +2603,9 @@ msgstr ""
 
 msgid "Referred elsewhere"
 msgstr "दूसरी जगह रेफ़र"
+
+msgid "Refresh"
+msgstr "फिर से लोड करें"
 
 msgid "Refund"
 msgstr "वापसी"
@@ -2897,9 +2936,6 @@ msgstr "शिफ़्टें"
 msgid "Short by"
 msgstr ""
 
-msgid "Shortcuts"
-msgstr "शॉर्टकट"
-
 msgid "Show"
 msgstr ""
 
@@ -2951,6 +2987,9 @@ msgid ""
 msgstr ""
 "छोड़ने पर कुछ नहीं लिखा जाता; अगली बार VSHMS शुरू होने पर ये सवाल फिर "
 "आएँगे।"
+
+msgid "Smaller text"
+msgstr "छोटे अक्षर"
 
 msgid "Solo · works offline"
 msgstr "अकेला · ऑफ़लाइन चलता है"
@@ -3384,6 +3423,9 @@ msgstr "टोकन A-01, A-02 … की तरह दिखते हैं"
 msgid "Too many wrong tries. This account is locked until %(time)s."
 msgstr "बहुत ज़्यादा गलत प्रयास। यह खाता %(time)s तक बंद है।"
 
+msgid "Tools"
+msgstr "टूल"
+
 msgid "Total"
 msgstr ""
 
@@ -3500,6 +3542,9 @@ msgstr "VSHMS शुरू नहीं हो सका। इसे बंद 
 
 msgid "Value at cost ₹"
 msgstr ""
+
+msgid "View"
+msgstr "दृश्य"
 
 msgid "View bill"
 msgstr "बिल देखें"
@@ -3955,6 +4000,9 @@ msgstr "वर्ष"
 
 #~ msgid "Password"
 #~ msgstr "पासवर्ड"
+
+#~ msgid "Shortcuts"
+#~ msgstr "शॉर्टकट"
 
 #~ msgid "Sign in with a password instead"
 #~ msgstr "इसके बजाय पासवर्ड से साइन इन करें"
