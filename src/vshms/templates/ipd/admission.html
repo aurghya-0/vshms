@@ -8,6 +8,7 @@
 {% from "partials/_keys.html" import key %}
 {% from "partials/_dialog.html" import dialog_form with context %}
 {% from "stock/_macros.html" import flash %}
+{% from "ipd/_tabs.html" import record_tabs with context %}
 {% set a = o.state.admission %}
 {% set locked = o.final_bill is not none %}
 {% block title %}{{ a.number }}{% endblock %}
@@ -39,7 +40,7 @@
   <div><h1>{{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
   <p>{% if 'patient.view' in can %}<a href="/patients/{{ o.patient.uhid }}">{{ o.patient.uhid }}</a>{% else %}{{ o.patient.uhid }}{% endif %} · {{ _('Day') }} {{ o.days }} · {{ _('Running bill') if a.billing_mode == 'running' else _('Bill at discharge') }}{% if o.doctor %} · {{ o.doctor }}{% endif %}
     {% if locked %} · <span class="badge badge--ok">{{ _('Final bill made') }}</span>{% elif not o.in_bed %} · <span class="badge badge--warn">{{ _('Discharged, not billed') }}</span>{% else %} · <span class="badge badge--accent">{{ _('In bed') }}</span>{% endif %}</p></div>
-  <nav class="record-tabs" aria-label="{{ _('Charts') }}"><a href="/ipd/admissions/{{ a.id }}/vitals">{{ _('Vitals chart') }}</a><a href="/ipd/admissions/{{ a.id }}/fluids">{{ _('Intake and output') }}</a><a href="/ipd/admissions/{{ a.id }}/notes">{{ _('Notes and handover') }}</a><a href="/ipd/admissions/{{ a.id }}/drugs">{{ _('Drug chart') }}</a></nav>
+  {{ record_tabs(a.id, "") }}
 </div>
 {{ flash(done, problem) }}
 

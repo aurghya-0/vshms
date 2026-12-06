@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "ipd/_tabs.html" import record_tabs with context %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
 {% set a = o.state.admission %}
@@ -45,7 +46,7 @@
 <div class="page-head page-head--row">
   <div><h1>{{ _('Drug chart') }}: {{ o.patient.name }} <span class="hint">· {{ a.number }}</span></h1>
   <p>{{ o.patient.uhid }}{% if o.stays %} · {{ o.stays[-1].bed }}{% endif %}</p></div>
-  <div class="cell-actions"><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals chart') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/fluids">{{ icon('clipboard') }}{{ _('Intake and output') }}</a><a class="btn btn--sm" href="/ipd/admissions/{{ a.id }}/notes">{{ icon('clipboard') }}{{ _('Notes and handover') }}</a></div>
+  {{ record_tabs(a.id, "/drugs") }}
 </div>
 {{ flash(done, problem) }}
 

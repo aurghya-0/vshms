@@ -1,0 +1,7 @@
+{#- The pages of one admission, as tabs at the right of its title bar; the one open is gold. -#}
+{% macro record_tabs(admission_id, here) -%}
+{%- set pages = [('', _('Account')), ('/vitals', _('Vitals chart')), ('/fluids', _('Intake and output')), ('/notes', _('Notes and handover')), ('/drugs', _('Drug chart'))] -%}
+<nav class="record-tabs" aria-label="{{ _('Charts') }}">
+  {%- for path, label in pages %}<a href="/ipd/admissions/{{ admission_id }}{{ path }}"{% if path == here %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor -%}
+</nav>
+{%- endmacro %}

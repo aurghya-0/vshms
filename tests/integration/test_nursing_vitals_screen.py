@@ -160,3 +160,13 @@ def test_times_are_shown_in_indian_time(app: FastAPI, page: str) -> None:
 
     assert moment.strftime("%d-%m-%Y") in shown
     assert moment.strftime("%I:%M").lstrip("0") in shown
+
+
+def test_the_stays_pages_are_tabs_with_the_open_one_marked(app: FastAPI, page: str) -> None:
+    with signed_in_client(app, "ipd.view") as client:
+        shown = client.get(page).text
+
+    account = page.removesuffix("/vitals")
+    assert f'href="{page}" aria-current="page"' in shown
+    assert f'href="{account}">Account</a>' in shown  # back to the stay's account
+    assert f'href="{account}/drugs">Drug chart</a>' in shown

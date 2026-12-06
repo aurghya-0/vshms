@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
+{% from "partials/_keys.html" import key %}
 {% block title %}{{ _('Bed board') }}{% endblock %}
+{% block keys %}
+{% if can_admit %}{{ key('Alt+A', _('Admit a patient'), href='/ipd/admit', primary=True) }}{% endif %}
+{% endblock %}
 {% block content %}
 <div class="page-head page-head--row">
   <div><h1>{{ _('Bed board') }}</h1>
   <p>{{ _('Free') }}: <b>{{ free }}</b> · {{ _('Occupied') }}: <b>{{ occupied }}</b>{% if conflicts %} · <span class="badge badge--danger">{{ _('Beds given out twice') }}: {{ conflicts }}</span>{% endif %}</p></div>
-  {% if can_admit %}<a class="btn btn--primary" href="/ipd/admit">{{ icon('user-plus') }}{{ _('Admit a patient') }}</a>{% endif %}
 </div>
 {{ flash(done, problem) }}
 {% if conflicts %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ _('Two computers gave out the same bed while offline.') }}</strong> {{ _('Move one of the patients to a free bed.') }}</div></div>{% endif %}

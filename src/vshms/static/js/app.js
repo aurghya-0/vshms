@@ -878,3 +878,38 @@ document.addEventListener("submit", async (e) => {
   form.dataset.asked = "1";
   form.requestSubmit(e.submitter || undefined);
 }, true);
+
+// ---- Where the cursor starts, and what Ctrl+A will press ----------------------------------
+// As in Tally, a list opens with the gold bar on its first line, and the main menu on its
+// first item. A screen whose cursor is already in a field keeps it there: the first line is
+// marked, and Down from the search box moves onto it.
+function startOnFirstLine() {
+  const typing = document.activeElement && document.activeElement !== document.body;
+  const item = document.querySelector("#main .gateway [data-key]");
+  if (item && !typing) {
+    item.focus();
+    return;
+  }
+  const table = document.querySelector("#main table.listgrid");
+  if (!table || table.querySelector('tbody tr[aria-selected="true"]')) return;
+  const first = gridRows(table)[0];
+  if (first && rowHref(first)) selectRow(first, !typing);
+}
+// The button Ctrl+A presses shows the key, as the boxes' OK buttons do. Where the screen
+// has an F5 key, Ctrl+A presses that instead, so nothing is marked.
+function markAcceptButtons(root) {
+  if (document.querySelector('.keybar [data-key="F5"]')) return;
+  root.querySelectorAll("#main form").forEach((form) => {
+    if (form.closest(".dialog")) return;
+    const button = form.querySelector('[type="submit"].btn--primary');
+    if (!button || button.querySelector("kbd")) return;
+    const kbd = document.createElement("kbd");
+    kbd.className = "kbd";
+    kbd.textContent = "Ctrl+A";
+    button.appendChild(kbd);
+  });
+}
+document.addEventListener("DOMContentLoaded", () => {
+  startOnFirstLine();
+  markAcceptButtons(document);
+});

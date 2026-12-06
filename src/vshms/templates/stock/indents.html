@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
 {% from "stock/_macros.html" import flash, status_badge %}
 {% block title %}{{ _('Indents') }}{% endblock %}
 {% block back %}/stock{% endblock %}
+{% block keys %}
+{{ key('Alt+C', _('New indent'), href='/stock/indents/new', primary=True) }}
+{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('Indents') }}</h1><p>{{ _("Newest first.") }}</p></div>
-<p><a class="btn btn--primary" href="/stock/indents/new">{{ icon('plus') }}{{ _('New indent') }}</a></p>
 {{ flash(done, problem) }}
 <nav class="tabs" aria-label="{{ _('Indent views') }}">
   {% for key, label in [('open', _('To issue')), ('pending', _('Waiting for approval')), ('all', _('All indents'))] %}

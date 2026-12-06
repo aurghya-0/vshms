@@ -3492,3 +3492,16 @@ code {
 .page-head .record-tabs a:hover {
   background: var(--bar);
 }
+/* The chart that is open is the gold tab; the menu item the cursor is on is the gold bar */
+.record-tabs a[aria-current="page"],
+.page-head .record-tabs a[aria-current="page"] {
+  background: var(--bar);
+  border-color: var(--bar);
+  color: var(--navy);
+  font-weight: 700;
+}
+.gateway__item:focus {
+  background: var(--bar);
+  color: var(--navy);
+  outline: 0;
+}

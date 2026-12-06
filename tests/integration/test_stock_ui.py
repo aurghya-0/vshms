@@ -1188,3 +1188,11 @@ def test_an_indents_actions_are_keys_and_issuing_is_f5(app: FastAPI, ui: TestCli
     assert 'data-dialog="reject"' in pending and "The ward sees this reason." in pending
     assert 'data-key="F5"' in approved and 'form="issue-form"' in approved
     assert 'id="issue-form"' in approved and 'data-dialog="reject"' not in approved
+
+
+def test_a_new_order_and_a_new_indent_are_alt_c(ui: TestClient) -> None:
+    orders = ui.get("/stock/orders").text
+    indents = ui.get("/stock/indents").text
+
+    assert 'href="/stock/orders/new" data-key="Alt+C"' in orders
+    assert 'href="/stock/indents/new" data-key="Alt+C"' in indents

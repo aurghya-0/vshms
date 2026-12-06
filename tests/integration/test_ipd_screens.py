@@ -245,3 +245,15 @@ def test_the_board_lists_each_bed_on_one_line_that_opens_its_patient(
     assert 'class="table bedlist"' in page
     assert f'data-href="/ipd/admissions/{admission.id}"' in page  # Enter opens the patient
     assert f'data-href="/ipd/admit?bed_id={ward["bed2"]}"' in page  # Enter on a free bed admits
+
+
+def test_admitting_from_the_board_is_alt_a_for_those_who_may_admit(
+    app: FastAPI, ward: dict[str, str]
+) -> None:
+    with signed_in_client(app, "ipd.view", "ipd.admit") as client:
+        may = client.get("/ipd").text
+        restrict(app, "ipd.view")
+        may_not = client.get("/ipd").text
+
+    assert 'href="/ipd/admit" data-key="Alt+A"' in may
+    assert 'data-key="Alt+A"' not in may_not
