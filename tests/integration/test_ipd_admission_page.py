@@ -229,3 +229,20 @@ def test_no_clearance_or_slip_while_the_patient_is_in_bed(
 
     assert "Discharge clearance" not in page
     assert "Enter the discharge first" in slip
+
+
+def test_the_stays_actions_are_keys_that_open_small_boxes(
+    app: FastAPI, stay: dict[str, str]
+) -> None:
+    with signed_in_client(app, "ipd.view", "ipd.charge", "ipd.deposit", "ipd.transfer",
+                          "ipd.discharge", "ipd.enter_late") as client:  # fmt: skip
+        staff = client.get(stay["page"]).text
+        restrict(app, "ipd.view")
+        viewer = client.get(stay["page"]).text
+
+    for k, box in [("Alt+C", "charge"), ("Alt+R", "deposit"), ("Alt+T", "transfer"),
+                   ("Alt+D", "discharge")]:  # fmt: skip
+        assert f'data-key="{k}"' in staff and f'data-dialog="{box}"' in staff
+    assert 'data-key="Alt+X"' in staff and f'data-url="{stay["page"]}/cancel"' in staff
+    assert 'data-ask="Discharge this patient?"' in staff
+    assert 'data-dialog="charge"' not in viewer and 'data-key="Alt+X"' not in viewer

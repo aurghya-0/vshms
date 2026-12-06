@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 11:13+0530\n"
+"POT-Creation-Date: 2026-12-06 11:25+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -157,9 +157,6 @@ msgstr "खाते"
 
 msgid "Actions"
 msgstr "कृती"
-
-msgid "Add a bed category first."
-msgstr "आधी खाटेचा प्रकार जोडा."
 
 msgid "Add a charge"
 msgstr "शुल्क जोडा"
@@ -650,6 +647,9 @@ msgstr "सेवन किंवा उत्सर्जन नोंदवा
 
 msgid "Chart vitals"
 msgstr "व्हायटल्स नोंदवा"
+
+msgid "Charts"
+msgstr "तक्ते"
 
 msgid "Check the bed days to be added"
 msgstr "जोडले जाणारे खाट दिवस तपासा"
@@ -1821,6 +1821,9 @@ msgstr "अंतिम बिल करा"
 msgid "Make the final bill first"
 msgstr "आधी अंतिम बिल करा"
 
+msgid "Make the final bill? This locks the stay."
+msgstr "अंतिम बिल करायचे? त्यानंतर दाखल नोंद बदलता येणार नाही."
+
 msgid "Makes bills and refunds"
 msgstr "बिले आणि परतावे करतात"
 
@@ -2065,11 +2068,17 @@ msgstr "या वॉर्डमध्ये अजून खाट नाह�
 msgid "No bills in these dates."
 msgstr ""
 
+msgid "No bills yet."
+msgstr "अजून बिल नाही."
+
 msgid "No charges entered yet."
 msgstr "अजून शुल्क नोंदवले नाही."
 
 msgid "No computers yet"
 msgstr ""
+
+msgid "No deposits yet."
+msgstr "अजून अनामत नाही."
 
 msgid "No doctors yet"
 msgstr "अजून कोणतेही डॉक्टर नाहीत"
@@ -2580,6 +2589,9 @@ msgstr ""
 "OPD टोकन देणे सुरू करण्यासाठी Alt+C दाबून भेट देणारे डॉक्टर जोडा, किंवा "
 "डॉक्टर भूमिकेचा कर्मचारी जोडा."
 
+msgid "Press Alt+C to add one."
+msgstr "जोडण्यासाठी Alt+C दाबा."
+
 msgid "Press Alt+C to add your first medicine."
 msgstr "पहिले औषध जोडण्यासाठी Alt+C दाबा."
 
@@ -2686,6 +2698,9 @@ msgstr ""
 
 msgid "Receipt"
 msgstr "पावती"
+
+msgid "Receipts"
+msgstr "पावत्या"
 
 msgid "Receive a delivery to start the stock book."
 msgstr ""
@@ -3292,6 +3307,9 @@ msgstr "परत घ्या"
 msgid "Take back into stock"
 msgstr ""
 
+msgid "Take back unused medicine"
+msgstr "न वापरलेले औषध परत घ्या"
+
 msgid "Take deposit"
 msgstr "ठेव घ्या"
 
@@ -3401,6 +3419,9 @@ msgstr ""
 
 msgid "The original line stays on record."
 msgstr ""
+
+msgid "The original stays on record."
+msgstr "मूळ नोंद तशीच राहते."
 
 msgid ""
 "The page was open too long or came from somewhere else. Go back, reload "
@@ -3721,6 +3742,9 @@ msgstr ""
 
 msgid "Waiting for delivery"
 msgstr ""
+
+msgid "Ward"
+msgstr "वॉर्ड"
 
 msgid "Ward name"
 msgstr "वॉर्डचे नाव"
@@ -4107,6 +4131,9 @@ msgstr "एमआरपीशिवाय"
 
 msgid "years"
 msgstr "वर्षे"
+
+#~ msgid "Add a bed category first."
+#~ msgstr "आधी खाटेचा प्रकार जोडा."
 
 #~ msgid "Add a doctor"
 #~ msgstr "डॉक्टर जोडा"

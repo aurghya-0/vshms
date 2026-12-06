@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 11:13+0530\n"
+"POT-Creation-Date: 2026-12-06 11:25+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -141,9 +141,6 @@ msgid "Account"
 msgstr ""
 
 msgid "Actions"
-msgstr ""
-
-msgid "Add a bed category first."
 msgstr ""
 
 msgid "Add a charge"
@@ -628,6 +625,9 @@ msgid "Chart intake or output"
 msgstr ""
 
 msgid "Chart vitals"
+msgstr ""
+
+msgid "Charts"
 msgstr ""
 
 msgid "Check the bed days to be added"
@@ -1750,6 +1750,9 @@ msgstr ""
 msgid "Make the final bill first"
 msgstr ""
 
+msgid "Make the final bill? This locks the stay."
+msgstr ""
+
 msgid "Makes bills and refunds"
 msgstr ""
 
@@ -1990,10 +1993,16 @@ msgstr ""
 msgid "No bills in these dates."
 msgstr ""
 
+msgid "No bills yet."
+msgstr ""
+
 msgid "No charges entered yet."
 msgstr ""
 
 msgid "No computers yet"
+msgstr ""
+
+msgid "No deposits yet."
 msgstr ""
 
 msgid "No doctors yet"
@@ -2497,6 +2506,9 @@ msgid ""
 "Doctor role, to start issuing OPD tokens."
 msgstr ""
 
+msgid "Press Alt+C to add one."
+msgstr ""
+
 msgid "Press Alt+C to add your first medicine."
 msgstr ""
 
@@ -2598,6 +2610,9 @@ msgid "Reason, if not given"
 msgstr ""
 
 msgid "Receipt"
+msgstr ""
+
+msgid "Receipts"
 msgstr ""
 
 msgid "Receive a delivery to start the stock book."
@@ -3193,6 +3208,9 @@ msgstr ""
 msgid "Take back into stock"
 msgstr ""
 
+msgid "Take back unused medicine"
+msgstr ""
+
 msgid "Take deposit"
 msgstr ""
 
@@ -3293,6 +3311,9 @@ msgid ""
 msgstr ""
 
 msgid "The original line stays on record."
+msgstr ""
+
+msgid "The original stays on record."
 msgstr ""
 
 msgid ""
@@ -3594,6 +3615,9 @@ msgid "Waiting for approval"
 msgstr ""
 
 msgid "Waiting for delivery"
+msgstr ""
+
+msgid "Ward"
 msgstr ""
 
 msgid "Ward name"

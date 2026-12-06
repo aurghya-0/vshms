@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
 {% set pt = p.patient %}
 {% block title %}{{ pt.name }} · {{ pt.uhid }}{% endblock %}
+{% block keys %}
+{{ key('Alt+P', _('Print card'), href='/patients/' ~ p.patient.uhid ~ '/card') }}
+{% if 'billing.create' in can and 'opd' in modules_on %}{{ key('Alt+B', _('Bill now'), href='/billing/new?uhid=' ~ p.patient.uhid, primary=True) }}{% endif %}
+{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>{{ pt.name }}</h1>
+<div class="page-head"><h1>{{ pt.name }}</h1>
   <p>{{ pt.uhid }} · {{ p.age }}{% if p.age %} · {% endif %}{{ pt.sex }}{% if pt.guardian_name %} · {{ pt.guardian_relation }} {{ pt.guardian_name }}{% endif %}</p></div>
-  <div class="row-actions">
-    <a class="btn" href="/patients/{{ pt.uhid }}/card">{{ icon('printer') }}{{ _('Print card') }}</a>
-    {% if 'billing.create' in can and 'opd' in modules_on %}<a class="btn" href="/billing/new?uhid={{ pt.uhid }}">{{ _('Bill now') }}</a>{% endif %}
-  </div>
-</div>
 {% if pt.allergy %}<p><span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ pt.allergy }}</span></p>{% endif %}
 
 <div class="grid">

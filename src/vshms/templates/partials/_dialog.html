@@ -1,12 +1,13 @@
 {#- A screen's small box with OK and Cancel, opened by a key (openDialog('name') in the key bar)
     and closed by Esc, Cancel or a click outside. The cursor starts in the first field, or the
     one marked autofocus. `bind_action` takes the form's address from the opened row instead
-    (rowDialog), e.g. "dialogData.void". -#}
-{% macro dialog_form(name, title, action='', ask='', wide=False, bind_action='', ok='') -%}
+    (rowDialog), e.g. "dialogData.void"; `bind_title` and `bind_ask` take the title and the Yes/No
+    question from what opened it (a correction button's data-title). -#}
+{% macro dialog_form(name, title, action='', ask='', wide=False, bind_action='', ok='', bind_title='', bind_ask='') -%}
 <div class="dialog" data-dialog="{{ name }}" x-show="dialog === '{{ name }}'" x-cloak role="dialog" aria-modal="true" aria-labelledby="dlg-{{ name }}"
      @keydown.escape.stop="dialog = ''">
-  <form class="dialog__box{{ ' dialog__box--wide' if wide }}" method="post" {% if bind_action %}:action="{{ bind_action }}"{% else %}action="{{ action }}"{% endif %}{% if ask %} data-ask="{{ ask }}"{% endif %} @click.outside="dialog = ''" novalidate>
-    <div class="dialog__title"><span id="dlg-{{ name }}">{{ title }}</span><button type="button" class="dialog__close" @click="dialog = ''" aria-label="{{ _('Close') }}">&#x2715;</button></div>
+  <form class="dialog__box{{ ' dialog__box--wide' if wide }}" method="post" {% if bind_action %}:action="{{ bind_action }}"{% else %}action="{{ action }}"{% endif %}{% if ask %} data-ask="{{ ask }}"{% endif %}{% if bind_ask %} :data-ask="{{ bind_ask }}"{% endif %} @click.outside="dialog = ''" novalidate>
+    <div class="dialog__title"><span id="dlg-{{ name }}"{% if bind_title %} x-text="{{ bind_title }}"{% endif %}>{{ title }}</span><button type="button" class="dialog__close" @click="dialog = ''" aria-label="{{ _('Close') }}">&#x2715;</button></div>
     <div class="dialog__body">{{ caller() }}</div>
     <div class="dialog__buttons"><button class="btn btn--primary" type="submit">{{ ok or _('OK') }}<kbd class="kbd">Ctrl+A</kbd></button><button type="button" class="btn" @click="dialog = ''">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></button></div>
   </form>

@@ -2788,3 +2788,45 @@ html.busy * {
   max-width: 28rem;
   margin-bottom: 10px;
 }
+
+/* A record's other pages (an admission's charts), as small tabs at the right of the caption */
+.record-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-self: flex-end;
+}
+.record-tabs a {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.record-tabs a:hover {
+  background: var(--select);
+  color: var(--ink);
+}
+.panel__pad {
+  margin: 0;
+  padding: 10px 14px;
+}
+.panel__head .act--inline {
+  position: relative;
+  margin-left: auto;
+}
+.act--inline .act__pop {
+  position: absolute;
+  z-index: 15;
+  right: 0;
+  top: calc(100% + 4px);
+  width: min(32rem, 80vw);
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}

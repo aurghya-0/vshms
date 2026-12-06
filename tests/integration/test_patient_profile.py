@@ -78,3 +78,15 @@ def test_the_new_patient_form_is_not_taken_for_a_uhid(app: FastAPI) -> None:
         page = client.get("/patients/new").text
 
     assert "Patient not found." not in page and "<form" in page
+
+
+def test_printing_the_card_and_billing_are_keys(app: FastAPI) -> None:
+    seed(app)
+    with signed_in_client(app, "patient.view", "billing.create") as client:
+        biller = client.get(f"/patients/{UHID}").text
+        restrict(app, "patient.view")
+        viewer = client.get(f"/patients/{UHID}").text
+
+    assert 'data-key="Alt+P"' in biller and f"/patients/{UHID}/card" in biller
+    assert 'data-key="Alt+B"' in biller and f"/billing/new?uhid={UHID}" in biller
+    assert 'data-key="Alt+P"' in viewer and 'data-key="Alt+B"' not in viewer

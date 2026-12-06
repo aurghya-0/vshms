@@ -1159,3 +1159,32 @@ def test_medicines_and_suppliers_is_a_list_with_boxes_for_adding_and_changing(
     assert f'data-tax="/stock/masters/items/{item_id(app, "PARA500")}/tax"' in page
     assert "openDialog('item')" not in page  # opens by itself only for a catalogue pick
     assert "openDialog('item')" in ui.get("/stock/masters?cq=para").text
+
+
+def test_an_orders_actions_are_keys_and_the_reasons_small_boxes(
+    app: FastAPI, ui: TestClient
+) -> None:
+    order_id = make_order(app, ui)
+
+    pending = ui.get(f"/stock/orders/{order_id}").text
+    ui.post(f"/stock/orders/{order_id}/approve")
+    approved = ui.get(f"/stock/orders/{order_id}").text
+
+    assert 'data-key="Alt+A"' in pending and 'form="approve-form"' in pending
+    assert 'id="approve-form"' in pending and 'data-ask="Approve order?"' in pending
+    assert 'data-dialog="cancel"' in pending and 'data-ask="Cancel order?"' in pending
+    assert 'data-key="Alt+A"' not in approved
+    assert 'data-key="Alt+R"' in approved and f"/stock/receive?order={order_id}" in approved
+
+
+def test_an_indents_actions_are_keys_and_issuing_is_f5(app: FastAPI, ui: TestClient) -> None:
+    indent_id = make_indent(app, ui)
+
+    pending = ui.get(f"/stock/indents/{indent_id}").text
+    ui.post(f"/stock/indents/{indent_id}/approve")
+    approved = ui.get(f"/stock/indents/{indent_id}").text
+
+    assert 'data-key="Alt+A"' in pending and 'data-key="Alt+J"' in pending
+    assert 'data-dialog="reject"' in pending and "The ward sees this reason." in pending
+    assert 'data-key="F5"' in approved and 'form="issue-form"' in approved
+    assert 'id="issue-form"' in approved and 'data-dialog="reject"' not in approved

@@ -90,7 +90,7 @@ def test_a_nurse_issues_and_takes_back_medicines(app: FastAPI, ward: dict[str, s
     assert "Issue medicines" in page and "Prescription, for scheduled drugs" not in page
     assert "Medicine issued" in issued and "Item PARA500 (batch P1)" in issued
     assert "Medicine taken back" in back and "Returned: Item PARA500" in back
-    assert 'name="quantity" value="6"' in back  # only what is left can come back
+    assert 'data-most="6"' in back  # only what is left can come back (pre-filled in the box)
     assert [(c.qty, c.amount_paise) for c in medicine_lines(app)] == [(10, 3000), (-4, -1200)]
     assert on_hand(app, ward, "para") == 94
 

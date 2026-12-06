@@ -1,9 +1,16 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_dialog.html" import dialog_form with context %}
 {% macro rupees_field(p) -%}{{ p // 100 }}{% if p % 100 %}.{{ '%02d' % (p % 100) }}{% endif %}{%- endmacro %}
 {% block title %}{{ _('Wards and beds') }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}
+{{ key('Alt+C', _('Add category'), click="openDialog('category')") }}
+{{ key('Alt+W', _('Add a ward'), click="openDialog('ward')") }}
+{% if categories and wards %}{{ key('Alt+B', _('Add beds'), click="openDialog('beds', { ward: '" ~ wards[0].ward.id ~ "' })", primary=True) }}{% endif %}
+{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ _('Wards and beds') }}</h1><p>{{ _('Beds in service') }}: {{ in_service }}. {{ _('A bed category sets the daily charges for every bed in it.') }}</p></div>
 {{ flash(done, problem) }}
@@ -21,13 +28,6 @@
       <button class="btn btn--sm" type="submit">{{ icon('check') }}{{ _('Save rates') }}</button></form></td>
   </tr>{% endfor %}</tbody></table></div>
   {% endif %}
-  <form method="post" action="/settings/wards/categories" novalidate style="margin-top: 16px"><div class="grid" style="align-items: end">
-    <div class="field c4"><label for="cat_name">{{ _('New category') }} <span class="req">*</span></label><input id="cat_name" class="input" name="name" autocomplete="off" placeholder="{{ _('General ward') }}"></div>
-    <div class="field c2"><label for="bed_rate">{{ _('Bed per day (₹)') }} <span class="req">*</span></label><input id="bed_rate" class="input input--num" name="bed_rate" inputmode="decimal" autocomplete="off"></div>
-    <div class="field c2"><label for="nursing_rate">{{ _('Nursing per day (₹)') }}</label><input id="nursing_rate" class="input input--num" name="nursing_rate" inputmode="decimal" autocomplete="off"></div>
-    <div class="field c2"><label for="visit_rate">{{ _("Doctor's visit per day (₹)") }}</label><input id="visit_rate" class="input input--num" name="visit_rate" inputmode="decimal" autocomplete="off"></div>
-    <div class="field c2"><label class="check" style="align-items: center"><input type="checkbox" name="icu" value="1"> {{ _('ICU') }}</label></div>
-  </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add category') }}</button></p></form>
 </div></section>
 
 <section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('How inpatients are billed') }}</h2>
@@ -46,12 +46,6 @@
   <p><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save') }}</button></p></form>
 </div></section>
 
-<section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ _('Add a ward') }}</h2>
-  <form method="post" action="/settings/wards" novalidate><div class="grid">
-    <div class="field c8"><label for="ward_name">{{ _('Ward name') }} <span class="req">*</span></label><input id="ward_name" class="input" name="name" autocomplete="off" placeholder="{{ _('Female ward') }}"></div>
-  </div><p><button class="btn btn--primary" type="submit">{{ icon('plus') }}{{ _('Add ward') }}</button></p></form>
-</div></section>
-
 {% for w in wards %}
 <section class="panel rx" style="margin-top: 20px"><div class="rx__body"><h2>{{ w.ward.name }} <span class="hint">· {{ w.beds|length }} {{ _('beds') }}</span></h2>
   {% if w.beds %}
@@ -60,15 +54,25 @@
     <td>{% if bed.active %}<span class="badge badge--ok">{{ _('In service') }}</span>{% else %}<span class="badge badge--warn">{{ _('Out of service') }}</span>{% endif %}</td>
     <td><form method="post" action="/settings/wards/beds/{{ bed.id }}/service"><input type="hidden" name="in_service" value="{{ '0' if bed.active else '1' }}"><button class="btn btn--sm" type="submit">{{ _('Take out of service') if bed.active else _('Bring back into service') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
   {% endif %}
-  {% if categories %}
-  <form method="post" action="/settings/wards/{{ w.ward.id }}/beds" novalidate style="margin-top: 12px"><div class="grid">
-    <div class="field c3"><label for="label-{{ loop.index }}">{{ _('First bed number') }} <span class="req">*</span></label><input id="label-{{ loop.index }}" class="input" name="label" autocomplete="off" placeholder="G-01"></div>
-    <div class="field c2"><label for="count-{{ loop.index }}">{{ _('How many') }}</label><input id="count-{{ loop.index }}" class="input input--num" name="count" value="1" inputmode="numeric" autocomplete="off"></div>
-    <div class="field c2"><label for="room-{{ loop.index }}">{{ _('Room') }} <span class="hint">{{ _('optional') }}</span></label><input id="room-{{ loop.index }}" class="input" name="room" autocomplete="off"></div>
-    <div class="field c3"><label for="cat-{{ loop.index }}">{{ _('Category') }} <span class="req">*</span></label><select id="cat-{{ loop.index }}" class="input" name="category_id">{% for c in categories if c.active %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
-    <div class="field c2"><button class="btn" type="submit" style="margin-top: 26px">{{ icon('plus') }}{{ _('Add beds') }}</button></div>
-  </div><p class="hint">{{ _('G-01 and 4 beds adds G-01, G-02, G-03 and G-04.') }}</p></form>
-  {% else %}<p class="hint">{{ _('Add a bed category first.') }}</p>{% endif %}
 </div></section>
 {% endfor %}
+{% call dialog_form('category', _('Add category'), '/settings/wards/categories', ok=_('Add category'), wide=True) %}<div class="grid">
+    <div class="field c6"><label for="cat_name">{{ _('New category') }} <span class="req">*</span></label><input id="cat_name" class="input" name="name" autocomplete="off" placeholder="{{ _('General ward') }}"></div>
+    <div class="field c3"><label for="bed_rate">{{ _('Bed per day (₹)') }} <span class="req">*</span></label><input id="bed_rate" class="input input--num" name="bed_rate" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c3"><label for="nursing_rate">{{ _('Nursing per day (₹)') }}</label><input id="nursing_rate" class="input input--num" name="nursing_rate" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c3"><label for="visit_rate">{{ _("Doctor's visit per day (₹)") }}</label><input id="visit_rate" class="input input--num" name="visit_rate" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c6"><label class="check" style="align-items: center"><input type="checkbox" name="icu" value="1"> {{ _('ICU') }}</label></div>
+</div>{% endcall %}
+{% call dialog_form('ward', _('Add a ward'), '/settings/wards', ok=_('Add ward')) %}
+  <div class="field"><label for="ward_name">{{ _('Ward name') }} <span class="req">*</span></label><input id="ward_name" class="input" name="name" autocomplete="off" placeholder="{{ _('Female ward') }}"></div>
+{% endcall %}
+{% if categories and wards %}
+{% call dialog_form('beds', _('Add beds'), bind_action="'/settings/wards/' + dialogData.ward + '/beds'", ok=_('Add beds'), wide=True) %}<div class="grid">
+  <div class="field c4"><label for="beds-ward">{{ _('Ward') }}</label><select id="beds-ward" class="input" x-model="dialogData.ward">{% for w in wards %}<option value="{{ w.ward.id }}">{{ w.ward.name }}</option>{% endfor %}</select></div>
+  <div class="field c4"><label for="beds-label">{{ _('First bed number') }} <span class="req">*</span></label><input id="beds-label" class="input" name="label" autocomplete="off" placeholder="G-01"></div>
+  <div class="field c4"><label for="beds-count">{{ _('How many') }}</label><input id="beds-count" class="input input--num" name="count" value="1" inputmode="numeric" autocomplete="off"></div>
+  <div class="field c4"><label for="beds-room">{{ _('Room') }} <span class="hint">{{ _('optional') }}</span></label><input id="beds-room" class="input" name="room" autocomplete="off"></div>
+  <div class="field c8"><label for="beds-cat">{{ _('Category') }} <span class="req">*</span></label><select id="beds-cat" class="input" name="category_id">{% for c in categories if c.active %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+</div><p class="hint">{{ _('G-01 and 4 beds adds G-01, G-02, G-03 and G-04.') }}</p>{% endcall %}
+{% endif %}
 {% endblock %}

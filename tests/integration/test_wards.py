@@ -172,3 +172,18 @@ def test_only_someone_with_admin_masters_may_change_ipd_settings(app: FastAPI) -
         response = client.post("/settings/wards/policy", data={"rule": "midnight"})
 
     assert response.status_code == 403
+
+
+def test_adding_categories_wards_and_beds_are_keys_that_open_boxes(
+    admin: TestClient, app: FastAPI
+) -> None:
+    empty = admin.get("/settings/wards").text
+    set_up_ward(admin, app)
+
+    ready = admin.get("/settings/wards").text
+
+    assert 'data-key="Alt+C"' in empty and 'data-dialog="category"' in empty
+    assert 'data-key="Alt+W"' in empty and 'data-dialog="ward"' in empty
+    assert 'data-key="Alt+B"' not in empty  # no ward or category to put beds in yet
+    assert 'data-key="Alt+B"' in ready and 'data-dialog="beds"' in ready
+    assert "dialogData.ward + &#39;/beds&#39;" in ready  # the box posts to the chosen ward
