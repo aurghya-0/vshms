@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:36+0530\n"
+"POT-Creation-Date: 2026-12-06 13:41+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1032,9 +1032,6 @@ msgstr ""
 msgid "Enter the stay"
 msgstr ""
 
-msgid "Entered"
-msgstr ""
-
 msgid "Entered after the event"
 msgstr ""
 
@@ -1631,9 +1628,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest"
-msgstr ""
-
 msgid ""
 "Leave blank if not known yet. A sale will not price the item until it is "
 "set."
@@ -1869,6 +1863,9 @@ msgid "Name and roles"
 msgstr ""
 
 msgid "Name for this computer"
+msgstr ""
+
+msgid "Name of item"
 msgstr ""
 
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
@@ -2302,13 +2299,13 @@ msgstr ""
 msgid "Opening balance"
 msgstr ""
 
+msgid "Opening qty"
+msgstr ""
+
 msgid "Opening stock"
 msgstr ""
 
 msgid "Opening stock imported"
-msgstr ""
-
-msgid "Opening stock in this store"
 msgstr ""
 
 msgid "Optional"
@@ -2574,6 +2571,9 @@ msgid "Quick choice"
 msgstr ""
 
 msgid "RECEIPT"
+msgstr ""
+
+msgid "Rate"
 msgstr ""
 
 msgid "Rate (₹)"
@@ -3011,6 +3011,9 @@ msgstr ""
 msgid ""
 "Skipping writes nothing; these questions come back the next time VSHMS "
 "starts."
+msgstr ""
+
+msgid "Sl. No."
 msgstr ""
 
 msgid "Smaller text"
@@ -3570,6 +3573,9 @@ msgstr ""
 msgid "Value at cost ₹"
 msgstr ""
 
+msgid "Value at cost, before GST, where the cost was entered."
+msgstr ""
+
 msgid "View"
 msgstr ""
 
@@ -3753,6 +3759,9 @@ msgstr ""
 msgid "at bedtime"
 msgstr ""
 
+msgid "batches"
+msgstr ""
+
 msgid "beds"
 msgstr ""
 
@@ -3906,6 +3915,9 @@ msgid "other patient already uses this mobile"
 msgstr ""
 
 msgid "other patients already use this mobile"
+msgstr ""
+
+msgid "pack"
 msgstr ""
 
 msgid "pack of"

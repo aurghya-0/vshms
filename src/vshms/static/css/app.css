@@ -2849,3 +2849,158 @@ html.busy * {
   margin: 14px 0 6px;
   font-size: var(--text-md);
 }
+
+/* ---- Lists as Tally prints them ---------------------------------------------------------
+   A list is a sheet of paper, not a card: tight rows with no lines between them, one rule
+   under the headings and one over the total, and the chosen row under a yellow bar. Touch
+   screens keep the taller rows. */
+:root {
+  --bar: oklch(87% 0.14 88); /* the chosen line, as Tally's yellow bar */
+  --bar-soft: oklch(96.5% 0.045 92);
+}
+@media (pointer: fine) {
+  .table.listgrid,
+  .sheet .table {
+    font-size: var(--text-sm);
+  }
+  .table.listgrid td,
+  .sheet .table td {
+    height: 20px;
+    padding: 1px 8px;
+    border-bottom: 0;
+    border-right: 0;
+  }
+  .table.listgrid th,
+  .sheet .table th {
+    height: 24px;
+    padding: 0 8px;
+    background: var(--surface);
+    border-right: 0;
+    border-bottom: 1px solid var(--ink-3);
+    color: var(--ink);
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+  .table.listgrid .btn--sm {
+    min-height: 0;
+    height: 18px;
+    padding: 0 6px;
+    font-size: var(--text-xs);
+  }
+}
+.table.listgrid tbody tr:hover > td,
+.sheet .table tbody tr:hover > td {
+  background: var(--bar-soft);
+}
+.table.listgrid tbody tr[aria-selected="true"] > td,
+.table.listgrid tbody tr:focus-within > td,
+.sheet .table tbody tr[aria-selected="true"] > td {
+  background: var(--bar);
+  color: var(--ink);
+}
+.table.listgrid tbody tr[aria-selected="true"]:focus td:first-child {
+  box-shadow: none;
+}
+.table.listgrid tfoot td,
+.table.listgrid tfoot th,
+.sheet .table tfoot td,
+.sheet .table tfoot th {
+  height: 24px;
+  padding: 0 8px;
+  border-top: 1px solid var(--ink-3);
+  border-right: 0;
+  background: var(--surface);
+  font-weight: 700;
+}
+.panel:has(> .table-wrap > .table.listgrid) {
+  border-radius: 0;
+}
+
+/* A register laid out as Tally's report page: a centred title block, the period or store at
+   the right, then the list filling the sheet. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 230px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+.sheet__head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  padding: 6px 10px 4px;
+  font-size: var(--text-sm);
+}
+.sheet__title {
+  grid-column: 2;
+  text-align: center;
+  line-height: 1.35;
+}
+.sheet__title b {
+  display: block;
+  font-size: var(--text-md);
+}
+.sheet__side {
+  grid-column: 3;
+  text-align: right;
+  color: var(--ink-2);
+}
+.sheet__body {
+  flex: 1;
+}
+.sheet .table td.slno,
+.sheet .table th.slno {
+  width: 3.5rem;
+  color: var(--ink-2);
+}
+.sheet__foot {
+  margin: 0;
+  padding: 4px 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+/* One line per row, as Tally's lists: a second line in a cell runs on after a dot. */
+@media (pointer: fine) {
+  .table.listgrid td br,
+  .sheet .table td br {
+    display: none;
+  }
+  .table.listgrid td br + .hint::before,
+  .table.listgrid td br + .badge::before,
+  .sheet .table td br + .hint::before {
+    content: "· ";
+  }
+  .table.listgrid td br + .hint,
+  .table.listgrid td br + .badge {
+    margin-left: 4px;
+  }
+  .table.listgrid tfoot th,
+  .sheet .table tfoot th {
+    border-bottom: 0;
+  }
+}
+@media (pointer: fine) {
+  .table.listgrid .cell-name {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .table.listgrid .cell-name span:not(:empty)::before {
+    content: "· ";
+  }
+  .table.listgrid .cell-name a {
+    min-height: 0;
+  }
+  .table.listgrid .unit {
+    display: inline;
+    margin-left: 4px;
+  }
+  .table.listgrid .badge {
+    min-height: 0;
+    padding: 0 4px;
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+}

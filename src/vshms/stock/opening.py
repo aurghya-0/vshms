@@ -431,3 +431,39 @@ def recent_lines(
         .limit(limit)
     )
     return [(m, b, i) for m, b, i in session.execute(query)]
+
+
+@dataclass(frozen=True)
+class RegisterLine:
+    """One batch's opening stock, as the opening stock register lists it."""
+
+    movement: StockMovement
+    batch: Batch
+    item: Item
+    value_paise: int  # at the batch's cost per pack, before GST; 0 if no cost was entered
+
+
+def register(session: Session, store_id: str) -> list[RegisterLine]:
+    """The opening stock of a store, by name then batch, without lines that were voided.
+
+    The value is the loose quantity in packs at the batch's cost per pack, in whole paise
+    (half a paisa rounds up), so the register's total is the opening stock at cost.
+    """
+    voided = select(StockMovement.amends_id).where(StockMovement.amends_id.is_not(None))
+    query = (
+        select(StockMovement, Batch, Item)
+        .join(Batch, Batch.id == StockMovement.batch_id)
+        .join(Item, Item.id == StockMovement.item_id)
+        .where(
+            StockMovement.store_id == store_id,
+            StockMovement.kind == MovementKind.OPENING,
+            StockMovement.id.not_in(voided),
+        )
+        .order_by(Item.name, Batch.batch_no)
+    )
+    lines = []
+    for movement, batch, item in session.execute(query):
+        pack = max(item.pack_size, 1)
+        value = (2 * movement.quantity * batch.purchase_rate_paise + pack) // (2 * pack)
+        lines.append(RegisterLine(movement, batch, item, value))
+    return lines

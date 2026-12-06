@@ -42,13 +42,33 @@
   </div>
 </form>
 
-<section class="panel" aria-labelledby="opening-title">
-  <div class="panel__head"><h2 id="opening-title">{{ _('Opening stock in this store') }}</h2>{% if recent %}<span class="hint">{{ _('Latest') }} {{ recent|length }}</span>{% endif %}</div>
-  {% if recent %}
-  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Medicine') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th><th scope="col" class="num">{{ _('Loose units') }}</th><th scope="col">{{ _('Entered') }}</th></tr></thead>
-  <tbody>{% for m, b, i in recent %}<tr data-href="/stock/batches/{{ b.id }}?store={{ store.id }}"><td><a href="/stock/batches/{{ b.id }}?store={{ store.id }}"><b>{{ i.name }}</b></a> <span class="hint">{{ i.code }}</span></td><td>{{ b.batch_no }}</td><td class="nowrap">{{ b.expiry|dmy }}</td><td class="num">{{ m.quantity|inr(0) }}</td><td class="nowrap">{{ m.occurred_at|dmy }}</td></tr>{% endfor %}</tbody></table></div>
-  <p class="hint panel__pad">{{ _('To correct a line, open the batch and void it, then enter it again.') }}</p>
+<section class="sheet" aria-labelledby="opening-title">
+  <header class="sheet__head">
+    <div class="sheet__title"><b id="opening-title">{{ _('Opening stock') }}</b>{{ store.name }} ({{ store.code }})</div>
+    <div class="sheet__side">{{ lines|length }} {{ _('batches') }}</div>
+  </header>
+  <div class="sheet__body table-wrap">
+  {% if lines %}
+  <table class="table">
+    <thead><tr>
+      <th scope="col" class="slno">{{ _('Sl. No.') }}</th><th scope="col">{{ _('Name of item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th>
+      <th scope="col" class="num">{{ _('Opening qty') }}</th><th scope="col" class="num">{{ _('Rate') }}</th><th scope="col">{{ _('per') }}</th><th scope="col" class="num">{{ _('Opening balance') }}</th>
+    </tr></thead>
+    <tbody>{% for l in lines %}<tr data-href="/stock/batches/{{ l.batch.id }}?store={{ store.id }}">
+      <td class="slno">{{ loop.index }}</td>
+      <td><a href="/stock/batches/{{ l.batch.id }}?store={{ store.id }}">{{ l.item.name }}</a></td>
+      <td>{{ l.batch.batch_no }}</td>
+      <td class="nowrap">{{ l.batch.expiry|dmy }}</td>
+      <td class="num nowrap">{{ l.movement.quantity|inr(0) }} {{ l.item.unit }}</td>
+      <td class="num">{% if l.batch.purchase_rate_paise %}{{ l.batch.purchase_rate_paise|paise }}{% endif %}</td>
+      <td>{% if l.batch.purchase_rate_paise %}{{ _('pack') if l.item.pack_size > 1 else l.item.unit }}{% endif %}</td>
+      <td class="num">{% if l.value_paise %}{{ l.value_paise|paise }}{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+    <tfoot><tr><td></td><th scope="row" colspan="6">{{ _('Total') }}</th><td class="num">{{ total_paise|paise }}</td></tr></tfoot>
+  </table>
   {% else %}<p class="hint panel__pad">{{ _('Nothing entered yet.') }} {{ _('Press F4, find a medicine and enter its batch.') }}</p>{% endif %}
+  </div>
+  <p class="sheet__foot">{{ _('Value at cost, before GST, where the cost was entered.') }} {{ _('To correct a line, open the batch and void it, then enter it again.') }}</p>
 </section>
 
 {% if item or new %}

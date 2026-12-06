@@ -37,7 +37,7 @@
     <thead><tr><th scope="col">{{ _('Item') }}</th><th scope="col">{{ _('Batch') }}</th><th scope="col">{{ _('Expiry') }}</th>
       {% if numbers %}<th scope="col" class="num">{{ _('On hand') }}</th><th scope="col" class="num">{{ _('MRP ₹ per pack') }}</th><th scope="col" class="num">{{ _('Value at cost ₹') }}</th>{% else %}<th scope="col">{{ _('Status') }}</th>{% endif %}</tr></thead>
     <tbody>{% for b in o.batches %}<tr>
-      <td><div class="cell-name"><b>{% if numbers %}<a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a>{% else %}{{ b.item_name }}{% endif %}</b>{% if b.generic_name %}<span>{{ b.generic_name }}</span>{% endif %}</div></td>
+      <td><div class="cell-name"><b>{% if numbers %}<a href="/stock/batches/{{ b.batch_id }}?store={{ o.store.id }}">{{ b.item_name }}</a>{% else %}{{ b.item_name }}{% endif %}</b>{% if b.generic_name and b.generic_name != b.item_name %}<span>{{ b.generic_name }}</span>{% endif %}</div></td>
       <td>{{ b.batch_no }}</td>
       <td>{{ expiry_badge(b.expiry, on) }}</td>
       {% if numbers %}<td class="num">{{ b.on_hand }}<small class="unit">{% if b.pack_size > 1 %}{{ b.on_hand|pack_text(b.pack_size) or _('loose') }}{% else %}{{ b.unit }}{% endif %}</small></td>

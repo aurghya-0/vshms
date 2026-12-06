@@ -162,7 +162,8 @@ def _enter_page(
     context = {
         "stores": stores, "store": store, "item": item, "picked": picked,
         "new": new or picked is not None, "q": q, "v": filled, "schedules": list(DrugSchedule),
-        "recent": opening.recent_lines(db, store.id) if store else [],
+        "lines": (lines := opening.register(db, store.id) if store else []),
+        "total_paise": sum(line.value_paise for line in lines),
         "done": done, "problem": problem, "nav": "opening",
     }  # fmt: skip
     return render(request, ENTER, context, status_code=status_code)

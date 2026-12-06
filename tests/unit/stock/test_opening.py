@@ -497,3 +497,36 @@ def test_recent_lines_list_this_stores_opening_stock_newest_first(
 
     assert [b.batch_no for _, b, _ in lines] == ["A2", "A1"]
     assert opening.recent_lines(session, other.id) == []
+
+
+def test_the_register_lists_opening_stock_by_name_with_its_value_at_cost(
+    session: Session, pharmacy: Store
+) -> None:
+    para = make_item(session, "PARA500")
+    amox = make_item(session, "AMOX500", pack_size=7)
+    for item, batch, rate in ((para, "B2", "25.00"), (para, "B1", ""), (amox, "X1", "3.33")):
+        opening.enter_line(session, store_id=pharmacy.id,
+                           values={**BATCH, "batch_no": batch, "purchase_rate": rate},
+                           item_id=item.id, actor_id=USER, now=NOW)  # fmt: skip
+
+    lines = opening.register(session, pharmacy.id)
+
+    assert [(line.item.code, line.batch.batch_no) for line in lines] == [
+        ("AMOX500", "X1"), ("PARA500", "B1"), ("PARA500", "B2"),
+    ]  # fmt: skip
+    assert lines[0].value_paise == 5709  # 120 / 7 packs at ₹3.33 is ₹57.0857…, to the paisa
+    assert lines[1].value_paise == 0  # no cost entered
+    assert lines[2].value_paise == 30_000  # 12 packs at ₹25
+
+
+def test_a_voided_opening_line_leaves_the_register(session: Session, pharmacy: Store) -> None:
+    item = make_item(session, "PARA500")
+    row = opening.enter_line(session, store_id=pharmacy.id, values=BATCH, item_id=item.id,
+                             actor_id=USER, now=NOW)  # fmt: skip
+    original = session.scalars(select(StockMovement)).one()
+
+    services.void_movement(
+        session, movement_id=original.id, reason="Counted twice", actor_id=USER, now=NOW
+    )
+
+    assert row.batch_no == "PC9" and opening.register(session, pharmacy.id) == []

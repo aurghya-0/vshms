@@ -214,7 +214,7 @@ def test_a_catalogue_pick_adds_the_medicine_and_its_stock_together(
         assert (item.name, item.catalogue_code) == ("Paracip 500", code)
         assert session.scalars(select(StockMovement.quantity)).all() == [120]
     page = ui.get(saved.headers["location"]).text
-    assert "Paracip 500, batch PC9: 120 added" in page and "Opening stock in this store" in page
+    assert "Paracip 500, batch PC9: 120 added" in page and "Opening balance" in page
 
 
 def test_a_medicine_already_in_vshms_needs_only_the_batch(app: FastAPI, ui: TestClient) -> None:

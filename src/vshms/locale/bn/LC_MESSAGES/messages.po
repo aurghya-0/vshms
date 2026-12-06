@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:36+0530\n"
+"POT-Creation-Date: 2026-12-06 13:41+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -1061,9 +1061,6 @@ msgstr "%(name)s-এর পিন লিখুন, অথবা অন্য ক
 msgid "Enter the stay"
 msgstr "ভর্তি লিখুন"
 
-msgid "Entered"
-msgstr "লেখা হয়েছে"
-
 msgid "Entered after the event"
 msgstr "পরে লেখা হয়েছে"
 
@@ -1688,9 +1685,6 @@ msgstr "শেষ ভিজিট"
 msgid "Later"
 msgstr ""
 
-msgid "Latest"
-msgstr "সর্বশেষ"
-
 msgid ""
 "Leave blank if not known yet. A sale will not price the item until it is "
 "set."
@@ -1936,6 +1930,9 @@ msgstr "নাম ও ভূমিকা"
 
 msgid "Name for this computer"
 msgstr "এই কম্পিউটারের নাম"
+
+msgid "Name of item"
+msgstr "সামগ্রীর নাম"
 
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
@@ -2374,14 +2371,14 @@ msgstr "মেনু খুলুন"
 msgid "Opening balance"
 msgstr "প্রারম্ভিক মজুত"
 
+msgid "Opening qty"
+msgstr "প্রারম্ভিক পরিমাণ"
+
 msgid "Opening stock"
 msgstr "শুরুর স্টক"
 
 msgid "Opening stock imported"
 msgstr "শুরুর স্টক ইমপোর্ট হয়েছে"
-
-msgid "Opening stock in this store"
-msgstr "এই স্টোরের শুরুর স্টক"
 
 msgid "Optional"
 msgstr "ঐচ্ছিক"
@@ -2651,6 +2648,9 @@ msgstr "দ্রুত বাছাই"
 
 msgid "RECEIPT"
 msgstr "রসিদ"
+
+msgid "Rate"
+msgstr "দর"
 
 msgid "Rate (₹)"
 msgstr "রেট (₹)"
@@ -3102,6 +3102,9 @@ msgid ""
 msgstr ""
 "এড়িয়ে গেলে কিছু লেখা হয় না; পরের বার VSHMS চালু হলে প্রশ্নগুলি আবার "
 "আসবে।"
+
+msgid "Sl. No."
+msgstr "ক্রমিক নং"
 
 msgid "Smaller text"
 msgstr "ছোট লেখা"
@@ -3693,6 +3696,9 @@ msgstr "VSHMS চালু হতে পারেনি। বন্ধ কর�
 msgid "Value at cost ₹"
 msgstr ""
 
+msgid "Value at cost, before GST, where the cost was entered."
+msgstr "খরচ দরে মূল্য, GST-এর আগে, যেখানে খরচ লেখা হয়েছে।"
+
 msgid "View"
 msgstr "দেখুন"
 
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "at bedtime"
 msgstr "ঘুমানোর আগে"
 
+msgid "batches"
+msgstr "ব্যাচ"
+
 msgid "beds"
 msgstr "বেড"
 
@@ -4033,6 +4042,9 @@ msgstr "আরও একজন রোগী এই মোবাইল ব্য�
 
 msgid "other patients already use this mobile"
 msgstr "অন্য রোগীরা এই মোবাইল ব্যবহার করেন"
+
+msgid "pack"
+msgstr "প্যাক"
 
 msgid "pack of"
 msgstr ""
@@ -4190,6 +4202,9 @@ msgstr "বছর"
 #~ " নেওয়া ওষুধ একই সঙ্গে VSHMS-এ যোগ"
 #~ " হয়।"
 
+#~ msgid "Entered"
+#~ msgstr "লেখা হয়েছে"
+
 #~ msgid "Generic name"
 #~ msgstr "জেনেরিক নাম"
 
@@ -4204,6 +4219,9 @@ msgstr "বছর"
 
 #~ msgid "In packs"
 #~ msgstr ""
+
+#~ msgid "Latest"
+#~ msgstr "সর্বশেষ"
 
 #~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
 #~ msgstr "এক প্যাকের MRP টাকায়, যেমন ছাপা আছে। ফার্মেসি স্টোরের জন্য দরকার।"
@@ -4238,6 +4256,9 @@ msgstr "বছর"
 #~ " চালু হয়নি। আপনার প্রদানকারী ঠিকানা "
 #~ "ও হাসপাতাল কোড দিয়ে থাকলে এখনই "
 #~ "সেগুলি রাখা যায়।"
+
+#~ msgid "Opening stock in this store"
+#~ msgstr "এই স্টোরের শুরুর স্টক"
 
 #~ msgid "Paracetamol 500 mg tablet"
 #~ msgstr "প্যারাসিটামল ৫০০ mg ট্যাবলেট"

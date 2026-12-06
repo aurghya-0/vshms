@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:36+0530\n"
+"POT-Creation-Date: 2026-12-06 13:41+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -1063,9 +1063,6 @@ msgstr "%(name)s यांचा पिन टाका, किंवा दु�
 msgid "Enter the stay"
 msgstr "मुक्काम नोंदवा"
 
-msgid "Entered"
-msgstr "नोंदवले"
-
 msgid "Entered after the event"
 msgstr "नंतर नोंदवले"
 
@@ -1693,9 +1690,6 @@ msgstr "मागील भेट"
 msgid "Later"
 msgstr ""
 
-msgid "Latest"
-msgstr "नवीनतम"
-
 msgid ""
 "Leave blank if not known yet. A sale will not price the item until it is "
 "set."
@@ -1941,6 +1935,9 @@ msgstr "नाव आणि भूमिका"
 
 msgid "Name for this computer"
 msgstr "या संगणकाचे नाव"
+
+msgid "Name of item"
+msgstr "वस्तूचे नाव"
 
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
@@ -2379,14 +2376,14 @@ msgstr "मेनू उघडा"
 msgid "Opening balance"
 msgstr "सुरुवातीची शिल्लक"
 
+msgid "Opening qty"
+msgstr "सुरुवातीचे प्रमाण"
+
 msgid "Opening stock"
 msgstr "सुरुवातीचा स्टॉक"
 
 msgid "Opening stock imported"
 msgstr "सुरुवातीचा स्टॉक इम्पोर्ट झाला"
-
-msgid "Opening stock in this store"
-msgstr "या स्टोअरचा सुरुवातीचा स्टॉक"
 
 msgid "Optional"
 msgstr "ऐच्छिक"
@@ -2656,6 +2653,9 @@ msgstr "झटपट निवड"
 
 msgid "RECEIPT"
 msgstr "पावती"
+
+msgid "Rate"
+msgstr "दर"
 
 msgid "Rate (₹)"
 msgstr "दर (₹)"
@@ -3107,6 +3107,9 @@ msgid ""
 msgstr ""
 "वगळल्यास काहीही लिहिले जात नाही; पुढच्या वेळी VSHMS सुरू झाल्यावर हे "
 "प्रश्न पुन्हा येतील."
+
+msgid "Sl. No."
+msgstr "अ. क्र."
 
 msgid "Smaller text"
 msgstr "लहान अक्षरे"
@@ -3694,6 +3697,9 @@ msgstr "VSHMS सुरू होऊ शकले नाही. ते बंद
 msgid "Value at cost ₹"
 msgstr ""
 
+msgid "Value at cost, before GST, where the cost was entered."
+msgstr "खर्चाच्या दराने मूल्य, GST पूर्वी, जिथे खर्च नोंदवला आहे."
+
 msgid "View"
 msgstr "पहा"
 
@@ -3880,6 +3886,9 @@ msgstr ""
 msgid "at bedtime"
 msgstr "झोपताना"
 
+msgid "batches"
+msgstr "बॅच"
+
 msgid "beds"
 msgstr "खाटा"
 
@@ -4034,6 +4043,9 @@ msgstr "आणखी एक रुग्ण हाच मोबाईल वा�
 
 msgid "other patients already use this mobile"
 msgstr "इतर रुग्ण हाच मोबाईल वापरतात"
+
+msgid "pack"
+msgstr "पॅक"
 
 msgid "pack of"
 msgstr ""
@@ -4190,6 +4202,9 @@ msgstr "वर्षे"
 #~ "करून लिहा. कॅटलॉगमधून निवडलेले औषध त्याच"
 #~ " वेळी VSHMS मध्ये जोडले जाते."
 
+#~ msgid "Entered"
+#~ msgstr "नोंदवले"
+
 #~ msgid "Generic name"
 #~ msgstr "जेनेरिक नाव"
 
@@ -4204,6 +4219,9 @@ msgstr "वर्षे"
 
 #~ msgid "In packs"
 #~ msgstr ""
+
+#~ msgid "Latest"
+#~ msgstr "नवीनतम"
 
 #~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
 #~ msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
@@ -4238,6 +4256,9 @@ msgstr "वर्षे"
 #~ "उपलब्ध नाही. तुमच्या पुरवठादाराने पत्ता "
 #~ "आणि रुग्णालय कोड दिला असल्यास ते "
 #~ "आत्ता जतन करता येतात."
+
+#~ msgid "Opening stock in this store"
+#~ msgstr "या स्टोअरचा सुरुवातीचा स्टॉक"
 
 #~ msgid "Paracetamol 500 mg tablet"
 #~ msgstr "पॅरासिटामॉल ५०० mg गोळी"
