@@ -17,7 +17,7 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy   # lint, for
 uv run alembic revision --autogenerate -m "<what changed>"          # new migration
 ```
 
-**Before every commit, run the full check and see it pass:** `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov`.
+**Before every commit on a feature branch,** run lint, format and types (`uv run ruff check . && uv run ruff format --check . && uv run mypy`) and the tests for what changed: the tests of the touched modules, plus `tests/integration`, `tests/unit/ui`, `tests/unit/desktop` and `tests/unit/test_formats_and_i18n.py` for screen work. **Before merging into `main`, run the full check and see it pass:** `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov`. Changes to `db.py`, migrations, sync, the outbox, audit or backup always get the full check.
 
 ## Architecture rules (do not break these)
 
