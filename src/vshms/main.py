@@ -31,6 +31,7 @@ from vshms.ui.connect_routes import install_connect
 from vshms.ui.drug_routes import router as drug_ui_router
 from vshms.ui.first_signin_routes import router as first_signin_router
 from vshms.ui.first_start import env_for_this_start, install_first_start
+from vshms.ui.gateway import router as gateway_router
 from vshms.ui.handover_routes import router as handover_ui_router
 from vshms.ui.ipd_routes import router as ipd_ui_router
 from vshms.ui.masters_routes import router as masters_ui_router
@@ -132,6 +133,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(orders_ui_router)
     app.include_router(pharmacy_router)
     app.include_router(modules_ui_router)
+    app.include_router(gateway_router)
     app.include_router(ui_router)
     app.include_router(print_router)
     mount_admin(app)

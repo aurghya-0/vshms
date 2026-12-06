@@ -11,7 +11,7 @@
   <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
   <script defer src="{{ static('vendor/htmx.min.js') }}"></script>
 </head>
-<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}" data-leave="{{ _('Leave without saving what you typed?') }}"{% if user %} data-user="{{ user.user_id }}"{% endif %}>
+<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}" data-leave="{{ _('Leave without saving what you typed?') }}" data-quit="{{ _('Close VSHMS?') }}"{% if user %} data-user="{{ user.user_id }}"{% endif %}>
   {% include "partials/_sprite.html" %}
   <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
 
@@ -22,6 +22,8 @@
         <li class="menu" role="none" data-menu="file">
           <button class="menu__title" type="button" role="menuitem" aria-haspopup="true" :aria-expanded="open === 'file'" @click="toggle('file')" @mouseenter="hover('file')">{{ _('File') }}</button>
           <ul class="menu__list" role="menu" x-show="open === 'file'" x-cloak>
+            <li role="none"><a role="menuitem" href="/menu"><span class="menu__noicon"></span><span>{{ _('Main menu') }}</span><kbd>Alt+G</kbd></a></li>
+            <li role="separator"></li>
             {% if 'opd' in modules %}
             <li role="none"><a role="menuitem" href="/patients/new">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span><kbd>F2</kbd></a></li>
             <li role="none"><button role="menuitem" type="button" @click="close(); $dispatch('find-patient')">{{ icon('search') }}<span>{{ _('Find patient') }}</span><kbd>F3</kbd></button></li>
@@ -159,6 +161,7 @@
           {% if 'stock' in modules %}{{ key('F8', _('Stock'), href='/stock') }}{% endif %}
         </div>
         <div class="keybar__group keybar__group--end" role="group" aria-label="{{ _('Window') }}">
+          {{ key('Alt+G', _('Main menu'), href='/menu') }}
           {{ key('F1', _('Help'), click='help = !help') }}
           {{ key('Esc', _('Back'), click='goBack()') }}
         </div>

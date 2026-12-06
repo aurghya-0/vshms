@@ -2532,3 +2532,56 @@ html.busy * {
     display: none;
   }
 }
+
+/* ---- Main menu (Gateway) ------------------------------------------------------------------ */
+.gateway {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 12px;
+  max-width: 64rem;
+}
+.gateway__section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.gateway__title {
+  padding: 5px 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.gateway ul {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+.gateway__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--row);
+  padding: 0 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.gateway__item kbd {
+  width: 1.6em;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent-ink);
+}
+.gateway__item:hover,
+.gateway__item:focus-visible {
+  background: var(--select);
+  outline: none;
+}
+.gateway__item:focus-visible {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.gateway__hint {
+  margin-top: 12px;
+}

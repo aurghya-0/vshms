@@ -77,3 +77,29 @@ def test_the_page_knows_who_is_signed_in_for_remembering_their_last_screen(app: 
     page = client.get("/stock").text
 
     assert 'data-user="' in page and "data-leave=" in page
+
+
+def test_the_main_menu_lists_the_jobs_with_their_letters(app: FastAPI) -> None:
+    seed_opd(app)
+    client = signed_in_client(app)
+
+    page = client.get("/menu").text
+
+    assert 'data-key="P"' in page and "Pharmacy counter" in page
+    assert 'data-key="N"' in page and "Register patient" in page
+    assert "data-list-nav" in page and 'data-back=""' in page  # Esc here offers to close
+
+
+def test_the_main_menu_needs_someone_signed_in(app: FastAPI) -> None:
+    from fastapi.testclient import TestClient
+
+    seed_opd(app)
+    response = TestClient(app, follow_redirects=False).get("/menu")
+
+    assert response.status_code in (303, 307, 401)
+
+
+def test_every_screen_offers_the_main_menu_key(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    assert 'data-key="Alt+G"' in keybar(client.get("/stock").text)

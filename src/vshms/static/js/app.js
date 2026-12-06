@@ -21,7 +21,7 @@ function keyName(e) {
 
 // Press the key bar's button for this key, if the screen shows one. Returns true if pressed.
 function pressKey(name) {
-  const key = document.querySelector(`.keybar [data-key="${name}"]`);
+  const key = document.querySelector(`.keybar [data-key="${name}"], .gateway [data-key="${name}"]`);
   if (!key || key.disabled) return false;
   key.click();
   return true;
@@ -58,10 +58,16 @@ document.addEventListener("alpine:init", () => {
 
     async goBack() {
       if (dirtyForm() && !(await this.ask(document.body.dataset.leave))) return;
-      const back = document.body.dataset.back;
-      if (back && window.location.pathname + window.location.search !== back) {
-        window.location.assign(back);
+      let back = document.body.dataset.back;
+      if (back === "/") back = "/menu"; // a top-level screen goes back to the main menu
+      if (!back) {
+        // The main menu itself: Esc offers to close the program, as Tally's Quit does.
+        if (window.pywebview && window.pywebview.api && (await this.ask(document.body.dataset.quit))) {
+          window.pywebview.api.quit();
+        }
+        return;
       }
+      if (window.location.pathname + window.location.search !== back) window.location.assign(back);
     },
 
     fullScreen() {
@@ -156,12 +162,27 @@ document.addEventListener("alpine:init", () => {
         if (this.accept(el)) e.preventDefault();
         return;
       }
-      // A key the screen shows on its key bar (Esc is handled below: it also closes things).
-      if (name !== "Esc" && pressKey(name)) {
+      // A key the screen shows on its key bar or main menu (Esc is handled below: it also
+      // closes things). A plain letter is typing, not a key, while the cursor is in a field.
+      const plainLetter = name.length === 1;
+      if (name !== "Esc" && !(plainLetter && this.isTyping(el)) && pressKey(name)) {
         e.preventDefault();
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // Up and down move through a list of choices (the main menu); Enter opens the one chosen.
+      const list = el.closest && el.closest("[data-list-nav]");
+      if (list && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        const links = Array.from(list.querySelectorAll("a[href]"));
+        const at = links.indexOf(el);
+        const next = links[(at + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+        }
+        return;
+      }
 
       switch (e.key) {
         case "F3":

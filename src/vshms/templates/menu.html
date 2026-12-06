@@ -1,0 +1,23 @@
+{#- The main menu (vshms.ui.gateway): every job this person can do, grouped, each with its own
+    letter. Arrow keys and Enter, or the letter, open it. -#}
+{% extends "base.html" %}
+{% block title %}{{ _('Main menu') }}{% endblock %}
+{% block back %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Main menu') }}</h1><p>{{ hospital_name }} · {{ today|dmy }}</p></div>
+<nav class="gateway" aria-label="{{ _('Main menu') }}" data-list-nav>
+  {% for section, items in sections %}
+  {% set first_section = loop.first %}
+  <section class="gateway__section" aria-labelledby="gw-{{ loop.index }}">
+    <h2 id="gw-{{ loop.index }}" class="gateway__title">{{ _(section.title) }}</h2>
+    <ul>
+      {% for item in items %}
+      <li><a class="gateway__item" href="{{ item.href }}" data-key="{{ item.letter }}"{% if first_section and loop.first %} autofocus{% endif %}>
+        <kbd>{{ item.letter }}</kbd><span>{{ _(item.label) }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</nav>
+<p class="hint gateway__hint">{{ _('Press a letter, or move with the arrow keys and press Enter. Esc here closes VSHMS.') }}</p>
+{% endblock %}

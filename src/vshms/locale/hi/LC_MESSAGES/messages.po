@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:14+0530\n"
+"POT-Creation-Date: 2026-12-06 10:29+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -758,6 +758,9 @@ msgstr ""
 "इन्हें लागू करने के लिए VSHMS बंद करके फिर से शुरू करें। तब तक यह "
 "डिफ़ॉल्ट सेटिंग्स से चलेगा।"
 
+msgid "Close VSHMS?"
+msgstr "VSHMS बंद करें?"
+
 msgid "Close indent"
 msgstr ""
 
@@ -866,6 +869,9 @@ msgstr "डुप्लिकेट"
 
 msgid "DUPLICATE COPY"
 msgstr "डुप्लिकेट प्रति"
+
+msgid "Daily work"
+msgstr "रोज़ का काम"
 
 msgid "Date"
 msgstr "तारीख"
@@ -1808,6 +1814,9 @@ msgstr ""
 msgid "Main"
 msgstr "मुख्य"
 
+msgid "Main menu"
+msgstr "मुख्य मेनू"
+
 msgid "Make an interim bill"
 msgstr "अंतरिम बिल बनाएँ"
 
@@ -1920,6 +1929,9 @@ msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
 "login update."
 msgstr ""
+
+msgid "My account"
+msgstr "मेरा खाता"
 
 msgid "My paper has a letterhead"
 msgstr "मेरे कागज़ पर लेटरहेड है"
@@ -2554,6 +2566,13 @@ msgstr "पर्चे का नंबर या तारीख"
 msgid "Prescription, for scheduled drugs"
 msgstr "पर्चा, शेड्यूल दवाओं के लिए"
 
+msgid ""
+"Press a letter, or move with the arrow keys and press Enter. Esc here "
+"closes VSHMS."
+msgstr ""
+"कोई अक्षर दबाएँ, या तीर कुंजियों से चुनकर Enter दबाएँ। यहाँ Esc दबाने से "
+"VSHMS बंद होता है।"
+
 msgid "Prices are the printed MRP, GST included."
 msgstr ""
 
@@ -2677,6 +2696,9 @@ msgstr "सिफ़ारिश"
 
 msgid "Record count"
 msgstr ""
+
+msgid "Records"
+msgstr "रिकॉर्ड"
 
 msgid "Referred elsewhere"
 msgstr "दूसरी जगह रेफ़र"
@@ -2991,6 +3013,9 @@ msgstr "यह कंप्यूटर सेट करें"
 
 msgid "Sets on hand to what you counted; the difference is recorded."
 msgstr ""
+
+msgid "Settings"
+msgstr "सेटिंग्स"
 
 msgid "Settings file"
 msgstr "सेटिंग्स फ़ाइल"

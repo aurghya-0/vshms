@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 10:14+0530\n"
+"POT-Creation-Date: 2026-12-06 10:29+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -723,6 +723,9 @@ msgid ""
 "default settings."
 msgstr ""
 
+msgid "Close VSHMS?"
+msgstr ""
+
 msgid "Close indent"
 msgstr ""
 
@@ -828,6 +831,9 @@ msgid "DUPLICATE"
 msgstr ""
 
 msgid "DUPLICATE COPY"
+msgstr ""
+
+msgid "Daily work"
 msgstr ""
 
 msgid "Date"
@@ -1731,6 +1737,9 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
+msgid "Main menu"
+msgstr ""
+
 msgid "Make an interim bill"
 msgstr ""
 
@@ -1836,6 +1845,9 @@ msgstr ""
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
 "login update."
+msgstr ""
+
+msgid "My account"
 msgstr ""
 
 msgid "My paper has a letterhead"
@@ -2467,6 +2479,11 @@ msgstr ""
 msgid "Prescription, for scheduled drugs"
 msgstr ""
 
+msgid ""
+"Press a letter, or move with the arrow keys and press Enter. Esc here "
+"closes VSHMS."
+msgstr ""
+
 msgid "Prices are the printed MRP, GST included."
 msgstr ""
 
@@ -2587,6 +2604,9 @@ msgid "Recommendation"
 msgstr ""
 
 msgid "Record count"
+msgstr ""
+
+msgid "Records"
 msgstr ""
 
 msgid "Referred elsewhere"
@@ -2893,6 +2913,9 @@ msgid "Set up this computer"
 msgstr ""
 
 msgid "Sets on hand to what you counted; the difference is recorded."
+msgstr ""
+
+msgid "Settings"
 msgstr ""
 
 msgid "Settings file"
