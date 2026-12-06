@@ -264,3 +264,28 @@ def test_names_starting_with_the_search_come_first(app: FastAPI, ui: TestClient)
     found = ui.get("/stock/opening/enter/find", params={"store": store_id(app), "q": "mox"}).text
 
     assert found.index("Mox 500") < found.index("Augmentin 625")
+
+
+def test_entering_opening_stock_is_a_register_with_the_batch_in_a_box(
+    app: FastAPI, ui: TestClient
+) -> None:
+    item = add_medicine(app)
+    ui.post("/stock/opening/enter", data={"store": store_id(app), "item": item, **BATCH})
+
+    listed = ui.get("/stock/opening/enter", params={"store": store_id(app)}).text
+    picked = ui.get("/stock/opening/enter", params={"store": store_id(app), "item": item}).text
+
+    assert 'data-key="F4"' in listed and 'data-key="Alt+I"' in listed
+    assert 'data-href="/stock/batches/' in listed  # Enter on a line opens its stock card
+    assert 'data-dialog="entry"' not in listed
+    assert 'data-dialog="entry"' in picked and "openDialog('entry')" in picked
+
+
+def test_importing_a_file_is_done_with_keys(app: FastAPI, ui: TestClient) -> None:
+    start = ui.get("/stock/opening").text
+
+    checked = check(app, ui).text
+
+    assert 'data-key="F5"' in start and 'form="check-form"' in start
+    assert 'data-key="Alt+D"' in start and 'data-key="Alt+E"' in start
+    assert 'form="import-form"' in checked and 'data-ask="Import these rows?"' in checked

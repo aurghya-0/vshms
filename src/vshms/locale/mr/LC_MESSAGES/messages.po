@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 11:25+0530\n"
+"POT-Creation-Date: 2026-12-06 13:36+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -540,9 +540,6 @@ msgstr "रक्तशर्करा mg/dL"
 msgid "Branch"
 msgstr "शाखा"
 
-msgid "Brand or generic name, like Paracip or paracetamol 500"
-msgstr "ब्रँड किंवा जेनेरिक नाव, जसे Paracip किंवा paracetamol 500"
-
 msgid "Breathing"
 msgstr "श्वास"
 
@@ -1066,13 +1063,6 @@ msgstr "%(name)s यांचा पिन टाका, किंवा दु�
 msgid "Enter the stay"
 msgstr "मुक्काम नोंदवा"
 
-msgid ""
-"Enter the stock already on the shelves, one batch at a time. A medicine "
-"picked from the catalogue is added to VSHMS at the same time."
-msgstr ""
-"शेल्फवर आधीच असलेला स्टॉक एकेक बॅच करून लिहा. कॅटलॉगमधून निवडलेले औषध "
-"त्याच वेळी VSHMS मध्ये जोडले जाते."
-
 msgid "Entered"
 msgstr "नोंदवले"
 
@@ -1207,6 +1197,9 @@ msgstr ""
 
 msgid "Find the medicine"
 msgstr "औषध शोधा"
+
+msgid "Find the medicine: brand or generic name, like Paracip or paracetamol 500"
+msgstr "औषध शोधा: ब्रँड किंवा जेनेरिक नाव, जसे Paracip किंवा paracetamol 500"
 
 msgid "Find this patient"
 msgstr "या रुग्णाला शोधा"
@@ -1514,8 +1507,8 @@ msgstr "सापडल्यास कृपया वरील रुग्ण
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "रुग्ण आधी आला असल्यास दाखल होण्याची खरी तारीख व वेळ टाका."
 
-msgid "Import a CSV file instead"
-msgstr "त्याऐवजी CSV फाइल इम्पोर्ट करा"
+msgid "Import a CSV file"
+msgstr "CSV फाइल आयात करा"
 
 msgid "Import another file"
 msgstr "दुसरी फाइल इम्पोर्ट करा"
@@ -1700,6 +1693,9 @@ msgstr "मागील भेट"
 msgid "Later"
 msgstr ""
 
+msgid "Latest"
+msgstr "नवीनतम"
+
 msgid ""
 "Leave blank if not known yet. A sale will not price the item until it is "
 "set."
@@ -1853,13 +1849,6 @@ msgstr "औषधाचे नाव"
 
 msgid "Medicines"
 msgstr "औषधे"
-
-msgid ""
-"Medicines already in VSHMS are listed first, then the medicine catalogue "
-"(Jan Aushadhi and the National List of Essential Medicines 2022)."
-msgstr ""
-"आधी VSHMS मधील औषधे दिसतात, मग औषध कॅटलॉग (जन औषधी आणि राष्ट्रीय "
-"अत्यावश्यक औषध यादी 2022)."
 
 msgid "Medicines and suppliers"
 msgstr "औषधे आणि पुरवठादार"
@@ -2595,6 +2584,9 @@ msgstr "जोडण्यासाठी Alt+C दाबा."
 msgid "Press Alt+C to add your first medicine."
 msgstr "पहिले औषध जोडण्यासाठी Alt+C दाबा."
 
+msgid "Press F4, find a medicine and enter its batch."
+msgstr "F4 दाबा, औषध शोधा आणि त्याची बॅच नोंदवा."
+
 msgid ""
 "Press a letter, or move with the arrow keys and press Enter. Esc here "
 "closes VSHMS."
@@ -2952,9 +2944,6 @@ msgstr ""
 
 msgid "Search above to add what the department needs."
 msgstr ""
-
-msgid "Search again"
-msgstr "पुन्हा शोधा"
 
 msgid "Search by mobile, name or UHID"
 msgstr "मोबाईल, नाव किंवा UHID ने शोधा"
@@ -3440,6 +3429,13 @@ msgstr "फार्मसी काउंटर, साठा आणि खर�
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टा म्हणजे NEWS2 मध्ये 0 गुण मिळणारी मर्यादा."
+
+msgid ""
+"The stock already on the shelves, one batch at a time. A medicine picked "
+"from the catalogue is added to VSHMS at the same time."
+msgstr ""
+"कपाटांवर आधीच असलेला साठा, एका वेळी एक बॅच. सूचीतून निवडलेले औषध त्याच "
+"वेळी VSHMS मध्ये जोडले जाते."
 
 msgid "The two PINs are not the same."
 msgstr ""
@@ -4171,6 +4167,9 @@ msgstr "वर्षे"
 #~ msgid "Add your first medicine above."
 #~ msgstr "वर आपले पहिले औषध जोडा."
 
+#~ msgid "Brand or generic name, like Paracip or paracetamol 500"
+#~ msgstr "ब्रँड किंवा जेनेरिक नाव, जसे Paracip किंवा paracetamol 500"
+
 #~ msgid "Clear, close or go back"
 #~ msgstr "पुसा, बंद करा किंवा मागे जा"
 
@@ -4179,6 +4178,17 @@ msgstr "वर्षे"
 
 #~ msgid "Doctors shown in the OPD queue and on tokens and bills."
 #~ msgstr "OPD रांग, टोकन आणि बिलांवर दिसणारे डॉक्टर."
+
+#~ msgid ""
+#~ "Enter the stock already on the "
+#~ "shelves, one batch at a time. A"
+#~ " medicine picked from the catalogue "
+#~ "is added to VSHMS at the same "
+#~ "time."
+#~ msgstr ""
+#~ "शेल्फवर आधीच असलेला स्टॉक एकेक बॅच "
+#~ "करून लिहा. कॅटलॉगमधून निवडलेले औषध त्याच"
+#~ " वेळी VSHMS मध्ये जोडले जाते."
 
 #~ msgid "Generic name"
 #~ msgstr "जेनेरिक नाव"
@@ -4189,11 +4199,24 @@ msgstr "वर्षे"
 #~ "them later."
 #~ msgstr "PIN, पासवर्ड किंवा दोन्ही द्या. नंतर फक्त प्रशासक ते बदलू शकतो."
 
+#~ msgid "Import a CSV file instead"
+#~ msgstr "त्याऐवजी CSV फाइल इम्पोर्ट करा"
+
 #~ msgid "In packs"
 #~ msgstr ""
 
 #~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
 #~ msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
+
+#~ msgid ""
+#~ "Medicines already in VSHMS are listed"
+#~ " first, then the medicine catalogue "
+#~ "(Jan Aushadhi and the National List "
+#~ "of Essential Medicines 2022)."
+#~ msgstr ""
+#~ "आधी VSHMS मधील औषधे दिसतात, मग औषध"
+#~ " कॅटलॉग (जन औषधी आणि राष्ट्रीय "
+#~ "अत्यावश्यक औषध यादी 2022)."
 
 #~ msgid "No one has a PIN yet. Sign in with your password."
 #~ msgstr "अजून कोणाचाही पिन नाही. तुमच्या पासवर्डने साइन इन करा."
@@ -4241,6 +4264,9 @@ msgstr "वर्षे"
 #~ "The earliest-expiring batch is used "
 #~ "automatically."
 #~ msgstr ""
+
+#~ msgid "Search again"
+#~ msgstr "पुन्हा शोधा"
 
 #~ msgid "Shortcuts"
 #~ msgstr "शॉर्टकट"

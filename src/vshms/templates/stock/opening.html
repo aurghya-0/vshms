@@ -1,10 +1,20 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
 {% from "stock/_macros.html" import flash %}
+{% from "partials/_keys.html" import key %}
 {% block title %}{{ _('Import opening stock') }}{% endblock %}
 {% block back %}/stock/opening/enter{% endblock %}
+{% block keys %}
+{% if result and done %}{{ key('Alt+S', _('See the stock'), href='/stock?store=' ~ result.store.id, primary=True) }}
+{{ key('Alt+F', _('Import another file'), href='/stock/opening') }}
+{% elif result %}{% if result.imported %}{{ key('F5', _('Import these rows'), form='import-form', primary=True) }}{% endif %}
+{{ key('Alt+F', _('Choose another file'), href='/stock/opening') }}
+{% elif stores %}{{ key('F5', _('Check the file'), form='check-form', primary=True) }}
+{{ key('Alt+D', _('Download the sample file'), href='/stock/opening/sample.csv') }}{% endif %}
+{{ key('Alt+E', _('Enter one batch at a time instead'), href='/stock/opening/enter') }}
+{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Import opening stock') }}</h1><p>{{ _('Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file.') }} <a href="/stock/opening/enter">{{ _('Enter one batch at a time instead') }}</a></p></div>
+<div class="page-head"><h1>{{ _('Import opening stock') }}</h1><p>{{ _('Load the stock already on your shelves from a CSV file, saved from Excel or your old software. Medicines not yet in VSHMS are added from the file.') }}</p></div>
 {{ flash('', problem) }}
 
 {% if result and done %}
@@ -35,14 +45,11 @@
 </section>
 {% endif %}
 
-{% if done %}
-<p><a class="btn btn--primary" href="/stock?store={{ result.store.id }}">{{ icon('boxes') }}{{ _('See the stock') }}</a> <a class="btn btn--ghost" href="/stock/opening">{{ _('Import another file') }}</a></p>
-{% else %}
-<form method="post" action="/stock/opening/import">
+{% if not done %}
+<form id="import-form" method="post" action="/stock/opening/import" data-ask="{{ _('Import these rows') }}?">
   <input type="hidden" name="store" value="{{ store_id }}">
   <input type="hidden" name="file_name" value="{{ file_name }}">
   <input type="hidden" name="carried" value="{{ carried }}">
-  <p>{% if result.imported %}<button class="btn btn--primary" type="submit" autofocus>{{ icon('check') }}{{ _('Import these rows') }}</button> {% endif %}<a class="btn btn--ghost" href="/stock/opening">{{ _('Choose another file') }}</a></p>
 </form>
 {% endif %}
 
@@ -51,23 +58,22 @@
   {% if not stores %}
   <p>{{ _('Add a store first, on the Medicines and suppliers screen.') }}</p>
   {% else %}
-  <form method="post" action="/stock/opening/check" enctype="multipart/form-data">
+  <form id="check-form" method="post" action="/stock/opening/check" enctype="multipart/form-data">
     <div class="grid">
       <div class="field c6"><label for="store">{{ _('Into which store') }} <span class="req">*</span></label>
         <select id="store" class="input" name="store">{% for s in stores %}<option value="{{ s.id }}" {% if s.id == store_id %}selected{% endif %}>{{ s.name }} ({{ s.code }})</option>{% endfor %}</select></div>
       <div class="field c6"><label for="file">{{ _('CSV file') }} <span class="req">*</span></label>
         <input id="file" class="input" type="file" name="file" accept=".csv,text/csv" required autofocus></div>
     </div>
-    <p style="margin-top: 16px"><button class="btn btn--primary" type="submit">{{ icon('inbox') }}{{ _('Check the file') }}</button>
-      <span class="hint">{{ _('Nothing is imported until you have seen the check.') }}</span></p>
+    <p class="hint">{{ _('Nothing is imported until you have seen the check.') }}</p>
   </form>
   {% endif %}
 </div></section>
 
-<section class="panel rx" style="margin-top: 20px"><div class="rx__body">
+<section class="panel rx" style="margin-top: 12px"><div class="rx__body">
   <h2>{{ _('What the file needs') }}</h2>
   <p>{{ _('One row per batch. The first line names the columns. Start from the sample file:') }} <a href="/stock/opening/sample.csv" download>{{ _('Download the sample file') }}</a></p>
-  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ _('Column') }}</th><th scope="col">{{ _('What to put in it') }}</th></tr></thead><tbody>
+  <div class="table-wrap"><table class="table tbl--dense" data-no-grid><thead><tr><th scope="col">{{ _('Column') }}</th><th scope="col">{{ _('What to put in it') }}</th></tr></thead><tbody>
     <tr><td><code>name</code> <span class="req">*</span></td><td>{{ _('The name on the box, such as Paracip 500. A medicine already in VSHMS is matched by this name.') }}</td></tr>
     <tr><td><code>batch_no</code> <span class="req">*</span></td><td>{{ _('The batch number printed on the strip.') }}</td></tr>
     <tr><td><code>expiry</code> <span class="req">*</span></td><td>{{ _('31-03-2028, or a month such as 03/2028 (read as the last day of the month).') }}</td></tr>

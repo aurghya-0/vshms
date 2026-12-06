@@ -2830,3 +2830,22 @@ html.busy * {
   background: var(--surface);
   box-shadow: var(--shadow-pop);
 }
+
+/* A screen-wide choice (which store) at the right of the caption */
+.head-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.head-field .input {
+  width: auto;
+  min-width: 14rem;
+}
+.listsearch--wide {
+  max-width: 40rem;
+}
+.dialog__section {
+  margin: 14px 0 6px;
+  font-size: var(--text-md);
+}
