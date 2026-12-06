@@ -2585,3 +2585,189 @@ html.busy * {
 .gateway__hint {
   margin-top: 12px;
 }
+
+/* ---- List grids ------------------------------------------------------------------------- */
+.table.listgrid tbody tr {
+  cursor: default;
+}
+.table.listgrid tbody tr:focus {
+  outline: none;
+}
+.table.listgrid tbody tr[aria-selected="true"]:focus td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.table.listgrid th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.table.listgrid th.sortable:hover {
+  background: var(--select);
+}
+.table.listgrid th[aria-sort]::after {
+  content: "▲";
+  margin-left: 4px;
+  font-size: 0.7em;
+  color: var(--ink-3);
+}
+.table.listgrid th[aria-sort="descending"]::after {
+  content: "▼";
+}
+
+/* The right-click menu of a list row */
+.ctxmenu {
+  position: fixed;
+  z-index: 60;
+  min-width: 12rem;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.ctxmenu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.ctxmenu button:hover,
+.ctxmenu button:focus {
+  background: var(--select);
+  outline: none;
+}
+.ctxmenu__default span {
+  font-weight: 700;
+}
+.ctxmenu kbd {
+  color: var(--ink-3);
+  font-family: inherit;
+}
+
+/* ---- Lookup lists: the cursor stays in the box; the highlighted row is the one Enter takes */
+.suggest [role="option"].is-active {
+  background: var(--select);
+}
+.suggest--grid {
+  right: auto;
+  width: max(100%, 40rem);
+  max-width: calc(100vw - 2rem);
+  padding: 0 0 3px;
+}
+.lookup__head,
+.suggest--grid .lookup__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 3.5rem 6rem 6.5rem;
+  gap: 10px;
+  align-items: center;
+}
+.lookup__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.suggest--grid .lookup__row {
+  min-height: 0;
+  padding: 4px 12px;
+  border-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+.lookup__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lookup__name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lookup__head .num,
+.lookup__row .num {
+  text-align: right;
+}
+
+/* ---- No white flash between screens: the old screen stays until the new one is drawn ---- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* ---- A record's facts in one strip (stock card), as Tally shows them above a register ---- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 14px;
+  border-right: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.facts dd small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.facts__total {
+  margin-left: auto;
+  border-right: 0 !important;
+  text-align: right;
+}
+
+/* The register itself: Inwards, Outwards and the running Closing balance */
+.ledger .table td.num,
+.ledger .table th.num {
+  width: 7.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .table tfoot th,
+.ledger .table tfoot td {
+  height: var(--row);
+  padding: 2px 8px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-weight: 600;
+  text-align: left;
+}
+.ledger .table tfoot td.num {
+  text-align: right;
+}
+.ledger__opening td {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.ledger__hint {
+  margin-top: 6px;
+}

@@ -147,6 +147,18 @@ def stock_table(
 class CardRow:
     movement: StockMovement
     voided: bool
+    closing: int = 0  # on hand after this line, as Tally's stock register shows it
+
+
+def ledger(history: list[StockMovement], voided: set[str], on_hand: int) -> list[CardRow]:
+    """The card's lines oldest first, each with the balance after it. Worked back from today's
+    on hand, so it is right even when the oldest lines are not shown."""
+    rows: list[CardRow] = []
+    closing = on_hand
+    for m in history:  # newest first
+        rows.append(CardRow(m, m.id in voided, closing))
+        closing -= m.quantity
+    return rows[::-1]
 
 
 @router.get("/stock/batches/{batch_id}", response_class=HTMLResponse)
@@ -162,6 +174,8 @@ def batch_card(
     history = queries.movement_history(db, chosen.id, batch_id=batch_id, limit=200)
     voided = {m.amends_id for m in history if m.amends_id}
     others = [s for s in stores if s.id != chosen.id and s.kind == chosen.kind]
+    on_hand = queries.batch_on_hand_total(db, chosen.id, batch_id)
+    rows = ledger(history, voided, on_hand)
     return render(
         request,
         "stock/card.html",
@@ -170,8 +184,10 @@ def batch_card(
             "item": item,
             "store": chosen,
             "others": others,
-            "on_hand": queries.batch_on_hand_total(db, chosen.id, batch_id),
-            "rows": [CardRow(m, m.id in voided) for m in history],
+            "on_hand": on_hand,
+            "rows": rows,
+            # Before the first line shown: 0 unless older lines were cut off.
+            "opening": rows[0].closing - rows[0].movement.quantity if rows else on_hand,
             "kinds": KIND_LABELS,
             "VOID": MovementKind.VOID,
             "on": today,

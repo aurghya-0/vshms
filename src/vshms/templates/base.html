@@ -11,7 +11,7 @@
   <script defer src="{{ static('vendor/alpine.min.js') }}"></script>
   <script defer src="{{ static('vendor/htmx.min.js') }}"></script>
 </head>
-<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}" data-leave="{{ _('Leave without saving what you typed?') }}" data-quit="{{ _('Close VSHMS?') }}"{% if user %} data-user="{{ user.user_id }}"{% endif %}>
+<body x-data="shell" hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" @keydown.window="onKey($event)" data-back="{% block back %}/{% endblock %}" data-leave="{{ _('Leave without saving what you typed?') }}" data-quit="{{ _('Close VSHMS?') }}" data-open-word="{{ _('Open') }}" data-sort-hint="{{ _('Click to sort') }}"{% if user %} data-user="{{ user.user_id }}"{% endif %}>
   {% include "partials/_sprite.html" %}
   <a class="skip-link" href="#main">{{ _('Skip to content') }}</a>
 
@@ -186,6 +186,8 @@
       <dt><kbd class="kbd">Enter</kbd></dt><dd>{{ _('Next field') }}</dd>
       <dt><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">A</kbd></dt><dd>{{ _('Accept: save this screen') }}</dd>
       <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Leave the field, close, or go back') }}</dd>
+      <dt><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd></dt><dd>{{ _('Move in a list; Enter opens the row') }}</dd>
+      <dt><kbd class="kbd">Shift+F10</kbd></dt><dd>{{ _('What can be done with the row (or right-click)') }}</dd>
       {% if 'opd' in modules %}
       <dt><kbd class="kbd">F2</kbd></dt><dd>{{ _('New patient') }}</dd>
       <dt><kbd class="kbd">F3</kbd></dt><dd>{{ _('Search patients') }}</dd>

@@ -1,60 +1,99 @@
+{#- One batch's stock card, laid out as Tally's stock register: the facts in a strip, then every
+    movement with Inwards, Outwards and the Closing balance after it. The actions are keys
+    that open a small box (Alt+M MRP, Alt+C count, Alt+W write off, Alt+T move, Alt+X void). -#}
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
-{% from "stock/_macros.html" import flash, expiry_badge, reason_form %}
+{% from "partials/_keys.html" import key %}
+{% from "stock/_macros.html" import flash, expiry_badge %}
 {% block title %}{{ item.name }}{% endblock %}
 {% block back %}/stock?store={{ store.id }}{% endblock %}
+{% block keys %}
+{% if store.kind == 'pharmacy' and can_manage_masters %}{{ key('Alt+M', _('Set MRP') if not batch.mrp_paise else _('Correct the MRP'), click="openDialog('mrp')") }}{% endif %}
+{{ key('Alt+C', _('Count stock'), click="openDialog('count')") }}
+{{ key('Alt+W', _('Write off'), click="openDialog('writeoff')") }}
+{% if others %}{{ key('Alt+T', _('Move to another store'), click="openDialog('move')") }}{% endif %}
+{{ key('Alt+X', _('Void line'), click="rowDialog('void')") }}
+{% endblock %}
+
+{% macro box(name, title, action, ask='') -%}
+<div class="dialog" x-show="dialog === '{{ name }}'" x-cloak role="dialog" aria-modal="true" aria-labelledby="dlg-{{ name }}"
+     @keydown.escape.stop="dialog = ''" x-effect="dialog === '{{ name }}' && $nextTick(() => $el.querySelector('input:not([type=hidden]), select').focus())">
+  <form class="dialog__box" method="post" {% if action %}action="{{ action }}"{% else %}:action="dialogData.void"{% endif %} {% if ask %}data-ask="{{ ask }}"{% endif %} @click.outside="dialog = ''" novalidate>
+    <div class="dialog__title"><span id="dlg-{{ name }}">{{ title }}</span><button type="button" class="dialog__close" @click="dialog = ''" aria-label="{{ _('Close') }}">&#x2715;</button></div>
+    <div class="dialog__body"><input type="hidden" name="store" value="{{ store.id }}"><input type="hidden" name="batch" value="{{ batch.id }}">{{ caller() }}</div>
+    <div class="dialog__buttons"><button class="btn btn--primary" type="submit">{{ _('OK') }}<kbd class="kbd">Enter</kbd></button><button type="button" class="btn" @click="dialog = ''">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></button></div>
+  </form>
+</div>
+{%- endmacro %}
+
 {% block content %}
-<div class="page-head">
-  <h1>{{ item.name }}</h1>
-  <p>{{ _('Batch') }} {{ batch.batch_no }} · {{ _('Expiry') }} {{ expiry_badge(batch.expiry, on) }} · {{ store.name }}</p>
-</div>
+<div class="page-head"><h1>{{ item.name }}</h1><p>{{ _('Stock card') }}{% if item.generic_name and item.generic_name != item.name %} · {{ item.generic_name }}{% endif %}</p></div>
 {{ flash(done, problem) }}
-<div class="bill bill--stack">
-  <section class="panel">
-    <div class="panel__head"><h2>{{ _('Stock card') }}</h2></div>
-    <div class="table-wrap"><table class="table">
-      <thead><tr><th scope="col">{{ _('When') }}</th><th scope="col">{{ _('What happened') }}</th><th scope="col" class="num">{{ _('Change') }}</th><th scope="col">{{ _('Note') }}</th><th scope="col"><span class="visually-hidden">{{ _('Correct') }}</span></th></tr></thead>
-      <tbody>{% for r in rows %}{% set m = r.movement %}<tr>
-        <td class="nowrap">{{ m.occurred_at|dmy }} {{ m.occurred_at|hm }}</td>
+
+<dl class="facts">
+  <div><dt>{{ _('Batch') }}</dt><dd>{{ batch.batch_no }}</dd></div>
+  <div><dt>{{ _('Expiry') }}</dt><dd>{{ expiry_badge(batch.expiry, on) }}</dd></div>
+  <div><dt>{{ _('Store') }}</dt><dd>{{ store.name }}</dd></div>
+  <div><dt>{{ _('Pack') }}</dt><dd>{% if item.pack_size > 1 %}{{ item.pack_size }} {{ item.unit }}{% else %}{{ item.unit }}{% endif %}</dd></div>
+  {% if store.kind == 'pharmacy' %}<div><dt>{{ _('MRP per pack') }}</dt><dd>{% if batch.mrp_paise %}₹{{ batch.mrp_paise|paise }}{% else %}<span class="badge">{{ _('No MRP yet') }}</span>{% endif %}</dd></div>{% endif %}
+  <div class="facts__total"><dt>{{ _('On hand') }}</dt><dd>{{ on_hand }} {{ item.unit }}{% if item.pack_size > 1 %} <small>{{ on_hand|pack_text(item.pack_size) or _('loose') }}</small>{% endif %}</dd></div>
+</dl>
+
+<section class="panel ledger" aria-label="{{ _('Stock card') }}">
+  <div class="table-wrap"><table class="table" data-no-sort>
+    <thead><tr>
+      <th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Particulars') }}</th><th scope="col">{{ _('Note') }}</th>
+      <th scope="col" class="num">{{ _('Inwards') }}</th><th scope="col" class="num">{{ _('Outwards') }}</th><th scope="col" class="num">{{ _('Closing') }}</th>
+    </tr></thead>
+    <tbody>
+      {% if opening %}<tr class="ledger__opening"><td></td><td>{{ _('Opening balance') }}</td><td></td><td></td><td></td><td class="num">{{ opening }}</td></tr>{% endif %}
+      {% for r in rows %}{% set m = r.movement %}
+      <tr{% if r.voided %} class="struck"{% endif %}{% if m.kind != VOID and not r.voided and not m.amends_id %} data-void="/stock/movements/{{ m.id }}/void" data-void-what="{{ _(kinds[m.kind]) }} {{ '%+d'|format(m.quantity) }} · {{ m.occurred_at|dmy }}"{% endif %}>
+        <td class="nowrap">{{ m.occurred_at|dmy }} <span class="faint">{{ m.occurred_at|hm }}</span></td>
         <td>{{ _(kinds[m.kind]) }}{% if r.voided %} <span class="badge">{{ _('Voided') }}</span>{% endif %}</td>
-        <td class="num"><strong>{{ '%+d'|format(m.quantity) }}</strong></td>
         <td>{{ m.reason }}</td>
-        <td class="actions">{% if m.kind != VOID and not r.voided and not m.amends_id %}
-          {{ reason_form('/stock/movements/' ~ m.id ~ '/void', _('Void'), _('Void this line'), _('The original line stays on record.'), _('Void') ~ ' ' ~ ('%+d'|format(m.quantity)) ~ ' ' ~ _(kinds[m.kind]) ~ ' ' ~ (m.occurred_at|dmy)) }}
-          {% endif %}</td></tr>
-      {% else %}<tr><td colspan="5" class="muted">{{ _('No movements yet.') }}</td></tr>{% endfor %}</tbody></table></div>
-  </section>
-  <aside class="summary" aria-label="{{ _('Actions') }}">
-    <dl><div class="row net"><dt>{{ _('On hand') }}</dt><dd>{{ on_hand }} {{ item.unit }}</dd></div>
-      {% if item.pack_size > 1 %}<div class="row"><dt>{{ _('In packs') }}</dt><dd>{{ on_hand|pack_text(item.pack_size) or _('loose') }}</dd></div>{% endif %}
-      {% if store.kind == 'pharmacy' %}<div class="row"><dt>{{ _('MRP per pack') }}</dt><dd>{% if batch.mrp_paise %}₹{{ batch.mrp_paise|paise }}{% else %}<span class="badge">{{ _('No MRP yet') }}</span>{% endif %}</dd></div>{% endif %}</dl>
-    {% if store.kind == 'pharmacy' and can_manage_masters %}
-    <form method="post" action="/stock/batches/{{ batch.id }}/mrp"><input type="hidden" name="store" value="{{ store.id }}">
-      <h3>{{ _('Set MRP') if not batch.mrp_paise else _('Correct the MRP') }}</h3>
-      <div class="field"><label for="mrp">{{ _('MRP ₹ per pack') }}</label><input id="mrp" class="input input--num" name="mrp" inputmode="decimal" required value="{{ batch.mrp_paise|paise if batch.mrp_paise }}"></div>
-      {% if batch.mrp_paise %}<div class="field"><label for="mrp-reason">{{ _('Reason') }}</label><input id="mrp-reason" class="input" name="reason" required maxlength="200" placeholder="{{ _('Typed wrong at receiving') }}"></div>{% endif %}
-      <p class="hint">{{ _('Only later sales use it. Past sales keep the MRP they were sold at.') }}</p>
-      <button class="btn btn--sm btn--primary" type="submit">{{ _('Save MRP') }}</button></form>
-    {% endif %}
-    <form method="post" action="/stock/batches/{{ batch.id }}/count"><input type="hidden" name="store" value="{{ store.id }}">
-      <h3>{{ _('Stock count') }}</h3>
-      <div class="field"><label for="counted">{{ _('Counted on the shelf') }} ({{ item.unit }})</label><input id="counted" class="input input--num" name="counted" inputmode="numeric" required></div>
-      <div class="field"><label for="count-reason">{{ _('Reason') }}</label><input id="count-reason" class="input" name="reason" required maxlength="200" value="{{ _('Stocktake') }}"></div>
-      <p class="hint">{{ _('Sets on hand to what you counted; the difference is recorded.') }}</p>
-      <button class="btn btn--primary btn--sm" type="submit">{{ _('Record count') }}</button></form>
-    <form method="post" action="/stock/batches/{{ batch.id }}/write-off"><input type="hidden" name="store" value="{{ store.id }}">
-      <h3>{{ _('Write off') }}</h3>
-      <div class="field"><label for="wo-q">{{ _('Quantity') }} ({{ item.unit }})</label><input id="wo-q" class="input input--num" name="quantity" inputmode="numeric" required></div>
-      <div class="field"><label for="wo-r">{{ _('Reason') }}</label><input id="wo-r" class="input" name="reason" required maxlength="200" placeholder="{{ _('Expired, damaged, lost') }}"></div>
-      <p class="hint">{{ _('Removes stock from use. You can void it from the card.') }}</p>
-      <button class="btn btn--sm" type="submit">{{ _('Write off') }}</button></form>
-    {% if others %}
-    <form method="post" action="/stock/batches/{{ batch.id }}/transfer"><input type="hidden" name="store" value="{{ store.id }}">
-      <h3>{{ _('Move to another store') }}</h3>
-      <div class="field"><label for="tr-to">{{ _('To') }}</label><select id="tr-to" class="input" name="to">{% for s in others %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
-      <div class="field"><label for="tr-q">{{ _('Quantity') }} ({{ item.unit }})</label><input id="tr-q" class="input input--num" name="quantity" inputmode="numeric" required></div>
-      <button class="btn btn--sm" type="submit">{{ _('Move') }}</button></form>
-    {% endif %}
-  </aside>
-</div>
+        <td class="num">{% if m.quantity > 0 %}{{ m.quantity }}{% endif %}</td>
+        <td class="num">{% if m.quantity < 0 %}{{ -m.quantity }}{% endif %}</td>
+        <td class="num"><strong>{{ r.closing }}</strong>{% if m.kind != VOID and not r.voided and not m.amends_id %}<button type="button" class="visually-hidden" tabindex="-1" @click="rowDialog('void', $el.closest('tr'))">{{ _('Void line') }}</button>{% endif %}</td>
+      </tr>
+      {% else %}<tr><td colspan="6" class="muted">{{ _('No movements yet.') }}</td></tr>{% endfor %}
+    </tbody>
+    {% if rows %}<tfoot><tr>
+      <th scope="row" colspan="3">{{ _('Total') }}</th>
+      <td class="num">{{ rows|map(attribute='movement.quantity')|select('gt', 0)|sum }}</td>
+      <td class="num">{{ -(rows|map(attribute='movement.quantity')|select('lt', 0)|sum) }}</td>
+      <td class="num"><strong>{{ on_hand }}</strong></td>
+    </tr></tfoot>{% endif %}
+  </table></div>
+</section>
+<p class="hint ledger__hint">{{ _('Choose a line with the arrow keys; Alt+X voids it. The original line stays on record.') }}</p>
+
+{% if store.kind == 'pharmacy' and can_manage_masters %}
+{% call box('mrp', _('Set MRP') if not batch.mrp_paise else _('Correct the MRP'), '/stock/batches/' ~ batch.id ~ '/mrp') %}
+  <div class="field"><label for="mrp">{{ _('MRP ₹ per pack') }}</label><input id="mrp" class="input input--num" name="mrp" inputmode="decimal" required value="{{ batch.mrp_paise|paise if batch.mrp_paise }}"></div>
+  {% if batch.mrp_paise %}<div class="field"><label for="mrp-reason">{{ _('Reason') }}</label><input id="mrp-reason" class="input" name="reason" required maxlength="200" placeholder="{{ _('Typed wrong at receiving') }}"></div>{% endif %}
+  <p class="hint">{{ _('Only later sales use it. Past sales keep the MRP they were sold at.') }}</p>
+{% endcall %}
+{% endif %}
+{% call box('count', _('Stock count'), '/stock/batches/' ~ batch.id ~ '/count') %}
+  <div class="field"><label for="counted">{{ _('Counted on the shelf') }} ({{ item.unit }})</label><input id="counted" class="input input--num" name="counted" inputmode="numeric" required></div>
+  <div class="field"><label for="count-reason">{{ _('Reason') }}</label><input id="count-reason" class="input" name="reason" required maxlength="200" value="{{ _('Stocktake') }}"></div>
+  <p class="hint">{{ _('Sets on hand to what you counted; the difference is recorded.') }}</p>
+{% endcall %}
+{% call box('writeoff', _('Write off'), '/stock/batches/' ~ batch.id ~ '/write-off', _('Write off this stock?')) %}
+  <div class="field"><label for="wo-q">{{ _('Quantity') }} ({{ item.unit }})</label><input id="wo-q" class="input input--num" name="quantity" inputmode="numeric" required></div>
+  <div class="field"><label for="wo-r">{{ _('Reason') }}</label><input id="wo-r" class="input" name="reason" required maxlength="200" placeholder="{{ _('Expired, damaged, lost') }}"></div>
+  <p class="hint">{{ _('Removes stock from use. You can void it from the card.') }}</p>
+{% endcall %}
+{% if others %}
+{% call box('move', _('Move to another store'), '/stock/batches/' ~ batch.id ~ '/transfer') %}
+  <div class="field"><label for="tr-to">{{ _('To') }}</label><select id="tr-to" class="input" name="to">{% for s in others %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="tr-q">{{ _('Quantity') }} ({{ item.unit }})</label><input id="tr-q" class="input input--num" name="quantity" inputmode="numeric" required></div>
+{% endcall %}
+{% endif %}
+{% call box('void', _('Void line'), '', _('Void this line?')) %}
+  <p><strong x-text="dialogData.voidWhat"></strong></p>
+  <div class="field"><label for="void-r">{{ _('Reason') }}</label><input id="void-r" class="input" name="reason" required maxlength="200" autocomplete="off"></div>
+  <p class="hint">{{ _('The original line stays on record.') }}</p>
+{% endcall %}
 {% endblock %}

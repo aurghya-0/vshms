@@ -23,7 +23,7 @@
 {% macro reason_form(action, label, button, note='', aria='') %}
 <details class="take-back">
   <summary class="btn btn--ghost btn--sm" {% if aria %}aria-label="{{ aria }}"{% endif %}>{{ label }}</summary>
-  <form method="post" action="{{ action }}">
+  <form method="post" action="{{ action }}" data-ask="{{ button }}?">
     <div class="field"><label>{{ _('Reason') }} <span class="req">*</span>
       <input class="input" name="reason" required maxlength="200" autocomplete="off"></label>{% if note %}<p class="hint">{{ note }}</p>{% endif %}</div>
     <button class="btn btn--primary btn--sm" type="submit">{{ button }}</button>

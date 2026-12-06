@@ -7,7 +7,7 @@
 {% block back %}/ipd{% endblock %}
 {% macro reason_form(action, label, placeholder) -%}
 <details class="act"><summary class="btn btn--sm btn--ghost">{{ label }}</summary>
-  <form method="post" action="{{ action }}" class="row-form" novalidate><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ placeholder }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form>
+  <form method="post" action="{{ action }}" class="row-form" novalidate data-ask="{{ label }}?"><input class="input" name="reason" aria-label="{{ _('Reason') }}" placeholder="{{ placeholder }}" autocomplete="off" required><button class="btn btn--sm" type="submit">{{ _('Confirm') }}</button></form>
 </details>
 {%- endmacro %}
 {% block content %}
@@ -41,7 +41,7 @@
   {% endif %}
   {% if o.in_bed and 'ipd.discharge' in can %}
   <details class="act"><summary class="btn btn--sm">{{ icon('check') }}{{ _('Discharge') }}</summary>
-    <form method="post" action="/ipd/admissions/{{ a.id }}/discharge" novalidate class="grid">
+    <form method="post" action="/ipd/admissions/{{ a.id }}/discharge" novalidate class="grid" data-ask="{{ _('Discharge this patient?') }}">
       <div class="field c6"><label for="d-kind">{{ _('How the patient left') }}</label><select id="d-kind" class="input" name="kind">{% for k in discharge_kinds %}<option value="{{ k }}">{{ kinds[k] }}</option>{% endfor %}</select></div>
       <div class="field c3"><label for="d-on">{{ _('Date') }}</label><input id="d-on" class="input" type="date" name="on" value="{{ today_iso }}"></div>
       <div class="field c3"><label for="d-at">{{ _('Time') }}</label><input id="d-at" class="input" type="time" name="at" value="{{ time_now }}"></div>

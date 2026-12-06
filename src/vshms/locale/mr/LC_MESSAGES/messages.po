@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 10:29+0530\n"
+"POT-Creation-Date: 2026-12-06 11:02+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -703,6 +703,11 @@ msgstr "डॉक्टर निवडा"
 msgid "Choose a free bed"
 msgstr "रिकामी खाट निवडा"
 
+msgid ""
+"Choose a line with the arrow keys; Alt+X voids it. The original line "
+"stays on record."
+msgstr "बाण कळांनी ओळ निवडा; Alt+X ने ती रद्द होते. मूळ ओळ नोंदीत राहते."
+
 msgid "Choose another file"
 msgstr "दुसरी फाइल निवडा"
 
@@ -740,6 +745,9 @@ msgstr "विक्री साफ करा"
 msgid "Clearance"
 msgstr "क्लिअरन्स"
 
+msgid "Click to sort"
+msgstr "क्रम लावण्यासाठी क्लिक करा"
+
 msgid "Clinical Establishment Reg. No."
 msgstr "क्लिनिकल एस्टॅब्लिशमेंट नोंदणी क्र."
 
@@ -764,6 +772,9 @@ msgstr ""
 
 msgid "Close order"
 msgstr ""
+
+msgid "Closing"
+msgstr "अखेरची शिल्लक"
 
 msgid "Cloud relay address (https://...)"
 msgstr "क्लाउड रिले पत्ता (https://...)"
@@ -833,14 +844,14 @@ msgstr ""
 msgid "Copy type"
 msgstr "प्रतीचा प्रकार"
 
-msgid "Correct"
-msgstr ""
-
 msgid "Correct the MRP"
 msgstr "एमआरपी दुरुस्त करा"
 
 msgid "Cost ₹ per pack"
 msgstr "किंमत ₹ प्रति पॅक"
+
+msgid "Count stock"
+msgstr "साठा मोजा"
 
 msgid "Counted on the shelf"
 msgstr ""
@@ -928,6 +939,9 @@ msgstr "डिस्चार्ज क्लिअरन्स"
 
 msgid "Discharge slip"
 msgstr "डिस्चार्ज स्लिप"
+
+msgid "Discharge this patient?"
+msgstr "या रुग्णाला डिस्चार्ज द्यायचा?"
 
 msgid "Discharged"
 msgstr "डिस्चार्ज"
@@ -1550,9 +1564,6 @@ msgstr "जमा शिल्लक"
 msgid "In hospital"
 msgstr "रुग्णालयात"
 
-msgid "In packs"
-msgstr ""
-
 msgid "In service"
 msgstr "वापरात"
 
@@ -1608,6 +1619,9 @@ msgstr ""
 
 msgid "Invoice total before GST"
 msgstr ""
+
+msgid "Inwards"
+msgstr "आवक"
 
 msgid "Issue"
 msgstr "द्या"
@@ -1798,7 +1812,7 @@ msgid "MRP per pack"
 msgstr "प्रति पॅक एमआरपी"
 
 msgid "MRP ₹"
-msgstr ""
+msgstr "MRP ₹"
 
 msgid "MRP ₹ per pack"
 msgstr "MRP ₹ प्रति पॅक"
@@ -1908,6 +1922,9 @@ msgstr ""
 
 msgid "Move"
 msgstr "हलवा"
+
+msgid "Move in a list; Enter opens the row"
+msgstr "यादीत वर-खाली जा; Enter ने ओळ उघडते"
 
 msgid "Move one of the patients to a free bed."
 msgstr "एका रुग्णाला रिकाम्या खाटेवर हलवा."
@@ -2367,7 +2384,7 @@ msgid "Only new sales use the new rate; past bills keep theirs."
 msgstr ""
 
 msgid "Open"
-msgstr ""
+msgstr "उघडा"
 
 msgid "Open Modules"
 msgstr "मॉड्यूल उघडा"
@@ -2377,6 +2394,9 @@ msgstr "कर्मचारी उघडा"
 
 msgid "Open the menus"
 msgstr "मेनू उघडा"
+
+msgid "Opening balance"
+msgstr "सुरुवातीची शिल्लक"
 
 msgid "Opening stock"
 msgstr "सुरुवातीचा स्टॉक"
@@ -2441,6 +2461,9 @@ msgstr ""
 msgid "Output"
 msgstr "उत्सर्जन"
 
+msgid "Outwards"
+msgstr "जावक"
+
 msgid "Overdue"
 msgstr ""
 
@@ -2482,6 +2505,9 @@ msgstr "वेदना"
 
 msgid "Pain (0–10)"
 msgstr "वेदना (0–10)"
+
+msgid "Particulars"
+msgstr "तपशील"
 
 msgid "Password"
 msgstr "पासवर्ड"
@@ -2692,9 +2718,6 @@ msgstr "स्वागतकक्ष आणि ओपीडी, फार्�
 msgid "Recommendation"
 msgstr "शिफारस"
 
-msgid "Record count"
-msgstr ""
-
 msgid "Records"
 msgstr "नोंदी"
 
@@ -2754,6 +2777,9 @@ msgstr "रिले"
 msgid "Remove"
 msgstr "काढा"
 
+msgid "Remove line"
+msgstr "ओळ काढा"
+
 msgid "Removes stock from use. You can void it from the card."
 msgstr ""
 
@@ -2792,6 +2818,9 @@ msgstr ""
 
 msgid "Revoke this computer"
 msgstr ""
+
+msgid "Revoke this computer? It cannot be undone."
+msgstr "हा संगणक रद्द करायचा? हे परत करता येणार नाही."
 
 msgid "Revoked"
 msgstr "रद्द"
@@ -2837,9 +2866,6 @@ msgstr ""
 
 msgid "Save"
 msgstr "जतन करा"
-
-msgid "Save MRP"
-msgstr "एमआरपी जतन करा"
 
 msgid "Save PIN and sign in"
 msgstr "PIN सेव्ह करा आणि साइन इन करा"
@@ -2917,12 +2943,6 @@ msgid "Search above to add items, or start from the low-stock list."
 msgstr ""
 
 msgid "Search above to add what the department needs."
-msgstr ""
-
-msgid ""
-"Search above, press Enter to add the first match, then type the quantity "
-"in tablets, ml or pieces. The earliest-expiring batch is used "
-"automatically."
 msgstr ""
 
 msgid "Search again"
@@ -3535,7 +3555,7 @@ msgid "Tools"
 msgstr "टूल्स"
 
 msgid "Total"
-msgstr ""
+msgstr "एकूण"
 
 msgid "Total before GST"
 msgstr ""
@@ -3557,6 +3577,15 @@ msgstr "ट्यूब फीड"
 
 msgid "Two computers gave out the same bed while offline."
 msgstr "ऑफलाइन असताना दोन संगणकांनी एकच खाट दिली."
+
+msgid ""
+"Type a medicine name, move with the arrow keys and press Enter to add it."
+" Type the quantity in tablets, ml or pieces and press Enter for the next "
+"medicine. Enter on an empty search moves on to Dispense."
+msgstr ""
+"औषधाचे नाव लिहा, बाण कळांनी निवडा आणि जोडण्यासाठी Enter दाबा. प्रमाण "
+"गोळ्या, ml किंवा नगांत लिहा आणि पुढच्या औषधासाठी Enter दाबा. रिकाम्या "
+"शोधावर Enter दाबल्यास औषध देण्यावर जाता."
 
 msgid "Type a whole number of minutes from 1 to 480."
 msgstr "1 ते 480 मधील मिनिटांची पूर्ण संख्या लिहा."
@@ -3676,11 +3705,11 @@ msgstr "व्हायटल्स"
 msgid "Vitals chart"
 msgstr "व्हायटल्स चार्ट"
 
-msgid "Void"
-msgstr ""
+msgid "Void line"
+msgstr "ओळ रद्द करा"
 
-msgid "Void this line"
-msgstr ""
+msgid "Void this line?"
+msgstr "ही ओळ रद्द करायची?"
 
 msgid "Voided"
 msgstr ""
@@ -3715,8 +3744,8 @@ msgstr "मी काय करू शकतो/शकते"
 msgid "What VSHMS is used for here"
 msgstr "येथे VSHMS कशासाठी वापरले जाईल"
 
-msgid "What happened"
-msgstr ""
+msgid "What can be done with the row (or right-click)"
+msgstr "या ओळीवर काय करता येते (किंवा राइट-क्लिक)"
 
 msgid "What is going on now"
 msgstr "आता काय चालू आहे"
@@ -3792,6 +3821,9 @@ msgstr "नोंद लिहा"
 
 msgid "Write off"
 msgstr ""
+
+msgid "Write off this stock?"
+msgstr "हा साठा निर्लेखित करायचा?"
 
 msgid "Wrong patient, or never stayed"
 msgstr "चुकीचा रुग्ण, किंवा राहिलाच नाही"
@@ -3997,7 +4029,7 @@ msgid "patients share the mobile"
 msgstr "रुग्ण एकच मोबाईल वापरतात"
 
 msgid "per"
-msgstr ""
+msgstr "प्रति"
 
 msgid "per pack"
 msgstr "प्रति पॅक"
@@ -4092,6 +4124,9 @@ msgstr "वर्षे"
 #~ msgid "Clear, close or go back"
 #~ msgstr "पुसा, बंद करा किंवा मागे जा"
 
+#~ msgid "Correct"
+#~ msgstr ""
+
 #~ msgid "Doctors shown in the OPD queue and on tokens and bills."
 #~ msgstr "OPD रांग, टोकन आणि बिलांवर दिसणारे डॉक्टर."
 
@@ -4103,6 +4138,9 @@ msgstr "वर्षे"
 #~ " Only the administrator can change "
 #~ "them later."
 #~ msgstr "PIN, पासवर्ड किंवा दोन्ही द्या. नंतर फक्त प्रशासक ते बदलू शकतो."
+
+#~ msgid "In packs"
+#~ msgstr ""
 
 #~ msgid "MRP in rupees for one pack, as printed. Needed for a pharmacy store."
 #~ msgstr "एका पॅकची MRP रुपयांमध्ये, छापल्याप्रमाणे. फार्मसी स्टोअरसाठी आवश्यक."
@@ -4134,11 +4172,25 @@ msgstr "वर्षे"
 #~ msgid "Password"
 #~ msgstr "पासवर्ड"
 
+#~ msgid "Record count"
+#~ msgstr ""
+
+#~ msgid "Save MRP"
+#~ msgstr "एमआरपी जतन करा"
+
 #~ msgid "Save the bill"
 #~ msgstr "बिल जतन करा"
 
 #~ msgid "Save the registration"
 #~ msgstr "नोंदणी जतन करा"
+
+#~ msgid ""
+#~ "Search above, press Enter to add "
+#~ "the first match, then type the "
+#~ "quantity in tablets, ml or pieces. "
+#~ "The earliest-expiring batch is used "
+#~ "automatically."
+#~ msgstr ""
 
 #~ msgid "Shortcuts"
 #~ msgstr "शॉर्टकट"
@@ -4160,6 +4212,15 @@ msgstr "वर्षे"
 
 #~ msgid "Users"
 #~ msgstr "वापरकर्ते"
+
+#~ msgid "Void"
+#~ msgstr ""
+
+#~ msgid "Void this line"
+#~ msgstr ""
+
+#~ msgid "What happened"
+#~ msgstr ""
 
 #~ msgid "Wrong username or password."
 #~ msgstr "वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे."

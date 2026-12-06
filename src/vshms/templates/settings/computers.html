@@ -48,7 +48,7 @@
   <td>{% if c.revoked %}<span class="badge badge--danger">{{ _('Revoked') }}</span>{% else %}<span class="badge badge--ok">{{ _('Syncing') }}</span>{% endif %}</td>
   <td>{% if not c.revoked %}
     <details class="act"><summary class="btn btn--sm btn--danger">{{ _('Revoke') }}</summary>
-      <form method="post" action="/settings/computers/{{ c.id }}/revoke" novalidate>
+      <form method="post" action="/settings/computers/{{ c.id }}/revoke" novalidate data-ask="{{ _('Revoke this computer? It cannot be undone.') }}">
         <div class="field"><label for="pw-{{ c.id }}">{{ _('Your own password') }}</label><input id="pw-{{ c.id }}" class="input" type="password" name="my_password" autocomplete="current-password" required></div>
         <p class="hint">{% if c.this_one %}{{ _('This is the computer you are using. It will stop syncing.') }}{% else %}{{ _('It cannot be undone; the computer must be connected again with the hospital password.') }}{% endif %}</p>
         <p><button class="btn btn--danger" type="submit">{{ _('Revoke this computer') }}</button></p>

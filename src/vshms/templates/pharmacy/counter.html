@@ -6,6 +6,7 @@
 {% block keys %}
 {{ key('F4', _('Find a medicine'), focus='svc-q') }}
 {{ key('F5', _('Dispense'), form='bill-form', primary=True) }}
+{{ key('Alt+D', _('Remove line'), click='removeLine()') }}
 {{ key('Alt+C', _('Clear sale'), href='/pharmacy') }}
 {% endblock %}
 
@@ -38,10 +39,11 @@
         <div class="search" style="max-width: none">
           {{ icon('search') }}
           <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
+                 data-empty-enter="#patient_name, #bill-summary [type=submit]" data-then-focus="#bill-lines .qty"
                  placeholder="{{ _('Add a medicine: name, generic name or barcode') }}"
                  hx-get="/pharmacy/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
         </div>
-        <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Medicines') }}"></div>
+        <div id="suggest" class="suggest suggest--grid" role="listbox" aria-label="{{ _('Medicines') }}"></div>
       </div>
 
       {% include "pharmacy/_lines.html" %}

@@ -29,7 +29,7 @@
   <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''" style="margin: 20px 0 12px">
     <label class="visually-hidden" for="svc-q">{{ _('Add an item') }}</label>
     <div class="search" style="max-width: none">{{ icon('search') }}
-      <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" placeholder="{{ _('Add an item from the delivery') }}"
+      <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" data-then-focus="#doc-lines tbody tr:last-child input:not([type=hidden])" aria-expanded="false" aria-controls="suggest" placeholder="{{ _('Add an item from the delivery') }}"
              hx-get="/stock/receive/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace"></div>
     <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Items') }}"></div>
   </div>

@@ -1,17 +1,21 @@
-{#- Medicine suggestions under the search box. Each button adds one line to the sale. -#}
-{% from "partials/_icon.html" import icon %}
-{% for item, usable, mrp in rows %}
-<button type="button" role="option" hx-post="/pharmacy/lines?add={{ item.id }}" hx-target="#bill-lines" hx-swap="outerHTML"
-        hx-on::after-request="document.getElementById('svc-q').value = ''; document.getElementById('suggest').innerHTML = '';" hx-on::after-settle="var r = document.querySelectorAll('#bill-lines .qty'); var l = r[r.length - 1]; if (l) { l.focus(); l.select(); }">
-  <span>
-    {{ item.name }}
-    <small>
-      {% if item.generic_name %}{{ item.generic_name }} · {% endif %}
-      {% if item.schedule != 'none' %}{{ _(schedule_note[item.schedule]) }} · {% endif %}
-      {% if usable > 0 %}{{ usable }} {{ item.unit }} {{ _('usable') }}{% else %}{{ _('Out of stock') }}{% endif %}
-    </small>
-  </span>
-  <span class="suggest__price">{% if mrp is not none %}₹{{ mrp|paise }}{% if item.pack_size > 1 %} <small>{{ _('per') }} {{ item.pack_size }}</small>{% endif %}{% endif %}</span>
+{#- The counter's lookup list, as Tally and Marg show one: a row per medicine with the batch the
+    sale takes next, its expiry, the usable stock and the MRP charged. The cursor stays in the
+    search box; the arrow keys move the highlight and Enter adds the highlighted medicine. -#}
+{% if rows %}
+<div class="lookup__head" aria-hidden="true">
+  <span>{{ _('Medicine') }}</span><span>{{ _('Batch') }}</span><span>{{ _('Expiry') }}</span>
+  <span class="num">{{ _('Stock') }}</span><span class="num">{{ _('MRP ₹') }}</span>
+</div>
+{% endif %}
+{% for item, usable, mrp, nxt in rows %}
+<button type="button" role="option" class="lookup__row" hx-post="/pharmacy/lines?add={{ item.id }}" hx-target="#bill-lines" hx-swap="outerHTML"
+        hx-on::after-request="document.getElementById('svc-q').value = ''; document.getElementById('suggest').innerHTML = '';">
+  <span class="lookup__name">{{ item.name }}
+    {% if item.generic_name or item.schedule != 'none' %}<small>{% if item.generic_name %}{{ item.generic_name }}{% endif %}{% if item.generic_name and item.schedule != 'none' %} · {% endif %}{% if item.schedule != 'none' %}{{ _(schedule_note[item.schedule]) }}{% endif %}</small>{% endif %}</span>
+  <span>{{ nxt.batch_no if nxt else '' }}</span>
+  <span>{{ nxt.expiry|expiry_mmyy if nxt else '' }}</span>
+  <span class="num">{% if usable > 0 %}{{ usable }} <small>{{ item.unit }}</small>{% else %}<span class="badge badge--danger">{{ _('Out of stock') }}</span>{% endif %}</span>
+  <span class="num">{% if mrp %}{{ mrp|paise }}{% if item.pack_size > 1 %} <small>{{ _('per') }} {{ item.pack_size }}</small>{% endif %}{% else %}<span class="faint" title="{{ _('No MRP yet') }}">–</span>{% endif %}</span>
 </button>
 {% else %}
 {% if query.strip() %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('No medicine matches') }} “{{ query }}”.</p>{% endif %}

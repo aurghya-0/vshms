@@ -141,3 +141,37 @@ def test_movement_history_reads_as_a_stock_card_newest_first_and_can_filter(
     assert [m.quantity for m in card] == [-1, 10]
     assert len(queries.movement_history(session, pharmacy.id)) == 3
     assert len(queries.movement_history(session, pharmacy.id, limit=1)) == 1
+
+
+def test_the_lookup_shows_the_batch_a_sale_takes_next_with_its_expiry_and_mrp(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    item = make_item(session)
+    receive(session, pharmacy, supplier, item, quantity=5, batch_no="LATE",
+            expiry=date(2028, 1, 1), mrp_paise=4000)  # fmt: skip
+    soon = receive(session, pharmacy, supplier, item, quantity=5, batch_no="SOON",
+                   expiry=date(2027, 1, 1), mrp_paise=3500)  # fmt: skip
+
+    before = queries.next_batch_by_item(session, pharmacy.id, [item.id], today=TODAY)
+    services.write_off(session, store_id=pharmacy.id, batch_id=soon.id, quantity=5, reason="r",
+                       actor_id=USER, now=NOW)  # fmt: skip
+    after = queries.next_batch_by_item(session, pharmacy.id, [item.id], today=TODAY)
+
+    assert before[item.id] == queries.NextBatch("SOON", date(2027, 1, 1), 3500)
+    assert after[item.id] == queries.NextBatch("LATE", date(2028, 1, 1), 4000)
+
+
+def test_the_lookup_skips_expired_batches_and_items_with_nothing_usable(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    expired = make_item(session, "OLDSYR")
+    none_at_all = make_item(session, "NEVER")
+    receive(session, pharmacy, supplier, expired, quantity=5, batch_no="OLD",
+            expiry=TODAY - timedelta(days=1), today=TODAY - timedelta(days=30))  # fmt: skip
+
+    found = queries.next_batch_by_item(
+        session, pharmacy.id, [expired.id, none_at_all.id], today=TODAY
+    )
+
+    assert found == {}
+    assert queries.next_batch_by_item(session, pharmacy.id, [], today=TODAY) == {}

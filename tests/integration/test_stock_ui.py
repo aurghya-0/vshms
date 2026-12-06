@@ -1100,3 +1100,51 @@ def test_only_someone_with_stock_masters_may_use_the_masters_screen(app: FastAPI
 
     assert page.status_code == 403 and post.status_code == 403
     assert one(app, Item, name="Sneaky") is None
+
+
+def test_the_counter_lookup_shows_the_batch_expiry_stock_and_mrp_a_sale_takes(
+    ui: TestClient,
+) -> None:
+    found = ui.get("/pharmacy/items?q=amox").text
+
+    assert "lookup__head" in found and "Expiry" in found and "MRP ₹" in found
+    assert "AMOXB2" in found and "AMOXA1" not in found  # the earlier batch goes first
+    assert "02/27" in found and "89.00" in found
+
+
+def test_the_counter_keys_take_the_keyboard_from_line_to_line(ui: TestClient) -> None:
+    page = ui.get("/pharmacy").text
+    lines = ui.post("/pharmacy/lines", data={"store": ""}).text
+
+    assert 'data-key="Alt+D"' in page and "suggest--grid" in page
+    assert 'data-empty-enter="#patient_name, #bill-summary [type=submit]"' in page
+    assert "Enter on an empty search moves on to Dispense." in lines
+
+
+def test_the_card_is_a_register_with_inwards_outwards_and_a_running_balance(
+    app: FastAPI, ui: TestClient
+) -> None:
+    batch, url = card_url(app)
+    before = ui.get(url).text
+    received = int(before.split('<td class="num"><strong>')[1].split("<")[0])
+    ui.post(f"/stock/batches/{batch}/write-off",
+            data={"store": store_id(app, "PH1"), "quantity": "5", "reason": "Damaged"})  # fmt: skip
+
+    card = ui.get(url).text
+    closings = [int(c.split("<")[0]) for c in card.split('<td class="num"><strong>')[1:]]
+
+    assert "Inwards" in card and "Outwards" in card and "Closing" in card
+    assert closings[:2] == [received, received - 5]  # oldest first, each after its line
+    assert closings[-1] == received - 5  # the Total row shows today's on hand
+
+
+def test_the_card_actions_are_keys_that_open_boxes_which_come_back_to_the_card(
+    app: FastAPI, ui: TestClient
+) -> None:
+    batch, url = card_url(app)
+
+    card = ui.get(url).text
+
+    assert all(f'data-key="{k}"' in card for k in ("Alt+M", "Alt+C", "Alt+W", "Alt+X"))
+    assert "dialog === 'writeoff'" in card and 'data-void="/stock/movements/' in card
+    assert f'name="batch" value="{batch}"' in card  # voiding returns to this card

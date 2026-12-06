@@ -127,8 +127,22 @@ def item_suggestions(
     usable = (
         queries.usable_by_item(db, chosen.id, [i.id for i in items], today=today) if chosen else {}
     )
+    nexts = (
+        queries.next_batch_by_item(db, chosen.id, [i.id for i in items], today=today)
+        if chosen
+        else {}
+    )
     rows = [
-        (i, usable.get(i.id, 0), queries.latest_mrp_paise(db, i.id, today=today)) for i in items
+        (
+            i,
+            usable.get(i.id, 0),
+            # The price the sale will charge: the next batch's; with nothing in stock, a hint.
+            nexts[i.id].mrp_paise
+            if i.id in nexts
+            else queries.latest_mrp_paise(db, i.id, today=today),
+            nexts.get(i.id),
+        )
+        for i in items
     ]
     return render(
         request,

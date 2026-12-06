@@ -1,7 +1,10 @@
 """The desktop frame every signed-in page shares: menu bar, toolbar, navigation pane and status
 bar (synthetic data only)."""
 
+from datetime import UTC, date, datetime
+
 from fastapi import FastAPI
+from fastapi.testclient import TestClient
 
 from tests.helpers import seed_opd, signed_in_client
 from vshms import __version__
@@ -91,8 +94,6 @@ def test_the_main_menu_lists_the_jobs_with_their_letters(app: FastAPI) -> None:
 
 
 def test_the_main_menu_needs_someone_signed_in(app: FastAPI) -> None:
-    from fastapi.testclient import TestClient
-
     seed_opd(app)
     response = TestClient(app, follow_redirects=False).get("/menu")
 
@@ -103,3 +104,32 @@ def test_every_screen_offers_the_main_menu_key(app: FastAPI) -> None:
     client = signed_in_client(app)
 
     assert 'data-key="Alt+G"' in keybar(client.get("/stock").text)
+
+
+def test_one_way_steps_ask_yes_or_no_first(app: FastAPI) -> None:
+    from vshms.db import Base
+    from vshms.stock import demo_seed
+
+    Base.metadata.create_all(app.state.engine)
+    with app.state.session_factory() as session:
+        demo_seed.seed(session, date(2026, 12, 3), datetime(2026, 12, 3, 9, tzinfo=UTC), "1")
+    client = signed_in_client(app)
+    stock = client.get("/stock").text
+    batch_id = stock.split('href="/stock/batches/')[1].split('"')[0]
+    card = client.get(f"/stock/batches/{batch_id}").text
+
+    assert 'data-ask="Write off this stock?"' in card
+
+
+def test_screens_change_without_a_white_flash(app: FastAPI) -> None:
+    css = TestClient(app).get("/static/css/app.css").text
+
+    assert "@view-transition" in css and "navigation: auto" in css
+
+
+def test_lists_get_their_translated_open_and_sort_words(app: FastAPI) -> None:
+    client = signed_in_client(app)
+
+    page = client.get("/stock").text
+
+    assert 'data-open-word="Open"' in page and 'data-sort-hint="Click to sort"' in page

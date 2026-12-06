@@ -33,12 +33,12 @@
             {% endif %}
           </td>
           <td class="num">
-            <input class="input input--num qty" name="qty" inputmode="numeric" value="{{ line.quantity }}" aria-label="{{ _('Quantity of') }} {{ line.item.name }} ({{ line.item.unit }})"
+            <input class="input input--num qty" name="qty" inputmode="numeric" data-enter-to="svc-q" data-col-nav value="{{ line.quantity }}" aria-label="{{ _('Quantity of') }} {{ line.item.name }} ({{ line.item.unit }})"
                    hx-post="/pharmacy/lines" hx-trigger="change" hx-target="#bill-lines" hx-swap="outerHTML">
             <small class="unit">{{ line.item.unit }}{% if line.item.pack_size > 1 %} · {{ line.quantity|pack_text(line.item.pack_size) or _('loose') }}{% endif %}</small>
           </td>
           <td class="num">{% if line.short or (line.unpriced and not line.amount_paise) %}<span class="faint" title="{{ _('No MRP yet') if not line.short }}" aria-label="{{ _('not priced') }}">–</span>{% else %}<strong>{{ line.amount_paise|paise }}</strong>{% if line.unpriced %}<small class="unit">{{ line.unpriced }} {{ _('without MRP') }}</small>{% endif %}{% endif %}</td>
-          <td class="actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="{{ _('Remove') }} {{ line.item.name }}"
+          <td class="actions"><button class="btn btn--ghost btn--icon" type="button" data-remove title="{{ _('Remove line') }} (Alt+D)" aria-label="{{ _('Remove') }} {{ line.item.name }}"
                                        hx-post="/pharmacy/lines?remove={{ line.item.id }}" hx-target="#bill-lines" hx-swap="outerHTML">{{ icon('trash') }}</button></td>
         </tr>
         {% endfor %}
@@ -48,7 +48,7 @@
   {% else %}
   <div class="empty">
     <h2>{{ _('No medicines on this sale yet') }}</h2>
-    <p>{{ _('Search above, press Enter to add the first match, then type the quantity in tablets, ml or pieces. The earliest-expiring batch is used automatically.') }}</p>
+    <p>{{ _('Type a medicine name, move with the arrow keys and press Enter to add it. Type the quantity in tablets, ml or pieces and press Enter for the next medicine. Enter on an empty search moves on to Dispense.') }}</p>
   </div>
   {% endif %}
 </section>

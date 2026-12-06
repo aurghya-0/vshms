@@ -29,6 +29,15 @@ class BatchStock:
 
 
 @dataclass(frozen=True)
+class NextBatch:
+    """The batch a sale will take from first (earliest expiry with usable stock)."""
+
+    batch_no: str
+    expiry: date
+    mrp_paise: int  # 0 = not priced yet
+
+
+@dataclass(frozen=True)
 class ReorderRow:
     item_id: str
     item_name: str
@@ -189,6 +198,31 @@ def usable_by_item(
     )
     found = {item_id: int(total or 0) for item_id, total in rows}
     return {item_id: found.get(item_id, 0) for item_id in item_ids}
+
+
+def next_batch_by_item(
+    session: Session, store_id: str, item_ids: list[str], *, today: date
+) -> dict[str, NextBatch]:
+    """For each item, the batch FEFO sells next in this store; items with no usable stock are
+    left out. Shown in the counter's lookup list, so the price and expiry are the ones charged."""
+    if not item_ids:
+        return {}
+    rows = session.execute(
+        select(Batch.item_id, Batch.batch_no, Batch.expiry, Batch.mrp_paise)
+        .join(StockMovement, StockMovement.batch_id == Batch.id)
+        .where(
+            StockMovement.store_id == store_id,
+            Batch.item_id.in_(item_ids),
+            Batch.expiry >= today,
+        )
+        .group_by(Batch.id, Batch.item_id, Batch.batch_no, Batch.expiry, Batch.mrp_paise)
+        .having(func.sum(StockMovement.quantity) > 0)
+        .order_by(Batch.expiry, Batch.batch_no)  # the order the counter takes them in
+    )
+    found: dict[str, NextBatch] = {}
+    for item_id, batch_no, expiry, mrp_paise in rows:
+        found.setdefault(item_id, NextBatch(batch_no, expiry, mrp_paise))
+    return found
 
 
 def latest_mrp_paise(session: Session, item_id: str, *, today: date) -> int | None:
