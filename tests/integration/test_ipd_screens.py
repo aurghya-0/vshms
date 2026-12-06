@@ -232,3 +232,16 @@ def test_a_chosen_bed_and_patient_are_filled_in(app: FastAPI, ward: dict[str, st
     assert f'value="{ward["bed2"]}" selected' in page
     assert f'value="{ward["p2"]}" checked' in page
     assert f'value="{BillingMode.RUNNING.value}"' in page
+
+
+def test_the_board_lists_each_bed_on_one_line_that_opens_its_patient(
+    app: FastAPI, ward: dict[str, str]
+) -> None:
+    with signed_in_client(app, "ipd.view", "ipd.admit") as client:
+        client.post("/ipd/admit", data=admit_form(ward))
+        page = client.get("/ipd").text
+    (admission,) = admissions(app)
+
+    assert 'class="table bedlist"' in page
+    assert f'data-href="/ipd/admissions/{admission.id}"' in page  # Enter opens the patient
+    assert f'data-href="/ipd/admit?bed_id={ward["bed2"]}"' in page  # Enter on a free bed admits

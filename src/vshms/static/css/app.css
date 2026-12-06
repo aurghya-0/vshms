@@ -3209,3 +3209,286 @@ html.busy * {
     border-radius: 0;
   }
 }
+
+/* ---- Colours as Tally ERP 9 keeps them --------------------------------------------------
+   A pale aqua sheet, navy title bars and headings, the gold bar for what is chosen, and plain
+   box lines with hard shadows instead of soft ones, as old character-screen programs drew.
+   Numbers, codes, dates and keys are set in a fixed-width face so columns line up; names and
+   sentences keep the normal face, which carries Hindi, Bengali and Marathi. */
+:root {
+  --mono: "Consolas", "Cascadia Mono", "Lucida Console", ui-monospace, monospace;
+  --navy: oklch(33% 0.09 252);
+  --navy-2: oklch(41% 0.085 240);
+  --on-navy: oklch(98% 0.01 220);
+  --on-navy-2: oklch(88% 0.035 215);
+
+  --bg: oklch(96.6% 0.017 205);
+  --rail: oklch(93.8% 0.026 208);
+  --chrome: oklch(93.8% 0.026 208);
+  --surface: oklch(97.6% 0.012 205);
+  --surface-2: oklch(94% 0.024 208);
+  --line: oklch(86.5% 0.028 212);
+  --line-strong: oklch(68% 0.05 228);
+  --ink: oklch(24% 0.05 256);
+  --ink-2: oklch(35% 0.05 252);
+  --ink-3: oklch(46% 0.04 245);
+
+  --accent: oklch(38% 0.1 252);
+  --accent-hover: oklch(32% 0.1 252);
+  --accent-soft: oklch(92.5% 0.035 212);
+  --accent-line: oklch(72% 0.06 228);
+  --accent-ink: oklch(35% 0.1 252);
+  --select: oklch(90.5% 0.05 205);
+  --bar: oklch(85.5% 0.15 86);
+  --bar-soft: oklch(95% 0.06 92);
+
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --shadow-pop: 4px 4px 0 oklch(25% 0.06 252 / 0.35);
+}
+
+/* Fixed-width figures */
+.table td.num,
+.input--num,
+input[type="date"].input,
+input[type="time"].input,
+kbd,
+.key kbd,
+.gateway__item kbd,
+.facts dd,
+.sums dd,
+.token,
+code {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.table td.num {
+  font-size: 0.95em;
+}
+
+/* The menu bar and every title are navy bars */
+.menubar {
+  background: var(--navy);
+  border-bottom-color: var(--navy);
+  color: var(--on-navy);
+}
+.menubar .menu__title,
+.menubar__who,
+.menubar__who small {
+  color: var(--on-navy);
+}
+.menubar .menu__title:hover,
+.menubar .menu__title[aria-expanded="true"],
+.menubar__who:hover,
+.menubar__who[aria-current="page"] {
+  background: var(--navy-2);
+  color: var(--on-navy);
+}
+.menubar__mark {
+  background: var(--bar);
+  color: var(--navy);
+}
+.menu__list {
+  border: 1px solid var(--navy);
+}
+.page-head {
+  background: var(--navy-2);
+  border-bottom: 1px solid var(--navy);
+  color: var(--on-navy);
+}
+.page-head h1,
+.page-head b,
+.page-head a:not(.btn) {
+  color: var(--on-navy);
+}
+.page-head p,
+.page-head .hint,
+.page-head label {
+  color: var(--on-navy-2);
+}
+.page-head .input {
+  color: var(--on-navy);
+  border-bottom-color: var(--on-navy-2) !important;
+}
+.page-head .input option {
+  color: var(--ink);
+}
+.record-tabs a {
+  border-color: var(--navy);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.panel__head h2,
+.rx__body > h2,
+.form-section > h2,
+.sheet__title b {
+  color: var(--navy);
+}
+.panel__head,
+.rx__body > h2 {
+  border-bottom-color: var(--navy) !important;
+}
+.table th,
+.table.listgrid th,
+.sheet .table th {
+  color: var(--navy);
+  border-bottom-color: var(--navy) !important;
+}
+.table.listgrid tfoot td,
+.table.listgrid tfoot th,
+.sheet .table tfoot td,
+.sheet .table tfoot th {
+  border-top-color: var(--navy) !important;
+}
+.sheet,
+.facts {
+  border-color: var(--navy);
+  background: var(--surface);
+}
+.facts > div {
+  border-right-color: var(--line-strong);
+}
+
+/* Boxes: a navy title bar, a box line and a hard shadow */
+.dialog__box {
+  border: 2px solid var(--navy);
+}
+.dialog__title {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.dialog__close {
+  color: var(--on-navy);
+}
+.dialog__buttons {
+  background: var(--surface-2);
+}
+
+/* Main menu: navy section titles over aqua lists */
+.gateway__section {
+  border-color: var(--navy);
+}
+.gateway__title {
+  background: var(--navy);
+  border-bottom-color: var(--navy);
+  color: var(--on-navy);
+}
+.gateway__item:hover,
+.gateway__item:focus-visible {
+  background: var(--bar);
+}
+.gateway__item:focus-visible {
+  box-shadow: none;
+}
+
+/* Key bar: square keys with navy key names */
+.keybar {
+  border-left-color: var(--navy);
+}
+.key {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+.key kbd {
+  color: var(--navy);
+}
+.key:hover {
+  background: var(--bar);
+  border-color: var(--navy);
+}
+.key--primary {
+  border-color: var(--navy);
+  background: var(--accent-soft);
+}
+.rail {
+  border-right: 1px solid var(--line-strong);
+}
+.statusbar {
+  border-top: 1px solid var(--navy);
+}
+.btn--primary {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+/* The bed board is a register: one line per bed, the state in words and a mark */
+.table.bedlist tr.bed--occupied > td:first-child {
+  box-shadow: inset 4px 0 0 var(--navy);
+}
+.table.bedlist tr.bed--free > td:first-child {
+  box-shadow: inset 4px 0 0 var(--ok);
+}
+.table.bedlist tr.bed--conflict > td {
+  background: var(--danger-soft);
+}
+.table.bedlist tr.bed--conflict > td:first-child {
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+.table.bedlist tr.bed--out > td {
+  color: var(--ink-3);
+}
+.table.bedlist .bed__who {
+  display: inline;
+}
+
+/* Side panes (registration, the pharmacy counter's total) are a ruled column, not a box */
+@media (pointer: fine) {
+  .reg__side,
+  .summary,
+  .side {
+    padding: 4px 0 4px 16px;
+    border: 0;
+    border-left: 1px solid var(--navy);
+    background: transparent;
+  }
+}
+
+@media (pointer: fine) {
+  .side h2 {
+    padding: 2px 0;
+    background: transparent;
+    border-bottom: 1px solid var(--navy);
+    color: var(--navy);
+    font-size: var(--text-md);
+    font-weight: 700;
+  }
+  .side .list,
+  .side section > :not(h2):not(.list) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .side section + section {
+    margin-top: 8px;
+    border-top: 0;
+  }
+  .list li {
+    padding: 2px 0;
+    border-bottom: 0;
+  }
+}
+.login {
+  border: 2px solid var(--navy);
+}
+.login__brand {
+  background: var(--navy);
+  border-bottom-color: var(--navy);
+  color: var(--on-navy);
+}
+.login__brand .muted,
+.login__brand small {
+  color: var(--on-navy-2);
+}
+.login__brand .brand__mark {
+  background: var(--bar);
+  color: var(--navy);
+}
+.page-head .record-tabs a {
+  color: var(--ink);
+}
+.page-head .record-tabs a:hover {
+  background: var(--bar);
+}

@@ -12,34 +12,31 @@
 {% if conflicts %}<div class="notice notice--danger" role="alert" style="margin-bottom: 20px">{{ icon('alert') }}<div class="notice__body"><strong>{{ _('Two computers gave out the same bed while offline.') }}</strong> {{ _('Move one of the patients to a free bed.') }}</div></div>{% endif %}
 
 {% for w in wards %}
-<section class="panel rx" style="margin-bottom: 20px" aria-labelledby="ward-{{ loop.index }}"><div class="rx__body">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 id="ward-{{ loop.index }}">{{ w.ward.name }} <span class="hint">· {{ _('Free') }} {{ w.count('free') }} / {{ w.tiles|length }}</span></h2>
+<section class="panel" aria-labelledby="ward-{{ loop.index }}">
+  <div class="panel__head"><h2 id="ward-{{ loop.index }}">{{ w.ward.name }} <span class="hint">· {{ _('Free') }} {{ w.count('free') }} / {{ w.tiles|length }}</span></h2>
   {% if w.count('occupied') or w.count('conflict') %}<a class="btn btn--sm" href="/ipd/wards/{{ w.ward.id }}/handover">{{ icon('printer') }}{{ _('Handover sheet') }}</a>{% endif %}</div>
   {% if w.tiles %}
-  <ul class="beds">
+  <div class="table-wrap"><table class="table bedlist">
+    <thead><tr><th scope="col">{{ _('Bed') }}</th><th scope="col">{{ _('Category') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col">{{ _('Patient') }}</th><th scope="col">{{ _('UHID') }}</th><th scope="col">{{ _('Admission') }}</th><th scope="col">{{ _('Since') }}</th></tr></thead>
+    <tbody>
     {% for t in w.tiles %}
-    <li class="bed bed--{{ t.status }}">
-      <div class="bed__head"><b>{{ t.bed.label }}</b><span class="hint">{{ t.category.name }}{% if t.bed.room %} · {{ _('Room') }} {{ t.bed.room }}{% endif %}</span></div>
-      {% if t.status == 'free' %}
-        <span class="badge badge--ok">{{ _('Free') }}</span>
-        {% if can_admit %}<a class="btn btn--sm" href="/ipd/admit?bed_id={{ t.bed.id }}">{{ icon('plus') }}{{ _('Admit here') }}</a>{% endif %}
-      {% elif t.status == 'out' %}
-        <span class="badge badge--warn">{{ _('Out of service') }}</span>
-      {% else %}
-        {% for o in t.occupants %}
-        <a class="bed__who" href="/ipd/admissions/{{ o.admission_id }}">
-          <b>{{ o.patient_name }}</b>
-          <span class="hint"><span class="nowrap">{{ o.uhid }}</span> · <span class="nowrap">{{ o.number }}</span></span>
-          <span class="hint">{{ _('Since') }} {{ o.since|dmy }} · {{ _('Day') }} {{ o.days }} · {{ _('Running bill') if o.billing_mode == 'running' else _('Bill at discharge') }}</span>
-        </a>
-        {% endfor %}
-        {% if t.status == 'conflict' %}<span class="badge badge--danger">{{ _('Given out twice') }}</span>{% endif %}
-      {% endif %}
-    </li>
+    <tr class="bedrow bed--{{ t.status }}"{% if t.occupants %} data-href="/ipd/admissions/{{ t.occupants[0].admission_id }}"{% elif t.status == 'free' and can_admit %} data-href="/ipd/admit?bed_id={{ t.bed.id }}"{% endif %}>
+      <td class="nowrap"><b>{{ t.bed.label }}</b></td>
+      <td>{{ t.category.name }}{% if t.bed.room %} <span class="hint">· {{ _('Room') }} {{ t.bed.room }}</span>{% endif %}</td>
+      <td class="nowrap">{% if t.status == 'free' %}<span class="badge badge--ok">{{ _('Free') }}</span>{% if can_admit %} <a class="btn btn--sm" href="/ipd/admit?bed_id={{ t.bed.id }}">{{ _('Admit here') }}</a>{% endif %}
+        {% elif t.status == 'out' %}<span class="badge badge--warn">{{ _('Out of service') }}</span>
+        {% elif t.status == 'conflict' %}<span class="badge badge--danger">{{ _('Given out twice') }}</span>
+        {% else %}<span class="badge badge--accent">{{ _('In bed') }}</span>{% endif %}</td>
+      <td>{% for o in t.occupants %}{% if not loop.first %}<br>{% endif %}<a class="bed__who" href="/ipd/admissions/{{ o.admission_id }}">{{ o.patient_name }}</a>{% endfor %}</td>
+      <td class="nowrap">{% for o in t.occupants %}{% if not loop.first %}<br>{% endif %}{{ o.uhid }}{% endfor %}</td>
+      <td class="nowrap">{% for o in t.occupants %}{% if not loop.first %}<br>{% endif %}{{ o.number }} <span class="hint">{{ _('Running bill') if o.billing_mode == 'running' else _('Bill at discharge') }}</span>{% endfor %}</td>
+      <td class="nowrap">{% for o in t.occupants %}{% if not loop.first %}<br>{% endif %}{{ o.since|dmy }} <span class="hint">· {{ _('Day') }} {{ o.days }}</span>{% endfor %}</td>
+    </tr>
     {% endfor %}
-  </ul>
-  {% else %}<p class="hint">{{ _('No beds in this ward yet.') }}</p>{% endif %}
-</div></section>
+    </tbody>
+  </table></div>
+  {% else %}<p class="hint panel__pad">{{ _('No beds in this ward yet.') }}</p>{% endif %}
+</section>
 {% else %}
 <div class="panel rx"><div class="rx__body"><p>{{ _('No wards yet. An administrator adds wards and beds under Settings, Wards and beds.') }}</p></div></div>
 {% endfor %}
