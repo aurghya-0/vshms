@@ -21,7 +21,8 @@ import vshms.pharmacy.models
 import vshms.stock.models
 import vshms.sync.device
 import vshms.sync.inbox
-import vshms.sync.outbox  # noqa: F401
+import vshms.sync.outbox
+import vshms.tariff.models  # noqa: F401
 from vshms.config import Settings, get_settings
 from vshms.db import Base, make_engine
 

@@ -913,3 +913,219 @@ document.addEventListener("DOMContentLoaded", () => {
   startOnFirstLine();
   markAcceptButtons(document);
 });
+
+// ---- The IPD bill from the tariff card (templates/tariff/new.html) ---------------------------
+// Room charges follow the room and the days (counted by the server, by the hospital's rule);
+// extras are found by typing. The sums shown here are a guide: the server prices the bill again.
+document.addEventListener("alpine:init", () => {
+  Alpine.data("stayBill", () => ({
+    card: { rooms: [], roomCharges: [], extras: [], gst: { limit: 0, bp: 0 } },
+    unitWords: {},
+    room: "",
+    days: 0,
+    stay: [], // [{id, days, first}] from the server, one per room of the stay
+    daysProblem: "",
+    asked: 0, // the latest days question; older answers are dropped
+    lines: [],
+    moves: [],
+    q: "",
+    pick: 0,
+    discount: "",
+    doctors: [],
+    doctor: "",
+    doctorOpen: false,
+    doctorPick: 0,
+
+    init() {
+      const form = this.$el;
+      this.card = JSON.parse(form.dataset.card);
+      this.unitWords = JSON.parse(form.dataset.unitWords || "{}");
+      this.doctors = JSON.parse(form.dataset.doctors || "[]");
+      this.doctor = form.querySelector("#doctor").getAttribute("value") || "";
+      this.room = form.querySelector("#room_id").value;
+      this.discount = form.querySelector("#discount").value;
+      const saved = form.dataset.lines ? JSON.parse(form.dataset.lines) : [];
+      const moves = form.dataset.moves ? JSON.parse(form.dataset.moves) : [];
+      this.moves = moves.map((m, i) => ({ key: i + 1, room: m.room, day: m.day, time: m.time }));
+      this.countDays().then(() => {
+        if (saved.length) this.lines = saved.map((s) => this.restore(s));
+        else this.rebuild();
+      });
+    },
+    roomName(id) {
+      return this.card.rooms.find((r) => r.id === id)?.name || "";
+    },
+    // A line sent back with a problem: priced again from the card, as it was typed.
+    restore(s) {
+      const roomCharge = this.card.roomCharges.find((c) => c.id === s.charge);
+      if (roomCharge) return { ...this.roomLine(roomCharge, s.room || this.room, 0), qty: s.qty };
+      const extra = this.card.extras.find((c) => c.id === s.charge);
+      if (extra) return { ...this.extraLine(extra), qty: s.qty };
+      return { charge: "other", name: s.name, unit: "use", qty: s.qty, rate: null, rateText: s.rate, other: true };
+    },
+    // A date is only asked about once its year is whole: typing 2026 passes through 0002.
+    whole(day) {
+      return /^(19|20)\d\d-\d\d-\d\d$/.test(day || "");
+    },
+    async countDays() {
+      const r = this.$refs;
+      if (!this.whole(r.inDay.value) || !this.whole(r.outDay.value)) {
+        this.days = 0;
+        this.stay = [];
+        return false;
+      }
+      const query = new URLSearchParams({ room_id: this.room, in_day: r.inDay.value, in_time: r.inTime.value, out_day: r.outDay.value, out_time: r.outTime.value });
+      for (const m of this.moves) {
+        if (!m.room || !this.whole(m.day)) continue;
+        query.append("move_room", m.room);
+        query.append("move_day", m.day);
+        query.append("move_time", m.time || "");
+      }
+      const asked = ++this.asked;
+      try {
+        const answer = await (await fetch(`/ipd-bills/days?${query}`)).json();
+        if (asked !== this.asked) return false; // a newer question is on its way
+        this.days = answer.days;
+        this.stay = answer.rooms || [];
+        this.daysProblem = answer.problem || "";
+        return !answer.problem;
+      } catch {
+        this.daysProblem = "";
+        return false;
+      }
+    },
+    async changed() {
+      const before = this.days;
+      if (!(await this.countDays())) return; // keep the lines until the dates make sense
+      this.rebuild();
+      // Day-charged extras that followed the days follow them still.
+      this.lines.forEach((l) => {
+        if (!l.roomId && l.unit === "day" && Number(l.qty) === Math.max(before, 1)) l.qty = Math.max(this.days, 1);
+      });
+    },
+    roomLine(c, roomId, days, first = true, several = false) {
+      const qty = c.unit === "stay" ? (first ? 1 : 0) : days;
+      const name = several && c.unit !== "stay" ? `${c.name} (${this.roomName(roomId)})` : c.name;
+      const room = this.card.rooms.find((r) => r.id === roomId);
+      return { charge: c.id, name, unit: c.unit, qty, auto: qty, rate: c.rates[roomId], rent: c.rent, roomId, icu: !!room?.icu };
+    },
+    extraLine(e) {
+      return { charge: e.id, name: e.name, unit: e.unit, qty: e.unit === "day" ? Math.max(this.days, 1) : 1, rate: e.rate, roomId: "" };
+    },
+    // Room lines from the rooms of the stay; a quantity changed by hand is kept.
+    rebuild() {
+      const stay = this.stay.length ? this.stay : [{ id: this.room, days: Math.max(this.days, 1), first: true }];
+      const several = stay.length > 1;
+      const old = new Map(this.lines.filter((l) => l.roomId).map((l) => [`${l.charge}|${l.roomId}`, l]));
+      const rooms = [];
+      for (const part of stay) {
+        for (const c of this.card.roomCharges) {
+          if (c.rates[part.id] == null) continue;
+          const line = this.roomLine(c, part.id, part.days, part.first, several);
+          if (line.qty === 0) continue;
+          const was = old.get(`${c.id}|${part.id}`);
+          if (was && Number(was.qty) !== was.auto) line.qty = was.qty;
+          rooms.push(line);
+        }
+      }
+      this.lines = [...rooms, ...this.lines.filter((l) => !l.roomId)];
+    },
+    addMove() {
+      const last = this.moves.length ? this.moves[this.moves.length - 1].room : this.room;
+      const other = this.card.rooms.find((r) => r.id !== last);
+      this.moves.push({ key: Date.now(), room: other ? other.id : last, day: "", time: "10:00" });
+      this.$nextTick(() => {
+        const selects = this.$root.querySelectorAll('[name="move_room"]');
+        selects[selects.length - 1]?.focus();
+      });
+    },
+    removeMove(i) {
+      this.moves.splice(i, 1);
+      this.changed();
+    },
+    get doctorMatches() {
+      const q = this.doctor.trim().toLowerCase();
+      if (!this.doctorOpen || !q) return [];
+      return this.doctors.filter((d) => d.toLowerCase().includes(q) && d.toLowerCase() !== q).slice(0, 8);
+    },
+    chooseDoctor(name) {
+      this.doctor = name;
+      this.doctorOpen = false;
+    },
+    doctorKeys(e) {
+      const list = this.doctorMatches;
+      if (!list.length) return; // the name as typed stands; Enter moves on
+      if (e.key === "ArrowDown") this.doctorPick = Math.min(this.doctorPick + 1, list.length - 1);
+      else if (e.key === "ArrowUp") this.doctorPick = Math.max(this.doctorPick - 1, 0);
+      else if (e.key === "Enter" && e.altKey === false && this.doctorPick >= 0) this.chooseDoctor(list[this.doctorPick]);
+      else if (e.key === "Escape") this.doctorOpen = false;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    get matches() {
+      const q = this.q.trim().toLowerCase();
+      if (!q) return [];
+      return this.card.extras.filter((e) => e.name.toLowerCase().includes(q)).slice(0, 8);
+    },
+    add(extra) {
+      const typed = this.q.trim();
+      if (extra) this.lines.push(this.extraLine(extra));
+      else if (typed) this.lines.push({ charge: "other", name: typed, unit: "use", qty: 1, rate: null, rateText: "", other: true, roomId: "" });
+      else return;
+      this.q = "";
+      this.pick = 0;
+      this.$nextTick(() => {
+        const rows = this.$root.querySelectorAll("table.lines tbody tr");
+        const field = rows[rows.length - 1]?.querySelector(extra ? ".qty" : '[name="line_rate"]');
+        if (field) {
+          field.focus();
+          field.select();
+        }
+      });
+    },
+    keys(e) {
+      const last = this.matches.length; // the "something else" choice
+      if (e.key === "ArrowDown") this.pick = Math.min(this.pick + 1, last);
+      else if (e.key === "ArrowUp") this.pick = Math.max(this.pick - 1, 0);
+      else if (e.key === "Enter" && this.q.trim()) this.add(this.pick < last ? this.matches[this.pick] : null);
+      else if (e.key === "Enter") document.getElementById("discount")?.focus(); // done adding
+      else if (e.key === "Escape" && this.q) this.q = "";
+      else {
+        if (e.key.length === 1) this.pick = 0;
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    remove(i) {
+      this.lines.splice(i, 1);
+    },
+    paise(text) {
+      const n = Number(String(text ?? "").replace(/[₹,\s]/g, ""));
+      return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+    },
+    amount(l) {
+      const qty = Math.max(0, Math.floor(Number(l.qty) || 0));
+      return qty * (l.other ? this.paise(l.rateText) : l.rate || 0);
+    },
+    money(p) {
+      return (p / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    },
+    get subtotal() {
+      return this.lines.reduce((sum, l) => sum + this.amount(l), 0);
+    },
+    get discountPaise() {
+      return Math.min(this.paise(this.discount), this.subtotal);
+    },
+    get gst() {
+      const { limit, bp } = this.card.gst;
+      return this.lines
+        .filter((l) => l.rent && !l.icu && l.unit === "day" && l.rate > limit)
+        .reduce((sum, l) => sum + Math.floor((this.amount(l) * bp + 5000) / 10000), 0);
+    },
+    get net() {
+      return this.subtotal - this.discountPaise + this.gst;
+    },
+  }));
+});

@@ -43,5 +43,5 @@ def bills_page(
     )  # fmt: skip
     return render(request, "billing/list.html", {
         "nav": "bills", "found": found, "start": first, "end": last, "q": q,
-        "kinds": {"opd": "OPD", "interim": "IPD interim", "final": "IPD final"},
+        "kinds": {"opd": "OPD", "stay": "IPD", "interim": "IPD interim", "final": "IPD final"},
     })  # fmt: skip

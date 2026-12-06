@@ -2,12 +2,13 @@
 {% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
 {% from "partials/_ui.html" import error, invalid %}
-{% set nav = "register" %}
+{% set nav = "ipdbill" if values.get('then') == 'ipd-bill' else "register" %}
 {% set age_mode = 'dob' if values.get('age_mode') == 'dob' else 'age' %}
 {% block title %}{{ _('New patient') }}{% endblock %}
-{% block back %}/{% endblock %}
+{% block back %}{{ '/ipd-bills/new' if values.get('then') == 'ipd-bill' else '/' }}{% endblock %}
+{% set for_bill = values.get('then') == 'ipd-bill' %}
 {% block keys %}
-{{ key('Ctrl+S', _('Save and issue token'), click="document.getElementById('reg-form').requestSubmit(document.getElementById('save-token'))", primary=True) }}
+{{ key('Ctrl+S', _('Save and make the IPD bill') if for_bill else _('Save and issue token'), click="document.getElementById('reg-form').requestSubmit(document.getElementById('save-token'))", primary=True) }}
 {% endblock %}
 
 {% block content %}
@@ -24,6 +25,7 @@
 {% endif %}
 
 <form id="reg-form" class="reg" method="post" action="/patients" novalidate>
+  {% if for_bill %}<input type="hidden" name="then" value="ipd-bill">{% endif %}
   <div class="reg__main">
     <section class="form-section" aria-labelledby="sec-identity">
       <h2 id="sec-identity">{{ _('Who is the patient') }}</h2>
@@ -125,6 +127,7 @@
 
     <hr class="divider">
 
+    {% if not for_bill %}
     <div class="field">
       <label for="doctor">{{ _('Doctor for the OPD token') }}</label>
       <select id="doctor" name="doctor" class="input"{{ invalid(errors, 'doctor') }}>
@@ -133,6 +136,7 @@
       </select>
       {{ error(errors, 'doctor') }}
     </div>
+    {% endif %}
 
     <div class="field">
       <label class="check" for="consent">
@@ -146,9 +150,14 @@
     </div>
 
     <div class="stack">
+      {% if for_bill %}
+      <button id="save-token" class="btn btn--primary" type="submit" name="action" value="save">{{ _('Save and make the IPD bill') }}<kbd class="kbd">Ctrl S</kbd></button>
+      <a class="btn btn--ghost" href="/ipd-bills/new">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></a>
+      {% else %}
       <button id="save-token" class="btn btn--primary" type="submit" name="action" value="token">{{ _('Save and issue token') }}<kbd class="kbd">Ctrl S</kbd></button>
       <button class="btn" type="submit" name="action" value="save">{{ _('Save only') }}</button>
       <a class="btn btn--ghost" href="/">{{ _('Cancel') }}<kbd class="kbd">Esc</kbd></a>
+      {% endif %}
     </div>
   </aside>
 </form>

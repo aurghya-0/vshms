@@ -3505,3 +3505,102 @@ code {
   color: var(--navy);
   outline: 0;
 }
+
+/* The tariff card and the IPD bill made from it */
+.table.tariff td.num .input,
+.table.lines td.num .input {
+  width: 7.5rem;
+  text-align: right;
+}
+.table.tariff .row--off td {
+  color: var(--ink-3);
+}
+.sums .sums__total {
+  border-top: 1px solid var(--navy);
+  font-weight: 700;
+}
+.suggest li[role="option"] {
+  padding: 3px 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.suggest li[aria-selected="true"] {
+  background: var(--bar);
+  color: var(--navy);
+}
+/* A sheet that is a part of a screen, not the whole of it: as tall as what it holds */
+.sheet.sheet--part {
+  min-height: 0;
+}
+.sheet.sheet--part .sheet__head {
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+.sheet.sheet--part > .grid {
+  padding: 4px 10px 8px;
+}
+.table.tariff td.num .check {
+  justify-content: flex-end;
+}
+/* A date and a time side by side; both shrink with the window, the clock never spills. */
+.when {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.when .input {
+  min-width: 0;
+}
+.when .input[type="date"] {
+  flex: 1 1 10.5rem;
+  max-width: 10.5rem;
+}
+.when .input[type="time"] {
+  flex: 1 1 7.5rem;
+  max-width: 7.5rem;
+}
+.moves {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 0 10px 8px; /* as the grid above it */
+}
+/* Each move reads like a field: "Moved to : room  date time" under the label column. */
+.moves__row {
+  display: grid;
+  grid-template-columns: 10rem minmax(8rem, 14rem) minmax(0, 18.5rem) auto;
+  gap: 8px;
+  align-items: center;
+}
+.moves__row > label {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.moves__row > label::after {
+  content: " :";
+  color: var(--ink-3);
+}
+.moves > .btn {
+  margin-left: calc(10rem + 8px);
+}
+.combo {
+  position: relative;
+}
+.stay-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 24px;
+  padding: 8px 10px;
+}
+.stay-foot__sums .sums > div {
+  display: contents;
+}
+.stay-foot__sums .sums__total dt,
+.stay-foot__sums .sums__total dd {
+  padding-top: 4px;
+  border-top: 1px solid var(--navy);
+  font-weight: 700;
+}
+.stay-foot__sums .btn {
+  width: 100%;
+}

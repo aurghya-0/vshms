@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:41+0530\n"
+"POT-Creation-Date: 2026-12-06 15:10+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -83,6 +83,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"A particular or room not in use leaves the bill screen; bills already "
+"made still name it."
+msgstr ""
+
+msgid ""
 "A patient appears here as soon as a token is issued. Register a new "
 "patient, or search for one who is already on file, to issue the first "
 "token."
@@ -95,6 +100,9 @@ msgid ""
 msgstr ""
 
 msgid "A prescription is needed for"
+msgstr ""
+
+msgid "A room charge: on every bill, a rate for each room"
 msgstr ""
 
 msgid ""
@@ -143,7 +151,15 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
+msgid "Add"
+msgstr ""
+
 msgid "Add a charge"
+msgstr ""
+
+msgid ""
+"Add a charge: type a few letters, like O2 or ECG. Enter on an empty box "
+"moves on."
 msgstr ""
 
 msgid "Add a medicine"
@@ -153,6 +169,9 @@ msgid "Add a medicine or item"
 msgstr ""
 
 msgid "Add a medicine: name, generic name or barcode"
+msgstr ""
+
+msgid "Add a room category"
 msgstr ""
 
 msgid "Add a service"
@@ -230,6 +249,11 @@ msgstr ""
 msgid "Add ward"
 msgstr ""
 
+msgid ""
+"Added to a bill when given: type a few letters of the name on the bill "
+"screen."
+msgstr ""
+
 msgid "Address"
 msgstr ""
 
@@ -245,6 +269,9 @@ msgstr ""
 msgid "Admission no."
 msgstr ""
 
+msgid "Admission time"
+msgstr ""
+
 msgid "Admissions"
 msgstr ""
 
@@ -258,6 +285,12 @@ msgid "Admit here"
 msgstr ""
 
 msgid "Admitted"
+msgstr ""
+
+msgid "Admitted on"
+msgstr ""
+
+msgid "Admitted to"
 msgstr ""
 
 msgid "Against purchase order"
@@ -317,6 +350,9 @@ msgstr ""
 msgid "Amount in words"
 msgstr ""
 
+msgid "Amount received ₹"
+msgstr ""
+
 msgid "Amount ₹"
 msgstr ""
 
@@ -324,6 +360,9 @@ msgid "An administrator can turn it on under Modules."
 msgstr ""
 
 msgid "An administrator changes these in Settings → Staff."
+msgstr ""
+
+msgid "An administrator fills in Settings, Tariff card first."
 msgstr ""
 
 msgid "An admission more than 30 minutes ago must be entered by a manager."
@@ -470,6 +509,9 @@ msgstr ""
 msgid "Bill"
 msgstr ""
 
+msgid "Bill amount"
+msgstr ""
+
 msgid "Bill another patient"
 msgstr ""
 
@@ -559,7 +601,16 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Cancel the bill"
+msgstr ""
+
 msgid "Cancel this admission"
+msgstr ""
+
+msgid "Cancel this bill"
+msgstr ""
+
+msgid "Cancel this bill? It stays on record, marked cancelled."
 msgstr ""
 
 msgid "Cancelled"
@@ -595,6 +646,9 @@ msgstr ""
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
+msgstr ""
+
+msgid "Charged"
 msgstr ""
 
 msgid "Charges"
@@ -843,6 +897,9 @@ msgstr ""
 msgid "Date of birth"
 msgstr ""
 
+msgid "Date of the move"
+msgstr ""
+
 msgid "Date taken"
 msgstr ""
 
@@ -856,6 +913,9 @@ msgid "Day after"
 msgstr ""
 
 msgid "Day before"
+msgstr ""
+
+msgid "Days"
 msgstr ""
 
 msgid "Death"
@@ -894,10 +954,16 @@ msgstr ""
 msgid "Discharge this patient?"
 msgstr ""
 
+msgid "Discharge time"
+msgstr ""
+
 msgid "Discharged"
 msgstr ""
 
 msgid "Discharged normally"
+msgstr ""
+
+msgid "Discharged on"
 msgstr ""
 
 msgid "Discharged, not billed"
@@ -968,6 +1034,9 @@ msgstr ""
 msgid "Drain"
 msgstr ""
 
+msgid "Dressing"
+msgstr ""
+
 msgid "Dressing set"
 msgstr ""
 
@@ -990,6 +1059,9 @@ msgid "Duplicate copy"
 msgstr ""
 
 msgid "Each person can change their own."
+msgstr ""
+
+msgid "Each time"
 msgstr ""
 
 msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
@@ -1099,6 +1171,9 @@ msgid "Expiry MM/YY"
 msgstr ""
 
 msgid "Expiry of"
+msgstr ""
+
+msgid "Extras"
 msgstr ""
 
 msgid "Families often share a phone, so this is only a note."
@@ -1424,6 +1499,9 @@ msgstr ""
 msgid "ICU"
 msgstr ""
 
+msgid "ICU or similar (no GST on room rent)"
+msgstr ""
+
 msgid "IPD FINAL BILL"
 msgstr ""
 
@@ -1446,6 +1524,9 @@ msgid "If found, please return to the hospital above."
 msgstr ""
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
+msgstr ""
+
+msgid "Import"
 msgstr ""
 
 msgid "Import a CSV file"
@@ -1490,6 +1571,9 @@ msgstr ""
 msgid ""
 "In the print dialog choose scale 100% (not \"fit to page\") and turn off "
 "headers and footers."
+msgstr ""
+
+msgid "In use"
 msgstr ""
 
 msgid "Indent"
@@ -1833,7 +1917,13 @@ msgstr ""
 msgid "Move to another store"
 msgstr ""
 
+msgid "Moved to"
+msgstr ""
+
 msgid "Moved to another bed"
+msgstr ""
+
+msgid "Moved to another room"
 msgstr ""
 
 msgid ""
@@ -1948,6 +2038,9 @@ msgid "New sale"
 msgstr ""
 
 msgid "Newest first."
+msgstr ""
+
+msgid "Next IPD bill"
 msgstr ""
 
 msgid "Next field"
@@ -2252,6 +2345,11 @@ msgstr ""
 msgid "Offline since %(when)s"
 msgstr ""
 
+msgid ""
+"On every bill, at the rate of the patient’s room. Leave a rate blank if "
+"that room has no such charge."
+msgstr ""
+
 msgid "On hand"
 msgstr ""
 
@@ -2261,10 +2359,20 @@ msgstr ""
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr ""
 
+msgid "Once a stay"
+msgstr ""
+
 msgid "One bill on the discharge day"
 msgstr ""
 
 msgid "One bill on the discharge day (common in small hospitals)"
+msgstr ""
+
+msgid ""
+"One line per particular. Columns: Particular, Charged (once a stay, per "
+"day or each time), then one column per room category for room charges, "
+"and Rate for extras. Rooms and particulars not on the card are added; "
+"those already on it get the rates in the file."
 msgstr ""
 
 msgid ""
@@ -2407,6 +2515,9 @@ msgstr ""
 msgid "Pain (0–10)"
 msgstr ""
 
+msgid "Particular"
+msgstr ""
+
 msgid "Particulars"
 msgstr ""
 
@@ -2450,6 +2561,9 @@ msgid "Payer"
 msgstr ""
 
 msgid "Payment"
+msgstr ""
+
+msgid "Per day"
 msgstr ""
 
 msgid "Pharmacist"
@@ -2528,6 +2642,9 @@ msgstr ""
 msgid "Print receipt (80 mm)"
 msgstr ""
 
+msgid "Print the bill"
+msgstr ""
+
 msgid "Print the discharge slip"
 msgstr ""
 
@@ -2538,6 +2655,9 @@ msgid "Printed"
 msgstr ""
 
 msgid "Printed on bills, receipts and cards."
+msgstr ""
+
+msgid "Private room"
 msgstr ""
 
 msgid "Pulse"
@@ -2656,6 +2776,9 @@ msgstr ""
 msgid "Reg. No."
 msgstr ""
 
+msgid "Register a new patient"
+msgstr ""
+
 msgid "Register a patient"
 msgstr ""
 
@@ -2695,6 +2818,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Remove line"
+msgstr ""
+
+msgid "Remove this move"
 msgstr ""
 
 msgid "Removes stock from use. You can void it from the card."
@@ -2757,6 +2883,17 @@ msgstr ""
 msgid "Room air"
 msgstr ""
 
+msgid "Room category in use"
+msgstr ""
+
+msgid "Room charges"
+msgstr ""
+
+msgid ""
+"Room charges come from the room category and the days. Change a quantity "
+"if it was less."
+msgstr ""
+
 msgid "Route"
 msgstr ""
 
@@ -2790,6 +2927,9 @@ msgstr ""
 msgid "Save and issue token"
 msgstr ""
 
+msgid "Save and make the IPD bill"
+msgstr ""
+
 msgid "Save bill"
 msgstr ""
 
@@ -2815,6 +2955,15 @@ msgid "Save rates"
 msgstr ""
 
 msgid "Save settings"
+msgstr ""
+
+msgid "Save the bill"
+msgstr ""
+
+msgid "Save the card"
+msgstr ""
+
+msgid "Save this bill?"
 msgstr ""
 
 msgid "Save, dispense or accept"
@@ -2863,6 +3012,11 @@ msgid "Search by mobile, name or UHID"
 msgstr ""
 
 msgid "Search by mobile, name or UHID."
+msgstr ""
+
+msgid ""
+"Search by mobile, name or UHID. Not registered yet? Alt+N registers them "
+"and comes back here."
 msgstr ""
 
 msgid "Search items"
@@ -3036,6 +3190,9 @@ msgid ""
 "role code or username); change one of them."
 msgstr ""
 
+msgid "Something else"
+msgstr ""
+
 msgid "Something else (type it below)"
 msgstr ""
 
@@ -3058,6 +3215,15 @@ msgid "Start a purchase order from these"
 msgstr ""
 
 msgid "Start bill"
+msgstr ""
+
+msgid "Start from the usual list"
+msgstr ""
+
+msgid ""
+"Start from the usual rooms and particulars (General, Semi-private, "
+"Deluxe, ICU; admission, bed, nursing, O2, ECG and the like), then type in"
+" your own rates. Or add your own with Alt+R and Alt+C."
 msgstr ""
 
 msgid "Start with the default settings"
@@ -3222,6 +3388,9 @@ msgstr ""
 msgid "Taking patients"
 msgstr ""
 
+msgid "Tariff card"
+msgstr ""
+
 msgid "Temperature"
 msgstr ""
 
@@ -3325,7 +3494,15 @@ msgid ""
 "turned off."
 msgstr ""
 
+msgid ""
+"The price list for IPD bills. A rate changed here applies to bills made "
+"from now on; bills already made keep their rates."
+msgstr ""
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
+msgstr ""
+
+msgid "The stay"
 msgstr ""
 
 msgid ""
@@ -3333,10 +3510,19 @@ msgid ""
 "from the catalogue is added to VSHMS at the same time."
 msgstr ""
 
+msgid "The tariff card has no rooms yet"
+msgstr ""
+
+msgid "The tariff card is empty"
+msgstr ""
+
 msgid "The two PINs are not the same."
 msgstr ""
 
 msgid "The ward sees this reason."
+msgstr ""
+
+msgid "The whole amount"
 msgstr ""
 
 msgid "Then reload this page and sign in."
@@ -3401,6 +3587,9 @@ msgid "Ticked by"
 msgstr ""
 
 msgid "Time"
+msgstr ""
+
+msgid "Time of the move"
 msgstr ""
 
 msgid "Time taken"
@@ -3483,6 +3672,9 @@ msgid ""
 msgstr ""
 
 msgid "Type a whole number of minutes from 1 to 480."
+msgstr ""
+
+msgid "Type the doctor’s name"
 msgstr ""
 
 msgid ""
@@ -3669,6 +3861,9 @@ msgid ""
 "times they were written with."
 msgstr ""
 
+msgid "Which patient is this IPD bill for?"
+msgstr ""
+
 msgid "Which patient is this bill for?"
 msgstr ""
 
@@ -3772,6 +3967,9 @@ msgid "chart day"
 msgstr ""
 
 msgid "code"
+msgstr ""
+
+msgid "day"
 msgstr ""
 
 msgid "days"
@@ -3878,6 +4076,9 @@ msgstr ""
 msgid "night"
 msgstr ""
 
+msgid "no rate on the card yet"
+msgstr ""
+
 msgid "not applicable"
 msgstr ""
 
@@ -3950,6 +4151,9 @@ msgstr ""
 msgid "results"
 msgstr ""
 
+msgid "room rent"
+msgstr ""
+
 msgid "scale 2"
 msgstr ""
 
@@ -3980,6 +4184,9 @@ msgstr ""
 msgid "the queue"
 msgstr ""
 
+msgid "then"
+msgstr ""
+
 msgid "three times a day"
 msgstr ""
 
@@ -3999,6 +4206,9 @@ msgid "to now"
 msgstr ""
 
 msgid "twice a day"
+msgstr ""
+
+msgid "type its rate on the line"
 msgstr ""
 
 msgid "usable"

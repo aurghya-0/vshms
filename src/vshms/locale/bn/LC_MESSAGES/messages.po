@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:41+0530\n"
+"POT-Creation-Date: 2026-12-06 15:10+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -92,6 +92,13 @@ msgstr ""
 "রাখুন; পরে সেটিংস ফাইলে সব বদলানো যায়।"
 
 msgid ""
+"A particular or room not in use leaves the bill screen; bills already "
+"made still name it."
+msgstr ""
+"যে খাত বা ঘর ব্যবহারে নেই, তা বিলের পর্দা থেকে সরে যায়; আগে তৈরি বিলে "
+"তার নাম থেকে যায়।"
+
+msgid ""
 "A patient appears here as soon as a token is issued. Register a new "
 "patient, or search for one who is already on file, to issue the first "
 "token."
@@ -107,6 +114,9 @@ msgstr ""
 
 msgid "A prescription is needed for"
 msgstr ""
+
+msgid "A room charge: on every bill, a rate for each room"
+msgstr "ঘরের চার্জ: প্রতিটি বিলে, প্রতিটি ঘরের আলাদা হার"
 
 msgid ""
 "A sale cannot be edited. If something was wrong, take the medicine back "
@@ -156,8 +166,18 @@ msgstr "হিসাব"
 msgid "Actions"
 msgstr "কাজ"
 
+msgid "Add"
+msgstr "যোগ করুন"
+
 msgid "Add a charge"
 msgstr "চার্জ যোগ করুন"
+
+msgid ""
+"Add a charge: type a few letters, like O2 or ECG. Enter on an empty box "
+"moves on."
+msgstr ""
+"চার্জ যোগ করুন: কয়েকটি অক্ষর লিখুন, যেমন O2 বা ECG। খালি বাক্সে Enter "
+"চাপলে এগিয়ে যাবে।"
 
 msgid "Add a medicine"
 msgstr ""
@@ -167,6 +187,9 @@ msgstr "ওষুধ বা সামগ্রী যোগ করুন"
 
 msgid "Add a medicine: name, generic name or barcode"
 msgstr ""
+
+msgid "Add a room category"
+msgstr "ঘরের শ্রেণি যোগ করুন"
 
 msgid "Add a service"
 msgstr "পরিষেবা যোগ করুন"
@@ -243,6 +266,11 @@ msgstr "স্টকে যোগ করুন"
 msgid "Add ward"
 msgstr "ওয়ার্ড যোগ করুন"
 
+msgid ""
+"Added to a bill when given: type a few letters of the name on the bill "
+"screen."
+msgstr "দেওয়া হলে বিলে যোগ হয়: বিলের পর্দায় নামের কয়েকটি অক্ষর লিখুন।"
+
 msgid "Address"
 msgstr "ঠিকানা"
 
@@ -258,6 +286,9 @@ msgstr "ভর্তি"
 msgid "Admission no."
 msgstr "ভর্তি নং"
 
+msgid "Admission time"
+msgstr "ভর্তির সময়"
+
 msgid "Admissions"
 msgstr "ভর্তিসমূহ"
 
@@ -272,6 +303,12 @@ msgstr "এখানে ভর্তি করুন"
 
 msgid "Admitted"
 msgstr "ভর্তি"
+
+msgid "Admitted on"
+msgstr "ভর্তির তারিখ"
+
+msgid "Admitted to"
+msgstr "ভর্তি হয়েছেন"
 
 msgid "Against purchase order"
 msgstr ""
@@ -330,6 +367,9 @@ msgstr "পরিমাণ (₹)"
 msgid "Amount in words"
 msgstr "কথায় টাকার অঙ্ক"
 
+msgid "Amount received ₹"
+msgstr "প্রাপ্ত টাকা ₹"
+
 msgid "Amount ₹"
 msgstr "টাকার পরিমাণ ₹"
 
@@ -338,6 +378,9 @@ msgstr "প্রশাসক মডিউল থেকে এটি চাল�
 
 msgid "An administrator changes these in Settings → Staff."
 msgstr "এগুলি অ্যাডমিনিস্ট্রেটর সেটিংস → স্টাফ-এ বদলান।"
+
+msgid "An administrator fills in Settings, Tariff card first."
+msgstr "প্রথমে অ্যাডমিন সেটিংসে ট্যারিফ কার্ড পূরণ করবেন।"
 
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr "৩০ মিনিটের বেশি আগের ভর্তি ম্যানেজারকেই লিখতে হবে।"
@@ -487,6 +530,9 @@ msgstr "চালু বেড"
 msgid "Bill"
 msgstr "বিল"
 
+msgid "Bill amount"
+msgstr "বিলের টাকা"
+
 msgid "Bill another patient"
 msgstr "অন্য রোগীর বিল করুন"
 
@@ -576,8 +622,17 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Cancel the bill"
+msgstr "বিল বাতিল করুন"
+
 msgid "Cancel this admission"
 msgstr "এই ভর্তি বাতিল করুন"
+
+msgid "Cancel this bill"
+msgstr "এই বিল বাতিল করুন"
+
+msgid "Cancel this bill? It stays on record, marked cancelled."
+msgstr "এই বিল বাতিল করবেন? এটি বাতিল চিহ্নিত হয়ে রেকর্ডে থেকে যাবে।"
 
 msgid "Cancelled"
 msgstr "বাতিল"
@@ -613,6 +668,9 @@ msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
 msgstr "হার বদলালে তা এখন থেকে হওয়া চার্জে লাগবে। আগে তৈরি বিলে পুরোনো হার থাকবে।"
+
+msgid "Charged"
+msgstr "কীভাবে চার্জ"
 
 msgid "Charges"
 msgstr "চার্জ"
@@ -870,6 +928,9 @@ msgstr "ভর্তির তারিখ"
 msgid "Date of birth"
 msgstr "জন্ম তারিখ"
 
+msgid "Date of the move"
+msgstr "স্থানান্তরের তারিখ"
+
 msgid "Date taken"
 msgstr "নেওয়ার তারিখ"
 
@@ -884,6 +945,9 @@ msgstr "পরের দিন"
 
 msgid "Day before"
 msgstr "আগের দিন"
+
+msgid "Days"
+msgstr "দিন"
 
 msgid "Death"
 msgstr "মৃত্যু"
@@ -921,11 +985,17 @@ msgstr "ছুটির স্লিপ"
 msgid "Discharge this patient?"
 msgstr "এই রোগীকে ছুটি দেবেন?"
 
+msgid "Discharge time"
+msgstr "ছুটির সময়"
+
 msgid "Discharged"
 msgstr "ছুটি"
 
 msgid "Discharged normally"
 msgstr "স্বাভাবিক ছুটি"
+
+msgid "Discharged on"
+msgstr "ছুটির তারিখ"
 
 msgid "Discharged, not billed"
 msgstr "ছুটি হয়েছে, বিল হয়নি"
@@ -997,6 +1067,9 @@ msgstr "নমুনা ফাইল ডাউনলোড করুন"
 msgid "Drain"
 msgstr "ড্রেন"
 
+msgid "Dressing"
+msgstr "ড্রেসিং"
+
 msgid "Dressing set"
 msgstr "ড্রেসিং সেট"
 
@@ -1020,6 +1093,9 @@ msgstr "ডুপ্লিকেট কপি"
 
 msgid "Each person can change their own."
 msgstr "প্রত্যেকে নিজের ভাষা বদলাতে পারেন।"
+
+msgid "Each time"
+msgstr "প্রতিবার"
 
 msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
 msgstr ""
@@ -1131,6 +1207,9 @@ msgstr ""
 
 msgid "Expiry of"
 msgstr ""
+
+msgid "Extras"
+msgstr "অতিরিক্ত চার্জ"
 
 msgid "Families often share a phone, so this is only a note."
 msgstr "পরিবারে প্রায়ই একটি ফোন ভাগ করা হয়, তাই এটি শুধু একটি বার্তা।"
@@ -1475,6 +1554,9 @@ msgstr "আজ গ্রহণ/নির্গমন"
 msgid "ICU"
 msgstr "ICU"
 
+msgid "ICU or similar (no GST on room rent)"
+msgstr "আইসিইউ বা অনুরূপ (ঘর ভাড়ায় জিএসটি নেই)"
+
 msgid "IPD FINAL BILL"
 msgstr "আইপিডি চূড়ান্ত বিল"
 
@@ -1498,6 +1580,9 @@ msgstr "পাওয়া গেলে অনুগ্রহ করে উপ�
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "রোগী আগে এসে থাকলে ভর্তির আসল তারিখ ও সময় দিন।"
+
+msgid "Import"
+msgstr "আমদানি করুন"
 
 msgid "Import a CSV file"
 msgstr "CSV ফাইল আমদানি করুন"
@@ -1544,6 +1629,9 @@ msgid ""
 msgstr ""
 "প্রিন্ট ডায়ালগে স্কেল ১০০% বেছে নিন (\"পেজে ফিট\" নয়) এবং হেডার ও ফুটার"
 " বন্ধ করুন।"
+
+msgid "In use"
+msgstr "ব্যবহারে"
 
 msgid "Indent"
 msgstr ""
@@ -1899,8 +1987,14 @@ msgstr "অন্য বেডে সরান"
 msgid "Move to another store"
 msgstr ""
 
+msgid "Moved to"
+msgstr "স্থানান্তর"
+
 msgid "Moved to another bed"
 msgstr "অন্য বেডে সরানো হয়েছিল"
+
+msgid "Moved to another room"
+msgstr "অন্য ঘরে স্থানান্তর"
 
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
@@ -2015,6 +2109,9 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "Next IPD bill"
+msgstr "পরের আইপিডি বিল"
 
 msgid "Next field"
 msgstr "পরের ঘর"
@@ -2322,6 +2419,11 @@ msgstr "অফলাইন"
 msgid "Offline since %(when)s"
 msgstr "%(when)s থেকে অফলাইন"
 
+msgid ""
+"On every bill, at the rate of the patient’s room. Leave a rate blank if "
+"that room has no such charge."
+msgstr "প্রতিটি বিলে, রোগীর ঘরের হারে। যে ঘরে এই চার্জ নেই, তার হার ফাঁকা রাখুন।"
+
 msgid "On hand"
 msgstr ""
 
@@ -2331,11 +2433,25 @@ msgstr "অক্সিজেনে"
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "এই কম্পিউটারে VSHMS ফোল্ডারে টার্মিনাল খুলে চালান:"
 
+msgid "Once a stay"
+msgstr "ভর্তিতে একবার"
+
 msgid "One bill on the discharge day"
 msgstr "ছুটির দিনে একটি বিল"
 
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr "ছুটির দিনে একটিই বিল (ছোট হাসপাতালে সাধারণ)"
+
+msgid ""
+"One line per particular. Columns: Particular, Charged (once a stay, per "
+"day or each time), then one column per room category for room charges, "
+"and Rate for extras. Rooms and particulars not on the card are added; "
+"those already on it get the rates in the file."
+msgstr ""
+"প্রতিটি খাতের এক লাইন। কলাম: Particular, Charged (once a stay, per day বা"
+" each time), তারপর ঘরের চার্জের জন্য প্রতিটি ঘরের শ্রেণির একটি কলাম, আর "
+"অতিরিক্তের জন্য Rate। কার্ডে না থাকা ঘর ও খাত যোগ হয়; যেগুলো আগে থেকে "
+"আছে সেগুলো ফাইলের হার পায়।"
 
 msgid ""
 "One row per batch. The first line names the columns. Start from the "
@@ -2479,6 +2595,9 @@ msgstr "ব্যথা"
 msgid "Pain (0–10)"
 msgstr "ব্যথা (0–10)"
 
+msgid "Particular"
+msgstr "খাত"
+
 msgid "Particulars"
 msgstr "বিবরণ"
 
@@ -2523,6 +2642,9 @@ msgstr "পরিশোধকারী"
 
 msgid "Payment"
 msgstr "পেমেন্ট"
+
+msgid "Per day"
+msgstr "প্রতিদিন"
 
 msgid "Pharmacist"
 msgstr "ফার্মাসিস্ট"
@@ -2604,6 +2726,9 @@ msgstr "রোগীর কার্ড প্রিন্ট করুন"
 msgid "Print receipt (80 mm)"
 msgstr "রসিদ প্রিন্ট করুন (৮০ মিমি)"
 
+msgid "Print the bill"
+msgstr "বিল ছাপুন"
+
 msgid "Print the discharge slip"
 msgstr "ছুটির স্লিপ ছাপুন"
 
@@ -2615,6 +2740,9 @@ msgstr "প্রিন্ট করা হয়েছে"
 
 msgid "Printed on bills, receipts and cards."
 msgstr "বিল, রসিদ ও কার্ডে ছাপা হয়।"
+
+msgid "Private room"
+msgstr "প্রাইভেট ঘর"
 
 msgid "Pulse"
 msgstr "নাড়ি"
@@ -2732,6 +2860,9 @@ msgstr "বাতিল"
 msgid "Reg. No."
 msgstr "নিবন্ধন নং"
 
+msgid "Register a new patient"
+msgstr "নতুন রোগী নথিভুক্ত করুন"
+
 msgid "Register a patient"
 msgstr "রোগী নিবন্ধন করুন"
 
@@ -2772,6 +2903,9 @@ msgstr "সরান"
 
 msgid "Remove line"
 msgstr "লাইন সরান"
+
+msgid "Remove this move"
+msgstr "এই স্থানান্তর সরান"
 
 msgid "Removes stock from use. You can void it from the card."
 msgstr ""
@@ -2833,6 +2967,17 @@ msgstr "ঘর"
 msgid "Room air"
 msgstr "ঘরের বাতাস"
 
+msgid "Room category in use"
+msgstr "ব্যবহারে থাকা ঘরের শ্রেণি"
+
+msgid "Room charges"
+msgstr "ঘরের চার্জ"
+
+msgid ""
+"Room charges come from the room category and the days. Change a quantity "
+"if it was less."
+msgstr "ঘরের চার্জ ঘরের শ্রেণি ও দিন থেকে হিসাব হয়। কম হলে পরিমাণ বদলান।"
+
 msgid "Route"
 msgstr ""
 
@@ -2866,6 +3011,9 @@ msgstr "PIN সেভ করে সাইন ইন করুন"
 msgid "Save and issue token"
 msgstr "সংরক্ষণ করে টোকেন দিন"
 
+msgid "Save and make the IPD bill"
+msgstr "সংরক্ষণ করে IPD বিল তৈরি করুন"
+
 msgid "Save bill"
 msgstr "বিল সংরক্ষণ করুন"
 
@@ -2892,6 +3040,15 @@ msgstr "হার সংরক্ষণ করুন"
 
 msgid "Save settings"
 msgstr "সেটিংস সংরক্ষণ করুন"
+
+msgid "Save the bill"
+msgstr "বিল সংরক্ষণ করুন"
+
+msgid "Save the card"
+msgstr "কার্ড সংরক্ষণ করুন"
+
+msgid "Save this bill?"
+msgstr "এই বিল সংরক্ষণ করবেন?"
 
 msgid "Save, dispense or accept"
 msgstr "সেভ করুন, ওষুধ দিন বা গ্রহণ করুন"
@@ -2943,6 +3100,13 @@ msgstr "মোবাইল, নাম বা UHID দিয়ে খুঁজ�
 
 msgid "Search by mobile, name or UHID."
 msgstr "মোবাইল, নাম বা UHID দিয়ে খুঁজুন।"
+
+msgid ""
+"Search by mobile, name or UHID. Not registered yet? Alt+N registers them "
+"and comes back here."
+msgstr ""
+"মোবাইল, নাম বা UHID দিয়ে খুঁজুন। এখনও নথিভুক্ত নন? Alt+N চাপলে নথিভুক্ত "
+"হয়ে এখানেই ফিরবেন।"
 
 msgid "Search items"
 msgstr "সামগ্রী খুঁজুন"
@@ -3126,6 +3290,9 @@ msgid ""
 "role code or username); change one of them."
 msgstr ""
 
+msgid "Something else"
+msgstr "অন্য কিছু"
+
 msgid "Something else (type it below)"
 msgstr "অন্য কিছু (নিচে লিখুন)"
 
@@ -3149,6 +3316,18 @@ msgstr ""
 
 msgid "Start bill"
 msgstr "বিল শুরু করুন"
+
+msgid "Start from the usual list"
+msgstr "সাধারণ তালিকা দিয়ে শুরু করুন"
+
+msgid ""
+"Start from the usual rooms and particulars (General, Semi-private, "
+"Deluxe, ICU; admission, bed, nursing, O2, ECG and the like), then type in"
+" your own rates. Or add your own with Alt+R and Alt+C."
+msgstr ""
+"সাধারণ ঘর ও খাত (জেনারেল, সেমি-প্রাইভেট, ডিলাক্স, আইসিইউ; ভর্তি, বেড, "
+"নার্সিং, O2, ECG ইত্যাদি) দিয়ে শুরু করুন, তারপর নিজের হার লিখুন। অথবা "
+"Alt+R ও Alt+C দিয়ে নিজের যোগ করুন।"
 
 msgid "Start with the default settings"
 msgstr "ডিফল্ট সেটিংসে চালু করুন"
@@ -3312,6 +3491,9 @@ msgstr "হ্যান্ডওভার নিয়েছেন"
 msgid "Taking patients"
 msgstr "রোগী দেখছেন"
 
+msgid "Tariff card"
+msgstr "ট্যারিফ কার্ড"
+
 msgid "Temperature"
 msgstr "তাপমাত্রা"
 
@@ -3429,8 +3611,18 @@ msgstr ""
 "ফার্মেসি কাউন্টার, স্টক ও কেনাকাটা। রিসেপশন, ওপিডি ও আইপিডি বন্ধ হয়ে "
 "যায়।"
 
+msgid ""
+"The price list for IPD bills. A rate changed here applies to bills made "
+"from now on; bills already made keep their rates."
+msgstr ""
+"আইপিডি বিলের মূল্য তালিকা। এখানে বদলানো হার এখন থেকে তৈরি বিলে খাটে; আগের"
+" বিলের হার একই থাকে।"
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
+
+msgid "The stay"
+msgstr "ভর্তি"
 
 msgid ""
 "The stock already on the shelves, one batch at a time. A medicine picked "
@@ -3439,11 +3631,20 @@ msgstr ""
 "তাকে আগে থেকে থাকা স্টক, একবারে একটি ব্যাচ। তালিকা থেকে বাছা ওষুধ একই "
 "সঙ্গে VSHMS-এ যোগ হয়।"
 
+msgid "The tariff card has no rooms yet"
+msgstr "ট্যারিফ কার্ডে এখনও কোনো ঘর নেই"
+
+msgid "The tariff card is empty"
+msgstr "ট্যারিফ কার্ড খালি"
+
 msgid "The two PINs are not the same."
 msgstr ""
 
 msgid "The ward sees this reason."
 msgstr ""
+
+msgid "The whole amount"
+msgstr "পুরো টাকা"
 
 msgid "Then reload this page and sign in."
 msgstr "তারপর এই পেজটি আবার খুলুন এবং সাইন ইন করুন।"
@@ -3514,6 +3715,9 @@ msgstr "টিক দিয়েছেন"
 
 msgid "Time"
 msgstr "সময়"
+
+msgid "Time of the move"
+msgstr "স্থানান্তরের সময়"
 
 msgid "Time taken"
 msgstr "নেওয়ার সময়"
@@ -3599,6 +3803,9 @@ msgstr ""
 
 msgid "Type a whole number of minutes from 1 to 480."
 msgstr "১ থেকে ৪৮০-র মধ্যে মিনিটের পূর্ণ সংখ্যা লিখুন।"
+
+msgid "Type the doctor’s name"
+msgstr "ডাক্তারের নাম লিখুন"
 
 msgid ""
 "Type the name printed on the box. Set the GST rate, HSN code and drug "
@@ -3792,6 +3999,9 @@ msgid ""
 "times they were written with."
 msgstr ""
 
+msgid "Which patient is this IPD bill for?"
+msgstr "এই আইপিডি বিল কোন রোগীর?"
+
 msgid "Which patient is this bill for?"
 msgstr "এই বিল কোন রোগীর জন্য?"
 
@@ -3900,6 +4110,9 @@ msgstr ""
 msgid "code"
 msgstr "কোড"
 
+msgid "day"
+msgstr "দিন"
+
 msgid "days"
 msgstr "দিন"
 
@@ -4004,6 +4217,9 @@ msgstr "সকাল"
 msgid "night"
 msgstr "রাত"
 
+msgid "no rate on the card yet"
+msgstr "কার্ডে এখনও হার নেই"
+
 msgid "not applicable"
 msgstr "প্রযোজ্য নয়"
 
@@ -4076,6 +4292,9 @@ msgstr "ফল"
 msgid "results"
 msgstr "ফল"
 
+msgid "room rent"
+msgstr "ঘর ভাড়া"
+
 msgid "scale 2"
 msgstr "স্কেল 2"
 
@@ -4106,6 +4325,9 @@ msgstr ""
 msgid "the queue"
 msgstr "সারি"
 
+msgid "then"
+msgstr "তারপর"
+
 msgid "three times a day"
 msgstr "দিনে তিনবার"
 
@@ -4126,6 +4348,9 @@ msgstr "থেকে এখন পর্যন্ত"
 
 msgid "twice a day"
 msgstr "দিনে দুবার"
+
+msgid "type its rate on the line"
+msgstr "লাইনে তার হার লিখুন"
 
 msgid "usable"
 msgstr "ব্যবহারযোগ্য"
@@ -4268,6 +4493,9 @@ msgstr "বছর"
 
 #~ msgid "Record count"
 #~ msgstr ""
+
+#~ msgid "Room category"
+#~ msgstr "ঘরের শ্রেণি"
 
 #~ msgid "Save MRP"
 #~ msgstr "এমআরপি সেভ করুন"

@@ -57,6 +57,12 @@ REGISTRY: tuple[Module, ...] = (
         "Admissions, the bed board, inpatient charges, deposits and bills. Set up the wards and "
         "beds first.", "/ipd", on_by_default=False,
     ),
+    Module(
+        "ipdbill", "IPD billing",
+        "Inpatient bills from the tariff card: the room, the dates and the charges given, "
+        "without wards or beds. Fill in Settings, Tariff card first.", "/ipd-bills/new",
+        requires=("opd",), on_by_default=False,
+    ),
     Module("lab", "Laboratory", "Test orders and results.", "/", available=False),
 )  # fmt: skip
 BY_CODE = {m.code: m for m in REGISTRY}

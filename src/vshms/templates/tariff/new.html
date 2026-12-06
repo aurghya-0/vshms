@@ -1,0 +1,118 @@
+{#- The IPD bill from the tariff card (vshms.ui.tariff_routes): the stay (room, dates), the room
+    charges worked out from it, extras added by typing, then the money. The server prices every
+    line again from the card when the bill is saved; this screen only shows the sums as you go. -#}
+{% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% set unit_words = {'stay': _('Once a stay'), 'day': _('Per day'), 'use': _('Each time')} %}
+{% block title %}{{ _('IPD bill') }}{% endblock %}
+{% block back %}/menu{% endblock %}
+{% block keys %}
+{{ key('F4', _('Add a charge'), focus='extra-q') }}
+{{ key('Alt+M', _('Moved to another room'), click="$dispatch('add-move')") }}
+{{ key('F5', _('Save the bill'), form='stay-form', primary=True) }}
+{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('IPD bill') }}</h1><p>{{ patient.name }} · {{ patient.age_label }} · {{ patient.sex }} · {{ patient.uhid }}</p></div>
+{{ flash('', problem) }}
+{% if not card.rooms %}
+<div class="empty"><h2>{{ _('The tariff card has no rooms yet') }}</h2>
+  <p>{{ _('An administrator fills in Settings, Tariff card first.') }}</p></div>
+{% else %}
+<form id="stay-form" method="post" action="/ipd-bills/new" novalidate data-ask="{{ _('Save this bill?') }}"
+      x-data="stayBill" data-card="{{ card_json }}" data-lines="{{ values.lines_json or '' }}"
+      data-moves="{{ values.moves_json or '' }}" data-doctors="{{ doctors|tojson|forceescape }}"
+      data-unit-words="{{ unit_words|tojson|forceescape }}" @add-move.window="addMove()">
+  <input type="hidden" name="uhid" value="{{ patient.uhid }}">
+  <section class="sheet sheet--part">
+    <div class="sheet__head"><div><b>{{ _('The stay') }}</b></div><div class="hint"><span x-show="days" x-text="days + ' ' + (days === 1 ? '{{ _('day') }}' : '{{ _('days') }}')"></span> <span class="err" x-text="daysProblem"></span></div></div>
+    <div class="grid">
+      <div class="field c6"><label for="room_id">{{ _('Admitted to') }} <span class="req">*</span></label>
+        <select id="room_id" class="input" name="room_id" x-model="room" @change="changed()" autofocus>
+          {% for r in card.rooms %}<option value="{{ r.id }}" {{ 'selected' if values.room_id == r.id }}>{{ r.name }}</option>{% endfor %}
+        </select></div>
+      <div class="field c6"><label for="doctor">{{ _('Doctor') }}</label>
+        <div class="combo" @click.outside="doctorOpen = false">
+          <input id="doctor" class="input" name="doctor" x-model="doctor" value="{{ values.doctor or '' }}" autocomplete="off" role="combobox" aria-controls="doctor-list" :aria-expanded="doctorMatches.length > 0"
+                 @input="doctorOpen = true; doctorPick = 0" @keydown="doctorKeys($event)" @blur="doctorOpen = false" placeholder="{{ _('Type the doctor’s name') }}">
+          <ul id="doctor-list" class="suggest" role="listbox" x-show="doctorMatches.length > 0" x-cloak>
+            <template x-for="(d, j) in doctorMatches" :key="d"><li role="option" :aria-selected="j === doctorPick" @mousedown.prevent="chooseDoctor(d)" x-text="d"></li></template>
+          </ul>
+        </div></div>
+      <div class="field c6"><label for="in_day">{{ _('Admitted on') }} <span class="req">*</span></label>
+        <div class="when"><input id="in_day" class="input" type="date" name="in_day" value="{{ values.in_day or '' }}" min="2000-01-01" x-ref="inDay" @change="changed()">
+        <input class="input" type="time" name="in_time" value="{{ values.in_time }}" x-ref="inTime" @change="changed()" aria-label="{{ _('Admission time') }}"></div></div>
+      <div class="field c6"><label for="out_day">{{ _('Discharged on') }} <span class="req">*</span></label>
+        <div class="when"><input id="out_day" class="input" type="date" name="out_day" value="{{ values.out_day }}" min="2000-01-01" x-ref="outDay" @change="changed()">
+        <input class="input" type="time" name="out_time" value="{{ values.out_time }}" x-ref="outTime" @change="changed()" aria-label="{{ _('Discharge time') }}"></div></div>
+    </div>
+    <div class="moves">
+      <template x-for="(m, i) in moves" :key="m.key">
+        <div class="moves__row">
+          <label :for="'move-room-' + i">{{ _('Moved to') }}</label>
+          <select class="input" :id="'move-room-' + i" name="move_room" x-model="m.room" @change="changed()">
+            {% for r in card.rooms %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}
+          </select>
+          <div class="when"><input class="input" type="date" name="move_day" x-model="m.day" min="2000-01-01" @change="changed()" aria-label="{{ _('Date of the move') }}">
+            <input class="input" type="time" name="move_time" x-model="m.time" @change="changed()" aria-label="{{ _('Time of the move') }}"></div>
+          <button type="button" class="btn btn--sm" @click="removeMove(i)" aria-label="{{ _('Remove this move') }}">{{ icon('x') }}</button>
+        </div>
+      </template>
+      <button type="button" class="btn btn--sm" @click="addMove()">{{ icon('plus') }}{{ _('Moved to another room') }}<kbd class="kbd">Alt+M</kbd></button>
+    </div>
+  </section>
+
+  <section class="sheet sheet--part" style="margin-top: 12px">
+    <div class="sheet__head"><div><b>{{ _('Charges') }}</b></div><div class="hint">{{ _('Room charges come from the room category and the days. Change a quantity if it was less.') }}</div></div>
+    <div class="table-wrap"><table class="table lines" data-no-grid>
+      <thead><tr><th scope="col" class="slno">{{ _('Sl. No.') }}</th><th scope="col">{{ _('Particular') }}</th><th scope="col">{{ _('Charged') }}</th><th scope="col" class="num">{{ _('Qty') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th><th scope="col"><span class="visually-hidden">{{ _('Remove') }}</span></th></tr></thead>
+      <tbody>
+        <template x-for="(line, i) in lines" :key="i">
+          <tr>
+            <td class="slno" x-text="i + 1"></td>
+            <td><b x-text="line.name"></b><span class="hint" x-show="!line.other && line.rate === null"> · {{ _('no rate on the card yet') }}</span>
+              <input type="hidden" name="line_charge" :value="line.charge"><input type="hidden" name="line_name" :value="line.name"><input type="hidden" name="line_room" :value="line.roomId || ''"></td>
+            <td x-text="unitWords[line.unit] || ''"></td>
+            <td class="num"><input class="input input--num qty" name="line_qty" x-model="line.qty" inputmode="numeric" autocomplete="off" data-col-nav data-enter-to="extra-q" :aria-label="'{{ _('Quantity') }} ' + line.name"></td>
+            <td class="num"><template x-if="line.other"><input class="input input--num" name="line_rate" x-model="line.rateText" inputmode="decimal" autocomplete="off" data-enter-to="extra-q" :aria-label="'{{ _('Rate ₹') }} ' + line.name"></template>
+              <template x-if="!line.other"><span><input type="hidden" name="line_rate" value=""><span x-text="line.rate === null ? '' : money(line.rate)"></span></span></template></td>
+            <td class="num" x-text="money(amount(line))"></td>
+            <td><button type="button" class="btn btn--sm" @click="remove(i)" :aria-label="'{{ _('Remove') }} ' + line.name">{{ icon('x') }}</button></td>
+          </tr>
+        </template>
+      </tbody>
+    </table></div>
+    <div class="combo" style="margin-top: 8px; max-width: 560px" @click.outside="q = ''">
+      <div class="search" style="max-width: none">{{ icon('search') }}
+        <label class="visually-hidden" for="extra-q">{{ _('Add a charge') }}</label>
+        <input id="extra-q" class="input" type="search" x-model="q" @keydown="keys($event)" autocomplete="off" role="combobox" aria-controls="extra-list" :aria-expanded="q !== ''" placeholder="{{ _('Add a charge: type a few letters, like O2 or ECG. Enter on an empty box moves on.') }}">
+      </div>
+      <ul id="extra-list" class="suggest" role="listbox" x-show="q.trim() !== ''" x-cloak>
+        <template x-for="(m, j) in matches" :key="m.id">
+          <li role="option" :aria-selected="j === pick" @mousedown.prevent="add(m)"><b x-text="m.name"></b> <span class="hint" x-text="(unitWords[m.unit] || '') + (m.rate === null ? '' : ' · ₹' + money(m.rate))"></span></li>
+        </template>
+        <li role="option" :aria-selected="pick === matches.length" @mousedown.prevent="add(null)"><span>{{ _('Something else') }}:</span> <b x-text="q.trim()"></b> <span class="hint">{{ _('type its rate on the line') }}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sheet sheet--part stay-foot" style="margin-top: 12px">
+    <div class="stay-foot__fields">
+      <div class="field"><label for="discount">{{ _('Discount ₹') }}</label><input id="discount" class="input input--num" name="discount" x-model="discount" value="{{ values.discount or '' }}" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mode">{{ _('Paid by') }}</label><select id="mode" class="input" name="mode">{% for m in modes %}<option value="{{ m }}" {{ 'selected' if values.mode == m }}>{{ _(m) }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="received">{{ _('Amount received ₹') }}</label><input id="received" class="input input--num" name="received" value="{{ values.received or '' }}" inputmode="decimal" autocomplete="off" placeholder="{{ _('The whole amount') }}"></div>
+    </div>
+    <div class="stay-foot__sums">
+      <dl class="sums">
+        <div><dt>{{ _('Charges') }}</dt><dd x-text="'₹' + money(subtotal)"></dd></div>
+        <div x-show="discountPaise"><dt>{{ _('Discount') }}</dt><dd x-text="'− ₹' + money(discountPaise)"></dd></div>
+        <div x-show="gst"><dt>{{ _('GST on room rent') }}</dt><dd x-text="'₹' + money(gst)"></dd></div>
+        <div class="sums__total"><dt>{{ _('Bill amount') }}</dt><dd x-text="'₹' + money(net)"></dd></div>
+      </dl>
+      <button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save the bill') }}</button>
+    </div>
+  </section>
+</form>
+{% endif %}
+{% endblock %}

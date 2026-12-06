@@ -39,6 +39,12 @@ SCOPE: dict[str, str] = {
     "billing_invoice_void": HOSPITAL,
     "billing_payment": HOSPITAL,
     "billing_day_closing": HOSPITAL,  # a manager anywhere sees every computer's closing
+    # IPD bills from the tariff card (no wards or beds)
+    "tariff_room": HOSPITAL,
+    "tariff_charge": HOSPITAL,
+    "tariff_room_rate": HOSPITAL,
+    "tariff_stay_bill": HOSPITAL,
+    "tariff_stay_move": HOSPITAL,
     # IPD
     "ipd_policy": HOSPITAL,
     "ipd_ward": HOSPITAL,

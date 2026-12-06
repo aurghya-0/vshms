@@ -1,0 +1,78 @@
+{#- Settings → Tariff card (vshms.ui.tariff_routes): the hospital's IPD price list as it is
+    printed on the card: room charges as a grid of rooms, then the extras. One form, F5 saves. -#}
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_dialog.html" import dialog_form with context %}
+{% macro rupees_field(p) -%}{% if p is not none %}{{ p // 100 }}{% if p % 100 %}.{{ '%02d' % (p % 100) }}{% endif %}{% endif %}{%- endmacro %}
+{% set unit_words = {'stay': _('Once a stay'), 'day': _('Per day'), 'use': _('Each time')} %}
+{% block title %}{{ _('Tariff card') }}{% endblock %}
+{% block back %}/menu{% endblock %}
+{% block keys %}
+{% if not card.empty %}{{ key('F5', _('Save the card'), form='card-form', primary=True) }}{% endif %}
+{{ key('Alt+R', _('Add a room category'), click="openDialog('room')") }}
+{{ key('Alt+C', _('Add a charge'), click="openDialog('charge')") }}
+{{ key('Alt+I', _('Import a CSV file'), click="openDialog('import')") }}
+{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Tariff card') }}</h1><p>{{ _('The price list for IPD bills. A rate changed here applies to bills made from now on; bills already made keep their rates.') }}</p></div>
+{{ flash(done, problem) }}
+
+{% if card.empty %}
+<div class="empty">
+  <h2>{{ _('The tariff card is empty') }}</h2>
+  <p>{{ _('Start from the usual rooms and particulars (General, Semi-private, Deluxe, ICU; admission, bed, nursing, O2, ECG and the like), then type in your own rates. Or add your own with Alt+R and Alt+C.') }}</p>
+  <form method="post" action="/settings/tariff/start"><button class="btn btn--primary" type="submit" autofocus>{{ icon('plus') }}{{ _('Start from the usual list') }}</button></form>
+</div>
+{% else %}
+<form id="card-form" method="post" action="/settings/tariff" novalidate>
+<section class="sheet sheet--part">
+  <div class="sheet__head"><div><b>{{ _('Room charges') }}</b><br><span class="hint">{{ _('On every bill, at the rate of the patient’s room. Leave a rate blank if that room has no such charge.') }}</span></div></div>
+  <div class="table-wrap"><table class="table tariff" data-no-grid>
+    <thead><tr><th scope="col">{{ _('Particular') }}</th><th scope="col">{{ _('Charged') }}</th>
+      {% for r in card.rooms %}<th scope="col" class="num">{{ r.name }}{% if r.icu and 'icu' not in r.name.lower() %} <span class="hint">{{ _('ICU') }}</span>{% endif %} ₹</th>{% endfor %}
+      <th scope="col">{{ _('In use') }}</th></tr></thead>
+    <tbody>{% for c in card.room_charges %}<tr{% if not c.active %} class="row--off"{% endif %}>
+      <td><b>{{ c.name }}</b>{% if c.room_rent %} <span class="hint">{{ _('room rent') }}</span>{% endif %}</td><td>{{ unit_words[c.unit] }}</td>
+      {% for r in card.rooms %}<td class="num"><input class="input input--num" name="r_{{ c.id }}_{{ r.id }}" value="{{ rupees_field(card.rate(c.id, r.id)) }}" inputmode="decimal" autocomplete="off" aria-label="{{ c.name }}, {{ r.name }} (₹)"></td>{% endfor %}
+      <td><label class="check"><input type="checkbox" name="on" value="{{ c.id }}" {{ 'checked' if c.active }}><span class="visually-hidden">{{ c.name }} {{ _('In use') }}</span></label></td>
+    </tr>{% endfor %}</tbody>
+    <tfoot><tr><td colspan="2">{{ _('Room category in use') }}</td>
+      {% for r in card.rooms %}<td class="num"><label class="check"><input type="checkbox" name="on" value="{{ r.id }}" {{ 'checked' if r.active }}><span class="visually-hidden">{{ r.name }} {{ _('In use') }}</span></label></td>{% endfor %}<td></td></tr></tfoot>
+  </table></div>
+</section>
+
+<section class="sheet sheet--part" style="margin-top: 16px">
+  <div class="sheet__head"><div><b>{{ _('Extras') }}</b><br><span class="hint">{{ _('Added to a bill when given: type a few letters of the name on the bill screen.') }}</span></div></div>
+  <div class="table-wrap"><table class="table tariff" data-no-grid>
+    <thead><tr><th scope="col">{{ _('Particular') }}</th><th scope="col">{{ _('Charged') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col">{{ _('In use') }}</th></tr></thead>
+    <tbody>{% for c in card.extras %}<tr{% if not c.active %} class="row--off"{% endif %}>
+      <td><b>{{ c.name }}</b></td><td>{{ unit_words[c.unit] }}</td>
+      <td class="num"><input class="input input--num" name="x_{{ c.id }}" value="{{ rupees_field(c.rate_paise) }}" inputmode="decimal" autocomplete="off" aria-label="{{ c.name }} (₹)"></td>
+      <td><label class="check"><input type="checkbox" name="on" value="{{ c.id }}" {{ 'checked' if c.active }}><span class="visually-hidden">{{ c.name }} {{ _('In use') }}</span></label></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="sheet__foot">{{ _('A particular or room not in use leaves the bill screen; bills already made still name it.') }}</div>
+</section>
+<p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save the card') }}</button></p>
+</form>
+{% endif %}
+
+{% call dialog_form('import', _('Import a CSV file'), '/settings/tariff/import', ok=_('Import'), files=True, wide=True) %}
+  <div class="field"><label for="tariff_file">{{ _('CSV file') }} <span class="req">*</span></label><input id="tariff_file" class="input" type="file" name="file" accept=".csv,text/csv"></div>
+  <p class="hint">{{ _('One line per particular. Columns: Particular, Charged (once a stay, per day or each time), then one column per room category for room charges, and Rate for extras. Rooms and particulars not on the card are added; those already on it get the rates in the file.') }}</p>
+  <pre class="hint">Particular,Charged,General,ICU,Rate
+Bed charges,per day,1500,4000,
+ECG,each time,,,250</pre>
+{% endcall %}
+{% call dialog_form('room', _('Add a room category'), '/settings/tariff/rooms', ok=_('Add')) %}
+  <div class="field"><label for="room_name">{{ _('Name') }} <span class="req">*</span></label><input id="room_name" class="input" name="name" autocomplete="off" placeholder="{{ _('Private room') }}"></div>
+  <label class="check"><input type="checkbox" name="icu" value="1"> {{ _('ICU or similar (no GST on room rent)') }}</label>
+{% endcall %}
+{% call dialog_form('charge', _('Add a charge'), '/settings/tariff/charges', ok=_('Add')) %}
+  <div class="field"><label for="charge_name">{{ _('Name') }} <span class="req">*</span></label><input id="charge_name" class="input" name="name" autocomplete="off" placeholder="{{ _('Dressing') }}"></div>
+  <div class="field"><label for="charge_unit">{{ _('Charged') }}</label><select id="charge_unit" class="input" name="unit">{% for u in units %}<option value="{{ u.value }}" {{ 'selected' if u.value == 'use' }}>{{ unit_words[u.value] }}</option>{% endfor %}</select></div>
+  <label class="check"><input type="checkbox" name="per_room" value="1"> {{ _('A room charge: on every bill, a rate for each room') }}</label>
+{% endcall %}
+{% endblock %}

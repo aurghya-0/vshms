@@ -104,6 +104,7 @@
             <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
             <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
             <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
+            {% if 'ipdbill' in modules %}<li><a href="/ipd-bills/new" title="{{ _('IPD bill') }}" {% if nav == 'ipdbill' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a></li>{% endif %}
             {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
           </ul>
           {% endif %}
@@ -138,6 +139,7 @@
             <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
             <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
             {% endif %}
+            {% if 'ipdbill' in modules %}<li><a href="/settings/tariff" title="{{ _('Tariff card') }}" {% if nav == 'tariff' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Tariff card') }}</span></a></li>{% endif %}
             {% if 'ipd' in modules %}<li><a href="/settings/nursing" title="{{ _('Nursing') }}" {% if nav == 'nursing-settings' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Nursing') }}</span></a></li>{% endif %}
             {% endif %}
             {% if can_manage_modules %}

@@ -204,7 +204,9 @@ def registration_context(
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
 )
-def new_patient_page(request: Request, store: Desk, name: str = "", mobile: str = "") -> Response:
+def new_patient_page(
+    request: Request, store: Desk, name: str = "", mobile: str = "", then: str = ""
+) -> Response:
     values = {
         "sex": "",
         "age_mode": "age",
@@ -212,7 +214,8 @@ def new_patient_page(request: Request, store: Desk, name: str = "", mobile: str 
         "category": "General",
         "relation": "S/o",
     }
-    values.update({"name": name, "mobile": mobile})
+    then = then if then in AFTER_REGISTERING else ""
+    values.update({"name": name, "mobile": mobile, "then": then})
     return render(request, "patients/new.html", registration_context(store, values, FormErrors()))
 
 
@@ -328,6 +331,10 @@ def validate_patient(
     )
 
 
+# Where registering a patient may lead on to, by name (never a free address: no open redirect).
+AFTER_REGISTERING = {"ipd-bill": "/ipd-bills/new?uhid={uhid}"}
+
+
 @opd.post("/patients", dependencies=[Depends(require_ui("patient.register"))])
 async def register_patient(
     request: Request,
@@ -345,6 +352,10 @@ async def register_patient(
             status_code=422,
         )
     created = store.register(patient, actor_id=user.user_id)
+    after = AFTER_REGISTERING.get(values.get("then", ""))
+    if after:  # registered on the way to another job: straight on to it, no OPD token
+        store.session.commit()
+        return RedirectResponse(after.format(uhid=created.uhid), status_code=303)
     token = (
         store.issue_token(created.uhid, values["doctor"], actor_id=user.user_id)
         if values.get("action") == "token"

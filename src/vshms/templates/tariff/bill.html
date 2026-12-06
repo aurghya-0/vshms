@@ -1,0 +1,43 @@
+{#- A saved IPD bill from the tariff card: what it charged, what was paid, print and cancel. -#}
+{% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% from "partials/_dialog.html" import dialog_form with context %}
+{% set b = sheet.invoice %}
+{% set stay = sheet.stay %}
+{% block title %}{{ _('IPD bill') }} {{ b.number }}{% endblock %}
+{% block back %}/billing/bills{% endblock %}
+{% block keys %}
+{{ key('Alt+P', _('Print the bill'), href='/ipd-bills/' ~ b.id ~ '/print', primary=True) }}
+{% if 'billing.create' in user.permissions %}{{ key('Alt+N', _('Next IPD bill'), href='/ipd-bills/new') }}{% endif %}
+{% if not sheet.cancelled and 'billing.refund' in user.permissions %}{{ key('Alt+X', _('Cancel this bill'), click="openDialog('cancel')") }}{% endif %}
+{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('IPD bill') }} {{ b.number }}{% if sheet.cancelled %} <span class="badge badge--danger">{{ _('Cancelled') }}</span>{% endif %}</h1>
+  <p>{{ sheet.patient.name }} · {{ sheet.patient.uhid }} · {{ b.invoice_date|dmy }}</p></div>
+{{ flash(done, problem) }}
+<dl class="facts" aria-label="{{ _('The stay') }}">
+  <div><dt>{{ _('Room') }}</dt><dd>{{ stay.room_name }}{% for m in sheet.moves %}, {{ _('then') }} {{ m.room_name }} {{ _('from') }} {{ m.moved_at|dmy }} {{ m.moved_at|hm }}{% endfor %}</dd></div>
+  <div><dt>{{ _('Admitted') }}</dt><dd>{{ stay.admitted_at|dmy }} {{ stay.admitted_at|hm }}</dd></div>
+  <div><dt>{{ _('Discharged') }}</dt><dd>{{ stay.discharged_at|dmy }} {{ stay.discharged_at|hm }}</dd></div>
+  <div><dt>{{ _('Days') }}</dt><dd>{{ stay.days }}</dd></div>
+  {% if b.doctor_name %}<div><dt>{{ _('Doctor') }}</dt><dd>{{ b.doctor_name }}</dd></div>{% endif %}
+</dl>
+<section class="sheet" style="margin-top: 12px">
+  <div class="table-wrap"><table class="table" data-no-grid>
+    <thead><tr><th scope="col" class="slno">{{ _('Sl. No.') }}</th><th scope="col">{{ _('Particulars') }}</th><th scope="col" class="num">{{ _('Qty') }}</th><th scope="col" class="num">{{ _('Rate ₹') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th></tr></thead>
+    <tbody>{% for line in sheet.lines %}<tr><td class="slno">{{ loop.index }}</td><td>{{ line.name }}</td><td class="num">{{ line.qty }}</td><td class="num">{{ line.rate_paise|paise }}</td><td class="num">{{ line.amount_paise|paise }}</td></tr>{% endfor %}</tbody>
+    <tfoot>
+      {% if b.discount_paise %}<tr><td></td><td>{{ _('Discount') }}</td><td></td><td></td><td class="num">− {{ b.discount_paise|paise }}</td></tr>{% endif %}
+      {% if stay.gst_paise %}<tr><td></td><td>{{ _('GST on room rent') }}</td><td></td><td></td><td class="num">{{ stay.gst_paise|paise }}</td></tr>{% endif %}
+      <tr><td></td><td><b>{{ _('Total') }}</b></td><td></td><td></td><td class="num"><b>{{ b.net_paise|paise }}</b></td></tr>
+      <tr><td></td><td>{{ _('Received') }}{% for p in sheet.payments %} <span class="hint">· {{ _(p.mode) }}</span>{% endfor %}</td><td></td><td></td><td class="num">{{ sheet.paid_paise|paise }}</td></tr>
+      {% if sheet.due_paise %}<tr><td></td><td><b>{{ _('Balance due') }}</b></td><td></td><td></td><td class="num"><b>{{ sheet.due_paise|paise }}</b></td></tr>{% endif %}
+    </tfoot>
+  </table></div>
+</section>
+{% call dialog_form('cancel', _('Cancel this bill'), '/ipd-bills/' ~ b.id ~ '/cancel', ask=_('Cancel this bill? It stays on record, marked cancelled.'), ok=_('Cancel the bill')) %}
+  <div class="field"><label for="reason">{{ _('Why') }} <span class="req">*</span></label><input id="reason" class="input" name="reason" autocomplete="off"></div>
+{% endcall %}
+{% endblock %}

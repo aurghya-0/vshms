@@ -45,6 +45,7 @@ from vshms.ui.pharmacy_routes import router as pharmacy_ui_router
 from vshms.ui.printing import router as print_router
 from vshms.ui.routes import router as ui_router
 from vshms.ui.stock_routes import router as stock_ui_router
+from vshms.ui.tariff_routes import router as tariff_ui_router
 from vshms.ui.templating import PACKAGE_DIR
 from vshms.ui.ward_routes import router as ward_ui_router
 
@@ -123,6 +124,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(people_ui_router)
     app.include_router(computers_ui_router)
     app.include_router(ward_ui_router)
+    app.include_router(tariff_ui_router)
     app.include_router(ipd_ui_router)
     app.include_router(nursing_ui_router)
     app.include_router(handover_ui_router)

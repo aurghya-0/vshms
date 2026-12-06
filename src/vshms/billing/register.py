@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from vshms.billing.models import Invoice, InvoiceVoid
 from vshms.ipd.models import Admission, IpdBill, IpdVoid
 from vshms.patients.models import Patient
+from vshms.tariff.models import StayBill
 
 LIMIT = 300  # rows shown at once; a narrower range or a search finds the rest
 
@@ -27,7 +28,11 @@ class Row:
 
     @property
     def link(self) -> str:
-        return f"/billing/bills/{self.id}" if self.kind == "opd" else f"/ipd/bills/{self.id}/print"
+        if self.kind == "opd":
+            return f"/billing/bills/{self.id}"
+        if self.kind == "stay":  # an IPD bill from the tariff card
+            return f"/ipd-bills/{self.id}"
+        return f"/ipd/bills/{self.id}/print"
 
 
 @dataclass(frozen=True)
@@ -63,9 +68,10 @@ def bills(
         )
         if typed:
             query = query.where(or_(Invoice.number.ilike(f"%{typed}%"), _matches(typed)))
+        stays = set(session.scalars(select(StayBill.invoice_id)))
         rows += [
-            Row("opd", i.id, i.number, i.invoice_date, p.name, p.uhid, i.net_paise,
-                i.id in cancelled)
+            Row("stay" if i.id in stays else "opd", i.id, i.number, i.invoice_date, p.name,
+                p.uhid, i.net_paise, i.id in cancelled)
             for i, p in session.execute(query.limit(LIMIT + 1))
         ]  # fmt: skip
     if ipd:

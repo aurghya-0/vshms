@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 13:41+0530\n"
+"POT-Creation-Date: 2026-12-06 15:10+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -94,6 +94,13 @@ msgstr ""
 " नंतर सेटिंग्ज फाइलमध्ये सर्व बदलता येते."
 
 msgid ""
+"A particular or room not in use leaves the bill screen; bills already "
+"made still name it."
+msgstr ""
+"वापरात नसलेली बाब किंवा खोली बिलाच्या स्क्रीनवरून जाते; आधी केलेल्या "
+"बिलांत तिचे नाव राहते."
+
+msgid ""
 "A patient appears here as soon as a token is issued. Register a new "
 "patient, or search for one who is already on file, to issue the first "
 "token."
@@ -109,6 +116,9 @@ msgstr ""
 
 msgid "A prescription is needed for"
 msgstr ""
+
+msgid "A room charge: on every bill, a rate for each room"
+msgstr "खोलीचे शुल्क: प्रत्येक बिलावर, प्रत्येक खोलीचा वेगळा दर"
 
 msgid ""
 "A sale cannot be edited. If something was wrong, take the medicine back "
@@ -158,8 +168,18 @@ msgstr "खाते"
 msgid "Actions"
 msgstr "कृती"
 
+msgid "Add"
+msgstr "जोडा"
+
 msgid "Add a charge"
 msgstr "शुल्क जोडा"
+
+msgid ""
+"Add a charge: type a few letters, like O2 or ECG. Enter on an empty box "
+"moves on."
+msgstr ""
+"शुल्क जोडा: काही अक्षरे लिहा, जसे O2 किंवा ECG. रिकाम्या चौकटीत Enter "
+"दाबल्यास पुढे जा."
 
 msgid "Add a medicine"
 msgstr ""
@@ -169,6 +189,9 @@ msgstr "औषध किंवा वस्तू जोडा"
 
 msgid "Add a medicine: name, generic name or barcode"
 msgstr ""
+
+msgid "Add a room category"
+msgstr "खोलीची श्रेणी जोडा"
 
 msgid "Add a service"
 msgstr "सेवा जोडा"
@@ -245,6 +268,11 @@ msgstr "स्टॉकमध्ये जोडा"
 msgid "Add ward"
 msgstr "वॉर्ड जोडा"
 
+msgid ""
+"Added to a bill when given: type a few letters of the name on the bill "
+"screen."
+msgstr "दिल्यावर बिलात जोडले जाते: बिलाच्या स्क्रीनवर नावाची काही अक्षरे लिहा."
+
 msgid "Address"
 msgstr "पत्ता"
 
@@ -260,6 +288,9 @@ msgstr "दाखला"
 msgid "Admission no."
 msgstr "दाखल क्र."
 
+msgid "Admission time"
+msgstr "दाखल होण्याची वेळ"
+
 msgid "Admissions"
 msgstr "दाखले"
 
@@ -274,6 +305,12 @@ msgstr "येथे दाखल करा"
 
 msgid "Admitted"
 msgstr "दाखल"
+
+msgid "Admitted on"
+msgstr "दाखल तारीख"
+
+msgid "Admitted to"
+msgstr "दाखल केले"
 
 msgid "Against purchase order"
 msgstr ""
@@ -332,6 +369,9 @@ msgstr "रक्कम (₹)"
 msgid "Amount in words"
 msgstr "शब्दांत रक्कम"
 
+msgid "Amount received ₹"
+msgstr "मिळालेली रक्कम ₹"
+
 msgid "Amount ₹"
 msgstr "रक्कम ₹"
 
@@ -340,6 +380,9 @@ msgstr "प्रशासक मॉड्यूलमधून हे सुर
 
 msgid "An administrator changes these in Settings → Staff."
 msgstr "हे प्रशासक सेटिंग्ज → स्टाफ मध्ये बदलतात."
+
+msgid "An administrator fills in Settings, Tariff card first."
+msgstr "आधी अॅडमिनने सेटिंग्जमध्ये टॅरिफ कार्ड भरावे."
 
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr "30 मिनिटांपेक्षा जुनी भरती व्यवस्थापकानेच नोंदवावी."
@@ -489,6 +532,9 @@ msgstr "वापरात असलेल्या खाटा"
 msgid "Bill"
 msgstr "बिल"
 
+msgid "Bill amount"
+msgstr "बिलाची रक्कम"
+
 msgid "Bill another patient"
 msgstr "दुसऱ्या रुग्णाचे बिल करा"
 
@@ -578,8 +624,17 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
+msgid "Cancel the bill"
+msgstr "बिल रद्द करा"
+
 msgid "Cancel this admission"
 msgstr "हा दाखला रद्द करा"
+
+msgid "Cancel this bill"
+msgstr "हे बिल रद्द करा"
+
+msgid "Cancel this bill? It stays on record, marked cancelled."
+msgstr "हे बिल रद्द करायचे? ते रद्द म्हणून नोंदीत राहील."
 
 msgid "Cancelled"
 msgstr "रद्द"
@@ -617,6 +672,9 @@ msgid ""
 msgstr ""
 "दर बदलल्यास तो आतापासूनच्या शुल्कांना लागू होतो. आधी केलेल्या बिलांत जुना"
 " दर राहतो."
+
+msgid "Charged"
+msgstr "आकारणी"
 
 msgid "Charges"
 msgstr "शुल्क"
@@ -872,6 +930,9 @@ msgstr "दाखल तारीख"
 msgid "Date of birth"
 msgstr "जन्मतारीख"
 
+msgid "Date of the move"
+msgstr "हलवल्याची तारीख"
+
 msgid "Date taken"
 msgstr "घेतल्याची तारीख"
 
@@ -886,6 +947,9 @@ msgstr "पुढचा दिवस"
 
 msgid "Day before"
 msgstr "मागचा दिवस"
+
+msgid "Days"
+msgstr "दिवस"
 
 msgid "Death"
 msgstr "मृत्यू"
@@ -923,11 +987,17 @@ msgstr "डिस्चार्ज स्लिप"
 msgid "Discharge this patient?"
 msgstr "या रुग्णाला डिस्चार्ज द्यायचा?"
 
+msgid "Discharge time"
+msgstr "डिस्चार्जची वेळ"
+
 msgid "Discharged"
 msgstr "डिस्चार्ज"
 
 msgid "Discharged normally"
 msgstr "सामान्य डिस्चार्ज"
+
+msgid "Discharged on"
+msgstr "डिस्चार्ज तारीख"
 
 msgid "Discharged, not billed"
 msgstr "डिस्चार्ज, बिल नाही"
@@ -999,6 +1069,9 @@ msgstr "नमुना फाइल डाउनलोड करा"
 msgid "Drain"
 msgstr "ड्रेन"
 
+msgid "Dressing"
+msgstr "ड्रेसिंग"
+
 msgid "Dressing set"
 msgstr "ड्रेसिंग सेट"
 
@@ -1022,6 +1095,9 @@ msgstr "डुप्लिकेट प्रत"
 
 msgid "Each person can change their own."
 msgstr "प्रत्येक जण स्वतःची भाषा बदलू शकतो."
+
+msgid "Each time"
+msgstr "प्रत्येक वेळी"
 
 msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
 msgstr ""
@@ -1133,6 +1209,9 @@ msgstr ""
 
 msgid "Expiry of"
 msgstr ""
+
+msgid "Extras"
+msgstr "अतिरिक्त शुल्क"
 
 msgid "Families often share a phone, so this is only a note."
 msgstr "कुटुंबे अनेकदा एकच फोन वापरतात, म्हणून ही केवळ एक सूचना आहे."
@@ -1480,6 +1559,9 @@ msgstr "आज सेवन/उत्सर्जन"
 msgid "ICU"
 msgstr "ICU"
 
+msgid "ICU or similar (no GST on room rent)"
+msgstr "आयसीयू किंवा तत्सम (खोली भाड्यावर जीएसटी नाही)"
+
 msgid "IPD FINAL BILL"
 msgstr "आयपीडी अंतिम बिल"
 
@@ -1503,6 +1585,9 @@ msgstr "सापडल्यास कृपया वरील रुग्ण
 
 msgid "If the patient came in earlier, enter the real date and time of admission."
 msgstr "रुग्ण आधी आला असल्यास दाखल होण्याची खरी तारीख व वेळ टाका."
+
+msgid "Import"
+msgstr "आयात करा"
 
 msgid "Import a CSV file"
 msgstr "CSV फाइल आयात करा"
@@ -1549,6 +1634,9 @@ msgid ""
 msgstr ""
 "प्रिंट डायलॉगमध्ये स्केल १००% निवडा (\"पानात बसवा\" नाही) आणि हेडर-फूटर "
 "बंद करा."
+
+msgid "In use"
+msgstr "वापरात"
 
 msgid "Indent"
 msgstr ""
@@ -1904,8 +1992,14 @@ msgstr "दुसऱ्या खाटेवर हलवा"
 msgid "Move to another store"
 msgstr ""
 
+msgid "Moved to"
+msgstr "हलवले"
+
 msgid "Moved to another bed"
 msgstr "दुसऱ्या खाटेवर हलवले"
+
+msgid "Moved to another room"
+msgstr "दुसऱ्या खोलीत हलवले"
 
 msgid ""
 "Must be someone other than you. A PIN check for this arrives with the "
@@ -2020,6 +2114,9 @@ msgstr ""
 
 msgid "Newest first."
 msgstr ""
+
+msgid "Next IPD bill"
+msgstr "पुढचे आयपीडी बिल"
 
 msgid "Next field"
 msgstr "पुढचा रकाना"
@@ -2325,6 +2422,13 @@ msgstr "ऑफलाइन"
 msgid "Offline since %(when)s"
 msgstr "%(when)s पासून ऑफलाइन"
 
+msgid ""
+"On every bill, at the rate of the patient’s room. Leave a rate blank if "
+"that room has no such charge."
+msgstr ""
+"प्रत्येक बिलावर, रुग्णाच्या खोलीच्या दराने. ज्या खोलीला हे शुल्क नाही "
+"तिचा दर रिकामा ठेवा."
+
 msgid "On hand"
 msgstr ""
 
@@ -2334,11 +2438,25 @@ msgstr "ऑक्सिजनवर"
 msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr "या संगणकावर VSHMS फोल्डरमध्ये टर्मिनल उघडा आणि चालवा:"
 
+msgid "Once a stay"
+msgstr "एका भरतीला एकदा"
+
 msgid "One bill on the discharge day"
 msgstr "डिस्चार्जच्या दिवशी एक बिल"
 
 msgid "One bill on the discharge day (common in small hospitals)"
 msgstr "डिस्चार्जच्या दिवशी एकच बिल (लहान रुग्णालयांत सामान्य)"
+
+msgid ""
+"One line per particular. Columns: Particular, Charged (once a stay, per "
+"day or each time), then one column per room category for room charges, "
+"and Rate for extras. Rooms and particulars not on the card are added; "
+"those already on it get the rates in the file."
+msgstr ""
+"प्रत्येक बाबीसाठी एक ओळ. स्तंभ: Particular, Charged (once a stay, per day"
+" किंवा each time), मग खोलीच्या शुल्कांसाठी प्रत्येक खोली श्रेणीचा एक "
+"स्तंभ, आणि अतिरिक्त शुल्कांसाठी Rate. कार्डवर नसलेल्या खोल्या आणि बाबी "
+"जोडल्या जातात; आधीपासून असलेल्यांना फाइलमधील दर मिळतात."
 
 msgid ""
 "One row per batch. The first line names the columns. Start from the "
@@ -2484,6 +2602,9 @@ msgstr "वेदना"
 msgid "Pain (0–10)"
 msgstr "वेदना (0–10)"
 
+msgid "Particular"
+msgstr "बाब"
+
 msgid "Particulars"
 msgstr "तपशील"
 
@@ -2528,6 +2649,9 @@ msgstr "देणारा"
 
 msgid "Payment"
 msgstr "देयक"
+
+msgid "Per day"
+msgstr "प्रतिदिन"
 
 msgid "Pharmacist"
 msgstr "फार्मासिस्ट"
@@ -2609,6 +2733,9 @@ msgstr "रुग्ण कार्ड प्रिंट करा"
 msgid "Print receipt (80 mm)"
 msgstr "पावती प्रिंट करा (८० मिमी)"
 
+msgid "Print the bill"
+msgstr "बिल छापा"
+
 msgid "Print the discharge slip"
 msgstr "डिस्चार्ज स्लिप छापा"
 
@@ -2620,6 +2747,9 @@ msgstr "प्रिंट केले"
 
 msgid "Printed on bills, receipts and cards."
 msgstr "बिल, पावती आणि कार्डवर छापले जाते."
+
+msgid "Private room"
+msgstr "खाजगी खोली"
 
 msgid "Pulse"
 msgstr "नाडी"
@@ -2739,6 +2869,9 @@ msgstr "नाकारल्या"
 msgid "Reg. No."
 msgstr "नोंदणी क्र."
 
+msgid "Register a new patient"
+msgstr "नवीन रुग्ण नोंदवा"
+
 msgid "Register a patient"
 msgstr "रुग्ण नोंदवा"
 
@@ -2779,6 +2912,9 @@ msgstr "काढा"
 
 msgid "Remove line"
 msgstr "ओळ काढा"
+
+msgid "Remove this move"
+msgstr "हा बदल काढा"
 
 msgid "Removes stock from use. You can void it from the card."
 msgstr ""
@@ -2840,6 +2976,17 @@ msgstr "खोली"
 msgid "Room air"
 msgstr "खोलीतील हवा"
 
+msgid "Room category in use"
+msgstr "वापरातील खोलीची श्रेणी"
+
+msgid "Room charges"
+msgstr "खोलीचे शुल्क"
+
+msgid ""
+"Room charges come from the room category and the days. Change a quantity "
+"if it was less."
+msgstr "खोलीचे शुल्क खोलीची श्रेणी आणि दिवसांवरून ठरते. कमी असल्यास संख्या बदला."
+
 msgid "Route"
 msgstr ""
 
@@ -2873,6 +3020,9 @@ msgstr "PIN सेव्ह करा आणि साइन इन करा"
 msgid "Save and issue token"
 msgstr "जतन करून टोकन द्या"
 
+msgid "Save and make the IPD bill"
+msgstr "जतन करा आणि IPD बिल बनवा"
+
 msgid "Save bill"
 msgstr "बिल जतन करा"
 
@@ -2899,6 +3049,15 @@ msgstr "दर जतन करा"
 
 msgid "Save settings"
 msgstr "सेटिंग्ज जतन करा"
+
+msgid "Save the bill"
+msgstr "बिल जतन करा"
+
+msgid "Save the card"
+msgstr "कार्ड जतन करा"
+
+msgid "Save this bill?"
+msgstr "हे बिल जतन करायचे?"
 
 msgid "Save, dispense or accept"
 msgstr "जतन करा, औषध द्या किंवा स्वीकारा"
@@ -2950,6 +3109,13 @@ msgstr "मोबाईल, नाव किंवा UHID ने शोधा"
 
 msgid "Search by mobile, name or UHID."
 msgstr "मोबाईल, नाव किंवा UHID ने शोधा."
+
+msgid ""
+"Search by mobile, name or UHID. Not registered yet? Alt+N registers them "
+"and comes back here."
+msgstr ""
+"मोबाइल, नाव किंवा UHID ने शोधा. अजून नोंद नाही? Alt+N ने नोंद करा आणि "
+"इथेच परत या."
 
 msgid "Search items"
 msgstr "वस्तू शोधा"
@@ -3131,6 +3297,9 @@ msgid ""
 "role code or username); change one of them."
 msgstr ""
 
+msgid "Something else"
+msgstr "आणखी काही"
+
 msgid "Something else (type it below)"
 msgstr "दुसरे काही (खाली लिहा)"
 
@@ -3154,6 +3323,18 @@ msgstr ""
 
 msgid "Start bill"
 msgstr "बिल सुरू करा"
+
+msgid "Start from the usual list"
+msgstr "नेहमीच्या यादीपासून सुरू करा"
+
+msgid ""
+"Start from the usual rooms and particulars (General, Semi-private, "
+"Deluxe, ICU; admission, bed, nursing, O2, ECG and the like), then type in"
+" your own rates. Or add your own with Alt+R and Alt+C."
+msgstr ""
+"नेहमीच्या खोल्या आणि बाबींपासून (जनरल, सेमी-प्रायव्हेट, डीलक्स, आयसीयू; "
+"दाखल, बेड, नर्सिंग, O2, ECG इ.) सुरू करा, मग तुमचे दर लिहा. किंवा Alt+R "
+"आणि Alt+C ने स्वतःच्या जोडा."
 
 msgid "Start with the default settings"
 msgstr "मूळ सेटिंग्जने सुरू करा"
@@ -3317,6 +3498,9 @@ msgstr "हँडओव्हर घेणारे"
 msgid "Taking patients"
 msgstr "रुग्ण तपासत आहेत"
 
+msgid "Tariff card"
+msgstr "टॅरिफ कार्ड"
+
 msgid "Temperature"
 msgstr "तापमान"
 
@@ -3430,8 +3614,18 @@ msgid ""
 "turned off."
 msgstr "फार्मसी काउंटर, साठा आणि खरेदी. स्वागतकक्ष, ओपीडी आणि आयपीडी बंद होतात."
 
+msgid ""
+"The price list for IPD bills. A rate changed here applies to bills made "
+"from now on; bills already made keep their rates."
+msgstr ""
+"आयपीडी बिलांची दरसूची. येथे बदललेला दर आतापासूनच्या बिलांना लागू होतो; "
+"आधीच्या बिलांचे दर तसेच राहतात."
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टा म्हणजे NEWS2 मध्ये 0 गुण मिळणारी मर्यादा."
+
+msgid "The stay"
+msgstr "भरती"
 
 msgid ""
 "The stock already on the shelves, one batch at a time. A medicine picked "
@@ -3440,11 +3634,20 @@ msgstr ""
 "कपाटांवर आधीच असलेला साठा, एका वेळी एक बॅच. सूचीतून निवडलेले औषध त्याच "
 "वेळी VSHMS मध्ये जोडले जाते."
 
+msgid "The tariff card has no rooms yet"
+msgstr "टॅरिफ कार्डमध्ये अजून खोली नाही"
+
+msgid "The tariff card is empty"
+msgstr "टॅरिफ कार्ड रिकामे आहे"
+
 msgid "The two PINs are not the same."
 msgstr ""
 
 msgid "The ward sees this reason."
 msgstr ""
+
+msgid "The whole amount"
+msgstr "संपूर्ण रक्कम"
 
 msgid "Then reload this page and sign in."
 msgstr "मग हे पान पुन्हा उघडा आणि साइन इन करा."
@@ -3515,6 +3718,9 @@ msgstr "टिक केले"
 
 msgid "Time"
 msgstr "वेळ"
+
+msgid "Time of the move"
+msgstr "हलवल्याची वेळ"
 
 msgid "Time taken"
 msgstr "घेतल्याची वेळ"
@@ -3602,6 +3808,9 @@ msgstr ""
 
 msgid "Type a whole number of minutes from 1 to 480."
 msgstr "1 ते 480 मधील मिनिटांची पूर्ण संख्या लिहा."
+
+msgid "Type the doctor’s name"
+msgstr "डॉक्टरांचे नाव लिहा"
 
 msgid ""
 "Type the name printed on the box. Set the GST rate, HSN code and drug "
@@ -3793,6 +4002,9 @@ msgid ""
 "times they were written with."
 msgstr ""
 
+msgid "Which patient is this IPD bill for?"
+msgstr "हे आयपीडी बिल कोणत्या रुग्णाचे आहे?"
+
 msgid "Which patient is this bill for?"
 msgstr "हे बिल कोणत्या रुग्णासाठी आहे?"
 
@@ -3901,6 +4113,9 @@ msgstr ""
 msgid "code"
 msgstr "कोड"
 
+msgid "day"
+msgstr "दिवस"
+
 msgid "days"
 msgstr "दिवस"
 
@@ -4005,6 +4220,9 @@ msgstr "सकाळी"
 msgid "night"
 msgstr "रात्री"
 
+msgid "no rate on the card yet"
+msgstr "कार्डवर अजून दर नाही"
+
 msgid "not applicable"
 msgstr "लागू नाही"
 
@@ -4077,6 +4295,9 @@ msgstr "निकाल"
 msgid "results"
 msgstr "निकाल"
 
+msgid "room rent"
+msgstr "खोली भाडे"
+
 msgid "scale 2"
 msgstr "स्केल 2"
 
@@ -4107,6 +4328,9 @@ msgstr ""
 msgid "the queue"
 msgstr "रांग"
 
+msgid "then"
+msgstr "नंतर"
+
 msgid "three times a day"
 msgstr "दिवसातून तीनदा"
 
@@ -4127,6 +4351,9 @@ msgstr "पासून आतापर्यंत"
 
 msgid "twice a day"
 msgstr "दिवसातून दोनदा"
+
+msgid "type its rate on the line"
+msgstr "ओळीत त्याचा दर लिहा"
 
 msgid "usable"
 msgstr "वापरण्यायोग्य"
@@ -4268,6 +4495,9 @@ msgstr "वर्षे"
 
 #~ msgid "Record count"
 #~ msgstr ""
+
+#~ msgid "Room category"
+#~ msgstr "खोलीची श्रेणी"
 
 #~ msgid "Save MRP"
 #~ msgstr "एमआरपी जतन करा"
