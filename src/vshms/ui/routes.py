@@ -16,7 +16,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from vshms import __version__
-from vshms.api.deps import enabled_for, require_any_module, require_module
+from vshms.api.deps import DbSession, Now, enabled_for, require_any_module, require_module
+from vshms.billing import closing
 from vshms.billing.services import BillingError
 from vshms.core import modules
 from vshms.core.auth import csrf_token
@@ -84,6 +85,7 @@ def render(
         "modules": enabled_for(request),
         "can_manage_modules": user is not None and "settings.modules" in user.permissions,
         "can_view_bills": user is not None and "billing.view" in user.permissions,
+        "can_close_day": user is not None and "billing.close" in user.permissions,
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
         # Connected to the hospital's cloud sync: staff get passwords, and computers are listed.
         "online": bool(
@@ -134,8 +136,10 @@ def home_context(store: Reception, doctor: str = "", query: str = "") -> dict[st
 @router.get("/", response_class=HTMLResponse)
 def home(
     request: Request,
-    _: Annotated[Principal, Depends(require_ui("patient.view"))],
+    user: Annotated[Principal, Depends(require_ui("patient.view"))],
     store: Desk,
+    db: DbSession,
+    now: Now,
     q: str = "",
     doctor: str = "",
     registered: str = "",
@@ -153,6 +157,9 @@ def home(
         else None
     )
     context["problem"] = problem
+    # With manual closing, whoever may close is reminded of ended days left open on this computer.
+    manual = "billing.close" in user.permissions and closing.policy(db).manual
+    context["unclosed"] = closing.days_to_close(db, now=now) if manual else []
     return render(request, "home.html", context)
 
 

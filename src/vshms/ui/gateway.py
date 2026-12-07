@@ -69,6 +69,8 @@ SECTIONS: tuple[Section, ...] = (
         Item("K", _("Stock in hand"), "/stock", lambda s: s.on("stock")),
         Item("L", _("Bills"), "/billing/bills",
              lambda s: s.on("opd", "ipdbill") and s.may("billing.view")),
+        Item("J", _("Close the day"), "/billing/closing",
+             lambda s: s.on("opd", "ipd", "ipdbill") and s.may("billing.close")),
         Item("G", _("Opening stock"), "/stock/opening/enter",
              lambda s: s.on("stock") and s.may("stock.masters", "stock.adjust")),
         Item("M", _("Medicine list"), "/stock/masters",

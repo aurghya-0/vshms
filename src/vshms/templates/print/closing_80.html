@@ -1,0 +1,19 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _('Closing') }} {{ day|dmy }}{% endblock %}
+{% block page_rule %}@page { size: 80mm {{ page_height_mm }}mm; margin: 0; }{% endblock %}
+{% block heading %}{{ _('Closing') }} {{ day|dmy }} · 80 mm{% endblock %}
+{% block sheet %}
+<article class="sheet sheet--receipt" aria-label="{{ _('Closing') }} {{ day|dmy }}">
+  <div class="c">{% if hospital.name %}<div class="hospital">{{ hospital.name }}</div>{% endif %}</div>
+  <div class="dash"></div>
+  <div class="c" style="font-size: 14px; font-weight: 700">{{ _('DAY CLOSING') }}</div>
+  <div class="dash"></div>
+  {% include "print/_closing_rows.html" %}
+  <div class="dash"></div>
+  {% for e in taken.entries %}
+  <div class="rw"><span>{{ e.at|ist|hm }} {{ e.number }} {{ _(e.mode) }}</span><span class="r">{{ e.amount_paise|paise }}</span></div>
+  {% endfor %}
+  <div class="dash"></div>
+  <div class="c">{{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }} · {{ _('Computer generated') }}</div>
+</article>
+{% endblock %}

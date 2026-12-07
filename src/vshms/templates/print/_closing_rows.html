@@ -1,0 +1,25 @@
+{#- The closing's figures, shared by the 80 mm slip and the A4 page. -#}
+<div class="rw"><span>{{ _('Day') }}</span><span style="font-weight: 700">{{ day|dmy }}</span></div>
+<div class="rw"><span>{{ _('From') }}</span><span>{{ starts|dmy }} {{ starts|hm }}</span></div>
+<div class="rw"><span>{{ _('To') }}</span><span>{{ ends|dmy }} {{ ends|hm }}</span></div>
+<div class="rw"><span>{{ _('Computer') }}</span><span>{{ device }}</span></div>
+<div class="dash"></div>
+<div class="rw"><span>{{ _('Cash') }}</span><span class="r">{{ taken.cash|paise }}</span></div>
+<div class="rw"><span>{{ _('UPI') }}</span><span class="r">{{ taken.upi|paise }}</span></div>
+<div class="rw"><span>{{ _('Card') }}</span><span class="r">{{ taken.card|paise }}</span></div>
+<div class="rw total"><span>{{ _('TOTAL ₹') }}</span><span class="r">{{ taken.net|paise }}</span></div>
+<div class="rw"><span>{{ _('Entries') }}</span><span class="r">{{ taken.entries|length }}</span></div>
+<div class="dash"></div>
+{% if current %}
+  {% if current.automatic %}
+  <div>{{ _('Closed by this computer when the day ended') }}, {{ current.closed_at|ist|dmy }} {{ current.closed_at|ist|hm }}. {{ _('No cash was counted.') }}</div>
+  {% else %}
+  <div class="rw"><span>{{ _('Cash counted') }}</span><span class="r">{{ current.cash_counted_paise|paise }}</span></div>
+  {% if current.difference_paise %}<div class="rw"><span>{{ _('Short') if current.difference_paise < 0 else _('Over') }}</span><span class="r">{{ (current.difference_paise|abs)|paise }}</span></div>{% endif %}
+  {% if current.reason %}<div>{{ _('Reason') }}: {{ current.reason }}</div>{% endif %}
+  <div>{{ _('Closed by') }} {{ who[current.closed_by_id] }}, {{ current.closed_at|ist|dmy }} {{ current.closed_at|ist|hm }}</div>
+  {% endif %}
+  {% if stale %}<div style="font-weight: 700">{{ _('Money was taken or given back after this closing: the totals above are newer than the closing.') }}</div>{% endif %}
+{% else %}
+  <div style="font-weight: 700">{{ _('Not closed yet.') }}</div>
+{% endif %}

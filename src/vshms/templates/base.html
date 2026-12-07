@@ -114,6 +114,7 @@
             {% if 'opd' in modules %}<li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>{% endif %}
             {% if 'ipdbill' in modules %}<li><a href="/ipd-bills/new" title="{{ _('IPD bill') }}" {% if nav == 'ipdbill' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a></li>{% endif %}
             {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
+            {% if can_close_day %}<li><a href="/billing/closing" title="{{ _('Close the day') }}" {% if nav == 'closing' %}aria-current="page"{% endif %}>{{ icon('clock') }}<span>{{ _('Close the day') }}</span></a></li>{% endif %}
           </ul>
           {% endif %}
           {% if 'ipd' in modules %}

@@ -4,8 +4,10 @@ These are the minimal helpers the first screens need. Task B5 in docs/TASKS.md o
 set (with translations) and may move them.
 """
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import ROUND_HALF_UP, Decimal
+
+from vshms.core.clock import INDIA
 
 
 def inr(value: Decimal | int | str | None, places: int = 2) -> str:
@@ -44,6 +46,13 @@ def dmy(value: date | datetime | None) -> str:
 def hm(value: datetime | None) -> str:
     """Time of day as 12-hour 'h:mm AM'."""
     return "" if value is None else value.strftime("%I:%M %p").lstrip("0")
+
+
+def ist(value: datetime | None) -> datetime | None:
+    """A stored moment (UTC, with or without its zone) in Indian time, for showing."""
+    if value is None:
+        return None
+    return (value if value.tzinfo else value.replace(tzinfo=UTC)).astimezone(INDIA)
 
 
 def financial_year(value: date | datetime) -> str:

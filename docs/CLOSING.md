@@ -63,11 +63,15 @@ computer that cancelled it, because that is when and where the money went back.
    closing table, closing again, the permission.
 2. **Done (07-12-2026, part 2a). The 10 pm day and closing by itself:** the setting, the
    background loop (`billing/closing_runner.py`, once a minute), the catch-up of missed days.
-   **Part 2b. The closing screen:** today's entries on this computer with totals by mode, the cash
-   counted, the difference and reason; the printed closing slip (80 mm and A4); the manager's
-   view of every computer's closing for a day.
+   **Done (07-12-2026, part 2b). The closing screen** (`/billing/closing`, `billing.close`;
+   "Close the day" in the menu): this computer's entries for a day with totals by mode, its
+   closing (automatic: "no cash was counted"; by hand: who, the count, the difference and
+   reason), a note when money moved after closing, and the slip on 80 mm or A4. With manual
+   closing, the cash count form, and a reminder of ended days left open on this screen and the
+   home screen. The manager's view of every computer moves to part 3, with `reports.view`.
 3. **Reports** (`reports.view`, new: manager, billing, administrator), each with a date range,
    CSV and print:
+   - every computer's closing for a day (the manager's view);
    - collections by day, mode, computer and source (OPD, IPD);
    - daily census: OPD visits (new and repeat), admissions, discharges, beds occupied;
    - doctor-wise revenue (OPD bills by doctor; IPD charges by admitting doctor);

@@ -1,0 +1,19 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _('Closing') }} {{ day|dmy }}{% endblock %}
+{% block page_rule %}@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }{% endblock %}
+{% block heading %}{{ _('Closing') }} {{ day|dmy }} · A4{% endblock %}
+{% block options %}<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>{% endblock %}
+{% block sheet %}
+<article class="sheet sheet--a4" aria-label="{{ _('Closing') }} {{ day|dmy }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _('DAY CLOSING') }}</strong></div>
+  </header>
+  <div style="max-width: 90mm; margin: 6mm 0">{% include "print/_closing_rows.html" %}</div>
+  <table class="lines">
+    <thead><tr><th>{{ _('Time') }}</th><th>{{ _('What') }}</th><th>{{ _('Number') }}</th><th>{{ _('Mode') }}</th><th class="r">{{ _('Amount ₹') }}</th></tr></thead>
+    <tbody>{% for e in taken.entries %}<tr><td>{{ e.at|ist|dmy }} {{ e.at|ist|hm }}</td><td>{{ _(sources[e.source]) }}</td><td>{{ e.number }}</td><td>{{ _(e.mode) }}</td><td class="r">{{ e.amount_paise|paise }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p style="margin-top: 6mm">{{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }} · {{ _('Computer generated') }}</p>
+</article>
+{% endblock %}
