@@ -1,0 +1,22 @@
+{% extends "print/_frame.html" %}
+{% block title %}{{ _(report.title) }}{% endblock %}
+{% block page_rule %}@page { size: 297mm 210mm; margin: 10mm 10mm 9mm; }{% endblock %}
+{% block heading %}{{ _(report.title) }} · A4{% endblock %}
+{% block options %}<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>{% endblock %}
+{% block sheet %}
+<article class="sheet sheet--a4 sheet--landscape" aria-label="{{ _(report.title) }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _(report.title) }}</strong>{% if report.dated %}{{ first|dmy }}{% if last != first %} {{ _('to') }} {{ last|dmy }}{% endif %}{% endif %}</div>
+  </header>
+  {% if table.rows %}
+  <table class="tbl">
+    <thead><tr>{% for h in table.headings %}<th{% if table.numeric[loop.index0] %} class="r"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in table.rows %}<tr>{% for c in row %}<td{% if table.numeric[loop.index0] %} class="r"{% endif %}>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    {% if table.totals %}<tfoot><tr>{% for c in table.totals %}<td{% if table.numeric[loop.index0] %} class="r"{% endif %}><b>{{ c }}</b></td>{% endfor %}</tr></tfoot>{% endif %}
+  </table>
+  {% else %}<p>{{ _('Nothing to show for these days.') if report.dated else _('Nobody owes anything.') }}</p>{% endif %}
+  {% if table.note %}<p style="margin-top: 4mm">{{ table.note }}</p>{% endif %}
+  <p style="margin-top: 6mm">{{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }} · {{ _('Computer generated') }}</p>
+</article>
+{% endblock %}

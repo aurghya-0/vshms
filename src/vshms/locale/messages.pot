@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:29+0530\n"
+"POT-Creation-Date: 2026-12-07 23:55+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,6 +67,9 @@ msgid ""
 msgstr ""
 
 msgid "A bed category sets the daily charges for every bed in it."
+msgstr ""
+
+msgid "A day with no money on a computer has no closing."
 msgstr ""
 
 msgid ""
@@ -373,6 +376,11 @@ msgstr ""
 msgid "Amount ₹"
 msgstr ""
 
+msgid ""
+"Amounts billed by doctor (billed, not collected). Cancelled bills are "
+"left out."
+msgstr ""
+
 msgid "An administrator can turn it on under Modules."
 msgstr ""
 
@@ -555,6 +563,9 @@ msgid "Bill summary"
 msgstr ""
 
 msgid "Billed by"
+msgstr ""
+
+msgid "Billed ₹"
 msgstr ""
 
 msgid "Billing"
@@ -829,6 +840,9 @@ msgstr ""
 msgid "Closing the day"
 msgstr ""
 
+msgid "Closings"
+msgstr ""
+
 msgid "Cloud relay address (https://...)"
 msgstr ""
 
@@ -842,6 +856,9 @@ msgid "Codes used on two computers"
 msgstr ""
 
 msgid "Collected today"
+msgstr ""
+
+msgid "Collections"
 msgstr ""
 
 msgid "Column"
@@ -933,6 +950,9 @@ msgstr ""
 msgid "DUPLICATE COPY"
 msgstr ""
 
+msgid "Daily census"
+msgstr ""
+
 msgid "Daily work"
 msgstr ""
 
@@ -1020,6 +1040,9 @@ msgstr ""
 msgid "Discharged, not billed"
 msgstr ""
 
+msgid "Discharges"
+msgstr ""
+
 msgid "Discount"
 msgstr ""
 
@@ -1051,6 +1074,9 @@ msgid "Doctor's visit"
 msgstr ""
 
 msgid "Doctor's visit per day (₹)"
+msgstr ""
+
+msgid "Doctor-wise revenue"
 msgstr ""
 
 msgid "Doctors"
@@ -1107,6 +1133,9 @@ msgid "Due"
 msgstr ""
 
 msgid "Duplicate copy"
+msgstr ""
+
+msgid "Each computer's closing for each day, and whether cash was counted."
 msgstr ""
 
 msgid "Each person can change their own."
@@ -1310,6 +1339,9 @@ msgstr ""
 msgid "First start"
 msgstr ""
 
+msgid "First visits"
+msgstr ""
+
 msgid "Fix the highlighted fields and save again."
 msgstr ""
 
@@ -1317,6 +1349,9 @@ msgid ""
 "Fix these rows in the file and import the whole file again: the rows "
 "already imported are refused as repeats, so only the fixed rows are "
 "added."
+msgstr ""
+
+msgid "For"
 msgstr ""
 
 msgid "For a fixed course, like 5 days of an antibiotic"
@@ -1351,6 +1386,9 @@ msgid ""
 "For a stay kept on paper: enter it from the ward register on the "
 "discharge day. Charges, medicines and the final bill follow on the next "
 "page."
+msgstr ""
+
+msgid "For a stay, paid is the deposits kept."
 msgstr ""
 
 msgid ""
@@ -1572,10 +1610,22 @@ msgstr ""
 msgid "IPD bill"
 msgstr ""
 
+msgid "IPD bills"
+msgstr ""
+
 msgid "IPD bills are on each admission."
 msgstr ""
 
+msgid "IPD bills ₹"
+msgstr ""
+
 msgid "IPD chart"
+msgstr ""
+
+msgid "IPD deposits and refunds"
+msgstr ""
+
+msgid "IPD stay"
 msgstr ""
 
 msgid "IV"
@@ -1621,6 +1671,9 @@ msgid "In credit"
 msgstr ""
 
 msgid "In hospital"
+msgstr ""
+
+msgid "In hospital at midnight"
 msgstr ""
 
 msgid "In service"
@@ -1976,6 +2029,9 @@ msgid ""
 "hospital."
 msgstr ""
 
+msgid "Money taken less money given back, by day, computer and what it was for."
+msgstr ""
+
 msgid ""
 "Money was taken or given back after this closing: the totals above are "
 "newer than the closing."
@@ -2173,6 +2229,9 @@ msgstr ""
 msgid "No deposits yet."
 msgstr ""
 
+msgid "No doctor named"
+msgstr ""
+
 msgid "No doctors yet"
 msgstr ""
 
@@ -2286,6 +2345,9 @@ msgstr ""
 msgid "No."
 msgstr ""
 
+msgid "Nobody owes anything."
+msgstr ""
+
 msgid "None"
 msgstr ""
 
@@ -2308,6 +2370,9 @@ msgid "Not closed yet. This computer closes it by itself within a minute."
 msgstr ""
 
 msgid "Not connected"
+msgstr ""
+
+msgid "Not counted"
 msgstr ""
 
 msgid "Not enough stock for"
@@ -2382,10 +2447,16 @@ msgstr ""
 msgid "Nothing matches"
 msgstr ""
 
+msgid "Nothing to show for these days."
+msgstr ""
+
 msgid "Nothing was saved."
 msgstr ""
 
 msgid "Nothing yet. Ask an administrator to give you a role."
+msgstr ""
+
+msgid "Now"
 msgstr ""
 
 msgid "Number"
@@ -2440,6 +2511,14 @@ msgid "OPD token"
 msgstr ""
 
 msgid "OPD visits"
+msgstr ""
+
+msgid ""
+"OPD visits, new patients, admissions, discharges and patients in hospital"
+" at midnight."
+msgstr ""
+
+msgid "OPD ₹"
 msgstr ""
 
 msgid "Occupied"
@@ -2584,6 +2663,9 @@ msgstr ""
 msgid "Output"
 msgstr ""
 
+msgid "Outstanding dues"
+msgstr ""
+
 msgid "Outwards"
 msgstr ""
 
@@ -2594,6 +2676,9 @@ msgid "Overdue"
 msgstr ""
 
 msgid "Overdue after (minutes)"
+msgstr ""
+
+msgid "Owed ₹"
 msgstr ""
 
 msgid "PIN (4 digits)"
@@ -2627,6 +2712,9 @@ msgid "Paid by"
 msgstr ""
 
 msgid "Paid in full"
+msgstr ""
+
+msgid "Paid ₹"
 msgstr ""
 
 msgid "Pain"
@@ -2952,6 +3040,9 @@ msgstr ""
 msgid "Reorder level (units)"
 msgstr ""
 
+msgid "Reports"
+msgstr ""
+
 msgid "Requested"
 msgstr ""
 
@@ -3048,6 +3139,9 @@ msgid "Save and issue token"
 msgstr ""
 
 msgid "Save and make the IPD bill"
+msgstr ""
+
+msgid "Save as CSV"
 msgstr ""
 
 msgid "Save bill"
@@ -3249,6 +3343,9 @@ msgid "Short"
 msgstr ""
 
 msgid "Short by"
+msgstr ""
+
+msgid "Short or over ₹"
 msgstr ""
 
 msgid "Show"
@@ -3590,6 +3687,9 @@ msgstr ""
 msgid "The day ends at"
 msgstr ""
 
+msgid "The day ends at the time set for closing."
+msgstr ""
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr ""
 
@@ -3711,6 +3811,9 @@ msgid ""
 "is not saved here."
 msgstr ""
 
+msgid "This computer, by itself"
+msgstr ""
+
 msgid "This copy of VSHMS is incomplete. Install it again."
 msgstr ""
 
@@ -3721,6 +3824,9 @@ msgid "This is the computer you are using. It will stop syncing."
 msgstr ""
 
 msgid "This looks like a patient already on file"
+msgstr ""
+
+msgid "This month"
 msgstr ""
 
 msgid "This page has expired"
@@ -3977,6 +4083,14 @@ msgstr ""
 msgid "Ward"
 msgstr ""
 
+msgid ""
+"Ward charges are for stays in a bed, under the admitting doctor, by the "
+"day they are for."
+msgstr ""
+
+msgid "Ward charges ₹"
+msgstr ""
+
 msgid "Ward name"
 msgstr ""
 
@@ -4005,6 +4119,11 @@ msgid "What is going on now"
 msgstr ""
 
 msgid "What one pack cost, before GST. Optional."
+msgstr ""
+
+msgid ""
+"What patients owe now: bills not fully paid, and stays whose charges are "
+"more than the deposits kept."
 msgstr ""
 
 msgid "What the file needs"
@@ -4086,6 +4205,9 @@ msgid "Wrong patient, or never stayed"
 msgstr ""
 
 msgid "Yes"
+msgstr ""
+
+msgid "Yesterday"
 msgstr ""
 
 msgid "You cannot do this"

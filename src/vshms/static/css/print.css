@@ -231,6 +231,12 @@ html[data-letterhead="preprinted"] .letterhead {
 .sheet--a4 .grow {
   flex-grow: 1;
 }
+/* A report: A4 on its side, so wide tables fit; rows flow onto further pages. */
+.sheet--landscape {
+  width: 297mm;
+  min-height: 210mm;
+  padding: 10mm;
+}
 .bill-bottom {
   display: flex;
   align-items: flex-start;
@@ -475,6 +481,9 @@ html[data-letterhead="preprinted"] .letterhead {
     width: auto;
     min-height: 276mm;
     padding: 0;
+  }
+  .sheet--a4.sheet--landscape {
+    min-height: 0;
   }
   .sheet--a5 {
     width: auto;

@@ -17,14 +17,14 @@
 
 <section class="panel rx"><div class="rx__body">
   <form method="get" action="/billing/closing" class="grid" style="align-items: end">
-    <div class="field c3"><label for="c-day">{{ _('Day') }}</label>
+    <div class="field c4"><label for="c-day">{{ _('Day') }}</label>
       <input id="c-day" class="input" type="date" name="day" value="{{ day.isoformat() }}" max="{{ today.isoformat() }}"></div>
-    <div class="field c2"><button class="btn" type="submit">{{ _('Show') }}</button></div>
-    <div class="field c7" style="justify-self: end; display: flex; gap: 8px">
-      <a class="btn btn--sm" href="/billing/closing?day={{ prev.isoformat() }}">{{ _('Day before') }}</a>
-      {% if next %}<a class="btn btn--sm" href="/billing/closing?day={{ next.isoformat() }}">{{ _('Day after') }}</a>{% endif %}
-    </div>
+    <div class="field c1"><button class="btn btn--primary" type="submit">{{ _('Show') }}</button></div>
   </form>
+  <div style="display: flex; gap: 8px; margin-top: 8px">
+    <a class="btn btn--sm" href="/billing/closing?day={{ prev.isoformat() }}">{{ _('Day before') }}</a>
+    {% if next %}<a class="btn btn--sm" href="/billing/closing?day={{ next.isoformat() }}">{{ _('Day after') }}</a>{% endif %}
+  </div>
   <p class="hint" style="margin-top: 8px">{{ day|dmy }}: {{ _('from') }} {{ starts|dmy }} {{ starts|hm }} {{ _('to') }} {{ ends|dmy }} {{ ends|hm }}{% if day == today %} · {{ _('still running') }}{% endif %}</p>
 </div></section>
 
@@ -35,7 +35,7 @@
       <a class="btn btn--sm" href="/billing/closing/print?day={{ day.isoformat() }}&paper=a4">{{ icon('printer') }}{{ _('Print A4') }}</a>
     </div></div>
   <div class="table-wrap"><table class="table">
-    <thead><tr><th scope="col">{{ _('Cash ₹') }}</th><th scope="col">{{ _('UPI ₹') }}</th><th scope="col">{{ _('Card ₹') }}</th><th scope="col">{{ _('Total ₹') }}</th><th scope="col">{{ _('Entries') }}</th></tr></thead>
+    <thead><tr><th scope="col" class="num">{{ _('Cash ₹') }}</th><th scope="col" class="num">{{ _('UPI ₹') }}</th><th scope="col" class="num">{{ _('Card ₹') }}</th><th scope="col" class="num">{{ _('Total ₹') }}</th><th scope="col" class="num">{{ _('Entries') }}</th></tr></thead>
     <tbody><tr><td class="num"><b>{{ taken.cash|paise }}</b></td><td class="num">{{ taken.upi|paise }}</td><td class="num">{{ taken.card|paise }}</td><td class="num"><b>{{ taken.net|paise }}</b></td><td class="num">{{ taken.entries|length }}</td></tr></tbody>
   </table></div>
 </section>

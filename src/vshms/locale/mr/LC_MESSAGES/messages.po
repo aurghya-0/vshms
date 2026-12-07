@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:29+0530\n"
+"POT-Creation-Date: 2026-12-07 23:55+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -74,6 +74,9 @@ msgstr ""
 
 msgid "A bed category sets the daily charges for every bed in it."
 msgstr "खाटेचा प्रकार त्यातील प्रत्येक खाटेचे दैनिक शुल्क ठरवतो."
+
+msgid "A day with no money on a computer has no closing."
+msgstr "ज्या दिवशी संगणकावर पैसे आले नाहीत, त्याची क्लोजिंग होत नाही."
 
 msgid ""
 "A doctor who signs in to VSHMS is added under Staff with the Doctor role."
@@ -396,6 +399,13 @@ msgstr "मिळालेली रक्कम ₹"
 msgid "Amount ₹"
 msgstr "रक्कम ₹"
 
+msgid ""
+"Amounts billed by doctor (billed, not collected). Cancelled bills are "
+"left out."
+msgstr ""
+"डॉक्टरनिहाय बिल केलेली रक्कम (बिल केलेली, वसूल नव्हे). रद्द बिले वगळली "
+"आहेत."
+
 msgid "An administrator can turn it on under Modules."
 msgstr "प्रशासक मॉड्यूलमधून हे सुरू करू शकतात."
 
@@ -583,6 +593,9 @@ msgstr "बिलाचा सारांश"
 
 msgid "Billed by"
 msgstr "बिल करणारे"
+
+msgid "Billed ₹"
+msgstr "बिल ₹"
 
 msgid "Billing"
 msgstr "बिलिंग"
@@ -866,6 +879,9 @@ msgstr "अखेरची शिल्लक"
 msgid "Closing the day"
 msgstr "दिवस बंद करणे"
 
+msgid "Closings"
+msgstr "क्लोजिंग"
+
 msgid "Cloud relay address (https://...)"
 msgstr "क्लाउड रिले पत्ता (https://...)"
 
@@ -880,6 +896,9 @@ msgstr ""
 
 msgid "Collected today"
 msgstr "आज जमा"
+
+msgid "Collections"
+msgstr "वसुली"
 
 msgid "Column"
 msgstr "कॉलम"
@@ -970,6 +989,9 @@ msgstr "डुप्लिकेट"
 msgid "DUPLICATE COPY"
 msgstr "डुप्लिकेट प्रत"
 
+msgid "Daily census"
+msgstr "दैनिक गणना"
+
 msgid "Daily work"
 msgstr "रोजचे काम"
 
@@ -1057,6 +1079,9 @@ msgstr "डिस्चार्ज तारीख"
 msgid "Discharged, not billed"
 msgstr "डिस्चार्ज, बिल नाही"
 
+msgid "Discharges"
+msgstr "डिस्चार्ज"
+
 msgid "Discount"
 msgstr "सवलत"
 
@@ -1089,6 +1114,9 @@ msgstr "डॉक्टर भेट"
 
 msgid "Doctor's visit per day (₹)"
 msgstr "डॉक्टर भेट प्रति दिवस (₹)"
+
+msgid "Doctor-wise revenue"
+msgstr "डॉक्टरनिहाय उत्पन्न"
 
 msgid "Doctors"
 msgstr "डॉक्टर"
@@ -1147,6 +1175,9 @@ msgstr ""
 
 msgid "Duplicate copy"
 msgstr "डुप्लिकेट प्रत"
+
+msgid "Each computer's closing for each day, and whether cash was counted."
+msgstr "प्रत्येक दिवशी प्रत्येक संगणकाची क्लोजिंग, आणि रोख मोजली की नाही."
 
 msgid "Each person can change their own."
 msgstr "प्रत्येक जण स्वतःची भाषा बदलू शकतो."
@@ -1353,6 +1384,9 @@ msgstr "या संगणकावर पहिले साइन इन"
 msgid "First start"
 msgstr "पहिली सुरुवात"
 
+msgid "First visits"
+msgstr "पहिली भेट"
+
 msgid "Fix the highlighted fields and save again."
 msgstr "चिन्हांकित रकाने दुरुस्त करा आणि पुन्हा जतन करा."
 
@@ -1364,6 +1398,9 @@ msgstr ""
 "फाइलमध्ये या ओळी दुरुस्त करा आणि संपूर्ण फाइल पुन्हा इम्पोर्ट करा: आधी "
 "इम्पोर्ट झालेल्या ओळी पुनरावृत्ती म्हणून नाकारल्या जातील, म्हणून फक्त "
 "दुरुस्त केलेल्या ओळी जोडल्या जातील."
+
+msgid "For"
+msgstr "कशासाठी"
 
 msgid "For a fixed course, like 5 days of an antibiotic"
 msgstr ""
@@ -1406,6 +1443,9 @@ msgid ""
 msgstr ""
 "कागदावर ठेवलेल्या मुक्कामासाठी: डिस्चार्जच्या दिवशी वॉर्ड रजिस्टरमधून "
 "नोंदवा. शुल्क, औषधे आणि अंतिम बिल पुढील पानावर."
+
+msgid "For a stay, paid is the deposits kept."
+msgstr "दाखल रुग्णासाठी, ठेवलेली अनामत भरलेली रक्कम मानली जाते."
 
 msgid ""
 "For example \"Reception PC\" or \"Ward 2 nurses\". The administrator sees"
@@ -1634,11 +1674,23 @@ msgstr "आयपीडी अंतरिम बिल"
 msgid "IPD bill"
 msgstr "आयपीडी बिल"
 
+msgid "IPD bills"
+msgstr "IPD बिले"
+
 msgid "IPD bills are on each admission."
 msgstr "आयपीडी बिले प्रत्येक दाखल्यावर आहेत."
 
+msgid "IPD bills ₹"
+msgstr "IPD बिले ₹"
+
 msgid "IPD chart"
 msgstr "आयपीडी चार्ट"
+
+msgid "IPD deposits and refunds"
+msgstr "IPD अनामत व परतावा"
+
+msgid "IPD stay"
+msgstr "IPD दाखल"
 
 msgid "IV"
 msgstr "IV"
@@ -1684,6 +1736,9 @@ msgstr "जमा शिल्लक"
 
 msgid "In hospital"
 msgstr "रुग्णालयात"
+
+msgid "In hospital at midnight"
+msgstr "मध्यरात्री दाखल"
 
 msgid "In service"
 msgstr "वापरात"
@@ -2055,6 +2110,9 @@ msgid ""
 "hospital."
 msgstr "रुग्णालयाच्या एका दिवसात या संगणकावर घेतलेले व परत दिलेले पैसे."
 
+msgid "Money taken less money given back, by day, computer and what it was for."
+msgstr "घेतलेले पैसे वजा परत दिलेले पैसे, दिवस, संगणक आणि कशासाठी यानुसार."
+
 msgid ""
 "Money was taken or given back after this closing: the totals above are "
 "newer than the closing."
@@ -2254,6 +2312,9 @@ msgstr ""
 msgid "No deposits yet."
 msgstr "अजून अनामत नाही."
 
+msgid "No doctor named"
+msgstr "डॉक्टरचे नाव नाही"
+
 msgid "No doctors yet"
 msgstr "अजून कोणतेही डॉक्टर नाहीत"
 
@@ -2371,6 +2432,9 @@ msgstr "अजून वॉर्ड नाही. प्रशासक से�
 msgid "No."
 msgstr "क्र."
 
+msgid "Nobody owes anything."
+msgstr "कोणाकडेही काही बाकी नाही."
+
 msgid "None"
 msgstr "काहीही नाही"
 
@@ -2394,6 +2458,9 @@ msgstr "अजून बंद झाले नाही. हा संगणक
 
 msgid "Not connected"
 msgstr "कनेक्ट केलेले नाही"
+
+msgid "Not counted"
+msgstr "मोजले नाही"
 
 msgid "Not enough stock for"
 msgstr ""
@@ -2467,11 +2534,17 @@ msgstr ""
 msgid "Nothing matches"
 msgstr ""
 
+msgid "Nothing to show for these days."
+msgstr "या दिवसांसाठी दाखवण्यासारखे काही नाही."
+
 msgid "Nothing was saved."
 msgstr "काहीही जतन केले नाही."
 
 msgid "Nothing yet. Ask an administrator to give you a role."
 msgstr "अद्याप काही नाही. प्रशासकाला भूमिका देण्यास सांगा."
+
+msgid "Now"
+msgstr "आता"
 
 msgid "Number"
 msgstr "क्रमांक"
@@ -2526,6 +2599,14 @@ msgstr "OPD टोकन"
 
 msgid "OPD visits"
 msgstr "ओपीडी भेटी"
+
+msgid ""
+"OPD visits, new patients, admissions, discharges and patients in hospital"
+" at midnight."
+msgstr "OPD भेटी, नवीन रुग्ण, दाखल, डिस्चार्ज आणि मध्यरात्री दाखल रुग्ण."
+
+msgid "OPD ₹"
+msgstr "OPD ₹"
 
 msgid "Occupied"
 msgstr "व्यापलेली"
@@ -2682,6 +2763,9 @@ msgstr ""
 msgid "Output"
 msgstr "उत्सर्जन"
 
+msgid "Outstanding dues"
+msgstr "थकबाकी"
+
 msgid "Outwards"
 msgstr "जावक"
 
@@ -2693,6 +2777,9 @@ msgstr ""
 
 msgid "Overdue after (minutes)"
 msgstr ""
+
+msgid "Owed ₹"
+msgstr "बाकी ₹"
 
 msgid "PIN (4 digits)"
 msgstr "PIN (४ अंक)"
@@ -2726,6 +2813,9 @@ msgstr "भरण्याची पद्धत"
 
 msgid "Paid in full"
 msgstr "पूर्ण भरले"
+
+msgid "Paid ₹"
+msgstr "भरले ₹"
 
 msgid "Pain"
 msgstr "वेदना"
@@ -3056,6 +3146,9 @@ msgstr ""
 msgid "Reorder level (units)"
 msgstr "पुन्हा मागणी पातळी (एकके)"
 
+msgid "Reports"
+msgstr "अहवाल"
+
 msgid "Requested"
 msgstr ""
 
@@ -3153,6 +3246,9 @@ msgstr "जतन करून टोकन द्या"
 
 msgid "Save and make the IPD bill"
 msgstr "जतन करा आणि IPD बिल बनवा"
+
+msgid "Save as CSV"
+msgstr "CSV म्हणून जतन करा"
 
 msgid "Save bill"
 msgstr "बिल जतन करा"
@@ -3364,6 +3460,9 @@ msgstr "कमी"
 
 msgid "Short by"
 msgstr ""
+
+msgid "Short or over ₹"
+msgstr "कमी किंवा जास्त ₹"
 
 msgid "Show"
 msgstr "दाखवा"
@@ -3715,6 +3814,9 @@ msgstr ""
 msgid "The day ends at"
 msgstr "दिवस संपतो"
 
+msgid "The day ends at the time set for closing."
+msgstr "क्लोजिंगसाठी ठरवलेल्या वेळी दिवस संपतो."
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "सर्व बाबी क्लिअर झाल्यावर डिस्चार्ज स्लिप छापता येते."
 
@@ -3852,6 +3954,9 @@ msgstr ""
 "पुरवठादाराने दिलेला रुग्णालयाचा पासवर्ड टाकतात. तो ऑनलाइन तपासला जातो आणि"
 " येथे सेव्ह होत नाही."
 
+msgid "This computer, by itself"
+msgstr "हा संगणक, आपोआप"
+
 msgid "This copy of VSHMS is incomplete. Install it again."
 msgstr "VSHMS ची ही प्रत अपूर्ण आहे. ती पुन्हा इन्स्टॉल करा."
 
@@ -3863,6 +3968,9 @@ msgstr ""
 
 msgid "This looks like a patient already on file"
 msgstr "हा रुग्ण आधीच नोंदलेला दिसतो"
+
+msgid "This month"
+msgstr "हा महिना"
 
 msgid "This page has expired"
 msgstr "या पानाची मुदत संपली आहे"
@@ -4129,6 +4237,16 @@ msgstr ""
 msgid "Ward"
 msgstr "वॉर्ड"
 
+msgid ""
+"Ward charges are for stays in a bed, under the admitting doctor, by the "
+"day they are for."
+msgstr ""
+"वॉर्ड शुल्क बेडवरील दाखल रुग्णांचे, दाखल करणाऱ्या डॉक्टरच्या नावे, ज्या "
+"दिवसासाठी आहेत त्यानुसार."
+
+msgid "Ward charges ₹"
+msgstr "वॉर्ड शुल्क ₹"
+
 msgid "Ward name"
 msgstr "वॉर्डचे नाव"
 
@@ -4158,6 +4276,13 @@ msgstr "आता काय चालू आहे"
 
 msgid "What one pack cost, before GST. Optional."
 msgstr "एका पॅकची खरेदी किंमत, GST आधी. ऐच्छिक."
+
+msgid ""
+"What patients owe now: bills not fully paid, and stays whose charges are "
+"more than the deposits kept."
+msgstr ""
+"रुग्णांकडे आता बाकी: पूर्ण न भरलेली बिले, आणि ज्या दाखल रुग्णांचे शुल्क "
+"अनामतीपेक्षा जास्त आहे."
 
 msgid "What the file needs"
 msgstr "फाइलमध्ये काय हवे"
@@ -4239,6 +4364,9 @@ msgstr "चुकीचा रुग्ण, किंवा राहिला�
 
 msgid "Yes"
 msgstr "होय"
+
+msgid "Yesterday"
+msgstr "काल"
 
 msgid "You cannot do this"
 msgstr "तुम्ही हे करू शकत नाही"
