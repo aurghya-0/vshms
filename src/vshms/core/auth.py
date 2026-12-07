@@ -43,7 +43,7 @@ CSRF_FIELD = "csrf_token"
 CSRF_DETAIL = "csrf"
 UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 # Checked even with no session cookie: no one is signed in when these are used.
-ALWAYS_CHECKED = frozenset({"/login", "/first-start"})
+ALWAYS_CHECKED = frozenset({"/login", "/login/setup", "/first-start"})
 
 
 class AuthError(Exception):
@@ -368,7 +368,8 @@ async def csrf_protect(request: Request) -> None:
     A browser only attaches a session cookie it already holds, so a request with no session
     cookie has no ambient credential to abuse and is left to the sign-in check, except sign-in
     itself, which is always checked (an attacker must not be able to sign a victim in as someone
-    else), and the first-start questions (a web page must not be able to write this computer's
+    else), the first administrator's setup (a web page must not be able to make one), and the
+    first-start questions (a web page must not be able to write this computer's
     settings).
     """
     if request.method not in UNSAFE_METHODS:

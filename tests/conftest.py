@@ -26,6 +26,19 @@ def no_settings_from_this_computer(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv(key)
 
 
+SAMPLE_BRANDS = Path(__file__).resolve().parent / "fixtures" / "brands.csv.gz"
+
+
+@pytest.fixture(autouse=True)
+def small_medicine_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The shipped generics and five made-up brands, not the quarter of a million shipped
+    brands, which take some seconds to load into each test's database. The shipped brand file
+    has its own test (tests/unit/masters/test_brand_catalogue.py)."""
+    from vshms.masters import catalogue
+
+    monkeypatch.setattr(catalogue, "DATA_FILES", (catalogue.DATA_FILE, SAMPLE_BRANDS))
+
+
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
     """Settings pointing at a throwaway data directory. Never touches ~/.vshms."""

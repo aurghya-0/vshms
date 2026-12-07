@@ -77,6 +77,51 @@ def test_picking_an_entry_fills_composition_unit_and_pack_but_not_tax_or_price(
     assert "From the catalogue" in page and "MRP is entered when stock is received" in page
 
 
+def test_typing_a_brand_lists_it_with_its_composition_and_maker(ui: TestClient) -> None:
+    listed = ui.get("/stock/masters/catalogue", params={"cq": "testoril"}).text
+
+    assert "<b>Testoril LS Syrup</b>" in listed
+    assert "Guaifenesin (50mg/5ml)" in listed and "Other Labs Pvt Ltd" in listed
+
+
+def test_while_the_catalogue_loads_the_suggestions_say_so(ui: TestClient) -> None:
+    with catalogue._loading:
+        listed = ui.get("/stock/masters/catalogue", params={"cq": "testoril"}).text
+        opening = ui.get("/stock/opening/enter/find", params={"q": "testoril"}).text
+
+    assert "still loading" in listed and "Not in the catalogue" not in listed
+    assert "still loading" in opening
+
+
+def test_the_hospitals_own_medicine_is_listed_first_and_not_offered_again(
+    ui: TestClient, app: FastAPI
+) -> None:
+    ui.post("/stock/masters/items", data={
+        "name": "Testoril LS Syrup", "generic_name": "Ambroxol + Levosalbutamol + Guaifenesin",
+        "catalogue_code": "BRAND:4", "unit": "bottle", "pack_size": "1"})  # fmt: skip
+
+    listed = ui.get("/stock/masters/catalogue", params={"cq": "testoril"}).text
+
+    assert "Already in your Medicine list" in listed
+    assert listed.index("Already in your Medicine list") < listed.index("Testoril LS Syrup")
+    assert f'name="pick" value="{entry_id(app, "BRAND", "4")}"' not in listed
+
+
+def test_picking_a_brand_fills_its_name_and_composition(ui: TestClient, app: FastAPI) -> None:
+    picked = entry_id(app, "BRAND", "4")  # Testoril LS Syrup, made up
+
+    page = ui.get("/stock/masters", params={"pick": picked}).text
+
+    assert 'name="name" required autocomplete="off"' in page
+    assert 'value="Testoril LS Syrup"' in page
+    assert (
+        'name="generic_name" autocomplete="off" maxlength="250" value="Ambroxol (30mg/5ml) + '
+        "Levosalbutamol (1mg/5ml) + Guaifenesin (50mg/5ml)" in page
+    )
+    assert 'name="catalogue_code" value="BRAND:4"' in page
+    assert 'id="unit" class="input" name="unit" value="bottle"' in page
+
+
 def test_a_medicine_added_from_the_catalogue_keeps_its_entry_and_brand_name(
     ui: TestClient, app: FastAPI
 ) -> None:

@@ -38,6 +38,7 @@ def _page(
     error: str = "",
     next_url: str = "",
     status_code: int = 200,
+    setup: dict[str, str] | None = None,
 ) -> Response:
     people = auth.people_with_pin(db)
     locked = auth.locked_user_id(request)
@@ -53,6 +54,7 @@ def _page(
         # Online and connected: a person new to this computer signs in with their password.
         "first_signin": bool(request.app.state.settings.online and request.app.state.enrolled),
         "locked_name": next((p.name for p in people if p.user_id == locked), ""),
+        "setup": setup or {},
         "nav": "",
     }  # fmt: skip
     return render(request, "auth/login.html", context, status_code=status_code)
@@ -97,6 +99,40 @@ async def login_pin(request: Request, db: DbSession, now: Now) -> Response:
     db.commit()
     auth.start_session(request, user.id, now)
     return RedirectResponse(next_url, status_code=303)
+
+
+@router.post("/login/setup")
+async def setup_first_admin(request: Request, db: DbSession, now: Now) -> Response:
+    """The installed program's first administrator, made on the sign-in screen: only while no
+    one has been set up on this computer (the same rule as ``vshms create-admin``), and not on
+    a computer connected to the cloud, where people come from the hospital's records."""
+    connected = bool(request.app.state.settings.online and request.app.state.enrolled)
+    if auth.has_users(db) or connected:
+        return RedirectResponse("/login", status_code=303)
+    form = await request.form()
+    values = {key: formparse.text(form, key) for key in ("full_name", "username")}
+    pin, again = formparse.text(form, "pin"), formparse.text(form, "pin_again")
+    problem = ""
+    if not values["full_name"] or not values["username"]:
+        problem = t(request, "Enter the name and a username.")
+    elif not (pin.isascii() and pin.isdigit() and len(pin) == auth.PIN_LENGTH):
+        problem = t(request, "The PIN must be 4 digits.")
+    elif pin != again:
+        problem = t(request, "The two PINs do not match.")
+    if not problem:
+        try:
+            user = auth.create_admin(
+                db, request.app.state.hasher, username=values["username"],
+                full_name=values["full_name"], pin=pin, now=now,
+            )  # fmt: skip
+        except (accounts.AccountError, auth.AuthError) as error:
+            db.rollback()
+            problem = str(error)
+    if problem:
+        return _page(request, db, error=problem, setup=values, status_code=422)
+    db.commit()
+    auth.start_session(request, user.id, now)
+    return RedirectResponse("/", status_code=303)
 
 
 @router.post("/logout")

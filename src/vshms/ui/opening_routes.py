@@ -156,7 +156,7 @@ def _enter_page(
         picked = catalogue.get(db, pick)
     filled = dict(values or {})
     if picked is not None and not values:
-        filled = {"name": picked.composition, "composition": picked.composition,
+        filled = {"name": picked.brand or picked.composition, "composition": picked.composition,
                   "unit": picked.unit, "pack_size": str(picked.pack_size),
                   "catalogue_code": picked.key}  # fmt: skip
     context = {
@@ -187,13 +187,12 @@ def find_medicine(
     _, chosen = _store(db, store)
     items, entries = [], []
     if q.strip() and chosen is not None:
-        found = services.search_items(db, text=q, store_kind=chosen.kind, limit=50)
-        # Names that start with what was typed come before matches on the composition.
-        typed = q.strip().lower()
-        items = sorted(found, key=lambda i: (not i.name.lower().startswith(typed), i.name))[:8]
+        # Names that start with what was typed come before matches on the composition; the
+        # catalogue leaves out what is already a medicine here (it is listed above).
+        items = services.items_like(db, q, store_kind=chosen.kind, limit=8)
         catalogue.ensure_loaded(db, now)
-        entries = catalogue.search(db, q, limit=8)
-    context = {"items": items, "entries": entries, "q": q}
+        entries = catalogue.search(db, q, limit=8, leave_out=services.catalogue_codes_in_use(db))
+    context = {"items": items, "entries": entries, "q": q, "loading": catalogue.loading()}
     return render(request, "stock/_opening_find.html", context)
 
 

@@ -28,7 +28,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 from urllib.parse import urlsplit
 
 import uvicorn
@@ -170,6 +170,19 @@ def window_alive(pid: int) -> bool:
     return True  # pragma: no cover
 
 
+def load_catalogue(app: Any, paths: Any = None) -> None:
+    """Load the medicine catalogue (about a quarter of a million brands, some seconds) so the
+    first search on the Medicine list does not wait for it. Problems are logged, never shown:
+    the first search then loads it instead."""
+    from vshms.masters import catalogue
+
+    try:
+        with app.state.session_factory() as session:
+            catalogue.ensure_loaded(session, datetime.now(UTC), paths)
+    except Exception as error:  # the app works without it; the first search tries again
+        log.warning("the medicine catalogue was not loaded in advance: %s", type(error).__name__)
+
+
 def serve(
     settings: Settings, port: int, first_start_env: Path | None, stopping: EventLike,
     window_pid: int,
@@ -187,6 +200,9 @@ def serve(
         app, host=HOST, port=port, log_level="warning", log_config=None, lifespan="on"
     )
     server = uvicorn.Server(config)
+    threading.Thread(
+        target=load_catalogue, args=(app,), name="vshms-catalogue", daemon=True
+    ).start()
 
     def stop_with_the_window() -> None:
         while not stopping.wait(1.0) and window_alive(window_pid):

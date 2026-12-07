@@ -27,7 +27,10 @@
 <section class="panel">
   <div class="empty">
     <h2>{{ _('No pharmacy store is set up') }}</h2>
-    <p>{{ _('A pharmacy store holds the medicines you sell. Ask the administrator to add one, or load the sample stock with: uv run python -m vshms.stock.demo_seed') }}</p>
+    <p>{{ _('A pharmacy store holds the medicines you sell.') }}</p>
+  {% if can_manage_masters %}<p>{{ _('Add one on the Medicine list, then add its medicines and the stock on the shelves.') }}</p>
+  <p><a class="btn btn--primary" href="/stock/masters?add=store">{{ icon('plus') }}{{ _('Add a store') }}</a></p>
+  {% else %}<p>{{ _('Ask the administrator to add a store on the Medicine list.') }}</p>{% endif %}
   </div>
 </section>
 {% else %}
@@ -40,7 +43,7 @@
           {{ icon('search') }}
           <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
                  data-empty-enter="#patient_name, #bill-summary [type=submit]" data-then-focus="#bill-lines .qty"
-                 placeholder="{{ _('Add a medicine: name, generic name or barcode') }}"
+                 placeholder="{{ _('Add a medicine: name, composition or barcode') }}"
                  hx-get="/pharmacy/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
         </div>
         <div id="suggest" class="suggest suggest--grid" role="listbox" aria-label="{{ _('Medicines') }}"></div>

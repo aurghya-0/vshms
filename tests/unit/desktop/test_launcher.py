@@ -4,6 +4,8 @@ import socket
 from pathlib import Path
 from urllib.request import urlopen
 
+import pytest
+
 from desktop import launcher
 from vshms.config import Settings
 
@@ -166,3 +168,37 @@ def test_f11_switches_full_screen_and_does_nothing_before_the_window_exists() ->
     api.toggle_full_screen()
 
     assert switched == [True]
+
+
+def test_the_catalogue_is_loaded_in_advance_so_the_first_search_does_not_wait(
+    tmp_path: Path,
+) -> None:
+    from sqlalchemy import func, select
+
+    from tests.conftest import SAMPLE_BRANDS
+    from vshms.db import Base
+    from vshms.main import create_app
+    from vshms.masters.models import GenericDrug
+
+    app = create_app(Settings(data_dir=tmp_path))
+    Base.metadata.create_all(app.state.engine)
+
+    launcher.load_catalogue(app, SAMPLE_BRANDS)
+
+    with app.state.session_factory() as session:
+        assert session.scalar(select(func.count()).select_from(GenericDrug)) == 5
+    app.state.engine.dispose()
+
+
+def test_a_catalogue_that_cannot_load_in_advance_is_logged_not_raised(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    from vshms.main import create_app
+
+    app = create_app(Settings(data_dir=tmp_path))  # no tables: the load fails
+
+    launcher.load_catalogue(app, tmp_path / "missing.csv.gz")
+    launcher.load_catalogue(app)
+
+    assert "not loaded in advance" in caplog.text
+    app.state.engine.dispose()

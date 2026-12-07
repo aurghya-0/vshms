@@ -26,6 +26,8 @@ from vshms.ui import formparse
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
 
+SHOWN = 10  # medicines listed under the counter's search box
+
 router = APIRouter(dependencies=[Depends(require_module("pharmacy"))])
 
 Dispenser = Annotated[Principal, Depends(require_ui("pharmacy.dispense"))]
@@ -123,10 +125,17 @@ def item_suggestions(
 ) -> Response:
     stores = pharmacy_stores(db)
     chosen = next((s for s in stores if s.id == store), stores[0] if stores else None)
-    items = search_items(db, text=q, store_kind=StoreKind.PHARMACY, limit=8) if q.strip() else []
+    found = search_items(db, text=q, store_kind=StoreKind.PHARMACY, limit=60) if q.strip() else []
     usable = (
-        queries.usable_by_item(db, chosen.id, [i.id for i in items], today=today) if chosen else {}
+        queries.usable_by_item(db, chosen.id, [i.id for i in found], today=today) if chosen else {}
     )
+    # Searching a composition lists its alternatives: those that can be sold now come first, then
+    # names starting with what was typed.
+    first = q.strip().lower()
+    found.sort(
+        key=lambda i: (usable.get(i.id, 0) <= 0, not i.name.lower().startswith(first), i.name)
+    )
+    items = found[:SHOWN]
     nexts = (
         queries.next_batch_by_item(db, chosen.id, [i.id for i in items], today=today)
         if chosen

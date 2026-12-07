@@ -106,14 +106,111 @@ def test_the_sign_in_page_lists_people_with_a_pin(browser: TestClient) -> None:
     assert 'name="pin1"' in page
 
 
-def test_with_no_users_the_page_says_how_to_set_up(app: FastAPI) -> None:
-    with TestClient(app) as client:
-        from vshms.db import Base
+@pytest.fixture
+def fresh(app: FastAPI, clock: Clock) -> TestClient:
+    """A just-installed computer: the tables exist, no one has been set up."""
+    from vshms.db import Base
 
-        Base.metadata.create_all(app.state.engine)
-        page = client.get("/login").text
+    Base.metadata.create_all(app.state.engine)
+    app.state.hasher = fast_hasher()
+    return TestClient(app, follow_redirects=False)
 
-    assert "vshms create-admin" in page
+
+def set_up(client: TestClient, **form: str):  # type: ignore[no-untyped-def]
+    data = {"full_name": "Owner Test", "username": "owner", "pin": "4821", "pin_again": "4821"}
+    return client.post("/login/setup", data={"csrf_token": page_token(client), **data, **form})
+
+
+def people(app: FastAPI) -> list[tuple[str, list[str]]]:
+    from vshms.core import accounts
+
+    with app.state.session_factory() as session:
+        users = session.scalars(select(accounts.User)).all()
+        return [(u.username, accounts.role_codes_for(session, u.id)) for u in users]
+
+
+def test_with_no_users_the_sign_in_screen_offers_to_set_up_the_first_administrator(
+    fresh: TestClient,
+) -> None:
+    page = fresh.get("/login").text
+
+    assert "Set up the first administrator" in page
+    assert 'action="/login/setup"' in page and "uv run" not in page
+
+
+def test_the_first_administrator_is_made_signed_in_and_audited(
+    app: FastAPI, fresh: TestClient
+) -> None:
+    response = set_up(fresh)
+
+    assert response.status_code == 303 and response.headers["location"] == "/"
+    assert people(app) == [("owner", ["admin"])]
+    assert fresh.get("/account").status_code == 200  # signed in straight away
+    assert ("user.created", '{"role":"admin","via":"setup"}') in events(app)
+
+
+def test_the_first_administrator_signs_in_again_with_the_pin_chosen(
+    app: FastAPI, fresh: TestClient
+) -> None:
+    set_up(fresh)
+    fresh.post("/logout", headers={"X-CSRF-Token": page_token(fresh)})
+    app.state.user_id = people_ids(app)[0]
+
+    response = post_login(fresh, app, PIN_DIGITS)
+
+    assert response.status_code == 303
+
+
+def people_ids(app: FastAPI) -> list[str]:
+    from vshms.core import accounts
+
+    with app.state.session_factory() as session:
+        return list(session.scalars(select(accounts.User.id)))
+
+
+@pytest.mark.parametrize(
+    ("form", "message"),
+    [
+        ({"pin_again": "4822"}, "The two PINs do not match."),
+        ({"pin": "48a1", "pin_again": "48a1"}, "The PIN must be 4 digits."),
+        ({"pin": "482", "pin_again": "482"}, "The PIN must be 4 digits."),
+        ({"full_name": ""}, "Enter the name and a username."),
+        ({"username": ""}, "Enter the name and a username."),
+    ],
+)
+def test_a_first_administrator_with_a_mistake_is_not_made(
+    app: FastAPI, fresh: TestClient, form: dict[str, str], message: str
+) -> None:
+    response = set_up(fresh, **form)
+
+    assert response.status_code == 422 and message in response.text
+    assert people(app) == []
+    assert "Set up the first administrator" in response.text  # the form again, to correct
+
+
+def test_the_setup_form_is_refused_without_the_pages_csrf_token(
+    app: FastAPI, fresh: TestClient
+) -> None:
+    """Another web page must not be able to make an administrator on a fresh install."""
+    fresh.get("/login")
+
+    response = fresh.post("/login/setup", data={
+        "full_name": "Intruder", "username": "x", "pin": "1111", "pin_again": "1111"})  # fmt: skip
+
+    assert response.status_code == 403
+    assert people(app) == []
+
+
+def test_no_second_administrator_can_be_made_once_anyone_is_set_up(
+    app: FastAPI, browser: TestClient
+) -> None:
+    before = people(app)
+
+    response = set_up(browser, username="second")
+
+    assert response.status_code == 303 and response.headers["location"] == "/login"
+    assert people(app) == before
+    assert "Set up the first administrator" not in browser.get("/login").text
 
 
 # ---- PIN sign-in ------------------------------------------------------------------------------

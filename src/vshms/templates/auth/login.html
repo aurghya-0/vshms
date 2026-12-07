@@ -25,12 +25,20 @@
         <p><a class="btn btn--primary" href="/login/first">{{ icon('lock') }}{{ _('Sign in with your password') }}</a></p>
       </div>
       {% elif no_users %}
-      <div class="login__panel">
-        <h1>{{ _('No one has been set up yet') }}</h1>
-        <p class="muted">{{ _('On this computer, open a terminal in the VSHMS folder and run:') }}</p>
-        <p><code>uv run vshms create-admin</code></p>
-        <p class="muted">{{ _('Then reload this page and sign in.') }}</p>
-      </div>
+      <form class="login__panel" method="post" action="/login/setup" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div>
+          <h1>{{ _('Set up the first administrator') }}</h1>
+          <p class="muted">{{ _('No one has been set up on this computer yet. The administrator adds everyone else later, under Settings, Staff.') }}</p>
+        </div>
+        <div class="field"><label for="setup-name">{{ _('Full name') }}</label><input id="setup-name" class="input" name="full_name" value="{{ setup.full_name }}" autocomplete="off" autofocus></div>
+        <div class="field"><label for="setup-username">{{ _('Username') }}</label><input id="setup-username" class="input" name="username" value="{{ setup.username }}" autocomplete="off"></div>
+        <div class="field"><label for="setup-pin">{{ _('4-digit PIN') }}</label><input id="setup-pin" class="input" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        <div class="field"><label for="setup-again">{{ _('The same PIN again') }}</label><input id="setup-again" class="input" name="pin_again" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+          {% if error %}<p class="error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></p>{% endif %}
+        </div>
+        <button class="btn btn--primary" type="submit">{{ icon('lock') }}{{ _('Set up and sign in') }}</button>
+      </form>
       {% else %}
       <form class="login__panel" method="post" action="/login" novalidate x-data>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

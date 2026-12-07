@@ -16,6 +16,7 @@
 {{ key('Alt+I', _('Import opening stock from a CSV file'), href='/stock/opening') }}{% endif %}
 {% endblock %}
 {% block content %}
+{% if open_dialog %}<div hidden x-init="openDialog('{{ open_dialog }}')"></div>{% endif %}
 <div class="page-head"><h1>{{ _('Medicine list') }}</h1><p>{{ total }} {{ _('items') }} · {{ suppliers|length }} {{ _('suppliers') }} · {{ stores|length }} {{ _('stores') }}</p></div>
 {{ flash(done, problem) }}
 <form method="get" action="/stock/masters" class="search listsearch" role="search"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}" autofocus></form>
@@ -42,15 +43,15 @@
              hx-get="/stock/masters/catalogue" hx-trigger="input changed delay:150ms" hx-target="#suggest" hx-sync="this:replace"{% if not picked %} autofocus{% endif %}></div>
     <div id="suggest" class="suggest" role="listbox" aria-label="{{ _('Catalogue medicines') }}">{% if cq.strip() and not picked %}{% include "stock/_catalogue.html" %}{% endif %}</div>
   </div>
-  <p class="hint">{{ _('Government generics from the Jan Aushadhi list and the National List of Essential Medicines 2022. Not listed? Fill in the form below by hand.') }}</p>
+  <p class="hint">{{ _('About 2.5 lakh brands, plus government generics from Jan Aushadhi and the National List of Essential Medicines 2022. Not listed? Fill in the form below by hand.') }}</p>
   {% if picked %}<div class="notice notice--ok" role="status"><div class="notice__body">
-    <p><b>{{ _('From the catalogue') }}:</b> {{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/masters">{{ _('Clear') }}</a></p>
+    <p><b>{{ _('From the catalogue') }}:</b> {% if picked.brand %}{{ picked.brand }} · {% endif %}{{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}{% if picked.maker %} · {{ picked.maker }}{% endif %}. <a href="/stock/masters">{{ _('Clear') }}</a></p>
     <p>{{ _('Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself; MRP is entered when stock is received.') }}</p>
     {% if same %}<p><span class="badge badge--warn">{{ _('Already added') }}</span> {% for i in same %}{{ i.name }} ({{ i.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
   </div></div>{% endif %}
   <div class="grid">
     <input type="hidden" name="catalogue_code" value="{{ picked.key if picked else '' }}">
-    <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ picked.composition if picked else '' }}"{% if picked %} autofocus x-data x-init="$el.focus(); $el.select()"{% endif %}></div>
+    <div class="field c6"><label for="name">{{ _('Medicine name') }} <span class="req">*</span></label><input id="name" class="input" name="name" required autocomplete="off" placeholder="{{ _('As printed on the box, like Crocin 500') }}" value="{{ (picked.brand or picked.composition) if picked else '' }}"{% if picked %} autofocus x-data x-init="$el.focus(); $el.select()"{% endif %}></div>
     <div class="field c6"><label for="generic_name">{{ _('Generic composition') }} <span class="hint">{{ _('required for pharmacy medicines') }}</span></label><input id="generic_name" class="input" name="generic_name" autocomplete="off" maxlength="250" value="{{ picked.composition if picked else '' }}"></div>
     <div class="field c4"><label for="store_kind">{{ _('Kept in') }}</label><select id="store_kind" class="input" name="store_kind"><option value="pharmacy">{{ _('Pharmacy') }}</option><option value="hospital">{{ _('General store') }}</option></select></div>
     <div class="field c4"><label for="unit">{{ _('Unit') }}</label><input id="unit" class="input" name="unit" value="{{ picked.unit if picked else 'tablet' }}" autocomplete="off"><p class="hint">{{ _('tablet, ml, piece …') }}</p></div>

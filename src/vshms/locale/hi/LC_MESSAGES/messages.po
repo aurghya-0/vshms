@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:18+0530\n"
+"POT-Creation-Date: 2026-12-07 22:27+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -56,6 +56,9 @@ msgid ""
 "31-03-2028, or a month such as 03/2028 (read as the last day of the "
 "month)."
 msgstr "31-03-2028, या 03/2028 जैसा महीना (महीने का आख़िरी दिन माना जाता है)।"
+
+msgid "4-digit PIN"
+msgstr "4 अंकों का पिन"
 
 msgid "500 mg, 1 tablet"
 msgstr ""
@@ -108,11 +111,8 @@ msgstr ""
 "टोकन जारी होते ही मरीज़ यहाँ दिखेगा। पहला टोकन जारी करने के लिए नया मरीज़"
 " पंजीकृत करें, या पहले से दर्ज मरीज़ को खोजें।"
 
-msgid ""
-"A pharmacy store holds the medicines you sell. Ask the administrator to "
-"add one, or load the sample stock with: uv run python -m "
-"vshms.stock.demo_seed"
-msgstr ""
+msgid "A pharmacy store holds the medicines you sell."
+msgstr "फ़ार्मेसी स्टोर में वे दवाइयाँ रहती हैं जो आप बेचते हैं।"
 
 msgid "A prescription is needed for"
 msgstr ""
@@ -146,6 +146,14 @@ msgstr "ABHA"
 
 msgid "ABHA number or address"
 msgstr "ABHA नंबर या पता"
+
+msgid ""
+"About 2.5 lakh brands, plus government generics from Jan Aushadhi and the"
+" National List of Essential Medicines 2022. Not listed? Fill in the form "
+"below by hand."
+msgstr ""
+"लगभग 2.5 लाख ब्रांड, साथ में जन औषधि और राष्ट्रीय आवश्यक दवा सूची 2022 की"
+" सरकारी जेनेरिक दवाएँ। सूची में नहीं है? नीचे का फ़ॉर्म हाथ से भरें।"
 
 msgid "About VSHMS"
 msgstr "VSHMS के बारे में"
@@ -187,8 +195,8 @@ msgstr ""
 msgid "Add a medicine or item"
 msgstr "दवा या सामान जोड़ें"
 
-msgid "Add a medicine: name, generic name or barcode"
-msgstr ""
+msgid "Add a medicine: name, composition or barcode"
+msgstr "दवा जोड़ें: नाम, संरचना या बारकोड"
 
 msgid "Add a room category"
 msgstr "कमरे की श्रेणी जोड़ें"
@@ -247,6 +255,13 @@ msgstr "डॉक्टर जोड़ें"
 msgid "Add item"
 msgstr "सामान जोड़ें"
 
+msgid ""
+"Add one on the Medicine list, then add its medicines and the stock on the"
+" shelves."
+msgstr ""
+"Medicine list पर एक स्टोर जोड़ें, फिर उसकी दवाइयाँ और शेल्फ़ पर रखा स्टॉक"
+" जोड़ें।"
+
 msgid "Add shift"
 msgstr "शिफ़्ट जोड़ें"
 
@@ -264,6 +279,9 @@ msgstr ""
 
 msgid "Add to stock"
 msgstr "स्टॉक में जोड़ें"
+
+msgid "Add to the Medicine list and here"
+msgstr "Medicine list में और यहाँ जोड़ें"
 
 msgid "Add ward"
 msgstr "वार्ड जोड़ें"
@@ -357,6 +375,9 @@ msgstr "पहले से भर्ती"
 msgid "Already in VSHMS"
 msgstr "VSHMS में पहले से"
 
+msgid "Already in your Medicine list"
+msgstr "आपकी Medicine list में पहले से है"
+
 msgid "Alternate mobile"
 msgstr "वैकल्पिक मोबाइल"
 
@@ -405,10 +426,8 @@ msgstr "डिब्बे पर छपा नाम, जैसे Crocin 500"
 msgid "As printed: 03/2028 or 31-03-2028"
 msgstr "जैसा छपा है: 03/2028 या 31-03-2028"
 
-msgid ""
-"Ask the administrator to add a store, or load the sample stock with: uv "
-"run python -m vshms.stock.demo_seed"
-msgstr ""
+msgid "Ask the administrator to add a store on the Medicine list."
+msgstr "एडमिनिस्ट्रेटर से Medicine list पर स्टोर जोड़ने को कहें।"
 
 msgid ""
 "Ask the administrator to give you access, or sign in as someone who has "
@@ -1142,6 +1161,9 @@ msgstr "शुरुआती स्टॉक लिखें"
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s का पिन डालें, या किसी और को चुनें।"
 
+msgid "Enter the name and a username."
+msgstr "नाम और यूज़रनेम भरें।"
+
 msgid "Enter the stay"
 msgstr "भर्ती दर्ज करें"
 
@@ -1255,8 +1277,8 @@ msgstr "दवा खोजें"
 msgid "Find an item"
 msgstr "चीज़ खोजें"
 
-msgid "Find an item by name"
-msgstr ""
+msgid "Find by name or composition"
+msgstr "नाम या संरचना से खोजें"
 
 msgid "Find by name, UHID or mobile"
 msgstr "नाम, UHID या मोबाइल से खोजें"
@@ -1398,8 +1420,14 @@ msgstr ""
 msgid "From the catalogue"
 msgstr "सूची से"
 
+msgid "From the medicine catalogue"
+msgstr "दवा कैटलॉग से"
+
 msgid "From the medicine catalogue (adds a new medicine)"
 msgstr "दवा कैटलॉग से (नई दवा जोड़ता है)"
+
+msgid "From the medicine catalogue: picking it adds it to your Medicine list"
+msgstr "दवा कैटलॉग से: चुनने पर यह आपकी Medicine list में जुड़ जाएगी"
 
 msgid "From the other computer"
 msgstr ""
@@ -1472,13 +1500,6 @@ msgstr "यहाँ जाएँ"
 
 msgid "Goods received"
 msgstr "प्राप्त माल"
-
-msgid ""
-"Government generics from the Jan Aushadhi list and the National List of "
-"Essential Medicines 2022. Not listed? Fill in the form below by hand."
-msgstr ""
-"जन औषधि सूची और राष्ट्रीय आवश्यक दवा सूची 2022 की सरकारी जेनेरिक दवाएँ। "
-"सूची में नहीं है? नीचे का फ़ॉर्म हाथ से भरें।"
 
 msgid "Grace period in hours"
 msgstr "छूट अवधि (घंटे)"
@@ -1812,6 +1833,9 @@ msgstr "फिर भी छूट दें"
 
 msgid "Let this person sign in again with their PIN."
 msgstr "इस व्यक्ति को उनके PIN से फिर साइन इन करने दें।"
+
+msgid "Like Paracetamol 500 mg"
+msgstr "जैसे Paracetamol 500 mg"
 
 msgid "Line"
 msgstr "पंक्ति"
@@ -2209,8 +2233,12 @@ msgstr ""
 "अभी किसी के पास PIN नहीं है। इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल "
 "खोलें और इस कमांड से प्रशासक को PIN दें:"
 
-msgid "No one has been set up yet"
-msgstr "अभी तक कोई उपयोगकर्ता नहीं बनाया गया है"
+msgid ""
+"No one has been set up on this computer yet. The administrator adds "
+"everyone else later, under Settings, Staff."
+msgstr ""
+"इस कंप्यूटर पर अभी तक किसी को सेट अप नहीं किया गया है। बाकी सभी को "
+"एडमिनिस्ट्रेटर बाद में Settings, Staff में जोड़ते हैं।"
 
 msgid "No one has signed in on this computer yet"
 msgstr "इस कंप्यूटर पर अभी तक किसी ने साइन इन नहीं किया है"
@@ -2435,9 +2463,6 @@ msgstr ""
 msgid "On oxygen"
 msgstr "ऑक्सीजन पर"
 
-msgid "On this computer, open a terminal in the VSHMS folder and run:"
-msgstr "इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल खोलें और चलाएँ:"
-
 msgid "Once a stay"
 msgstr "एक बार प्रति भर्ती"
 
@@ -2581,6 +2606,9 @@ msgstr "पिन का अंक"
 
 msgid "Pack"
 msgstr "पैक"
+
+msgid "Pack size"
+msgstr ""
 
 msgid "Packs"
 msgstr ""
@@ -3187,6 +3215,12 @@ msgstr ""
 "इन्हें .env फ़ाइल (VSHMS_HOSPITAL_...) में सेट करें और पुनः आरंभ करें। तब"
 " तक ये कागज़ पर नहीं छपेंगे।"
 
+msgid "Set up and sign in"
+msgstr "सेट अप करें और साइन इन करें"
+
+msgid "Set up the first administrator"
+msgstr "पहला एडमिनिस्ट्रेटर सेट अप करें"
+
 msgid "Set up this computer"
 msgstr "यह कंप्यूटर सेट करें"
 
@@ -3524,6 +3558,9 @@ msgstr "यह पिन सही नहीं है। %(left)d प्रय�
 msgid "That PIN is not right. 1 try left."
 msgstr "यह पिन सही नहीं है। 1 प्रयास बाकी है।"
 
+msgid "The PIN must be 4 digits."
+msgstr "पिन 4 अंकों का होना चाहिए।"
+
 msgid "The address must start with https:// and have no spaces."
 msgstr "पता https:// से शुरू होना चाहिए और उसमें खाली जगह नहीं होनी चाहिए।"
 
@@ -3589,6 +3626,9 @@ msgstr ""
 "VSHMS में आइटम कोड, अगर दवा पहले से है। वैकल्पिक; नाम से पहले इसी से "
 "मिलान होता है।"
 
+msgid "The medicine catalogue is still loading. Try again in a few seconds."
+msgstr "दवा कैटलॉग अभी लोड हो रहा है। कुछ सेकंड बाद फिर कोशिश करें।"
+
 msgid ""
 "The name on the box, such as Paracip 500. A medicine already in VSHMS is "
 "matched by this name."
@@ -3628,6 +3668,9 @@ msgstr ""
 "आईपीडी बिलों की दर सूची। यहाँ बदली दर अब से बनने वाले बिलों पर लगती है; "
 "पहले बने बिलों की दरें वही रहती हैं।"
 
+msgid "The same PIN again"
+msgstr "वही पिन फिर से"
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टी वह सीमा है जिसका NEWS2 में अंक 0 है।"
 
@@ -3650,14 +3693,14 @@ msgstr "टैरिफ कार्ड खाली है"
 msgid "The two PINs are not the same."
 msgstr ""
 
+msgid "The two PINs do not match."
+msgstr "दोनों पिन मेल नहीं खाते।"
+
 msgid "The ward sees this reason."
 msgstr ""
 
 msgid "The whole amount"
 msgstr "पूरी राशि"
-
-msgid "Then reload this page and sign in."
-msgstr "फिर इस पेज को दोबारा खोलें और साइन इन करें।"
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4600,4 +4643,46 @@ msgstr "वर्ष"
 
 #~ msgid "Purchase orders"
 #~ msgstr "खरीद आदेश"
+
+#~ msgid "No one has been set up yet"
+#~ msgstr "अभी तक कोई उपयोगकर्ता नहीं बनाया गया है"
+
+#~ msgid "On this computer, open a terminal in the VSHMS folder and run:"
+#~ msgstr "इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल खोलें और चलाएँ:"
+
+#~ msgid "Then reload this page and sign in."
+#~ msgstr "फिर इस पेज को दोबारा खोलें और साइन इन करें।"
+
+#~ msgid ""
+#~ "A pharmacy store holds the medicines "
+#~ "you sell. Ask the administrator to "
+#~ "add one, or load the sample stock"
+#~ " with: uv run python -m "
+#~ "vshms.stock.demo_seed"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Ask the administrator to add a "
+#~ "store, or load the sample stock "
+#~ "with: uv run python -m "
+#~ "vshms.stock.demo_seed"
+#~ msgstr ""
+
+#~ msgid "Add a medicine: name, generic name or barcode"
+#~ msgstr ""
+
+#~ msgid "Find an item by name"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Government generics from the Jan "
+#~ "Aushadhi list and the National List "
+#~ "of Essential Medicines 2022. Not listed?"
+#~ " Fill in the form below by "
+#~ "hand."
+#~ msgstr ""
+#~ "जन औषधि सूची और राष्ट्रीय आवश्यक "
+#~ "दवा सूची 2022 की सरकारी जेनेरिक "
+#~ "दवाएँ। सूची में नहीं है? नीचे का"
+#~ " फ़ॉर्म हाथ से भरें।"
 

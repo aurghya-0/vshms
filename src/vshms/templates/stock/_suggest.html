@@ -1,9 +1,38 @@
-{#- Item suggestions under a search box. A pick posts the whole form to `target` and swaps the lines. -#}
+{#- Item suggestions under a search box. A pick posts the whole form to `target` and swaps the lines.
+    On the goods-received and order screens (vshms.ui.medicine_lookup) the hospital's own medicines
+    come first, then catalogue entries (a pick adds the medicine to the Medicine list too), and
+    last a short form for a medicine that is not listed. A refused addition comes back here. -#}
+{% set entries = entries|default([]) %}
+{% set clear = "if (!event.detail.xhr.getResponseHeader('HX-Retarget')) { document.getElementById('svc-q').value = ''; document.getElementById('suggest').innerHTML = ''; }" %}
+{% if problem|default('') and not can_add|default(false) %}<p class="error" style="padding: 8px 12px">{{ _(problem) }}</p>{% endif %}
+{% if loading|default(false) %}<p class="suggest__group">{{ _('The medicine catalogue is still loading. Try again in a few seconds.') }}</p>{% endif %}
+{% if entries and items %}<p class="suggest__group">{{ _('Already in your Medicine list') }}</p>{% endif %}
 {% for item in items %}
 <button type="button" role="option" hx-post="{{ target }}?add={{ item.id }}" hx-include="#doc-form" hx-target="#doc-lines" hx-swap="outerHTML"
-        hx-on::after-request="document.getElementById('svc-q').value = ''; document.getElementById('suggest').innerHTML = '';">
+        hx-on::after-request="{{ clear }}">
   <span>{{ item.name }}<small>{{ item.generic_name }}{% if item.generic_name %} · {% endif %}{% if item.pack_size > 1 %}{{ _('pack of') }} {{ item.pack_size }} {{ item.unit }}{% else %}{{ item.unit }}{% endif %}</small></span>
 </button>
-{% else %}
-{% if query.strip() %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('No item matches') }} “{{ query }}”.</p>{% endif %}
 {% endfor %}
+{% if entries %}<p class="suggest__group">{{ _('From the medicine catalogue: picking it adds it to your Medicine list') }}</p>{% endif %}
+{% for e in entries %}
+<button type="button" role="option" hx-post="{{ target }}?pick={{ e.id }}" hx-include="#doc-form" hx-target="#doc-lines" hx-swap="outerHTML"
+        hx-on::after-request="{{ clear }}">
+  <span>{% if e.brand %}<b>{{ e.brand }}</b> {% endif %}<small>{{ e.composition }}{% if e.pack %} · {{ e.pack }}{% endif %}{% if e.maker %} · {{ e.maker }}{% endif %}</small></span>
+</button>
+{% endfor %}
+{% if not items and not entries and query.strip() and not loading|default(false) %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('No item matches') }} “{{ query }}”.</p>{% endif %}
+{% if can_add|default(false) %}
+<details class="suggest__new" {{ 'open' if problem|default('') }}>
+  <summary>{{ _('Not listed: add a new medicine by hand') }}</summary>
+  <div id="new-medicine" class="form-grid" @keydown.enter.prevent="$el.querySelector('button').click()">
+    {% if problem|default('') %}<p class="error c12">{{ _(problem) }}</p>{% endif %}
+    {% set v = values|default({}) %}
+    <div class="field c6"><label for="new_name">{{ _('Medicine name') }}</label><input id="new_name" class="input" name="new_name" autocomplete="off" value="{{ v.get('new_name') or query }}"></div>
+    <div class="field c6"><label for="new_composition">{{ _('Generic composition') }}</label><input id="new_composition" class="input" name="new_composition" autocomplete="off" value="{{ v.get('new_composition', '') }}" placeholder="{{ _('Like Paracetamol 500 mg') }}"></div>
+    <div class="field c3"><label for="new_unit">{{ _('Unit') }}</label><input id="new_unit" class="input" name="new_unit" autocomplete="off" value="{{ v.get('new_unit') or 'tablet' }}"></div>
+    <div class="field c3"><label for="new_pack">{{ _('Pack size') }}</label><input id="new_pack" class="input input--num" name="new_pack" inputmode="numeric" value="{{ v.get('new_pack') or '10' }}"></div>
+    <div class="field c6" style="align-self: end"><button type="button" class="btn" hx-post="{{ target }}?pick=new" hx-include="#doc-form, #new-medicine" hx-target="#doc-lines" hx-swap="outerHTML"
+        hx-on::after-request="{{ clear }}">{{ _('Add to the Medicine list and here') }}</button></div>
+  </div>
+</details>
+{% endif %}

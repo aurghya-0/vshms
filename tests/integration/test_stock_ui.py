@@ -11,7 +11,7 @@ from sqlalchemy import select
 from tests.helpers import restrict, signed_in_client
 from vshms.core import modules
 from vshms.db import Base
-from vshms.stock import demo_seed
+from vshms.stock import demo_seed, opening, services
 from vshms.stock.models import (
     Batch,
     Grn,
@@ -125,6 +125,37 @@ def test_overview_without_stores_shows_empty_state(app: FastAPI) -> None:
         response = client.get("/stock")
 
     assert "No store is set up" in response.text
+
+
+@pytest.mark.parametrize("path", ["/stock", "/pharmacy"])
+def test_without_a_store_the_administrator_is_shown_where_to_add_one(
+    app: FastAPI, path: str
+) -> None:
+    """Not a console command: the installed program has no console."""
+    with signed_in_client(app) as client:
+        page = client.get(path).text
+
+    assert 'href="/stock/masters?add=store"' in page
+    assert "uv run" not in page
+
+
+def test_the_add_a_store_button_opens_the_store_box_on_the_medicine_list(app: FastAPI) -> None:
+    with signed_in_client(app) as client:
+        straight = client.get("/stock/masters?add=store").text
+        plain = client.get("/stock/masters").text
+        unknown = client.get("/stock/masters?add=<script>").text
+
+    assert "openDialog('store')\"></div>" in straight
+    assert 'x-init="openDialog' not in plain and 'x-init="openDialog' not in unknown
+
+
+@pytest.mark.parametrize("path", ["/stock", "/pharmacy"])
+def test_without_a_store_others_are_told_to_ask_the_administrator(app: FastAPI, path: str) -> None:
+    with signed_in_client(app, "stock.view", "pharmacy.dispense") as client:
+        page = client.get(path).text
+
+    assert "Ask the administrator to add a store" in page
+    assert "uv run" not in page
 
 
 def test_overview_denied_without_stock_view(app: FastAPI, ui: TestClient) -> None:
@@ -1196,3 +1227,48 @@ def test_a_new_order_and_a_new_indent_are_alt_c(ui: TestClient) -> None:
 
     assert 'href="/stock/orders/new" data-key="Alt+C"' in orders
     assert 'href="/stock/indents/new" data-key="Alt+C"' in indents
+
+
+# ---------------------------------------------------------------- finding by composition
+
+
+def add_brand(app: FastAPI, name: str, composition: str, *, in_stock: bool) -> None:
+    """A brand of a composition the demo stock already has, with or without opening stock."""
+    with app.state.session_factory() as session:
+        pharmacy = session.scalars(select(Store).where(Store.code == "PH1")).one()
+        values = {"name": name, "composition": composition, "unit": "tablet", "pack_size": "10"}
+        if in_stock:
+            opening.enter_line(
+                session, store_id=pharmacy.id, actor_id="tester", now=NOW,
+                values={**values, "batch_no": "T1", "expiry": "12/2027", "quantity": "50",
+                        "mrp": "30"},
+            )  # fmt: skip
+        else:
+            services.create_item(
+                session, code=name[:8].upper(), name=name, store_kind=pharmacy.kind,
+                unit="tablet", generic_name=composition, pack_size=10,
+            )  # fmt: skip
+        session.commit()
+
+
+def test_the_counter_finds_alternatives_by_composition_in_stock_first(
+    app: FastAPI, ui: TestClient
+) -> None:
+    add_brand(app, "Aaa Testol", "Paracetamol 500 mg tablet", in_stock=False)
+    add_brand(app, "Testolo 500", "Paracetamol 500 mg tablet", in_stock=True)
+
+    found = ui.get("/pharmacy/items", params={"q": "paracetamol 500"}).text
+
+    assert "Paracetamol 500 mg tablet" in found and "Testolo 500" in found
+    # What can be sold now comes before what is out of stock, whatever the alphabet says.
+    assert found.index("Testolo 500") < found.index("Aaa Testol")
+    assert "Paracetamol 650" not in found
+
+
+def test_the_stock_list_finds_medicines_by_composition(app: FastAPI, ui: TestClient) -> None:
+    add_brand(app, "Testolo 500", "Paracetamol 500 mg tablet", in_stock=True)
+
+    listed = ui.get("/stock/table", params={"q": "paracetamol 500"}).text
+
+    assert "Testolo 500" in listed and "Paracetamol 500 mg tablet" in listed
+    assert "Cetirizine" not in listed and "Paracetamol 650" not in listed
