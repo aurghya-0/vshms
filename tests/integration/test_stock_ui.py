@@ -127,6 +127,37 @@ def test_overview_without_stores_shows_empty_state(app: FastAPI) -> None:
     assert "No store is set up" in response.text
 
 
+@pytest.mark.parametrize("path", ["/stock", "/pharmacy"])
+def test_without_a_store_the_administrator_is_shown_where_to_add_one(
+    app: FastAPI, path: str
+) -> None:
+    """Not a console command: the installed program has no console."""
+    with signed_in_client(app) as client:
+        page = client.get(path).text
+
+    assert 'href="/stock/masters?add=store"' in page
+    assert "uv run" not in page
+
+
+def test_the_add_a_store_button_opens_the_store_box_on_the_medicine_list(app: FastAPI) -> None:
+    with signed_in_client(app) as client:
+        straight = client.get("/stock/masters?add=store").text
+        plain = client.get("/stock/masters").text
+        unknown = client.get("/stock/masters?add=<script>").text
+
+    assert "openDialog('store')\"></div>" in straight
+    assert 'x-init="openDialog' not in plain and 'x-init="openDialog' not in unknown
+
+
+@pytest.mark.parametrize("path", ["/stock", "/pharmacy"])
+def test_without_a_store_others_are_told_to_ask_the_administrator(app: FastAPI, path: str) -> None:
+    with signed_in_client(app, "stock.view", "pharmacy.dispense") as client:
+        page = client.get(path).text
+
+    assert "Ask the administrator to add a store" in page
+    assert "uv run" not in page
+
+
 def test_overview_denied_without_stock_view(app: FastAPI, ui: TestClient) -> None:
     restrict(app, "pharmacy.dispense")
 

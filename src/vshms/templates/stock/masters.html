@@ -16,6 +16,7 @@
 {{ key('Alt+I', _('Import opening stock from a CSV file'), href='/stock/opening') }}{% endif %}
 {% endblock %}
 {% block content %}
+{% if open_dialog %}<div hidden x-init="openDialog('{{ open_dialog }}')"></div>{% endif %}
 <div class="page-head"><h1>{{ _('Medicine list') }}</h1><p>{{ total }} {{ _('items') }} · {{ suppliers|length }} {{ _('suppliers') }} · {{ stores|length }} {{ _('stores') }}</p></div>
 {{ flash(done, problem) }}
 <form method="get" action="/stock/masters" class="search listsearch" role="search"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}" autofocus></form>

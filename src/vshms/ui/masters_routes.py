@@ -91,6 +91,7 @@ def masters_page(
     problem: str = "",
     cq: str = "",
     pick: int | None = None,
+    add: str = "",
 ) -> Response:
     picked = None
     if cq.strip() or pick is not None:
@@ -118,6 +119,8 @@ def masters_page(
         "same": same_medicines(db, picked) if picked else [],
         "done": done,
         "problem": problem,
+        # Arriving from an empty screen's "Add a store" button opens that box at once.
+        "open_dialog": add if add in {"store"} else "",
         "nav": "masters",
         "can_import": "stock.adjust" in user.permissions,
     }
