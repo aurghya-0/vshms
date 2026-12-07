@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 22:27+0530\n"
+"POT-Creation-Date: 2026-12-07 23:24+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -831,6 +831,9 @@ msgstr ""
 
 msgid "Closing"
 msgstr "সমাপনী মজুত"
+
+msgid "Closing the day"
+msgstr "দিন বন্ধ করা"
 
 msgid "Cloud relay address (https://...)"
 msgstr "ক্লাউড রিলে ঠিকানা (https://...)"
@@ -1925,6 +1928,9 @@ msgstr "পুরুষ"
 msgid "Manager"
 msgstr "ম্যানেজার"
 
+msgid "Manual closing with cash count"
+msgstr "নগদ গুনে হাতে বন্ধ করা"
+
 msgid "Mark available"
 msgstr "উপলব্ধ চিহ্নিত করুন"
 
@@ -1976,6 +1982,9 @@ msgstr "মাঝারি"
 msgid "Menu"
 msgstr "মেনু"
 
+msgid "Midnight"
+msgstr "মধ্যরাত"
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "মধ্যরাত: বেডে কাটানো প্রতিটি মধ্যরাতে এক দিন"
 
@@ -1987,6 +1996,11 @@ msgstr "মোবাইল"
 
 msgid "Modules"
 msgstr "মডিউল"
+
+msgid ""
+"Money taken after this time counts for the next day. Bill dates do not "
+"change."
+msgstr "এই সময়ের পরে নেওয়া টাকা পরের দিনে গোনা হয়। বিলের তারিখ বদলায় না।"
 
 msgid "More bills match: narrow the dates or search."
 msgstr ""
@@ -2434,6 +2448,16 @@ msgstr "ওপিডি ভিজিট"
 
 msgid "Occupied"
 msgstr "ভর্তি আছে"
+
+msgid ""
+"Off: each computer closes its day by itself when the day ends, with its "
+"cash, UPI and card totals. On: the person at each computer closes the "
+"day, counting the cash and giving a reason for any difference; the "
+"computer does not close by itself."
+msgstr ""
+"বন্ধ: দিন শেষ হলে প্রতিটি কম্পিউটার নিজের নগদ, UPI ও কার্ডের মোট দিয়ে "
+"নিজে থেকেই দিন বন্ধ করে। চালু: প্রতিটি কম্পিউটারের ব্যক্তি নগদ গুনে এবং "
+"কোনো পার্থক্যের কারণ লিখে দিন বন্ধ করেন; কম্পিউটার নিজে বন্ধ করে না।"
 
 msgid "Offline"
 msgstr "অফলাইন"
@@ -3590,6 +3614,9 @@ msgid ""
 msgstr ""
 "%(folder)s-এর ডেটাবেস এই প্রোগ্রাম তৈরি করেনি, তাই নিরাপদে আপডেট করা যাবে"
 " না। আপনার VSHMS প্রদানকারীকে জিজ্ঞাসা করুন।"
+
+msgid "The day ends at"
+msgstr "দিন শেষ হয়"
 
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "সব বিষয় ক্লিয়ার হলে ছুটির স্লিপ ছাপা যাবে।"

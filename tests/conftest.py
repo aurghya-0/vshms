@@ -63,6 +63,7 @@ def session(engine: Engine) -> Iterator[Session]:
 def app(settings: Settings) -> Iterator[FastAPI]:
     app = create_app(settings)
     app.state.hasher = fast_hasher()
+    app.state.close_days = False  # no closing thread writing beside the test (see main._lifespan)
     yield app
     app.state.engine.dispose()
 

@@ -99,9 +99,21 @@ def test_opd_payments_are_counted_by_mode(session: Session, patient: Patient) ->
     assert [e.source for e in result.entries] == ["opd_bill"] * 3
 
 
-def test_the_day_runs_from_midnight_to_midnight_in_india(
+def test_the_day_runs_from_10_pm_the_evening_before_to_10_pm_by_default(
     session: Session, patient: Patient
 ) -> None:
+    """The owner's choice (06-12-2026): the day dated D runs from 10 pm on D-1 to 10 pm on D."""
+    bill(session, patient, at(22, 0, DAY - timedelta(days=1)))  # starts the day
+    bill(session, patient, at(21, 59))
+    bill(session, patient, at(22, 0))  # the next day
+
+    assert len(taken(session).entries) == 2
+    assert len(taken(session, DAY + timedelta(days=1)).entries) == 1
+
+
+def test_a_hospital_can_end_its_day_at_midnight(session: Session, patient: Patient) -> None:
+    closing.set_policy(session, day_ends_min=24 * 60, manual=False, actor_id="admin",
+                       now=at(9).astimezone(UTC))  # fmt: skip
     bill(session, patient, at(0, 1))  # 18:31 UTC the evening before
     bill(session, patient, at(23, 59))
     bill(session, patient, at(0, 0, DAY + timedelta(days=1)))  # the next day
@@ -284,3 +296,147 @@ def test_the_mode_totals_always_add_up_to_the_net(
         assert result.cash + result.upi + result.card == result.net
         assert result.net == sum(r * 100 for _m, r in payments)
         session.rollback()
+
+
+# ---- the hospital's day and its setting ----------------------------------------------------
+
+
+def test_a_moment_belongs_to_the_day_that_ends_after_it() -> None:
+    ten_pm = 22 * 60
+
+    assert closing.day_of(at(21, 59), ten_pm) == DAY
+    assert closing.day_of(at(22, 0), ten_pm) == DAY + timedelta(days=1)
+    assert closing.day_of(at(23, 59), 24 * 60) == DAY
+    assert closing.day_of(at(0, 0, DAY + timedelta(days=1)), 24 * 60) == DAY + timedelta(days=1)
+
+
+@given(
+    moment=st.datetimes(min_value=datetime(2020, 1, 1), max_value=datetime(2035, 12, 31)),
+    ends=st.integers(min_value=closing.EARLIEST_DAY_END, max_value=closing.MIDNIGHT),
+)
+def test_every_moment_falls_inside_the_bounds_of_its_own_day(moment: datetime, ends: int) -> None:
+    """Invariant: day_bounds(day_of(m)) contains m, for any day end the setting allows."""
+    start, end = closing.day_bounds(closing.day_of(moment.replace(tzinfo=UTC), ends), ends)
+
+    assert start <= moment < end
+
+
+def test_the_setting_is_checked_and_audited(session: Session) -> None:
+    with pytest.raises(closing.ClosingError, match="between noon and midnight"):
+        closing.set_policy(session, day_ends_min=8 * 60, manual=False, actor_id="admin",
+                           now=at(9).astimezone(UTC))  # fmt: skip
+
+    chosen = closing.set_policy(session, day_ends_min=23 * 60, manual=True, actor_id="admin",
+                                now=at(9).astimezone(UTC))  # fmt: skip
+
+    assert closing.policy(session) == chosen == closing.Policy(23 * 60, True)
+    assert chosen.day_ends == "23:00"
+    assert actions(session, "billing_closing_policy") == ["billing.closing_settings_changed"]
+
+
+def test_without_a_setting_the_day_ends_at_10_pm_and_closes_itself(session: Session) -> None:
+    assert closing.policy(session) == closing.Policy(22 * 60, False)
+
+
+def actions(session: Session, entity_type: str) -> list[str]:
+    found = session.scalars(
+        select(audit.AuditEvent.action)
+        .where(audit.AuditEvent.entity_type == entity_type)
+        .order_by(audit.AuditEvent.seq)
+    )
+    return list(found)
+
+
+# ---- closing by itself -----------------------------------------------------------------------
+
+
+def close_itself(session: Session, when: datetime) -> list[DayClosing]:
+    return closing.close_automatically(session, now=when.astimezone(UTC))
+
+
+def test_at_the_end_of_the_day_the_computer_closes_it_with_its_totals(
+    session: Session, patient: Patient
+) -> None:
+    bill(session, patient, at(9))
+    bill(session, patient, at(10), "UPI")
+
+    before = close_itself(session, at(21, 59))
+    [made] = close_itself(session, at(22, 1))
+
+    assert before == []
+    assert (made.closing_date, made.cash_paise, made.upi_paise, made.entries) == (
+        DAY, 50_000, 50_000, 2,
+    )  # fmt: skip
+    assert made.automatic and made.closed_by_id == "system"
+    assert (made.cash_counted_paise, made.difference_paise) == (0, 0)  # no count was made
+    assert actions(session, "day_closing") == ["billing.day_closed_automatically"]
+
+
+def test_closing_by_itself_again_adds_nothing(session: Session, patient: Patient) -> None:
+    bill(session, patient, at(9))
+    close_itself(session, at(22, 1))
+
+    again = close_itself(session, at(22, 2))
+
+    assert again == []
+    assert len(session.scalars(select(DayClosing)).all()) == 1
+
+
+def test_a_computer_that_was_off_closes_the_days_it_missed_but_not_empty_ones(
+    session: Session, patient: Patient
+) -> None:
+    bill(session, patient, at(9, 0, DAY - timedelta(days=3)))
+    bill(session, patient, at(9, 0, DAY - timedelta(days=1)), "Card")
+
+    made = close_itself(session, at(10))  # switched on the next morning
+
+    assert [m.closing_date for m in made] == [DAY - timedelta(days=3), DAY - timedelta(days=1)]
+    assert [(m.cash_paise, m.card_paise) for m in made] == [(50_000, 0), (0, 50_000)]
+
+
+def test_with_manual_closing_the_computer_never_closes_by_itself(
+    session: Session, patient: Patient
+) -> None:
+    closing.set_policy(session, day_ends_min=22 * 60, manual=True, actor_id="admin",
+                       now=at(8).astimezone(UTC))  # fmt: skip
+    bill(session, patient, at(9))
+
+    made = close_itself(session, at(22, 1))
+
+    assert made == [] and session.scalars(select(DayClosing)).all() == []
+
+
+def test_a_day_closed_by_hand_is_not_closed_again_by_the_computer(
+    session: Session, patient: Patient
+) -> None:
+    bill(session, patient, at(9))
+    by_hand = close(session, 500)
+
+    made = close_itself(session, at(22, 1))
+
+    assert (
+        made == []
+        and closing.current_closing(session, device_id=this_device(session), day=DAY) == by_hand
+    )
+
+
+def test_a_computer_closes_only_the_money_taken_on_it(
+    session: Session, engine: Engine, patient: Patient
+) -> None:
+    session.commit()
+    with make_session_factory(engine, device_id="2")() as other:
+        bill(other, other.get(Patient, patient.id), at(10), "UPI")  # type: ignore[arg-type]
+        other.commit()
+
+    made = close_itself(session, at(22, 1))
+
+    assert made == []  # nothing was taken on this computer
+
+
+def test_an_automatic_closing_cannot_be_edited(session: Session, patient: Patient) -> None:
+    bill(session, patient, at(9))
+    [made] = close_itself(session, at(22, 1))
+    made.cash_paise = 0
+
+    with pytest.raises(AppendOnlyError):
+        session.flush()

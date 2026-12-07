@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 22:27+0530\n"
+"POT-Creation-Date: 2026-12-07 23:24+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -794,6 +794,9 @@ msgid "Close order"
 msgstr ""
 
 msgid "Closing"
+msgstr ""
+
+msgid "Closing the day"
 msgstr ""
 
 msgid "Cloud relay address (https://...)"
@@ -1854,6 +1857,9 @@ msgstr ""
 msgid "Manager"
 msgstr ""
 
+msgid "Manual closing with cash count"
+msgstr ""
+
 msgid "Mark available"
 msgstr ""
 
@@ -1903,6 +1909,9 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+msgid "Midnight"
+msgstr ""
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr ""
 
@@ -1913,6 +1922,11 @@ msgid "Mobile"
 msgstr ""
 
 msgid "Modules"
+msgstr ""
+
+msgid ""
+"Money taken after this time counts for the next day. Bill dates do not "
+"change."
 msgstr ""
 
 msgid "More bills match: narrow the dates or search."
@@ -2354,6 +2368,13 @@ msgid "OPD visits"
 msgstr ""
 
 msgid "Occupied"
+msgstr ""
+
+msgid ""
+"Off: each computer closes its day by itself when the day ends, with its "
+"cash, UPI and card totals. On: the person at each computer closes the "
+"day, counting the cash and giving a reason for any difference; the "
+"computer does not close by itself."
 msgstr ""
 
 msgid "Offline"
@@ -3477,6 +3498,9 @@ msgstr ""
 msgid ""
 "The database in %(folder)s was not made by this program, so it cannot be "
 "updated safely. Ask your VSHMS provider."
+msgstr ""
+
+msgid "The day ends at"
 msgstr ""
 
 msgid "The discharge slip can be printed once every item is cleared."

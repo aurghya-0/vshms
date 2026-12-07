@@ -1,8 +1,13 @@
 """Day-end closing (docs/CLOSING.md): what one computer took in a day, by mode, and the cash
 counted against it.
 
+The hospital's day ends at a set time (Indian time, default 10 pm, in ``ClosingPolicy``): the
+day dated D runs from that time on D-1 to that time on D. Bill dates and the financial year stay
+on calendar dates; only closing uses this day. At its end each computer closes the day by
+itself (``close_automatically``), unless the hospital chose manual closing with a cash count.
+
 The takings are the money entries recorded on this computer (their ``device_id``) during the
-hospital's day (IST):
+hospital's day:
 
 - OPD bill payments (+), and the payments of OPD bills cancelled that day (-): cancelling a bill
   gives its money back;
@@ -20,13 +25,24 @@ from datetime import UTC, date, datetime, time, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from vshms.billing.models import DayClosing, Invoice, InvoiceVoid, Payment
+from vshms.billing.models import (
+    CLOSING_POLICY_ID,
+    ClosingPolicy,
+    DayClosing,
+    Invoice,
+    InvoiceVoid,
+    Payment,
+)
 from vshms.core import audit
 from vshms.core.clock import INDIA
 from vshms.db import this_device
 from vshms.ipd.models import IpdReceipt, IpdVoid, ReceiptKind
 
 MAX_REASON = 500
+DEFAULT_DAY_ENDS_MIN = 22 * 60  # 10 pm: the owner's choice (06-12-2026), not a statutory value
+EARLIEST_DAY_END = 12 * 60  # noon; a day ending in the morning would be dated the day after most
+MIDNIGHT = 24 * 60  # of it
+CATCH_UP_DAYS = 400  # how far back a computer that was off closes missed days
 
 
 class ClosingError(Exception):
@@ -66,11 +82,67 @@ class Takings:
         return sum(e.amount_paise for e in self.entries)
 
 
-def day_bounds(day: date) -> tuple[datetime, datetime]:
+# ---- the hospital's day ------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Policy:
+    day_ends_min: int = DEFAULT_DAY_ENDS_MIN
+    manual: bool = False
+
+    @property
+    def day_ends(self) -> str:
+        """The time the day ends, as 22:00 (midnight is 24:00)."""
+        return f"{self.day_ends_min // 60:02d}:{self.day_ends_min % 60:02d}"
+
+
+def policy(session: Session) -> Policy:
+    row = session.get(ClosingPolicy, CLOSING_POLICY_ID)
+    if row is None or row.deleted:
+        return Policy()
+    return Policy(row.day_ends_min, row.manual)
+
+
+def set_policy(
+    session: Session, *, day_ends_min: int, manual: bool, actor_id: str, now: datetime
+) -> Policy:
+    """Change when the day ends and how it is closed. Closings already made keep their dates."""
+    if not EARLIEST_DAY_END <= day_ends_min <= MIDNIGHT:
+        raise ClosingError("The day can end between noon and midnight.")
+    row = session.get(ClosingPolicy, CLOSING_POLICY_ID)
+    if row is None:
+        row = ClosingPolicy(id=CLOSING_POLICY_ID)
+        session.add(row)
+    row.day_ends_min, row.manual, row.deleted = day_ends_min, manual, False
+    session.flush()
+    audit.record(
+        session, action="billing.closing_settings_changed", now=now, actor_id=actor_id,
+        entity_type="billing_closing_policy", entity_id=row.id,
+        detail={"day_ends_min": day_ends_min, "manual": manual},
+    )  # fmt: skip
+    return Policy(day_ends_min, manual)
+
+
+def day_end(day: date, day_ends_min: int) -> datetime:
+    """When the day dated ``day`` ends (aware, IST)."""
+    return datetime.combine(day, time(), INDIA) + timedelta(minutes=day_ends_min)
+
+
+def day_of(moment: datetime, day_ends_min: int) -> date:
+    """The hospital's day ``moment`` falls in: after the day's end, it is the next day's."""
+    local = _aware(moment).astimezone(INDIA)
+    return (
+        local.date() + timedelta(days=1)
+        if local >= day_end(local.date(), day_ends_min)
+        else local.date()
+    )
+
+
+def day_bounds(day: date, day_ends_min: int = DEFAULT_DAY_ENDS_MIN) -> tuple[datetime, datetime]:
     """The hospital's day as UTC times without a zone, as SQLite stores them (rule: all stored
     times are UTC)."""
-    start = datetime.combine(day, time(), INDIA).astimezone(UTC).replace(tzinfo=None)
-    return start, start + timedelta(days=1)
+    end = day_end(day, day_ends_min).astimezone(UTC).replace(tzinfo=None)
+    return end - timedelta(days=1), end
 
 
 def _aware(moment: datetime) -> datetime:
@@ -79,7 +151,11 @@ def _aware(moment: datetime) -> datetime:
 
 def takings(session: Session, *, device_id: str, day: date) -> Takings:
     """Every money entry recorded on ``device_id`` during ``day``, oldest first."""
-    start, end = day_bounds(day)
+    start, end = day_bounds(day, policy(session).day_ends_min)
+    return Takings(_entries(session, device_id, start, end))
+
+
+def _entries(session: Session, device_id: str, start: datetime, end: datetime) -> list[Entry]:
     found: list[Entry] = []
 
     paid = session.execute(
@@ -125,7 +201,7 @@ def takings(session: Session, *, device_id: str, day: date) -> Takings:
         amount = r.amount_paise if r.kind == ReceiptKind.REFUND else -r.amount_paise
         found.append(Entry(_aware(ipd_void.voided_at), "ipd_cancel", r.number, r.mode, amount))
 
-    return Takings(sorted(found, key=lambda e: (e.at, e.number)))
+    return sorted(found, key=lambda e: (e.at, e.number))
 
 
 def _current(rows: Iterable[DayClosing]) -> list[DayClosing]:
@@ -216,3 +292,55 @@ def close_day(
                 "again": previous is not None},
     )  # fmt: skip
     return closing
+
+
+# ---- closing by itself ---------------------------------------------------------------------------
+
+SYSTEM = "system"  # closed_by_id of a closing the computer made
+
+
+def current_day(session: Session, now: datetime) -> date:
+    """The hospital's day that is running at ``now``."""
+    return day_of(now, policy(session).day_ends_min)
+
+
+def days_to_close(session: Session, *, now: datetime) -> list[date]:
+    """Days that have ended with money taken on this computer and no closing yet, oldest first
+    (at most ``CATCH_UP_DAYS`` back)."""
+    rule = policy(session)
+    device_id = this_device(session)
+    today = day_of(now, rule.day_ends_min)
+    closed = set(
+        session.scalars(select(DayClosing.closing_date).where(DayClosing.device_id == device_id))
+    )
+    first = today - timedelta(days=CATCH_UP_DAYS)
+    start, _ = day_bounds(first, rule.day_ends_min)
+    _, end = day_bounds(today - timedelta(days=1), rule.day_ends_min)
+    taken_on = {day_of(e.at, rule.day_ends_min) for e in _entries(session, device_id, start, end)}
+    return sorted(d for d in taken_on if d < today and d not in closed)
+
+
+def close_automatically(session: Session, *, now: datetime) -> list[DayClosing]:
+    """Close every ended day with money taken on this computer: its totals by mode, no cash
+    count. Does nothing when the hospital closes by hand (a count must never be overwritten).
+    The caller commits."""
+    if policy(session).manual:
+        return []
+    made: list[DayClosing] = []
+    device_id = this_device(session)
+    for day in days_to_close(session, now=now):
+        taken = takings(session, device_id=device_id, day=day)
+        closing = DayClosing(
+            closing_date=day, cash_paise=taken.cash, upi_paise=taken.upi, card_paise=taken.card,
+            entries=len(taken.entries), cash_counted_paise=0, difference_paise=0, reason="",
+            supersedes_id=None, closed_at=now, closed_by_id=SYSTEM, automatic=True,
+        )  # fmt: skip
+        session.add(closing)
+        session.flush()
+        audit.record(
+            session, action="billing.day_closed_automatically", now=now, actor_id=SYSTEM,
+            entity_type="day_closing", entity_id=closing.id,
+            detail={"date": day.isoformat(), "entries": closing.entries},
+        )  # fmt: skip
+        made.append(closing)
+    return made

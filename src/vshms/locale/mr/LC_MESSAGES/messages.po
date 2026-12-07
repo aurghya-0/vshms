@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 22:27+0530\n"
+"POT-Creation-Date: 2026-12-07 23:24+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -832,6 +832,9 @@ msgstr ""
 
 msgid "Closing"
 msgstr "अखेरची शिल्लक"
+
+msgid "Closing the day"
+msgstr "दिवस बंद करणे"
 
 msgid "Cloud relay address (https://...)"
 msgstr "क्लाउड रिले पत्ता (https://...)"
@@ -1929,6 +1932,9 @@ msgstr "पुरुष"
 msgid "Manager"
 msgstr "व्यवस्थापक"
 
+msgid "Manual closing with cash count"
+msgstr "रोख मोजून हाताने बंद करणे"
+
 msgid "Mark available"
 msgstr "उपलब्ध म्हणून चिन्हांकित करा"
 
@@ -1980,6 +1986,9 @@ msgstr "मध्यम"
 msgid "Menu"
 msgstr "मेनू"
 
+msgid "Midnight"
+msgstr "मध्यरात्र"
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "मध्यरात्री: खाटेवर घालवलेल्या प्रत्येक मध्यरात्रीसाठी एक दिवस"
 
@@ -1991,6 +2000,13 @@ msgstr "मोबाईल"
 
 msgid "Modules"
 msgstr "मॉड्यूल"
+
+msgid ""
+"Money taken after this time counts for the next day. Bill dates do not "
+"change."
+msgstr ""
+"या वेळेनंतर घेतलेले पैसे पुढच्या दिवसात मोजले जातात. बिलाची तारीख बदलत "
+"नाही."
 
 msgid "More bills match: narrow the dates or search."
 msgstr ""
@@ -2436,6 +2452,16 @@ msgstr "ओपीडी भेटी"
 
 msgid "Occupied"
 msgstr "व्यापलेली"
+
+msgid ""
+"Off: each computer closes its day by itself when the day ends, with its "
+"cash, UPI and card totals. On: the person at each computer closes the "
+"day, counting the cash and giving a reason for any difference; the "
+"computer does not close by itself."
+msgstr ""
+"बंद: दिवस संपल्यावर प्रत्येक संगणक त्याच्या रोख, UPI आणि कार्डच्या "
+"एकूणासह दिवस आपोआप बंद करतो. चालू: प्रत्येक संगणकावरील व्यक्ती रोख मोजून "
+"आणि कोणत्याही फरकाचे कारण देऊन दिवस बंद करते; संगणक आपोआप बंद करत नाही."
 
 msgid "Offline"
 msgstr "ऑफलाइन"
@@ -3596,6 +3622,9 @@ msgid ""
 msgstr ""
 "%(folder)s मधील डेटाबेस या प्रोग्रामने बनवलेला नाही, त्यामुळे तो "
 "सुरक्षितपणे अपडेट करता येणार नाही. तुमच्या VSHMS पुरवठादाराला विचारा."
+
+msgid "The day ends at"
+msgstr "दिवस संपतो"
 
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "सर्व बाबी क्लिअर झाल्यावर डिस्चार्ज स्लिप छापता येते."
