@@ -326,3 +326,13 @@ def test_the_print_stylesheet_is_served_by_the_app(ui: TestClient) -> None:
     assert ui.get("/static/css/print.css").status_code == 200
     assert "@media print" in css
     assert ".no-print" in css
+
+
+def test_printouts_do_not_take_the_list_screens_sheet_border(ui: TestClient) -> None:
+    """The list screens style a .sheet with a border and a minimum height (app.css); a printed
+    page is also a .sheet, so the print stylesheet, loaded after it, must undo both."""
+    css = ui.get("/static/css/print.css").text
+
+    first_sheet_rule = css[css.index(".sheet {") : css.index("}", css.index(".sheet {"))]
+    assert "border: 0" in first_sheet_rule
+    assert "min-height: 0" in first_sheet_rule

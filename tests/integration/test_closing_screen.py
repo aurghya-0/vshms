@@ -1,6 +1,7 @@
 """Close the day: this computer's money for one hospital day, its closing, and the slip.
 Synthetic data only."""
 
+import re
 from collections.abc import Iterator
 from datetime import UTC, date, datetime
 
@@ -161,3 +162,32 @@ def test_closing_by_itself_needs_no_reminder_on_the_home_screen(app: FastAPI) ->
         home = client.get("/").text
 
     assert "Not closed yet on this computer" not in home
+
+
+def slip_length(ui: TestClient) -> int:
+    page = ui.get("/billing/closing/print", params={"day": DAY.isoformat(), "paper": "80"}).text
+    found = re.search(r"size: 80mm (\d+)mm", page)
+    assert found
+    return int(found.group(1))
+
+
+def test_the_slip_is_long_enough_for_its_rows_and_a_long_reason(
+    app: FastAPI, ui: TestClient
+) -> None:
+    """Measured in Edge: the slip with two entries and the closing-by-itself note needs 132 mm
+    of paper; each entry adds 6.5 mm and each wrapped line of text 4.5 mm. The page must not be
+    shorter, or the last lines print on a second slip."""
+    app.state.clock = lambda: at(23).astimezone(UTC)
+    late = signed_in_later(app)
+    with app.state.session_factory() as session:
+        closing.close_automatically(session, now=at(22, 1).astimezone(UTC))
+        session.commit()
+    automatic = slip_length(late)
+    manual(app)
+    late.post("/billing/closing", data={"day": DAY.isoformat(), "counted": "450",
+                                        "reason": "Short by fifty rupees " * 12})  # fmt: skip
+
+    with_reason = slip_length(late)
+
+    assert automatic >= 132
+    assert with_reason >= automatic + 6 * 4.5  # the long reason wraps onto at least six lines

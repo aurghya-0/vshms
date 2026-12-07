@@ -6,6 +6,7 @@ closing the person at the computer enters the cash counted here. Thin: parse, ca
 ``vshms.billing.closing``, render.
 """
 
+import math
 from datetime import date, datetime, timedelta
 from typing import Annotated, Any
 from urllib.parse import quote
@@ -22,6 +23,7 @@ from vshms.db import this_device
 from vshms.ui import formparse, stockfmt
 from vshms.ui.access import require_ui
 from vshms.ui.printing import context as print_context
+from vshms.ui.printing import wrapped_rows
 from vshms.ui.routes import render
 
 router = APIRouter()
@@ -35,6 +37,29 @@ SOURCES = {
     "ipd_cancel": "IPD receipt cancelled",
 }
 PAPERS = {"80": "print/closing_80.html", "a4": "print/closing_a4.html"}
+
+
+def slip_height_mm(state: dict[str, Any], hospital: dict[str, Any]) -> int:
+    """Roll-paper length for the 80 mm slip. Browsers ignore an automatic page height, so it is
+    worked out from the rows, fitted to slips measured in Edge (about 110 mm for the fixed rows,
+    6.5 mm a money entry, 4.5 mm a line of wrapped text) and rounded up, with a few mm spare.
+    Text is counted at 36 letters a line, so a longer translation does not run short."""
+    text_lines = wrapped_rows(hospital["name"], 24) - 1 if hospital["name"] else -1
+    current = state["current"]
+    if current is None:
+        text_lines += 1
+    elif current.automatic:
+        text_lines += wrapped_rows("Closed by this computer when the day ended, 00-00-0000 "
+                                   "00:00 PM. No cash was counted.", 36)  # fmt: skip
+    else:
+        rows = 2 if current.difference_paise else 1  # cash counted, short or over
+        text_lines += rows + wrapped_rows(f"Closed by {state['who'][current.closed_by_id]}, "
+                                          "00-00-0000 00:00 PM", 36)  # fmt: skip
+        text_lines += wrapped_rows(f"Reason: {current.reason}", 36) if current.reason else 0
+    if state["stale"]:
+        text_lines += 3
+    entries = len(state["taken"].entries)
+    return math.ceil(110 + 6.5 * entries + 4.5 * text_lines) + 5
 
 
 def _day(text: str, fallback: date) -> date:
@@ -113,5 +138,5 @@ def print_closing(
     template = PAPERS.get(paper, PAPERS["80"])
     back = f"/billing/closing?day={state['day']}"
     ctx = print_context(request, back, **state)
-    ctx["page_height_mm"] = 120 + 5 * len(state["taken"].entries)
+    ctx["page_height_mm"] = slip_height_mm(state, ctx["hospital"])
     return render(request, template, ctx)

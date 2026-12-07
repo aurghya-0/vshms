@@ -72,6 +72,10 @@ body.preview {
   font-weight: 600;
 }
 .sheet {
+  /* .sheet is also a list screen's page in app.css: drop its border, height and layout here */
+  display: block;
+  min-height: 0;
+  border: 0;
   background: #fff;
   color: var(--paper-ink);
   font-family: var(--font);
