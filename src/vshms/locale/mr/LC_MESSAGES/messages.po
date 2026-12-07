@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 21:24+0530\n"
+"POT-Creation-Date: 2026-12-07 22:27+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -147,6 +147,14 @@ msgstr "ABHA"
 msgid "ABHA number or address"
 msgstr "ABHA क्रमांक किंवा पत्ता"
 
+msgid ""
+"About 2.5 lakh brands, plus government generics from Jan Aushadhi and the"
+" National List of Essential Medicines 2022. Not listed? Fill in the form "
+"below by hand."
+msgstr ""
+"सुमारे 2.5 लाख ब्रँड, तसेच जन औषधी आणि राष्ट्रीय अत्यावश्यक औषध यादी 2022"
+" मधील सरकारी जेनेरिक औषधे. यादीत नाही? खालील फॉर्म हाताने भरा."
+
 msgid "About VSHMS"
 msgstr "VSHMS विषयी"
 
@@ -187,8 +195,8 @@ msgstr ""
 msgid "Add a medicine or item"
 msgstr "औषध किंवा वस्तू जोडा"
 
-msgid "Add a medicine: name, generic name or barcode"
-msgstr ""
+msgid "Add a medicine: name, composition or barcode"
+msgstr "औषध जोडा: नाव, घटक किंवा बारकोड"
 
 msgid "Add a room category"
 msgstr "खोलीची श्रेणी जोडा"
@@ -271,6 +279,9 @@ msgstr ""
 
 msgid "Add to stock"
 msgstr "स्टॉकमध्ये जोडा"
+
+msgid "Add to the Medicine list and here"
+msgstr "Medicine list मध्ये आणि इथे जोडा"
 
 msgid "Add ward"
 msgstr "वॉर्ड जोडा"
@@ -363,6 +374,9 @@ msgstr "आधीच दाखल"
 
 msgid "Already in VSHMS"
 msgstr "VSHMS मध्ये आधीच"
+
+msgid "Already in your Medicine list"
+msgstr "तुमच्या Medicine list मध्ये आधीच आहे"
 
 msgid "Alternate mobile"
 msgstr "पर्यायी मोबाईल"
@@ -1257,8 +1271,8 @@ msgstr "औषध शोधा"
 msgid "Find an item"
 msgstr "वस्तू शोधा"
 
-msgid "Find an item by name"
-msgstr ""
+msgid "Find by name or composition"
+msgstr "नाव किंवा घटकाने शोधा"
 
 msgid "Find by name, UHID or mobile"
 msgstr "नाव, UHID किंवा मोबाईलने शोधा"
@@ -1400,8 +1414,14 @@ msgstr ""
 msgid "From the catalogue"
 msgstr "यादीतून"
 
+msgid "From the medicine catalogue"
+msgstr "औषध कॅटलॉगमधून"
+
 msgid "From the medicine catalogue (adds a new medicine)"
 msgstr "औषध कॅटलॉगमधून (नवीन औषध जोडते)"
+
+msgid "From the medicine catalogue: picking it adds it to your Medicine list"
+msgstr "औषध कॅटलॉगमधून: निवडल्यावर ते तुमच्या Medicine list मध्ये जोडले जाईल"
 
 msgid "From the other computer"
 msgstr ""
@@ -1474,13 +1494,6 @@ msgstr "येथे जा"
 
 msgid "Goods received"
 msgstr "मिळालेला माल"
-
-msgid ""
-"Government generics from the Jan Aushadhi list and the National List of "
-"Essential Medicines 2022. Not listed? Fill in the form below by hand."
-msgstr ""
-"जन औषधी यादी आणि राष्ट्रीय अत्यावश्यक औषध यादी 2022 मधील सरकारी जेनेरिक "
-"औषधे. यादीत नाही? खालील फॉर्म हाताने भरा."
 
 msgid "Grace period in hours"
 msgstr "सवलतीचा कालावधी (तास)"
@@ -1816,6 +1829,9 @@ msgstr "तरीही सूट द्या"
 
 msgid "Let this person sign in again with their PIN."
 msgstr "या व्यक्तीला त्यांच्या PIN ने पुन्हा साइन इन करू द्या."
+
+msgid "Like Paracetamol 500 mg"
+msgstr "उदा. Paracetamol 500 mg"
 
 msgid "Line"
 msgstr "ओळ"
@@ -2586,6 +2602,9 @@ msgstr "पिनचा अंक"
 
 msgid "Pack"
 msgstr "पॅक"
+
+msgid "Pack size"
+msgstr ""
 
 msgid "Packs"
 msgstr ""
@@ -3600,6 +3619,9 @@ msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"
 " matched before the name."
 msgstr "VSHMS मधील आयटम कोड, औषध आधीच असल्यास. ऐच्छिक; नावाआधी याने जुळवले जाते."
+
+msgid "The medicine catalogue is still loading. Try again in a few seconds."
+msgstr "औषध कॅटलॉग अजून लोड होत आहे. काही सेकंदांनी पुन्हा प्रयत्न करा."
 
 msgid ""
 "The name on the box, such as Paracip 500. A medicine already in VSHMS is "
@@ -4623,4 +4645,22 @@ msgstr "वर्षे"
 #~ "with: uv run python -m "
 #~ "vshms.stock.demo_seed"
 #~ msgstr ""
+
+#~ msgid "Add a medicine: name, generic name or barcode"
+#~ msgstr ""
+
+#~ msgid "Find an item by name"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Government generics from the Jan "
+#~ "Aushadhi list and the National List "
+#~ "of Essential Medicines 2022. Not listed?"
+#~ " Fill in the form below by "
+#~ "hand."
+#~ msgstr ""
+#~ "जन औषधी यादी आणि राष्ट्रीय अत्यावश्यक"
+#~ " औषध यादी 2022 मधील सरकारी जेनेरिक"
+#~ " औषधे. यादीत नाही? खालील फॉर्म हाताने"
+#~ " भरा."
 

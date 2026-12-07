@@ -1,6 +1,7 @@
-# Medicine catalogue (`drugs.csv`): sources and licence
+# Medicine catalogue (`drugs.csv`, `brands.csv.gz`): sources and licence
 
-The catalogue holds government generic medicines to pick from when adding a medicine to stock. It
+The catalogue holds government generic medicines (`drugs.csv`) and branded medicines
+(`brands.csv.gz`) to pick from when adding a medicine to stock. It
 never supplies MRP, HSN code, GST rate or drug schedule: the hospital sets MRP when stock is
 received, and the pharmacist sets the legal values on each medicine.
 
@@ -37,3 +38,44 @@ To update: replace `drugs.csv` with the same columns
 (`source,code,name,form,strength,unit,pack_size,pack`) and update this file. Every device reloads
 the catalogue the next time it is searched, because the file's checksum changes. Medicines already
 added to stock are not changed.
+
+
+# Brand list (`brands.csv.gz`)
+
+| `source` column | Where it came from | Rows |
+|---|---|---|
+| `BRAND` | A brand medicine list supplied by the project owner on 07-12-2026 (two CSV files with `id, name, Is_discontinued, manufacturer_name, pack_size_label, short_composition1, short_composition2`, and an earlier upload of the same list with a single `salt_composition` column, filled for some rows) | 245,888 |
+
+`code` is the id in the owner's list; `brand` and `maker` are its `name` and
+`manufacturer_name`.
+
+## Licence
+
+The project owner stated on 07-12-2026 that the list is their own compilation and that its
+redistribution inside VSHMS raises no licensing issue. Noted at the time, and kept on record: the
+list's size (253,973 rows) and columns match the public Kaggle dataset "A-Z medicine dataset of
+India", which was collected from 1mg. The owner kept their decision.
+
+## How the file was made
+
+A throwaway script (not part of the app) read the owner's files and:
+
+- left out the 7,905 rows marked discontinued and 180 repeats (the same brand, maker and pack,
+  including packs written two ways, such as "strip of 10 tablet" and "strip of 10 tablets");
+- took the composition from the earlier upload's `salt_composition` where it was filled (6,840
+  brands), and otherwise joined `short_composition1` and `short_composition2` with " + ";
+- read the pack from `pack_size_label` ("strip of 10 tablets", "bottle of 100 ml Syrup") the
+  way `drugs.csv` records packs: counted pieces as the unit with the count as the pack size
+  (tablet, 10, "10's"); a bottle, vial or tube as the unit, one to a pack, with its contents as
+  the pack ("100 ml"); the form from the words after it ("Tablet SR", "Oral Suspension").
+
+**Known limit, accepted by the owner:** `short_composition1` and `short_composition2` hold at
+most two ingredients, so a brand with three or more, and no full composition in the earlier
+upload, shows only its first two. Checked against the 7,488 rows that had a full composition,
+about 29% of two-ingredient rows were cut short this way (for example a cough syrup missing its
+third ingredient). The owner chose to ship them without a warning. The pharmacist confirms the
+composition against the pack when adding the medicine.
+
+To update: rebuild `brands.csv.gz` with the same columns
+(`source,code,name,form,strength,unit,pack_size,pack,brand,maker`), written with gzip's time
+stamp set to 0 so the same rows give the same file, and update this section.

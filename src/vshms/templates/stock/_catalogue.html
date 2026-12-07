@@ -1,10 +1,15 @@
 {#- Medicine catalogue matches under the search box on the masters screen. Each is a submit button
     of the catalogue form, so a pick works with or without htmx: the page reloads with the form
     filled from that entry. -#}
+{% if loading %}<p class="suggest__group">{{ _('The medicine catalogue is still loading. Try again in a few seconds.') }}</p>{% endif %}
+{% if own %}<p class="suggest__group">{{ _('Already in your Medicine list') }}</p>
+{% for i in own %}<div class="suggest__note"><span><b>{{ i.name }}</b> <small>{{ i.code }}{% if i.generic_name %} · {{ i.generic_name }}{% endif %} · {{ i.pack_size }} {{ i.unit }}</small></span></div>{% endfor %}
+{% if entries %}<p class="suggest__group">{{ _('From the medicine catalogue') }}</p>{% endif %}{% endif %}
 {% for e in entries %}
 <button type="submit" role="option" form="catalogue-form" name="pick" value="{{ e.id }}">
-  <span>{{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %} · {{ e.source }}</small></span>
+  {% if e.brand %}<span><b>{{ e.brand }}</b> {{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %}{% if e.maker %} · {{ e.maker }}{% endif %}</small></span>
+  {% else %}<span>{{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %} · {{ e.source }}</small></span>{% endif %}
 </button>
 {% else %}
-{% if cq.strip() %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('Not in the catalogue') }}: “{{ cq }}”. {{ _('Fill in the form by hand.') }}</p>{% endif %}
+{% if cq.strip() and not own and not loading %}<p class="muted" style="padding: 12px; font-size: var(--text-sm)">{{ _('Not in the catalogue') }}: “{{ cq }}”. {{ _('Fill in the form by hand.') }}</p>{% endif %}
 {% endfor %}

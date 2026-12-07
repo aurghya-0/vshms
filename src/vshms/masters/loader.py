@@ -11,13 +11,15 @@ are fetched by the hospital's administrator; see ``masters/README.md`` for sourc
 """
 
 import csv
+import gzip
 import io
-from collections.abc import Callable
+import re
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -58,15 +60,24 @@ def _pin(row: dict[str, str]) -> dict[str, Any]:
     return {"pin": pin, "office": row["office"], "district": row["district"], "state": row["state"]}
 
 
+def search_words(text: str) -> list[str]:
+    """Lower-case words, punctuation dropped: "Amoxycillin (500mg)" -> amoxycillin, 500mg."""
+    return re.sub(r"[^0-9a-z]+", " ", text.lower()).split()
+
+
 def _drug(row: dict[str, str]) -> dict[str, Any]:
     pack_size = row.get("pack_size") or "1"
     if not (pack_size.isdigit() and int(pack_size) >= 1):
         raise ValueError("pack_size is a whole number, at least 1")
+    parts = (row.get("brand", ""), row["name"], row["form"], row.get("strength", ""),
+             row.get("maker", ""))  # fmt: skip
     return {
+        "search": " " + " ".join(search_words(" ".join(parts))) + " ",
         "name": row["name"], "form": row["form"], "strength": row.get("strength", ""),
         "category": row.get("category", ""), "source": row.get("source", ""),
         "code": row.get("code", ""), "unit": row.get("unit", ""), "pack_size": int(pack_size),
-        "pack": row.get("pack", ""),
+        "pack": row.get("pack", ""), "brand": row.get("brand", ""),
+        "maker": row.get("maker", ""),
     }  # fmt: skip
 
 
@@ -112,47 +123,85 @@ SPECS: dict[str, Spec] = {
 }
 
 
-def _rows(text: str, spec: Spec) -> list[dict[str, str]]:
-    reader = csv.DictReader(io.StringIO(text))
+def _rows(lines: Iterable[str], spec: Spec) -> Iterator[dict[str, str]]:
+    reader = csv.DictReader(lines)
     columns = {c.strip() for c in (reader.fieldnames or [])}
     missing = [c for c in spec.required if c not in columns]
     if missing:
         raise MastersError(f"The file is missing the column(s): {', '.join(missing)}.")
-    return [{(k or "").strip(): (v or "").strip() for k, v in row.items()} for row in reader]
+    for row in reader:
+        yield {(k or "").strip(): (v or "").strip() for k, v in row.items()}
 
 
-def load_text(
-    session: Session, dataset: str, text: str, *, source: str, licence: str, now: datetime
-) -> LoadResult:
-    """Load CSV ``text`` into ``dataset``. The caller commits."""
+def _spec(dataset: str) -> Spec:
     spec = SPECS.get(dataset)
     if spec is None:
         raise MastersError(f"Unknown dataset {dataset!r}. Choose one of: {', '.join(SPECS)}.")
-    if not source.strip() or not licence.strip():
-        raise MastersError("Say where the data came from (--source) and its licence (--licence).")
-    rows = _rows(text, spec)
-    result = LoadResult()
-    parsed: list[dict[str, Any]] = []
+    return spec
+
+
+def parse_text(dataset: str, text: str) -> list[dict[str, Any]]:
+    """Check every row of CSV ``text`` and return the values to store. Any bad row (a required
+    column empty, a value of the wrong shape, the same record twice) stops it with a
+    ``MastersError`` naming the first few, so nothing is ever half loaded."""
+    return list(iter_parsed(dataset, io.StringIO(text)))
+
+
+def iter_parsed(dataset: str, lines: Iterable[str]) -> Iterator[dict[str, Any]]:
+    """``parse_text`` one row at a time, for a file too big to hold whole (the brand list).
+    Good rows come out as they are read; if any row was bad, ``MastersError`` is raised at the
+    end, so the caller must store them in one transaction and roll it back on that error."""
+    spec = _spec(dataset)
+    problems: list[str] = []
     seen: set[tuple[Any, ...]] = set()
-    for number, row in enumerate(rows, start=2):  # row 1 is the header
+    for number, row in enumerate(_rows(lines, spec), start=2):  # row 1 is the header
         blank = [c for c in spec.required if not row.get(c)]
         try:
             if blank:
                 raise ValueError(f"{', '.join(blank)} is empty")
             values = spec.parse(row)
         except (ValueError, KeyError) as error:
-            result.problems.append(f"line {number}: {error}")
+            problems.append(f"line {number}: {error}")
             continue
         key = tuple(values[k] for k in spec.key)
         if key in seen:
-            result.problems.append(f"line {number}: the same record appears twice")
+            problems.append(f"line {number}: the same record appears twice")
             continue
         seen.add(key)
-        parsed.append(values)
-    if result.problems:
-        shown = "; ".join(result.problems[:5])
-        more = f" (and {len(result.problems) - 5} more)" if len(result.problems) > 5 else ""
-        raise MastersError(f"Nothing was loaded. {len(result.problems)} bad row(s): {shown}{more}")
+        if not problems:  # after a bad row, only check the rest
+            yield values
+    if problems:
+        shown = "; ".join(problems[:5])
+        more = f" (and {len(problems) - 5} more)" if len(problems) > 5 else ""
+        raise MastersError(f"Nothing was loaded. {len(problems)} bad row(s): {shown}{more}")
+
+
+def record_load(
+    session: Session, dataset: str, *, source: str, licence: str, now: datetime,
+    detail: dict[str, int],
+) -> Dataset:  # fmt: skip
+    """Note where ``dataset`` came from, its licence and size, and audit the load."""
+    spec = _spec(dataset)
+    total = session.scalar(select(func.count()).select_from(spec.model)) or 0
+    record = session.get(Dataset, dataset) or Dataset(name=dataset)
+    record.source, record.licence, record.loaded_at, record.row_count = source, licence, now, total
+    session.add(record)
+    audit.record(
+        session, action="masters.loaded", now=now, entity_type="dataset", entity_id=dataset,
+        detail=detail,
+    )  # fmt: skip
+    return record
+
+
+def load_text(
+    session: Session, dataset: str, text: str, *, source: str, licence: str, now: datetime
+) -> LoadResult:
+    """Load CSV ``text`` into ``dataset``. The caller commits."""
+    spec = _spec(dataset)
+    if not source.strip() or not licence.strip():
+        raise MastersError("Say where the data came from (--source) and its licence (--licence).")
+    parsed = parse_text(dataset, text)
+    result = LoadResult()
 
     existing: dict[tuple[Any, ...], Any] = {}
     record_row: Any
@@ -170,13 +219,12 @@ def load_text(
         else:
             result.unchanged += 1
     session.flush()
+    if dataset == "drugs":  # the catalogue's word index follows its rows
+        from vshms.masters import drug_index
 
-    total = session.scalar(select(func.count()).select_from(spec.model)) or 0
-    record = session.get(Dataset, dataset) or Dataset(name=dataset)
-    record.source, record.licence, record.loaded_at, record.row_count = source, licence, now, total
-    session.add(record)
-    audit.record(
-        session, action="masters.loaded", now=now, entity_type="dataset", entity_id=dataset,
+        drug_index.rebuild(session)
+    record_load(
+        session, dataset, source=source, licence=licence, now=now,
         detail={"inserted": result.inserted, "updated": result.updated,
                 "unchanged": result.unchanged},
     )  # fmt: skip
@@ -187,10 +235,23 @@ def load_file(
     session: Session, dataset: str, path: Path, *, source: str, licence: str, now: datetime
 ) -> LoadResult:
     try:
-        text = path.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeDecodeError) as error:
+        text = read_csv(path)
+    except (OSError, UnicodeDecodeError, EOFError, gzip.BadGzipFile) as error:
         raise MastersError(f"Could not read {path}: {error}") from error
     return load_text(session, dataset, text, source=source, licence=licence, now=now)
+
+
+def read_csv(path: Path) -> str:
+    """A CSV file's text; a ``.gz`` file is unpacked first (the shipped brand list is one)."""
+    with open_csv(path) as handle:
+        return handle.read()
+
+
+def open_csv(path: Path) -> TextIO:
+    """A CSV file to read line by line, unpacking a ``.gz`` file as it goes."""
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", encoding="utf-8-sig", newline="")
+    return path.open(encoding="utf-8-sig", newline="")
 
 
 # ---- lookups -----------------------------------------------------------------------------------

@@ -4,6 +4,7 @@ Held by ``stock.masters`` (the administrator by default; the administrator can g
 pharmacist role). Routes stay thin: read the form, call the stock service, redirect.
 """
 
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from typing import Annotated
 from urllib.parse import quote
@@ -76,8 +77,18 @@ def same_medicines(db: Session, entry: catalogue.Entry) -> list[Item]:
 def catalogue_suggestions(
     request: Request, db: DbSession, _: Masters, now: Now, cq: str = ""
 ) -> Response:
+    return render(request, "stock/_catalogue.html", {**_matches(db, cq, now), "cq": cq})
+
+
+def _matches(db: Session, cq: str, now: datetime) -> dict[str, object]:
+    """For the add-medicine search: the hospital's own medicines first (so a second copy is not
+    added by mistake), then catalogue entries it has not added yet."""
+    if not cq.strip():
+        return {"own": [], "entries": []}
     catalogue.ensure_loaded(db, now)
-    return render(request, "stock/_catalogue.html", {"entries": catalogue.search(db, cq), "cq": cq})
+    entries = catalogue.search(db, cq, leave_out=services.catalogue_codes_in_use(db))
+    return {"own": services.items_like(db, cq), "entries": entries,
+            "loading": catalogue.loading()}  # fmt: skip
 
 
 @router.get("/stock/masters", response_class=HTMLResponse)
@@ -114,7 +125,7 @@ def masters_page(
         "suppliers": services.list_suppliers(db),
         "schedules": list(DrugSchedule),
         "cq": cq,
-        "entries": catalogue.search(db, cq) if cq.strip() and picked is None else [],
+        **(_matches(db, cq, now) if picked is None else {"own": [], "entries": []}),
         "picked": picked,
         "same": same_medicines(db, picked) if picked else [],
         "done": done,

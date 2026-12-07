@@ -84,7 +84,7 @@
     </div></div>
     {% else %}
         {% if picked %}<div class="notice notice--ok" role="status"><div class="notice__body">
-      <p><b>{{ _('From the catalogue') }}:</b> {{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/opening/enter?store={{ store.id }}">{{ _('Change') }}</a></p>
+      <p><b>{{ _('From the catalogue') }}:</b> {% if picked.brand %}{{ picked.brand }} · {% endif %}{{ picked.composition }}{% if picked.pack %} · {{ picked.pack }}{% endif %}. <a href="/stock/opening/enter?store={{ store.id }}">{{ _('Change') }}</a></p>
       <p>{{ _('Type the name printed on the box. Set the GST rate, HSN code and drug schedule yourself.') }}</p>
     </div></div>
     {% endif %}

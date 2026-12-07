@@ -12,7 +12,7 @@ the last strip cannot both succeed: the loser gets ``InsufficientStock`` and rol
 from dataclasses import dataclass
 from datetime import date, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from vshms.core import audit
@@ -184,20 +184,47 @@ def list_suppliers(session: Session) -> list[Supplier]:
 def search_items(
     session: Session, *, text: str = "", store_kind: StoreKind | None = None, limit: int = 50
 ) -> list[Item]:
-    """Active items whose name, generic name, code or barcode contains ``text``."""
+    """Active items where every typed word is in the name, the composition or the code, in
+    any order ("amlodipine telmisartan" finds "Telmisartan (40mg) + Amlodipine (5mg)"), or
+    whose barcode is exactly ``text``. Searching a composition lists the alternatives."""
     query = select(Item).where(Item.active.is_(True))
     if store_kind is not None:
         query = query.where(Item.store_kind == store_kind)
     needle = text.strip()
-    if needle:
-        pattern = f"%{needle.replace('%', '').replace('_', '')}%"
-        query = query.where(
-            Item.name.ilike(pattern)
-            | Item.generic_name.ilike(pattern)
-            | Item.code.ilike(pattern)
-            | (Item.barcode == needle)
-        )
+    words = typed_words(needle)
+    if words:
+        columns = (Item.name, Item.generic_name, Item.code)
+        every_word = and_(*(or_(*(c.ilike(f"%{w}%") for c in columns)) for w in words))
+        query = query.where(every_word | (Item.barcode == needle))
+    elif needle:
+        query = query.where(Item.barcode == needle)
     return list(session.scalars(query.order_by(Item.name).limit(min(limit, 200))))
+
+
+def typed_words(text: str) -> list[str]:
+    """The words of a search, without the characters LIKE treats specially."""
+    return text.replace("%", " ").replace("_", " ").lower().split()
+
+
+def matches_words(text: str, *fields: str) -> bool:
+    """Whether every typed word is in one of ``fields`` (the in-memory twin of search_items)."""
+    haystack = " ".join(fields).lower()
+    return all(word in haystack for word in typed_words(text))
+
+
+def items_like(
+    session: Session, text: str, *, store_kind: StoreKind | None = None, limit: int = 5
+) -> list[Item]:
+    """The hospital's own medicines matching ``text``, names starting with it first: what a
+    search box lists above the catalogue."""
+    found = search_items(session, text=text, store_kind=store_kind, limit=50)
+    typed = text.strip().lower()
+    return sorted(found, key=lambda i: (not i.name.lower().startswith(typed), i.name))[:limit]
+
+
+def catalogue_codes_in_use(session: Session) -> set[str]:
+    """Catalogue entries the hospital has already added as medicines ("BRAND:1042")."""
+    return set(session.scalars(select(Item.catalogue_code).where(Item.catalogue_code != "")))
 
 
 # ---------------------------------------------------------------- ledger primitives

@@ -17,7 +17,7 @@ from vshms.core.permissions import Principal
 from vshms.stock import indents, purchasing, services
 from vshms.stock.errors import StockError
 from vshms.stock.models import Indent, Item, PurchaseOrder, Store, StoreKind, Supplier
-from vshms.ui import formparse, stockfmt
+from vshms.ui import formparse, medicine_lookup, stockfmt
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
 
@@ -167,25 +167,28 @@ def order_new(
 
 @router.get("/stock/orders/items", response_class=HTMLResponse)
 def order_items(
-    request: Request, db: DbSession, _: Order, store: str = "", q: str = ""
+    request: Request, db: DbSession, user: Order, now: Now, store: str = "", q: str = ""
 ) -> Response:
     _s, chosen = _stores(db, store)
-    items = (
-        services.search_items(db, text=q, store_kind=chosen.kind, limit=8)
-        if chosen and q.strip()
-        else []
-    )
-    return render(
-        request, "stock/_suggest.html",
-        {"items": items, "query": q, "target": "/stock/orders/lines"},
-    )  # fmt: skip
+    context = medicine_lookup.suggestions(db, now, user, chosen, q)
+    return render(request, "stock/_suggest.html", context | {"target": "/stock/orders/lines"})
 
 
 @router.post("/stock/orders/lines", response_class=HTMLResponse)
 async def order_lines(
-    request: Request, db: DbSession, _: Order, today: Today, add: str = "", remove: str = ""
+    request: Request, db: DbSession, user: Order, today: Today, now: Now, add: str = "",
+    remove: str = "", pick: str = "",
 ) -> Response:  # fmt: skip
-    form = _read_po(db, await request.form())
+    posted = await request.form()
+    form = _read_po(db, posted)
+    if pick:  # a catalogue entry or a medicine typed by hand: added to the Medicine list first
+        added = medicine_lookup.from_form(db, user, form.store, posted, pick)
+        if added.item is None:
+            return medicine_lookup.refused(
+                request, db, now, user, form.store, target="/stock/orders/lines",
+                q=formparse.text(posted, "q"), added=added,
+            )  # fmt: skip
+        add = added.item.id
     if remove:
         form.rows = [r for r in form.rows if r.item.id != remove]
     if add and (item := db.get(Item, add)) is not None and all(r.item.id != add for r in form.rows):

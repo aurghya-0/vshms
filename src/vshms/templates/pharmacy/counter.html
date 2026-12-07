@@ -43,7 +43,7 @@
           {{ icon('search') }}
           <input id="svc-q" class="input" type="search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" autofocus
                  data-empty-enter="#patient_name, #bill-summary [type=submit]" data-then-focus="#bill-lines .qty"
-                 placeholder="{{ _('Add a medicine: name, generic name or barcode') }}"
+                 placeholder="{{ _('Add a medicine: name, composition or barcode') }}"
                  hx-get="/pharmacy/items" hx-include="[name=store]" hx-trigger="input changed delay:120ms" hx-target="#suggest" hx-sync="this:replace">
         </div>
         <div id="suggest" class="suggest suggest--grid" role="listbox" aria-label="{{ _('Medicines') }}"></div>

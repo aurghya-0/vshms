@@ -28,9 +28,19 @@ from vshms.db import Base, make_engine
 
 config = context.config
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    # Keep loggers made before the migrations ran (the app's, a test's): by default fileConfig
+    # switches them all off.
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
+
+
+def _include_object(
+    obj: object, name: str | None, type_: str, reflected: bool, compare_to: object
+) -> bool:
+    """Leave the medicine catalogue's word index out of comparisons: it is derived data that
+    the app builds itself (``vshms.masters.drug_index``), and FTS5 adds its own tables."""
+    return not (type_ == "table" and (name or "").startswith("ref_drug_index"))
 
 
 def _settings() -> Settings:
@@ -45,6 +55,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         render_as_batch=True,
+        include_object=_include_object,
     )
     with context.begin_transaction():
         context.run_migrations()
@@ -70,8 +81,9 @@ def _migrate(engine: Engine) -> None:
             connection.commit()
         # Batch mode lets Alembic alter tables on SQLite.
         context.configure(
-            connection=connection, target_metadata=target_metadata, render_as_batch=True
-        )
+            connection=connection, target_metadata=target_metadata, render_as_batch=True,
+            include_object=_include_object,
+        )  # fmt: skip
         with context.begin_transaction():
             context.run_migrations()
         if sqlite:

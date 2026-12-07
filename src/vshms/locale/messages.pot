@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 21:24+0530\n"
+"POT-Creation-Date: 2026-12-07 22:27+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,6 +130,12 @@ msgstr ""
 msgid "ABHA number or address"
 msgstr ""
 
+msgid ""
+"About 2.5 lakh brands, plus government generics from Jan Aushadhi and the"
+" National List of Essential Medicines 2022. Not listed? Fill in the form "
+"below by hand."
+msgstr ""
+
 msgid "About VSHMS"
 msgstr ""
 
@@ -168,7 +174,7 @@ msgstr ""
 msgid "Add a medicine or item"
 msgstr ""
 
-msgid "Add a medicine: name, generic name or barcode"
+msgid "Add a medicine: name, composition or barcode"
 msgstr ""
 
 msgid "Add a room category"
@@ -249,6 +255,9 @@ msgid "Add to drug chart"
 msgstr ""
 
 msgid "Add to stock"
+msgstr ""
+
+msgid "Add to the Medicine list and here"
 msgstr ""
 
 msgid "Add ward"
@@ -341,6 +350,9 @@ msgid "Already admitted"
 msgstr ""
 
 msgid "Already in VSHMS"
+msgstr ""
+
+msgid "Already in your Medicine list"
 msgstr ""
 
 msgid "Alternate mobile"
@@ -1218,7 +1230,7 @@ msgstr ""
 msgid "Find an item"
 msgstr ""
 
-msgid "Find an item by name"
+msgid "Find by name or composition"
 msgstr ""
 
 msgid "Find by name, UHID or mobile"
@@ -1342,7 +1354,13 @@ msgstr ""
 msgid "From the catalogue"
 msgstr ""
 
+msgid "From the medicine catalogue"
+msgstr ""
+
 msgid "From the medicine catalogue (adds a new medicine)"
+msgstr ""
+
+msgid "From the medicine catalogue: picking it adds it to your Medicine list"
 msgstr ""
 
 msgid "From the other computer"
@@ -1415,11 +1433,6 @@ msgid "Go to"
 msgstr ""
 
 msgid "Goods received"
-msgstr ""
-
-msgid ""
-"Government generics from the Jan Aushadhi list and the National List of "
-"Essential Medicines 2022. Not listed? Fill in the form below by hand."
 msgstr ""
 
 msgid "Grace period in hours"
@@ -1745,6 +1758,9 @@ msgid "Let go anyway"
 msgstr ""
 
 msgid "Let this person sign in again with their PIN."
+msgstr ""
+
+msgid "Like Paracetamol 500 mg"
 msgstr ""
 
 msgid "Line"
@@ -2494,6 +2510,9 @@ msgid "PIN digit"
 msgstr ""
 
 msgid "Pack"
+msgstr ""
+
+msgid "Pack size"
 msgstr ""
 
 msgid "Packs"
@@ -3479,6 +3498,9 @@ msgstr ""
 msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"
 " matched before the name."
+msgstr ""
+
+msgid "The medicine catalogue is still loading. Try again in a few seconds."
 msgstr ""
 
 msgid ""

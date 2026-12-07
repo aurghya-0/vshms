@@ -1343,11 +1343,34 @@ input[type="search"]::-webkit-search-cancel-button {
 .suggest small {
   color: var(--ink-3);
 }
+.suggest__note {
+  display: flex;
+  align-items: center;
+  min-height: var(--ctl);
+  padding: 0 12px;
+  color: var(--ink-2);
+}
 .suggest__group {
   margin: 8px 12px 4px;
   color: var(--ink-3);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+/* The last row of a medicine search: a short form for one that is not listed. */
+.suggest__new {
+  border-top: 1px solid var(--line);
+  padding: 8px 12px 12px;
+}
+.suggest__new > summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  min-height: var(--ctl);
+  display: flex;
+  align-items: center;
+}
+.suggest__new .form-grid {
+  margin-top: 8px;
 }
 .qty {
   width: 76px;

@@ -29,7 +29,7 @@ from vshms.stock.models import (
     Store,
     Supplier,
 )
-from vshms.ui import formparse, stockfmt
+from vshms.ui import formparse, medicine_lookup, stockfmt
 from vshms.ui.access import require_ui
 from vshms.ui.routes import render
 
@@ -101,15 +101,20 @@ def build_overview(db: Session, store_id: str, view: str, query: str, today: dat
     }
     overview.value_paise = queries.stock_value_paise(db, store.id, today=today)
     overview.low_item_ids = {row.item_id for row in low}
-    needle = overview.query.lower()
+    typed = overview.query
     chosen = {"all": everything, "near": near, "expired": expired}.get(view, [])
-    overview.batches = [b for b in chosen if not needle or needle in b.item_name.lower()]
+    # The name or the composition, so searching "paracetamol" lists every brand of it in stock.
+    overview.batches = [
+        b for b in chosen if services.matches_words(typed, b.item_name, b.generic_name)
+    ]
     for batch in expired:
         overview.expired_by_item.setdefault(batch.item_id, batch)
     if view == "low":
         for row in low:
             item = db.get(Item, row.item_id)
-            if item is not None and (not needle or needle in item.name.lower()):
+            if item is not None and services.matches_words(
+                typed, item.name, item.generic_name, item.code
+            ):
                 overview.low.append((row, item))
     return overview
 
@@ -465,26 +470,28 @@ def _fill_from_order(db: Session, form: ReceiveForm, order_id: str, today: date)
 
 @router.get("/stock/receive/items", response_class=HTMLResponse)
 def receive_item_suggestions(
-    request: Request, db: DbSession, _: Receive, store: str = "", q: str = ""
+    request: Request, db: DbSession, user: Receive, now: Now, store: str = "", q: str = ""
 ) -> Response:
     _stores, chosen = pick_store(db, store)
-    items = (
-        services.search_items(db, text=q, store_kind=chosen.kind, limit=8)
-        if chosen and q.strip() else []
-    )  # fmt: skip
-    return render(
-        request, "stock/_suggest.html",
-        {"items": items, "query": q, "target": "/stock/receive/lines", "list_id": "bill-lines"},
-    )  # fmt: skip
+    context = medicine_lookup.suggestions(db, now, user, chosen, q)
+    return render(request, "stock/_suggest.html", context | {"target": "/stock/receive/lines"})
 
 
 @router.post("/stock/receive/lines", response_class=HTMLResponse)
 async def receive_lines(
-    request: Request, db: DbSession, _: Receive, today: Today, add: str = "", remove: str = "",
-    fill: str = "",
+    request: Request, db: DbSession, user: Receive, today: Today, now: Now, add: str = "",
+    remove: str = "", fill: str = "", pick: str = "",
 ) -> Response:  # fmt: skip
     form = await request.form()
     receive_form = read_receive_form(db, form, today)
+    if pick:  # a catalogue entry or a medicine typed by hand: added to the Medicine list first
+        added = medicine_lookup.from_form(db, user, receive_form.store, form, pick)
+        if added.item is None:
+            return medicine_lookup.refused(
+                request, db, now, user, receive_form.store, target="/stock/receive/lines",
+                q=formparse.text(form, "q"), added=added,
+            )  # fmt: skip
+        add = added.item.id
     if fill:
         _fill_from_order(db, receive_form, fill, today)
     if remove:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 21:24+0530\n"
+"POT-Creation-Date: 2026-12-07 22:27+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -145,6 +145,15 @@ msgstr "ABHA"
 msgid "ABHA number or address"
 msgstr "ABHA নম্বর বা ঠিকানা"
 
+msgid ""
+"About 2.5 lakh brands, plus government generics from Jan Aushadhi and the"
+" National List of Essential Medicines 2022. Not listed? Fill in the form "
+"below by hand."
+msgstr ""
+"প্রায় ২.৫ লক্ষ ব্র্যান্ড, সঙ্গে জন ঔষধি ও জাতীয় অত্যাবশ্যক ওষুধের "
+"তালিকা ২০২২-এর সরকারি জেনেরিক ওষুধ। তালিকায় নেই? নিচের ফর্মটি হাতে পূরণ "
+"করুন।"
+
 msgid "About VSHMS"
 msgstr "VSHMS সম্পর্কে"
 
@@ -185,8 +194,8 @@ msgstr ""
 msgid "Add a medicine or item"
 msgstr "ওষুধ বা সামগ্রী যোগ করুন"
 
-msgid "Add a medicine: name, generic name or barcode"
-msgstr ""
+msgid "Add a medicine: name, composition or barcode"
+msgstr "ওষুধ যোগ করুন: নাম, উপাদান বা বারকোড"
 
 msgid "Add a room category"
 msgstr "ঘরের শ্রেণি যোগ করুন"
@@ -269,6 +278,9 @@ msgstr ""
 
 msgid "Add to stock"
 msgstr "স্টকে যোগ করুন"
+
+msgid "Add to the Medicine list and here"
+msgstr "Medicine list-এ এবং এখানে যোগ করুন"
 
 msgid "Add ward"
 msgstr "ওয়ার্ড যোগ করুন"
@@ -361,6 +373,9 @@ msgstr "আগে থেকেই ভর্তি"
 
 msgid "Already in VSHMS"
 msgstr "VSHMS-এ আগে থেকে আছে"
+
+msgid "Already in your Medicine list"
+msgstr "আপনার Medicine list-এ আগে থেকেই আছে"
 
 msgid "Alternate mobile"
 msgstr "বিকল্প মোবাইল"
@@ -1255,8 +1270,8 @@ msgstr "ওষুধ খুঁজুন"
 msgid "Find an item"
 msgstr "জিনিস খুঁজুন"
 
-msgid "Find an item by name"
-msgstr ""
+msgid "Find by name or composition"
+msgstr "নাম বা উপাদান দিয়ে খুঁজুন"
 
 msgid "Find by name, UHID or mobile"
 msgstr "নাম, UHID বা মোবাইল দিয়ে খুঁজুন"
@@ -1395,8 +1410,14 @@ msgstr ""
 msgid "From the catalogue"
 msgstr "তালিকা থেকে"
 
+msgid "From the medicine catalogue"
+msgstr "ওষুধের ক্যাটালগ থেকে"
+
 msgid "From the medicine catalogue (adds a new medicine)"
 msgstr "ওষুধের ক্যাটালগ থেকে (নতুন ওষুধ যোগ করে)"
+
+msgid "From the medicine catalogue: picking it adds it to your Medicine list"
+msgstr "ওষুধের ক্যাটালগ থেকে: বেছে নিলে এটি আপনার Medicine list-এ যোগ হবে"
 
 msgid "From the other computer"
 msgstr ""
@@ -1469,13 +1490,6 @@ msgstr "এখানে যান"
 
 msgid "Goods received"
 msgstr "প্রাপ্ত মাল"
-
-msgid ""
-"Government generics from the Jan Aushadhi list and the National List of "
-"Essential Medicines 2022. Not listed? Fill in the form below by hand."
-msgstr ""
-"জন ঔষধি তালিকা ও জাতীয় অত্যাবশ্যক ওষুধের তালিকা 2022-এর সরকারি জেনেরিক "
-"ওষুধ। তালিকায় নেই? নিচের ফর্মটি হাতে পূরণ করুন।"
 
 msgid "Grace period in hours"
 msgstr "ছাড়ের সময় (ঘণ্টা)"
@@ -1811,6 +1825,9 @@ msgstr "তবুও ছাড় দিন"
 
 msgid "Let this person sign in again with their PIN."
 msgstr "এই ব্যক্তিকে তাঁর PIN দিয়ে আবার সাইন ইন করতে দিন।"
+
+msgid "Like Paracetamol 500 mg"
+msgstr "যেমন Paracetamol 500 mg"
 
 msgid "Line"
 msgstr "লাইন"
@@ -2579,6 +2596,9 @@ msgstr "পিনের অঙ্ক"
 
 msgid "Pack"
 msgstr "প্যাক"
+
+msgid "Pack size"
+msgstr ""
 
 msgid "Packs"
 msgstr ""
@@ -3595,6 +3615,9 @@ msgid ""
 msgstr ""
 "VSHMS-এ আইটেম কোড, যদি ওষুধ আগে থেকে থাকে। ঐচ্ছিক; নামের আগে এটি দিয়ে "
 "মেলানো হয়।"
+
+msgid "The medicine catalogue is still loading. Try again in a few seconds."
+msgstr "ওষুধের ক্যাটালগ এখনও লোড হচ্ছে। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।"
 
 msgid ""
 "The name on the box, such as Paracip 500. A medicine already in VSHMS is "
@@ -4621,4 +4644,22 @@ msgstr "বছর"
 #~ "with: uv run python -m "
 #~ "vshms.stock.demo_seed"
 #~ msgstr ""
+
+#~ msgid "Add a medicine: name, generic name or barcode"
+#~ msgstr ""
+
+#~ msgid "Find an item by name"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Government generics from the Jan "
+#~ "Aushadhi list and the National List "
+#~ "of Essential Medicines 2022. Not listed?"
+#~ " Fill in the form below by "
+#~ "hand."
+#~ msgstr ""
+#~ "জন ঔষধি তালিকা ও জাতীয় অত্যাবশ্যক "
+#~ "ওষুধের তালিকা 2022-এর সরকারি জেনেরিক "
+#~ "ওষুধ। তালিকায় নেই? নিচের ফর্মটি হাতে"
+#~ " পূরণ করুন।"
 

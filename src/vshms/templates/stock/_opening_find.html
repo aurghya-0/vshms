@@ -7,10 +7,12 @@
   <span><b>{{ i.name }}</b> <small>{{ i.code }}{% if i.generic_name %} · {{ i.generic_name }}{% endif %} · {{ i.pack_size }} {{ i.unit }}</small></span>
 </button>
 {% endfor %}
+{% if loading %}<p class="suggest__group">{{ _('The medicine catalogue is still loading. Try again in a few seconds.') }}</p>{% endif %}
 {% if entries %}<p class="suggest__group">{{ _('From the medicine catalogue (adds a new medicine)') }}</p>{% endif %}
 {% for e in entries %}
 <button type="submit" role="option" form="find-form" name="pick" value="{{ e.id }}">
-  <span>{{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %} · {{ e.source }}</small></span>
+  {% if e.brand %}<span><b>{{ e.brand }}</b> {{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %}{% if e.maker %} · {{ e.maker }}{% endif %}</small></span>
+  {% else %}<span>{{ e.composition }} <small>{{ e.form }}{% if e.pack %} · {{ e.pack }}{% endif %} · {{ e.source }}</small></span>{% endif %}
 </button>
 {% endfor %}
 {% if q.strip() %}

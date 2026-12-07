@@ -28,7 +28,7 @@
   {% else %}<input type="hidden" name="store" value="{{ o.store.id }}">{% endif %}
   <div class="search" style="max-width: none">{{ icon('search') }}
     <label class="visually-hidden" for="stock-q">{{ _('Find an item') }}</label>
-    <input id="stock-q" class="input" type="search" name="q" value="{{ o.query }}" autocomplete="off" placeholder="{{ _('Find an item by name') }}"></div>
+    <input id="stock-q" class="input" type="search" name="q" value="{{ o.query }}" autocomplete="off" placeholder="{{ _('Find by name or composition') }}"></div>
 </form>
 <div id="stock-table">{% include "stock/_table.html" %}</div>
 {% endif %}

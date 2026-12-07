@@ -38,9 +38,10 @@ class PinCode(Base):
 
 
 class GenericDrug(Base):
-    """One generic medicine in the catalogue: its composition, form, strength and usual pack.
-    ``source`` and ``code`` say where it came from (for example PMBJP drug code 23, or NLEM 2022
-    section 2.1.5); a row added by hand may leave them empty."""
+    """One medicine in the catalogue: its composition, form, strength and usual pack, and for a
+    branded medicine its brand name and maker. ``source`` and ``code`` say where it came from
+    (for example PMBJP drug code 23, NLEM 2022 section 2.1.5, or BRAND 1042 in the brand list);
+    a row added by hand may leave them empty."""
 
     __tablename__ = "ref_generic_drug"
     __table_args__ = (
@@ -57,6 +58,11 @@ class GenericDrug(Base):
     unit: Mapped[str] = mapped_column(String(16), default="", server_default="")  # tablet, ml...
     pack_size: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     pack: Mapped[str] = mapped_column(String(40), default="", server_default="")  # "10's", "60 ml"
+    brand: Mapped[str] = mapped_column(String(120), default="", server_default="")  # "Crocin 500"
+    maker: Mapped[str] = mapped_column(String(80), default="", server_default="")
+    # Brand, composition, form, strength and maker in lower case, punctuation as spaces, with a
+    # space before every word: a typed word is matched at the start of a word (" ls").
+    search: Mapped[str] = mapped_column(Text, default="", server_default="")
 
 
 class LabTest(Base):
