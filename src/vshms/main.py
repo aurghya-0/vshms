@@ -15,6 +15,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from vshms import __version__, i18n
 from vshms.admin.setup import mount_admin
 from vshms.api.deps import install_error_handlers
+from vshms.billing.closing_runner import DayCloser
 from vshms.config import Settings, get_settings
 from vshms.core import auth, modules
 from vshms.core.clock import system_clock
@@ -26,6 +27,7 @@ from vshms.sync.runner import SyncRunner
 from vshms.ui.access import install_denied_page
 from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.bills_routes import router as bills_ui_router
+from vshms.ui.closing_routes import router as closing_ui_router
 from vshms.ui.computers_routes import router as computers_ui_router
 from vshms.ui.connect_routes import install_connect
 from vshms.ui.drug_routes import router as drug_ui_router
@@ -53,7 +55,8 @@ from vshms.ui.ward_routes import router as ward_ui_router
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     """A new pharmacy-only install turns its modules to match (``Settings.edition``) once; an
-    online install syncs in the background while the app runs."""
+    online install syncs in the background while the app runs; each computer closes its days as
+    they end."""
     with app.state.session_factory() as session:
         if modules.start_as(session, edition=app.state.settings.edition,
                              now=getattr(app.state, "clock", system_clock)()):  # fmt: skip
@@ -62,7 +65,14 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.sync_runner = runner
     if runner is not None:
         runner.start()
+    # Tests turn this off (``app.state.close_days``) so no thread writes to their database.
+    closer = None
+    if getattr(app.state, "close_days", True):
+        closer = DayCloser(app.state, lambda: getattr(app.state, "clock", system_clock)())
+        closer.start()
     yield
+    if closer is not None:
+        closer.stop()
     if runner is not None:
         runner.stop()
 
@@ -119,6 +129,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(auth_ui_router)
     app.include_router(first_signin_router)
     app.include_router(stock_router)
+    app.include_router(closing_ui_router)
     app.include_router(masters_ui_router)
     app.include_router(opening_ui_router)
     app.include_router(people_ui_router)

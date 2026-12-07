@@ -5,6 +5,12 @@
 {% block title %}{{ _('Home') }}{% endblock %}
 
 {% block content %}
+{% if unclosed %}
+<div class="notice notice--warn" role="status" style="margin-bottom: 12px">
+  {{ _('Not closed yet on this computer') }}:
+  {% for d in unclosed %}<a href="/billing/closing?day={{ d.isoformat() }}">{{ d|dmy }}</a>{{ ', ' if not loop.last }}{% endfor %}
+</div>
+{% endif %}
 <div class="page-head">
   <h1>{{ _('OPD today') }}</h1>
   <p>{{ today.strftime('%A') }}, {{ today|dmy }} · {{ counts.total }} {{ _('patients in the queue') }}</p>

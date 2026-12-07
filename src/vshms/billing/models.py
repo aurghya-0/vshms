@@ -6,10 +6,11 @@ bill is voided by adding an ``InvoiceVoid`` and, if needed, issuing a new bill.
 
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -105,3 +106,22 @@ class DayClosing(SyncBase, Base):
     )
     closed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     closed_by_id: Mapped[str] = mapped_column(String(36), default="")
+    # Made by the computer itself when the day ended (no cash was counted: ``cash_counted_paise``
+    # and ``difference_paise`` are 0 and mean nothing), rather than by a person closing it.
+    automatic: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+
+
+CLOSING_POLICY_ID = fixed_id("billing_closing_policy")  # one row, the same id on every computer
+
+
+class ClosingPolicy(SyncBase, Base):
+    """How the hospital closes its days (one row; no row means the defaults in
+    ``vshms.billing.closing``): when the day ends, and whether people close by hand with a cash
+    count instead of the computer closing by itself. A setting, edited in place and audited."""
+
+    __tablename__ = "billing_closing_policy"
+
+    # Minutes after midnight (Indian time) the hospital's day ends, 720 to 1440 (midnight). The
+    # day dated D ends at that time on D; with 22:00, it runs from 10 pm on D-1 to 10 pm on D.
+    day_ends_min: Mapped[int] = mapped_column(Integer, default=1320, server_default="1320")
+    manual: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")

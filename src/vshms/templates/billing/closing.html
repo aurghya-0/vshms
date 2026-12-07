@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Close the day') }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Close the day') }}</h1>
+  <p>{{ _('Money taken and given back on this computer during one day of the hospital.') }}
+     {{ _('The day ends at') }} {% if rule.day_ends_min == 1440 %}{{ _('midnight') }}{% else %}{{ ends|hm }}{% endif %}.</p></div>
+{{ flash(done, problem) }}
+
+{% if unclosed %}
+<div class="notice notice--warn" role="status" style="margin-bottom: 12px">
+  {{ _('Not closed yet on this computer') }}:
+  {% for d in unclosed %}<a href="/billing/closing?day={{ d.isoformat() }}">{{ d|dmy }}</a>{{ ', ' if not loop.last }}{% endfor %}
+</div>
+{% endif %}
+
+<section class="panel rx"><div class="rx__body">
+  <form method="get" action="/billing/closing" class="grid" style="align-items: end">
+    <div class="field c3"><label for="c-day">{{ _('Day') }}</label>
+      <input id="c-day" class="input" type="date" name="day" value="{{ day.isoformat() }}" max="{{ today.isoformat() }}"></div>
+    <div class="field c2"><button class="btn" type="submit">{{ _('Show') }}</button></div>
+    <div class="field c7" style="justify-self: end; display: flex; gap: 8px">
+      <a class="btn btn--sm" href="/billing/closing?day={{ prev.isoformat() }}">{{ _('Day before') }}</a>
+      {% if next %}<a class="btn btn--sm" href="/billing/closing?day={{ next.isoformat() }}">{{ _('Day after') }}</a>{% endif %}
+    </div>
+  </form>
+  <p class="hint" style="margin-top: 8px">{{ day|dmy }}: {{ _('from') }} {{ starts|dmy }} {{ starts|hm }} {{ _('to') }} {{ ends|dmy }} {{ ends|hm }}{% if day == today %} · {{ _('still running') }}{% endif %}</p>
+</div></section>
+
+<section class="panel" style="margin-top: 12px" aria-labelledby="totals-title">
+  <div class="panel__head"><h2 id="totals-title">{{ _('Totals') }}</h2>
+    <div style="display: flex; gap: 8px">
+      <a class="btn btn--sm" href="/billing/closing/print?day={{ day.isoformat() }}&paper=80">{{ icon('printer') }}{{ _('Print slip (80 mm)') }}</a>
+      <a class="btn btn--sm" href="/billing/closing/print?day={{ day.isoformat() }}&paper=a4">{{ icon('printer') }}{{ _('Print A4') }}</a>
+    </div></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Cash ₹') }}</th><th scope="col">{{ _('UPI ₹') }}</th><th scope="col">{{ _('Card ₹') }}</th><th scope="col">{{ _('Total ₹') }}</th><th scope="col">{{ _('Entries') }}</th></tr></thead>
+    <tbody><tr><td class="num"><b>{{ taken.cash|paise }}</b></td><td class="num">{{ taken.upi|paise }}</td><td class="num">{{ taken.card|paise }}</td><td class="num"><b>{{ taken.net|paise }}</b></td><td class="num">{{ taken.entries|length }}</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="panel" style="margin-top: 12px" aria-labelledby="closing-title">
+  <div class="panel__head"><h2 id="closing-title">{{ _('Closing') }}</h2></div>
+  <div style="padding: 12px 16px">
+  {% if current %}
+    <p>{% if current.automatic %}<b>{{ _('Closed by this computer when the day ended') }}</b>, {{ current.closed_at|ist|dmy }} {{ current.closed_at|ist|hm }}. {{ _('No cash was counted.') }}
+       {% else %}<b>{{ _('Closed by') }} {{ who[current.closed_by_id] }}</b>, {{ current.closed_at|ist|dmy }} {{ current.closed_at|ist|hm }}.
+         {{ _('Cash counted') }} ₹{{ current.cash_counted_paise|paise }}{% if current.difference_paise %}, {{ _('short') if current.difference_paise < 0 else _('over') }} ₹{{ (current.difference_paise|abs)|paise }}{% endif %}.
+         {% if current.reason %}<br><span class="hint">{{ _('Reason') }}: {{ current.reason }}</span>{% endif %}{% endif %}</p>
+    {% if stale %}<p class="error">{{ _('Money was taken or given back after this closing: the totals above are newer than the closing.') }}</p>{% endif %}
+  {% elif rule.manual %}
+    <p>{{ _('Not closed yet.') }}</p>
+  {% elif day == today %}
+    <p>{{ _('This computer closes the day by itself when it ends, with the totals above.') }}</p>
+  {% elif taken.entries %}
+    <p>{{ _('Not closed yet. This computer closes it by itself within a minute.') }}</p>
+  {% else %}
+    <p>{{ _('No money was taken on this computer this day, so there is nothing to close.') }}</p>
+  {% endif %}
+
+  {% if rule.manual %}
+  <form method="post" action="/billing/closing" class="grid" style="align-items: end; margin-top: 12px">
+    <input type="hidden" name="day" value="{{ day.isoformat() }}">
+    <div class="field c3"><label for="counted">{{ _('Cash counted ₹') }} <span class="req">*</span></label>
+      <input id="counted" class="input input--num" name="counted" inputmode="decimal" autocomplete="off" required {{ 'autofocus' if not current }}></div>
+    <div class="field c6"><label for="reason">{{ _('Reason') }} <span class="hint">{% if current %}{{ _('needed to close again') }}{% else %}{{ _('needed if the cash is short or over') }}{% endif %}</span></label>
+      <input id="reason" class="input" name="reason" maxlength="500" autocomplete="off"></div>
+    <div class="field c3"><button class="btn btn--primary" type="submit">{% if current %}{{ _('Close again') }}{% else %}{{ _('Close the day') }}{% endif %}</button></div>
+  </form>
+  {% endif %}
+  </div>
+  {% if history|length > 1 %}
+  <details style="padding: 0 16px 12px"><summary>{{ _('Earlier closings of this day') }}</summary>
+    <ul>{% for c in history[:-1] %}<li>{{ c.closed_at|ist|dmy }} {{ c.closed_at|ist|hm }}: {{ who[c.closed_by_id] }}, {{ _('cash') }} ₹{{ c.cash_paise|paise }}{% if not c.automatic %}, {{ _('counted') }} ₹{{ c.cash_counted_paise|paise }}{% endif %}{% if c.reason %} ({{ c.reason }}){% endif %}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</section>
+
+<section class="panel" style="margin-top: 12px" aria-labelledby="entries-title">
+  <div class="panel__head"><h2 id="entries-title">{{ _('Entries') }}</h2></div>
+  {% if taken.entries %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th scope="col">{{ _('Time') }}</th><th scope="col">{{ _('What') }}</th><th scope="col">{{ _('Number') }}</th><th scope="col">{{ _('Mode') }}</th><th scope="col" class="num">{{ _('Amount ₹') }}</th></tr></thead>
+    <tbody>{% for e in taken.entries %}<tr>
+      <td class="nowrap">{{ e.at|ist|dmy }} {{ e.at|ist|hm }}</td><td>{{ _(sources[e.source]) }}</td><td class="nowrap">{{ e.number }}</td><td>{{ _(e.mode) }}</td>
+      <td class="num">{{ e.amount_paise|paise }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty"><p>{{ _('No money was taken or given back on this computer this day.') }}</p></div>{% endif %}
+</section>
+{% endblock %}

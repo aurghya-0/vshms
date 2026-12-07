@@ -27,6 +27,7 @@ templates.env.filters["inr"] = filters.inr
 templates.env.filters["dmy"] = filters.dmy
 templates.env.filters["rupees"] = filters.rupees
 templates.env.filters["hm"] = filters.hm
+templates.env.filters["ist"] = filters.ist
 templates.env.filters["words"] = rupees_in_words
 templates.env.filters["paise"] = lambda p: filters.inr(stockfmt.paise_to_rupees(p))
 templates.env.filters["expiry_mmyy"] = stockfmt.expiry_text

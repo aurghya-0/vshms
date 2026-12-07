@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 22:27+0530\n"
+"POT-Creation-Date: 2026-12-07 23:29+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -657,6 +657,24 @@ msgstr "এই বিল বাতিল করবেন? এটি বাতি
 msgid "Cancelled"
 msgstr "বাতিল"
 
+msgid "Card"
+msgstr "কার্ড"
+
+msgid "Card ₹"
+msgstr "কার্ড ₹"
+
+msgid "Cash"
+msgstr "নগদ"
+
+msgid "Cash counted"
+msgstr "গোনা নগদ"
+
+msgid "Cash counted ₹"
+msgstr "গোনা নগদ ₹"
+
+msgid "Cash ₹"
+msgstr "নগদ ₹"
+
 msgid "Catalogue medicines"
 msgstr "তালিকার ওষুধ"
 
@@ -823,14 +841,29 @@ msgstr ""
 msgid "Close VSHMS?"
 msgstr "VSHMS বন্ধ করবেন?"
 
+msgid "Close again"
+msgstr "আবার বন্ধ করুন"
+
 msgid "Close indent"
 msgstr ""
 
 msgid "Close order"
 msgstr ""
 
+msgid "Close the day"
+msgstr "দিন বন্ধ করুন"
+
+msgid "Closed by"
+msgstr "বন্ধ করেছেন"
+
+msgid "Closed by this computer when the day ended"
+msgstr "দিন শেষ হলে এই কম্পিউটার বন্ধ করেছে"
+
 msgid "Closing"
 msgstr "সমাপনী মজুত"
+
+msgid "Closing the day"
+msgstr "দিন বন্ধ করা"
 
 msgid "Cloud relay address (https://...)"
 msgstr "ক্লাউড রিলে ঠিকানা (https://...)"
@@ -923,6 +956,9 @@ msgstr "বর্তমান পিন"
 
 msgid "Cut-off hour (0 to 23)"
 msgstr "নির্দিষ্ট সময় (0 থেকে 23)"
+
+msgid "DAY CLOSING"
+msgstr "দিনের ক্লোজিং"
 
 msgid "DISCHARGE SLIP"
 msgstr "ছুটির স্লিপ"
@@ -1120,6 +1156,9 @@ msgstr "প্রতিবার"
 msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
 msgstr ""
 
+msgid "Earlier closings of this day"
+msgstr "এই দিনের আগের ক্লোজিং"
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
 
@@ -1165,6 +1204,9 @@ msgstr "পরে লেখা হয়েছে"
 
 msgid "Entered from the ward register on discharge day"
 msgstr "ছুটির দিনে ওয়ার্ড রেজিস্টার থেকে লেখা"
+
+msgid "Entries"
+msgstr "এন্ট্রি"
 
 msgid "Estimated total before GST"
 msgstr ""
@@ -1395,7 +1437,7 @@ msgid "Free packs of"
 msgstr ""
 
 msgid "From"
-msgstr ""
+msgstr "থেকে"
 
 msgid "From 5 pm"
 msgstr "বিকেল ৫টা থেকে"
@@ -1925,6 +1967,9 @@ msgstr "পুরুষ"
 msgid "Manager"
 msgstr "ম্যানেজার"
 
+msgid "Manual closing with cash count"
+msgstr "নগদ গুনে হাতে বন্ধ করা"
+
 msgid "Mark available"
 msgstr "উপলব্ধ চিহ্নিত করুন"
 
@@ -1976,6 +2021,9 @@ msgstr "মাঝারি"
 msgid "Menu"
 msgstr "মেনু"
 
+msgid "Midnight"
+msgstr "মধ্যরাত"
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr "মধ্যরাত: বেডে কাটানো প্রতিটি মধ্যরাতে এক দিন"
 
@@ -1985,8 +2033,28 @@ msgstr "স্ক্রিন লক হওয়ার আগে ক্লি�
 msgid "Mobile"
 msgstr "মোবাইল"
 
+msgid "Mode"
+msgstr "মাধ্যম"
+
 msgid "Modules"
 msgstr "মডিউল"
+
+msgid ""
+"Money taken after this time counts for the next day. Bill dates do not "
+"change."
+msgstr "এই সময়ের পরে নেওয়া টাকা পরের দিনে গোনা হয়। বিলের তারিখ বদলায় না।"
+
+msgid ""
+"Money taken and given back on this computer during one day of the "
+"hospital."
+msgstr "হাসপাতালের এক দিনে এই কম্পিউটারে নেওয়া ও ফেরত দেওয়া টাকা।"
+
+msgid ""
+"Money was taken or given back after this closing: the totals above are "
+"newer than the closing."
+msgstr ""
+"এই ক্লোজিংয়ের পরে টাকা নেওয়া বা ফেরত দেওয়া হয়েছে: ওপরের মোট "
+"ক্লোজিংয়ের চেয়ে নতুন।"
 
 msgid "More bills match: narrow the dates or search."
 msgstr ""
@@ -2168,6 +2236,9 @@ msgstr ""
 msgid "No bills yet."
 msgstr "এখনও কোনো বিল নেই।"
 
+msgid "No cash was counted."
+msgstr "নগদ গোনা হয়নি।"
+
 msgid "No charges entered yet."
 msgstr "এখনও কোনো চার্জ লেখা হয়নি।"
 
@@ -2203,6 +2274,14 @@ msgstr "কোনো ওষুধ মেলেনি"
 
 msgid "No medicines on this sale yet"
 msgstr ""
+
+msgid ""
+"No money was taken on this computer this day, so there is nothing to "
+"close."
+msgstr "এই দিনে এই কম্পিউটারে কোনো টাকা নেওয়া হয়নি, তাই বন্ধ করার কিছু নেই।"
+
+msgid "No money was taken or given back on this computer this day."
+msgstr "এই দিনে এই কম্পিউটারে কোনো টাকা নেওয়া বা ফেরত দেওয়া হয়নি।"
 
 msgid "No move"
 msgstr "সরানো হয়নি"
@@ -2300,6 +2379,15 @@ msgstr ""
 msgid "Not allowed"
 msgstr "অনুমতি নেই"
 
+msgid "Not closed yet on this computer"
+msgstr "এই কম্পিউটারে এখনও বন্ধ হয়নি"
+
+msgid "Not closed yet."
+msgstr "এখনও বন্ধ হয়নি।"
+
+msgid "Not closed yet. This computer closes it by itself within a minute."
+msgstr "এখনও বন্ধ হয়নি। এই কম্পিউটার এক মিনিটের মধ্যে নিজে থেকেই বন্ধ করবে।"
+
 msgid "Not connected"
 msgstr "সংযুক্ত নয়"
 
@@ -2381,6 +2469,9 @@ msgstr "কিছুই সংরক্ষণ করা হয়নি।"
 msgid "Nothing yet. Ask an administrator to give you a role."
 msgstr "এখনও কিছু নেই। অ্যাডমিনিস্ট্রেটরকে একটি ভূমিকা দিতে বলুন।"
 
+msgid "Number"
+msgstr "নম্বর"
+
 msgid "Nurse"
 msgstr "নার্স"
 
@@ -2434,6 +2525,16 @@ msgstr "ওপিডি ভিজিট"
 
 msgid "Occupied"
 msgstr "ভর্তি আছে"
+
+msgid ""
+"Off: each computer closes its day by itself when the day ends, with its "
+"cash, UPI and card totals. On: the person at each computer closes the "
+"day, counting the cash and giving a reason for any difference; the "
+"computer does not close by itself."
+msgstr ""
+"বন্ধ: দিন শেষ হলে প্রতিটি কম্পিউটার নিজের নগদ, UPI ও কার্ডের মোট দিয়ে "
+"নিজে থেকেই দিন বন্ধ করে। চালু: প্রতিটি কম্পিউটারের ব্যক্তি নগদ গুনে এবং "
+"কোনো পার্থক্যের কারণ লিখে দিন বন্ধ করেন; কম্পিউটার নিজে বন্ধ করে না।"
 
 msgid "Offline"
 msgstr "অফলাইন"
@@ -2575,6 +2676,9 @@ msgstr "নির্গমন"
 
 msgid "Outwards"
 msgstr "নির্গমন"
+
+msgid "Over"
+msgstr "বেশি"
 
 msgid "Overdue"
 msgstr ""
@@ -2737,6 +2841,9 @@ msgstr ""
 msgid "Print"
 msgstr "প্রিন্ট"
 
+msgid "Print A4"
+msgstr "A4 প্রিন্ট করুন"
+
 msgid "Print bill (A4)"
 msgstr "বিল প্রিন্ট করুন (A4)"
 
@@ -2748,6 +2855,9 @@ msgstr "রোগীর কার্ড প্রিন্ট করুন"
 
 msgid "Print receipt (80 mm)"
 msgstr "রসিদ প্রিন্ট করুন (৮০ মিমি)"
+
+msgid "Print slip (80 mm)"
+msgstr "স্লিপ প্রিন্ট করুন (80 mm)"
 
 msgid "Print the bill"
 msgstr "বিল ছাপুন"
@@ -3239,11 +3349,14 @@ msgstr "শিফটের নাম"
 msgid "Shifts"
 msgstr "শিফট"
 
+msgid "Short"
+msgstr "কম"
+
 msgid "Short by"
 msgstr ""
 
 msgid "Show"
-msgstr ""
+msgstr "দেখান"
 
 msgid "Show or hide this list"
 msgstr "এই তালিকা দেখান বা লুকান"
@@ -3591,6 +3704,9 @@ msgstr ""
 "%(folder)s-এর ডেটাবেস এই প্রোগ্রাম তৈরি করেনি, তাই নিরাপদে আপডেট করা যাবে"
 " না। আপনার VSHMS প্রদানকারীকে জিজ্ঞাসা করুন।"
 
+msgid "The day ends at"
+msgstr "দিন শেষ হয়"
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr "সব বিষয় ক্লিয়ার হলে ছুটির স্লিপ ছাপা যাবে।"
 
@@ -3708,6 +3824,11 @@ msgstr ""
 "এই কম্পিউটারে আগে থেকেই রেকর্ড আছে। এটি শুধু নিজের শাখার প্রথম কম্পিউটার "
 "হিসেবে যুক্ত হতে পারে, এবং এর রেকর্ড হাসপাতালে আপলোড হবে।"
 
+msgid ""
+"This computer closes the day by itself when it ends, with the totals "
+"above."
+msgstr "দিন শেষ হলে এই কম্পিউটার ওপরের মোট দিয়ে নিজে থেকেই দিন বন্ধ করে।"
+
 msgid "This computer is connected"
 msgstr "এই কম্পিউটার যুক্ত আছে"
 
@@ -3764,7 +3885,7 @@ msgid "Time taken"
 msgstr "নেওয়ার সময়"
 
 msgid "To"
-msgstr ""
+msgstr "পর্যন্ত"
 
 msgid "To be refunded"
 msgstr "ফেরতযোগ্য"
@@ -3821,6 +3942,9 @@ msgstr "মোট ₹"
 msgid "Total, leaving out cancelled bills"
 msgstr ""
 
+msgid "Totals"
+msgstr "মোট"
+
 msgid "Transcribe an order"
 msgstr ""
 
@@ -3876,6 +4000,9 @@ msgstr "UHID"
 msgid "UHID and mobile"
 msgstr "UHID ও মোবাইল"
 
+msgid "UPI"
+msgstr "UPI"
+
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
@@ -3885,6 +4012,9 @@ msgstr ""
 
 msgid "UPI or card reference"
 msgstr "UPI বা কার্ড রেফারেন্স"
+
+msgid "UPI ₹"
+msgstr "UPI ₹"
 
 msgid "Undo"
 msgstr "বাতিল করুন"
@@ -4151,11 +4281,17 @@ msgstr "বেড"
 msgid "before food"
 msgstr "খাওয়ার আগে"
 
+msgid "cash"
+msgstr "নগদ"
+
 msgid "chart day"
 msgstr ""
 
 msgid "code"
 msgstr "কোড"
+
+msgid "counted"
+msgstr "গোনা"
 
 msgid "day"
 msgstr "দিন"
@@ -4212,7 +4348,7 @@ msgid "four times a day"
 msgstr "দিনে চারবার"
 
 msgid "from"
-msgstr ""
+msgstr "থেকে"
 
 msgid "given"
 msgstr "দেওয়া হয়েছে"
@@ -4247,6 +4383,9 @@ msgstr "সর্বশেষ"
 msgid "loose"
 msgstr ""
 
+msgid "midnight"
+msgstr "মধ্যরাত"
+
 msgid "min"
 msgstr "মিনিট"
 
@@ -4260,6 +4399,12 @@ msgstr "মাস"
 
 msgid "morning"
 msgstr "সকাল"
+
+msgid "needed if the cash is short or over"
+msgstr "নগদ কম বা বেশি হলে দরকার"
+
+msgid "needed to close again"
+msgstr "আবার বন্ধ করতে দরকার"
 
 msgid "night"
 msgstr "রাত"
@@ -4306,6 +4451,9 @@ msgstr "আরও একজন রোগী এই মোবাইল ব্য�
 msgid "other patients already use this mobile"
 msgstr "অন্য রোগীরা এই মোবাইল ব্যবহার করেন"
 
+msgid "over"
+msgstr "বেশি"
+
 msgid "pack"
 msgstr "প্যাক"
 
@@ -4345,8 +4493,14 @@ msgstr "ঘর ভাড়া"
 msgid "scale 2"
 msgstr "স্কেল 2"
 
+msgid "short"
+msgstr "কম"
+
 msgid "sold singly"
 msgstr ""
+
+msgid "still running"
+msgstr "এখনও চলছে"
 
 msgid "still to pay"
 msgstr "এখনও দিতে বাকি"

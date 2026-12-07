@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from vshms.api.deps import DbSession, ModuleOff, Now, enabled_for
+from vshms.billing import closing
 from vshms.core import modules
 from vshms.core.permissions import Principal
 from vshms.ui import formparse
@@ -34,7 +35,9 @@ def install_module_handler(app: FastAPI) -> None:
 
 
 @router.get("/settings/modules", response_class=HTMLResponse)
-def modules_page(request: Request, _: Manager, done: str = "", problem: str = "") -> Response:
+def modules_page(
+    request: Request, db: DbSession, _: Manager, done: str = "", problem: str = ""
+) -> Response:
     from vshms.ui.routes import render
 
     on = enabled_for(request)
@@ -42,10 +45,31 @@ def modules_page(request: Request, _: Manager, done: str = "", problem: str = ""
         request, "settings/modules.html",
         {
             "registry": modules.REGISTRY, "by_code": modules.BY_CODE, "on": on, "done": done,
-            "presets": modules.PRESETS,
-            "problem": problem, "nav": "settings",
+            "presets": modules.PRESETS, "closing": closing.policy(db),
+            "day_ends_choices": DAY_ENDS_CHOICES, "problem": problem, "nav": "settings",
         },
     )  # fmt: skip
+
+
+# When the day can end: every half hour from noon to midnight (24:00).
+DAY_ENDS_CHOICES = list(range(closing.EARLIEST_DAY_END, closing.MIDNIGHT + 1, 30))
+
+
+@router.post("/settings/modules/closing")
+async def closing_save(request: Request, db: DbSession, user: Manager, now: Now) -> Response:
+    """When the hospital's day ends, and whether people close it by hand with a cash count."""
+    form = await request.form()
+    raw = formparse.text(form, "day_ends")
+    try:
+        if not raw.isdigit():
+            raise closing.ClosingError("Choose when the day ends.")
+        closing.set_policy(db, day_ends_min=int(raw), manual=formparse.text(form, "manual") == "1",
+                           actor_id=user.user_id, now=now)  # fmt: skip
+        db.commit()
+    except closing.ClosingError as error:
+        db.rollback()
+        return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
+    return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
 
 
 @router.post("/settings/modules")

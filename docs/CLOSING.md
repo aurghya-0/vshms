@@ -12,10 +12,25 @@ Closing the day's takings on each counter computer, and the Phase 1 reports.
   cash is counted separately on paper.
 - **Export:** CSV files (they open in Excel) and print, or "Save as PDF" from the print dialog.
 
+## Changed the same day: the day ends at 10 pm and closes itself
+
+- **The hospital's day runs from 10 pm to 10 pm**, not midnight to midnight. The time is a
+  setting (Settings → Modules → Closing the day), noon to midnight, default 22:00. The day dated
+  D runs from that time on D-1 to that time on D. Bill dates and the financial year stay on
+  calendar dates; only closing uses this day.
+- **Each computer closes its day by itself** when the day ends: its cash, UPI and card totals,
+  with no cash count (`automatic`; the counted cash and difference are 0 and mean nothing). A
+  computer that was off then closes the missed days when it next starts (up to 400 days back).
+  Days with no money taken on that computer get no closing.
+- **Manual closing with cash count** is a switch in the same place, off by default. When it is
+  on, the person at each computer closes the day by hand, counting the cash and giving a reason
+  for any difference (the rules above), and the computer stops closing by itself so it can never
+  overwrite a count. A day closed by hand is never closed again by the computer.
+
 ## What a computer's takings are
 
 Money entries recorded on that computer (their `device_id`) during the hospital's day (IST,
-midnight to midnight):
+ending at the set time, 10 pm unless changed):
 
 | Entry | Sign |
 |---|---|
@@ -32,7 +47,8 @@ computer that cancelled it, because that is when and where the money went back.
 
 | Record | Table | Notes |
 |---|---|---|
-| Day closing | `billing_day_closing` | Append-only. The day, cash/UPI/card expected and the number of entries (copied in when closed), cash counted, the difference and its reason, who closed and when |
+| Day closing | `billing_day_closing` | Append-only. The day, cash/UPI/card expected and the number of entries (copied in when closed), cash counted, the difference and its reason, who closed and when, and `automatic` for a closing the computer made (closed by "system") |
+| Closing setting | `billing_closing_policy` | One row (fixed id), edited in place and audited: when the day ends (`day_ends_min`, 720–1440) and `manual` |
 
 - **Closing again:** money taken after closing (a late patient), or a recount, is handled by
   closing the same day again with a reason. The new row `supersedes` the old one, which stays.
@@ -45,11 +61,17 @@ computer that cancelled it, because that is when and where the money went back.
 
 1. **Done (06-12-2026). Records and rules** (`billing/closing.py`, no screens): the takings, the
    closing table, closing again, the permission.
-2. **The closing screen:** today's entries on this computer with totals by mode, the cash
-   counted, the difference and reason; the printed closing slip (80 mm and A4); the manager's
-   view of every computer's closing for a day.
+2. **Done (07-12-2026, part 2a). The 10 pm day and closing by itself:** the setting, the
+   background loop (`billing/closing_runner.py`, once a minute), the catch-up of missed days.
+   **Done (07-12-2026, part 2b). The closing screen** (`/billing/closing`, `billing.close`;
+   "Close the day" in the menu): this computer's entries for a day with totals by mode, its
+   closing (automatic: "no cash was counted"; by hand: who, the count, the difference and
+   reason), a note when money moved after closing, and the slip on 80 mm or A4. With manual
+   closing, the cash count form, and a reminder of ended days left open on this screen and the
+   home screen. The manager's view of every computer moves to part 3, with `reports.view`.
 3. **Reports** (`reports.view`, new: manager, billing, administrator), each with a date range,
    CSV and print:
+   - every computer's closing for a day (the manager's view);
    - collections by day, mode, computer and source (OPD, IPD);
    - daily census: OPD visits (new and repeat), admissions, discharges, beds occupied;
    - doctor-wise revenue (OPD bills by doctor; IPD charges by admitting doctor);

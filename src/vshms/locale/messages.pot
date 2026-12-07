@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 22:27+0530\n"
+"POT-Creation-Date: 2026-12-07 23:29+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -631,6 +631,24 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+msgid "Card"
+msgstr ""
+
+msgid "Card ₹"
+msgstr ""
+
+msgid "Cash"
+msgstr ""
+
+msgid "Cash counted"
+msgstr ""
+
+msgid "Cash counted ₹"
+msgstr ""
+
+msgid "Cash ₹"
+msgstr ""
+
 msgid "Catalogue medicines"
 msgstr ""
 
@@ -787,13 +805,28 @@ msgstr ""
 msgid "Close VSHMS?"
 msgstr ""
 
+msgid "Close again"
+msgstr ""
+
 msgid "Close indent"
 msgstr ""
 
 msgid "Close order"
 msgstr ""
 
+msgid "Close the day"
+msgstr ""
+
+msgid "Closed by"
+msgstr ""
+
+msgid "Closed by this computer when the day ended"
+msgstr ""
+
 msgid "Closing"
+msgstr ""
+
+msgid "Closing the day"
 msgstr ""
 
 msgid "Cloud relay address (https://...)"
@@ -886,6 +919,9 @@ msgid "Current PIN"
 msgstr ""
 
 msgid "Cut-off hour (0 to 23)"
+msgstr ""
+
+msgid "DAY CLOSING"
 msgstr ""
 
 msgid "DISCHARGE SLIP"
@@ -1082,6 +1118,9 @@ msgstr ""
 msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
 msgstr ""
 
+msgid "Earlier closings of this day"
+msgstr ""
+
 msgid "Earliest-expiring batches are used first."
 msgstr ""
 
@@ -1126,6 +1165,9 @@ msgid "Entered after the event"
 msgstr ""
 
 msgid "Entered from the ward register on discharge day"
+msgstr ""
+
+msgid "Entries"
 msgstr ""
 
 msgid "Estimated total before GST"
@@ -1854,6 +1896,9 @@ msgstr ""
 msgid "Manager"
 msgstr ""
 
+msgid "Manual closing with cash count"
+msgstr ""
+
 msgid "Mark available"
 msgstr ""
 
@@ -1903,6 +1948,9 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+msgid "Midnight"
+msgstr ""
+
 msgid "Midnights: one day for each midnight in a bed"
 msgstr ""
 
@@ -1912,7 +1960,25 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
+msgid "Mode"
+msgstr ""
+
 msgid "Modules"
+msgstr ""
+
+msgid ""
+"Money taken after this time counts for the next day. Bill dates do not "
+"change."
+msgstr ""
+
+msgid ""
+"Money taken and given back on this computer during one day of the "
+"hospital."
+msgstr ""
+
+msgid ""
+"Money was taken or given back after this closing: the totals above are "
+"newer than the closing."
 msgstr ""
 
 msgid "More bills match: narrow the dates or search."
@@ -2095,6 +2161,9 @@ msgstr ""
 msgid "No bills yet."
 msgstr ""
 
+msgid "No cash was counted."
+msgstr ""
+
 msgid "No charges entered yet."
 msgstr ""
 
@@ -2129,6 +2198,14 @@ msgid "No medicine matches"
 msgstr ""
 
 msgid "No medicines on this sale yet"
+msgstr ""
+
+msgid ""
+"No money was taken on this computer this day, so there is nothing to "
+"close."
+msgstr ""
+
+msgid "No money was taken or given back on this computer this day."
 msgstr ""
 
 msgid "No move"
@@ -2221,6 +2298,15 @@ msgstr ""
 msgid "Not allowed"
 msgstr ""
 
+msgid "Not closed yet on this computer"
+msgstr ""
+
+msgid "Not closed yet."
+msgstr ""
+
+msgid "Not closed yet. This computer closes it by itself within a minute."
+msgstr ""
+
 msgid "Not connected"
 msgstr ""
 
@@ -2302,6 +2388,9 @@ msgstr ""
 msgid "Nothing yet. Ask an administrator to give you a role."
 msgstr ""
 
+msgid "Number"
+msgstr ""
+
 msgid "Nurse"
 msgstr ""
 
@@ -2354,6 +2443,13 @@ msgid "OPD visits"
 msgstr ""
 
 msgid "Occupied"
+msgstr ""
+
+msgid ""
+"Off: each computer closes its day by itself when the day ends, with its "
+"cash, UPI and card totals. On: the person at each computer closes the "
+"day, counting the cash and giving a reason for any difference; the "
+"computer does not close by itself."
 msgstr ""
 
 msgid "Offline"
@@ -2489,6 +2585,9 @@ msgid "Output"
 msgstr ""
 
 msgid "Outwards"
+msgstr ""
+
+msgid "Over"
 msgstr ""
 
 msgid "Overdue"
@@ -2648,6 +2747,9 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
+msgid "Print A4"
+msgstr ""
+
 msgid "Print bill (A4)"
 msgstr ""
 
@@ -2658,6 +2760,9 @@ msgid "Print patient card"
 msgstr ""
 
 msgid "Print receipt (80 mm)"
+msgstr ""
+
+msgid "Print slip (80 mm)"
 msgstr ""
 
 msgid "Print the bill"
@@ -3140,6 +3245,9 @@ msgstr ""
 msgid "Shifts"
 msgstr ""
 
+msgid "Short"
+msgstr ""
+
 msgid "Short by"
 msgstr ""
 
@@ -3479,6 +3587,9 @@ msgid ""
 "updated safely. Ask your VSHMS provider."
 msgstr ""
 
+msgid "The day ends at"
+msgstr ""
+
 msgid "The discharge slip can be printed once every item is cleared."
 msgstr ""
 
@@ -3578,6 +3689,11 @@ msgstr ""
 msgid ""
 "This computer already has records. It can join only as the first computer"
 " of its branch, and its records will be uploaded to the hospital."
+msgstr ""
+
+msgid ""
+"This computer closes the day by itself when it ends, with the totals "
+"above."
 msgstr ""
 
 msgid "This computer is connected"
@@ -3689,6 +3805,9 @@ msgstr ""
 msgid "Total, leaving out cancelled bills"
 msgstr ""
 
+msgid "Totals"
+msgstr ""
+
 msgid "Transcribe an order"
 msgstr ""
 
@@ -3737,12 +3856,18 @@ msgstr ""
 msgid "UHID and mobile"
 msgstr ""
 
+msgid "UPI"
+msgstr ""
+
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
 msgstr ""
 
 msgid "UPI or card reference"
+msgstr ""
+
+msgid "UPI ₹"
 msgstr ""
 
 msgid "Undo"
@@ -4005,10 +4130,16 @@ msgstr ""
 msgid "before food"
 msgstr ""
 
+msgid "cash"
+msgstr ""
+
 msgid "chart day"
 msgstr ""
 
 msgid "code"
+msgstr ""
+
+msgid "counted"
 msgstr ""
 
 msgid "day"
@@ -4101,6 +4232,9 @@ msgstr ""
 msgid "loose"
 msgstr ""
 
+msgid "midnight"
+msgstr ""
+
 msgid "min"
 msgstr ""
 
@@ -4113,6 +4247,12 @@ msgid "months"
 msgstr ""
 
 msgid "morning"
+msgstr ""
+
+msgid "needed if the cash is short or over"
+msgstr ""
+
+msgid "needed to close again"
 msgstr ""
 
 msgid "night"
@@ -4160,6 +4300,9 @@ msgstr ""
 msgid "other patients already use this mobile"
 msgstr ""
 
+msgid "over"
+msgstr ""
+
 msgid "pack"
 msgstr ""
 
@@ -4199,7 +4342,13 @@ msgstr ""
 msgid "scale 2"
 msgstr ""
 
+msgid "short"
+msgstr ""
+
 msgid "sold singly"
+msgstr ""
+
+msgid "still running"
 msgstr ""
 
 msgid "still to pay"
