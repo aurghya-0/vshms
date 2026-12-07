@@ -17,7 +17,7 @@ LIMIT = 300  # rows shown at once; a narrower range or a search finds the rest
 
 @dataclass(frozen=True)
 class Row:
-    kind: str  # "opd", "interim" or "final"
+    kind: str  # "opd", "stay" (tariff card), "interim" or "final"
     id: str
     number: str
     day: date
@@ -53,13 +53,14 @@ def _matches(text: str) -> ColumnElement[bool]:
 
 def bills(
     session: Session, *, start: date, end: date, text: str = "", opd: bool = True,
-    ipd: bool = False,
+    ipd: bool = False, stay: bool = True,
 ) -> Register:  # fmt: skip
     """Bills dated ``start`` to ``end`` (both included). ``text`` matches the bill number, the
-    patient's name or UHID."""
+    patient's name or UHID. ``opd``, ``ipd`` and ``stay`` (IPD bills from the tariff card)
+    choose which kinds are listed."""
     typed = text.strip()
     rows: list[Row] = []
-    if opd:
+    if opd or stay:
         cancelled = set(session.scalars(select(InvoiceVoid.invoice_id)))
         query = (
             select(Invoice, Patient)
@@ -69,6 +70,10 @@ def bills(
         if typed:
             query = query.where(or_(Invoice.number.ilike(f"%{typed}%"), _matches(typed)))
         stays = set(session.scalars(select(StayBill.invoice_id)))
+        if not stay:
+            query = query.where(Invoice.id.not_in(select(StayBill.invoice_id)))
+        elif not opd:
+            query = query.where(Invoice.id.in_(select(StayBill.invoice_id)))
         rows += [
             Row("stay" if i.id in stays else "opd", i.id, i.number, i.invoice_date, p.name,
                 p.uhid, i.net_paise, i.id in cancelled)

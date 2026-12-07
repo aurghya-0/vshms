@@ -28,9 +28,13 @@
             <li role="none"><a role="menuitem" href="/patients/new">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span><kbd>F2</kbd></a></li>
             <li role="none"><button role="menuitem" type="button" @click="close(); $dispatch('find-patient')">{{ icon('search') }}<span>{{ _('Find patient') }}</span><kbd>F3</kbd></button></li>
             <li role="separator"></li>
+            {% elif 'ipdbill' in modules %}
+            <li role="none"><a role="menuitem" href="/patients/new">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span><kbd>F2</kbd></a></li>
+            <li role="none"><a role="menuitem" href="/ipd-bills/new">{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a></li>
+            <li role="separator"></li>
             {% endif %}
-            {% if 'pharmacy' in modules %}<li role="none"><a role="menuitem" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
-            {% if 'stock' in modules %}<li role="none"><a role="menuitem" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>{% endif %}
+            {% if 'pharmacy' in modules %}<li role="none"><a role="menuitem" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Sell medicines') }}</span></a></li>{% endif %}
+            {% if 'stock' in modules %}<li role="none"><a role="menuitem" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Goods received') }}</span></a></li>{% endif %}
             {% if 'pharmacy' in modules or 'stock' in modules %}<li role="separator"></li>{% endif %}
             <li role="none"><button role="menuitem" type="button" @click="close(); window.print()">{{ icon('receipt') }}<span>{{ _('Print this page') }}</span><kbd>Ctrl+P</kbd></button></li>
             {% if user %}
@@ -86,12 +90,16 @@
                {% if live_search %}hx-get="/patients/search" hx-target="#work" hx-trigger="input changed delay:150ms, search" hx-sync="this:replace"{% endif %}>
       </form>
     </div>
-    {% elif 'pharmacy' in modules or 'stock' in modules %}
+    {% elif 'ipdbill' in modules or 'pharmacy' in modules or 'stock' in modules %}
     <div class="toolbar" role="toolbar" aria-label="{{ _('Tools') }}">
-      {% if 'pharmacy' in modules %}<a class="tool" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a>{% endif %}
+      {% if 'ipdbill' in modules %}
+      <a class="tool" href="/patients/new" title="{{ _('New patient') }} (F2)">{{ icon('user-plus') }}<span>{{ _('New patient') }}</span></a>
+      <a class="tool" href="/ipd-bills/new">{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a>
+      {% endif %}
+      {% if 'pharmacy' in modules %}<a class="tool" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Sell medicines') }}</span></a>{% endif %}
       {% if 'stock' in modules %}
-      <a class="tool" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a>
-      <a class="tool" href="/stock">{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a>
+      <a class="tool" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Goods received') }}</span></a>
+      <a class="tool" href="/stock">{{ icon('boxes') }}<span>{{ _('Stock in hand') }}</span></a>
       {% endif %}
     </div>
     {% endif %}
@@ -99,11 +107,11 @@
     <div class="frame">
       <aside class="rail" aria-label="{{ _('Main') }}">
         <nav aria-label="{{ _('Sections') }}">
-          {% if 'opd' in modules %}
+          {% if 'opd' in modules or 'ipdbill' in modules %}
           <ul class="nav">
-            <li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>
+            {% if 'opd' in modules %}<li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>{% endif %}
             <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
-            <li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>
+            {% if 'opd' in modules %}<li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>{% endif %}
             {% if 'ipdbill' in modules %}<li><a href="/ipd-bills/new" title="{{ _('IPD bill') }}" {% if nav == 'ipdbill' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a></li>{% endif %}
             {% if can_view_bills %}<li><a href="/billing/bills" title="{{ _('Bills') }}" {% if nav == 'bills' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Bills') }}</span></a></li>{% endif %}
           </ul>
@@ -119,14 +127,14 @@
           {% if 'pharmacy' in modules or 'stock' in modules %}
           {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
           <ul class="nav">
-            {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Pharmacy counter') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Pharmacy counter') }}</span></a></li>{% endif %}
+            {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Sell medicines') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Sell medicines') }}</span></a></li>{% endif %}
             {% if 'stock' in modules %}
-            <li><a href="/stock" title="{{ _('Stock') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock') }}</span></a></li>
-            <li><a href="/stock/receive" title="{{ _('Receive goods') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Receive goods') }}</span></a></li>
+            <li><a href="/stock" title="{{ _('Stock in hand') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock in hand') }}</span></a></li>
+            <li><a href="/stock/receive" title="{{ _('Goods received') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Goods received') }}</span></a></li>
             {% if can_enter_opening %}<li><a href="/stock/opening/enter" title="{{ _('Opening stock') }}" {% if nav == 'opening' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Opening stock') }}</span></a></li>{% endif %}
-            <li><a href="/stock/orders" title="{{ _('Purchase orders') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Purchase orders') }}</span></a></li>
-            {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicines and suppliers') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicines and suppliers') }}</span></a></li>{% endif %}
-            <li><a href="/stock/indents" title="{{ _('Indents') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Indents') }}</span></a></li>
+            <li><a href="/stock/orders" title="{{ _('Orders to suppliers') }}" {% if nav == 'orders' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Orders to suppliers') }}</span></a></li>
+            {% if can_manage_masters %}<li><a href="/stock/masters" title="{{ _('Medicine list') }}" {% if nav == 'masters' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Medicine list') }}</span></a></li>{% endif %}
+            <li><a href="/stock/indents" title="{{ _('Ward requests') }}" {% if nav == 'indents' %}aria-current="page"{% endif %}>{{ icon('hand') }}<span>{{ _('Ward requests') }}</span></a></li>
             {% endif %}
           </ul>
           {% endif %}
@@ -135,7 +143,7 @@
             {% if can_manage_people %}
             <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
             {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
-            {% if 'opd' in modules or 'ipd' in modules %}
+            {% if 'opd' in modules or 'ipd' in modules or 'ipdbill' in modules %}
             <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>
             <li><a href="/settings/wards" title="{{ _('Wards and beds') }}" {% if nav == 'wards' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Wards and beds') }}</span></a></li>
             {% endif %}
@@ -157,10 +165,10 @@
       <aside class="keybar" aria-label="{{ _('Keys') }}">
         <div class="keybar__group" role="group" aria-label="{{ _('This screen') }}">{% block keys %}{% endblock %}</div>
         <div class="keybar__group" role="group" aria-label="{{ _('Go to') }}">
-          {% if 'opd' in modules %}{{ key('F2', _('New patient'), href='/patients/new') }}{% endif %}
-          {% if 'stock' in modules %}{{ key('F6', _('Receive goods'), href='/stock/receive') }}{% endif %}
-          {% if 'pharmacy' in modules %}{{ key('F7', _('Pharmacy counter'), href='/pharmacy') }}{% endif %}
-          {% if 'stock' in modules %}{{ key('F8', _('Stock'), href='/stock') }}{% endif %}
+          {% if 'opd' in modules or 'ipdbill' in modules %}{{ key('F2', _('New patient'), href='/patients/new') }}{% endif %}
+          {% if 'stock' in modules %}{{ key('F6', _('Goods received'), href='/stock/receive') }}{% endif %}
+          {% if 'pharmacy' in modules %}{{ key('F7', _('Sell medicines'), href='/pharmacy') }}{% endif %}
+          {% if 'stock' in modules %}{{ key('F8', _('Stock in hand'), href='/stock') }}{% endif %}
         </div>
         <div class="keybar__group keybar__group--end" role="group" aria-label="{{ _('Window') }}">
           {{ key('Alt+G', _('Main menu'), href='/menu') }}
@@ -190,15 +198,17 @@
       <dt><kbd class="kbd">Esc</kbd></dt><dd>{{ _('Leave the field, close, or go back') }}</dd>
       <dt><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd></dt><dd>{{ _('Move in a list; Enter opens the row') }}</dd>
       <dt><kbd class="kbd">Shift+F10</kbd></dt><dd>{{ _('What can be done with the row (or right-click)') }}</dd>
-      {% if 'opd' in modules %}
+      {% if 'opd' in modules or 'ipdbill' in modules %}
       <dt><kbd class="kbd">F2</kbd></dt><dd>{{ _('New patient') }}</dd>
+      {% endif %}
+      {% if 'opd' in modules %}
       <dt><kbd class="kbd">F3</kbd></dt><dd>{{ _('Search patients') }}</dd>
       {% endif %}
       <dt><kbd class="kbd">F4</kbd></dt><dd>{{ _('Find or add an item on this screen') }}</dd>
       <dt><kbd class="kbd">F5</kbd></dt><dd>{{ _('Save, dispense or accept') }}</dd>
-      {% if 'stock' in modules %}<dt><kbd class="kbd">F6</kbd></dt><dd>{{ _('Receive goods') }}</dd>{% endif %}
-      {% if 'pharmacy' in modules %}<dt><kbd class="kbd">F7</kbd></dt><dd>{{ _('Pharmacy counter') }}</dd>{% endif %}
-      {% if 'stock' in modules %}<dt><kbd class="kbd">F8</kbd></dt><dd>{{ _('Stock') }}</dd>{% endif %}
+      {% if 'stock' in modules %}<dt><kbd class="kbd">F6</kbd></dt><dd>{{ _('Goods received') }}</dd>{% endif %}
+      {% if 'pharmacy' in modules %}<dt><kbd class="kbd">F7</kbd></dt><dd>{{ _('Sell medicines') }}</dd>{% endif %}
+      {% if 'stock' in modules %}<dt><kbd class="kbd">F8</kbd></dt><dd>{{ _('Stock in hand') }}</dd>{% endif %}
       <dt><kbd class="kbd">Alt</kbd> / <kbd class="kbd">F10</kbd></dt><dd>{{ _('Open the menus') }}</dd>
       <dt><kbd class="kbd">F11</kbd></dt><dd>{{ _('Full screen on or off') }}</dd>
       <dt><kbd class="kbd">F1</kbd></dt><dd>{{ _('Show or hide this list') }}</dd>

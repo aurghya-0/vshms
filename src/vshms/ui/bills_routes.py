@@ -39,7 +39,7 @@ def bills_page(
     modules = enabled_for(request)
     found = register.bills(
         db, start=first, end=last, text=q, opd="opd" in modules,
-        ipd="ipd" in modules and "ipd.view" in user.permissions,
+        ipd="ipd" in modules and "ipd.view" in user.permissions, stay="ipdbill" in modules,
     )  # fmt: skip
     return render(request, "billing/list.html", {
         "nav": "bills", "found": found, "start": first, "end": last, "q": q,

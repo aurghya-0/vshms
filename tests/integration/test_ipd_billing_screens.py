@@ -321,3 +321,68 @@ def test_registering_ignores_an_unknown_next_step(app: FastAPI, ready: dict[str,
         page = client.get("/patients/new", params={"then": "https://example.com"}).text
 
     assert 'name="then"' not in page and "Save and issue token" in page
+
+
+def opd_off(app: FastAPI) -> None:
+    with app.state.session_factory() as session:
+        modules.set_enabled(session, code="opd", enabled=False, actor_id="a", now=NOW)
+        session.commit()
+
+
+def test_ipd_billing_works_with_the_opd_switched_off(app: FastAPI, ready: dict[str, str]) -> None:
+    opd_off(app)
+
+    with signed_in_client(app) as client:
+        menu = client.get("/menu").text
+        saved = client.post("/ipd-bills/new", data=bill_form(ready))
+        printed = client.get(saved.headers["location"] + "/print")
+        listed = client.get("/billing/bills", params={"start": "2026-12-04"}).text
+        queue = client.get("/queue").status_code
+        opd_bill = client.get("/billing/new").status_code
+
+    assert saved.status_code == 303 and printed.status_code == 200
+    assert 'href="/ipd-bills/new"' in menu and 'href="/patients/new"' in menu
+    assert 'href="/billing/bills"' in menu and 'href="/billing/new"' not in menu
+    assert "/ipd-bills/" in listed
+    assert queue != 200 and opd_bill != 200
+
+
+def test_without_the_opd_registering_always_leads_on_to_the_ipd_bill(
+    app: FastAPI, ready: dict[str, str]
+) -> None:
+    opd_off(app)
+    data = {"action": "save", "name": "Ramesh Test", "sex": "M", "age_mode": "age",
+            "age_value": "40", "age_unit": "years", "mobile": "9800000002",
+            "category": "General", "relation": "S/o", "consent": "on"}  # fmt: skip
+
+    with signed_in_client(app) as client:
+        page = client.get("/patients/new").text
+        saved = client.post("/patients", data=data, follow_redirects=False)
+
+    assert "Save and make the IPD bill" in page and "Save and issue token" not in page
+    assert saved.status_code == 303, saved.text[:400]
+    assert saved.headers["location"].startswith("/ipd-bills/new?uhid=")
+
+
+def test_registering_is_closed_when_neither_opd_nor_ipd_billing_is_on(app: FastAPI) -> None:
+    Base.metadata.create_all(app.state.engine)
+    opd_off(app)
+
+    with signed_in_client(app) as client:
+        page = client.get("/patients/new").status_code
+
+    assert page != 200
+
+
+def test_the_bills_list_leaves_out_ipd_bills_when_ipd_billing_is_off(
+    app: FastAPI, ready: dict[str, str]
+) -> None:
+    with signed_in_client(app) as client:
+        client.post("/ipd-bills/new", data=bill_form(ready))
+        with app.state.session_factory() as session:
+            modules.set_enabled(session, code="ipdbill", enabled=False, actor_id="a", now=NOW)
+            session.commit()
+
+        listed = client.get("/billing/bills", params={"start": "2026-12-04"}).text
+
+    assert "/ipd-bills/" not in listed

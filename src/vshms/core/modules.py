@@ -60,8 +60,8 @@ REGISTRY: tuple[Module, ...] = (
     Module(
         "ipdbill", "IPD billing",
         "Inpatient bills from the tariff card: the room, the dates and the charges given, "
-        "without wards or beds. Fill in Settings, Tariff card first.", "/ipd-bills/new",
-        requires=("opd",), on_by_default=False,
+        "without wards or beds. Works with or without the OPD. Fill in Settings, Tariff card "
+        "first.", "/ipd-bills/new", on_by_default=False,
     ),
     Module("lab", "Laboratory", "Test orders and results.", "/", available=False),
 )  # fmt: skip

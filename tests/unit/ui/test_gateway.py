@@ -23,8 +23,17 @@ def test_a_pharmacy_only_hospital_sees_no_patient_or_ward_jobs() -> None:
 
     shown = labels(seen)
 
-    assert {"Pharmacy counter", "Receive goods", "Stock", "Modules"} <= shown
+    assert {"Sell medicines", "Goods received", "Stock in hand", "Modules"} <= shown
     assert not {"OPD queue", "Register patient", "Bed board", "Doctors", "Wards and beds"} & shown
+
+
+def test_ipd_billing_without_the_opd_offers_registering_bills_and_doctors() -> None:
+    seen = gateway.Seen(frozenset({"ipdbill"}), ALL_PERMISSIONS, online=False)
+
+    shown = labels(seen)
+
+    assert {"IPD bill", "Register patient", "Bills", "Doctors", "Tariff card"} <= shown
+    assert not {"OPD queue", "Billing", "Bed board"} & shown
 
 
 def test_settings_need_their_permissions() -> None:
@@ -32,7 +41,7 @@ def test_settings_need_their_permissions() -> None:
 
     shown = labels(clerk)
 
-    assert not {"Staff", "Modules", "Computers", "Bills", "Medicines and suppliers"} & shown
+    assert not {"Staff", "Modules", "Computers", "Bills", "Medicine list"} & shown
     assert "My account" in shown
 
 

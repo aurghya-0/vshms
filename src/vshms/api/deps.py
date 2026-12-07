@@ -50,6 +50,18 @@ def require_module(code: str) -> Callable[[Request], None]:
     return check
 
 
+def require_any_module(*codes: str) -> Callable[[Request], None]:
+    """Open when at least one of the modules is on (patient registration serves OPD and IPD
+    billing alike)."""
+
+    def check(request: Request) -> None:
+        enabled = enabled_for(request)
+        if not any(code in enabled for code in codes):
+            raise ModuleOff(codes[0])
+
+    return check
+
+
 def install_error_handlers(app: FastAPI) -> None:
     """A refused stock request is the caller's problem (4xx), never a 500."""
 

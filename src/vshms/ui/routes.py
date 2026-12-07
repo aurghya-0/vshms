@@ -16,7 +16,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from vshms import __version__
-from vshms.api.deps import enabled_for, require_module
+from vshms.api.deps import enabled_for, require_any_module, require_module
 from vshms.billing.services import BillingError
 from vshms.core import modules
 from vshms.core.auth import csrf_token
@@ -42,6 +42,8 @@ from vshms.ui.templating import templates
 
 router = APIRouter()
 opd = APIRouter(dependencies=[Depends(require_module("opd"))])  # everything OPD-only
+# Registering a patient: for the OPD, and for IPD billing in a hospital without the OPD module.
+registration = APIRouter(dependencies=[Depends(require_any_module("opd", "ipdbill"))])
 
 STATUS_LABELS: dict[Status, str] = {
     Status.WAITING: "Waiting",
@@ -199,7 +201,15 @@ def registration_context(
     }
 
 
-@opd.get(
+def next_step(request: Request, asked: str) -> str:
+    """Where registering leads on to: the job asked for, if it is a known one. Without the OPD
+    module there is no token to issue, so it always leads on to the IPD bill."""
+    if "opd" not in enabled_for(request):
+        return "ipd-bill"
+    return asked if asked in AFTER_REGISTERING else ""
+
+
+@registration.get(
     "/patients/new",
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
@@ -214,7 +224,7 @@ def new_patient_page(
         "category": "General",
         "relation": "S/o",
     }
-    then = then if then in AFTER_REGISTERING else ""
+    then = next_step(request, then)
     values.update({"name": name, "mobile": mobile, "then": then})
     return render(request, "patients/new.html", registration_context(store, values, FormErrors()))
 
@@ -243,7 +253,7 @@ async def issue_token_for_patient(
     return RedirectResponse(f"/?q={uhid}&problem={quote(problem)}", status_code=303)
 
 
-@opd.get(
+@registration.get(
     "/patients/pin-lookup",
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
@@ -253,7 +263,7 @@ def pin_lookup(request: Request, store: Desk, pin: str = "") -> Response:
     return render(request, "patients/_pin.html", {"pin": pin, "pin_info": pin_info_for(store, pin)})
 
 
-@opd.get(
+@registration.get(
     "/patients/duplicate-check",
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("patient.register"))],
@@ -335,7 +345,7 @@ def validate_patient(
 AFTER_REGISTERING = {"ipd-bill": "/ipd-bills/new?uhid={uhid}"}
 
 
-@opd.post("/patients", dependencies=[Depends(require_ui("patient.register"))])
+@registration.post("/patients", dependencies=[Depends(require_ui("patient.register"))])
 async def register_patient(
     request: Request,
     store: Desk,
@@ -343,6 +353,7 @@ async def register_patient(
 ) -> Response:
     form = await request.form()
     values = {key: field(form, key) for key in form}
+    values["then"] = next_step(request, values.get("then", ""))
     patient, errors = validate_patient(store, values)
     if patient is None:
         return render(
@@ -529,6 +540,7 @@ def saved_bill(request: Request, store: Desk, sequence: str) -> Response:
     return render(request, "billing/bill.html", {"invoice": invoice, "patient": patient})
 
 
+router.include_router(registration)
 router.include_router(opd)
 
 
