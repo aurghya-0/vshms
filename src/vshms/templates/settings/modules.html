@@ -58,4 +58,37 @@
     <div class="doc-foot"><span></span><button class="btn btn--primary" type="submit">{{ _('Save') }}</button></div>
   </section>
 </form>
+<form method="post" action="/settings/modules/printing" style="margin-top: 12px">
+  <section class="panel" aria-labelledby="printing-title">
+    <div class="panel__head"><h2 id="printing-title">{{ _('Printouts') }}</h2></div>
+    <div class="form-grid" style="padding: 12px 16px">
+      <fieldset class="field c12"><legend>{{ _('Header colour') }}</legend>
+        <p class="hint">{{ _('The hospital name and the line under the header on bills, receipts, slips and reports. On a black-and-white printer every colour prints dark grey.') }}</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px">
+        {% for code, name in [('green', _('Green')), ('red', _('Red')), ('blue', _('Blue')), ('black', _('Black'))] %}{% set hex = colours[code] %}
+          <label class="check" for="colour-{{ code }}">
+            <input id="colour-{{ code }}" type="radio" name="header_colour" value="{{ code }}" {{ 'checked' if style.header_colour == code or (not style.header_colour and hex == accent) }}>
+            <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; background: {{ hex }}; border: 1px solid #000"></span>
+              <b style="color: {{ hex }}">{{ name }}</b></span>
+          </label>
+        {% endfor %}
+        </div></fieldset>
+      <fieldset class="field c12" style="margin-top: 8px"><legend>{{ _('Printed reports') }}</legend>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px">
+          {% for code, name, about in [
+            ('classic', _('Classic'), _('Shaded heading row, a light line under each row.')),
+            ('ledger', _('Ledger'), _('Every cell in a box, like a printed register.')),
+            ('plain', _('Plain'), _('No shading or row lines: the most rows on a page.')),
+          ] %}
+          <label class="check" for="theme-{{ code }}">
+            <input id="theme-{{ code }}" type="radio" name="report_theme" value="{{ code }}" {{ 'checked' if style.report_theme == code }}>
+            <span style="display: flex; flex-direction: column"><b>{{ name }}</b><small>{{ about }}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="hint" style="margin-top: 6px"><a href="/reports/collections/print">{{ _('See a printed report') }}</a></p></fieldset>
+    </div>
+    <div class="doc-foot"><span></span><button class="btn btn--primary" type="submit">{{ _('Save') }}</button></div>
+  </section>
+</form>
 {% endblock %}

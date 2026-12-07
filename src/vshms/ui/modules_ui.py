@@ -7,6 +7,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
+from vshms.admin import print_style
 from vshms.api.deps import DbSession, ModuleOff, Now, enabled_for
 from vshms.billing import closing
 from vshms.core import modules
@@ -46,6 +47,8 @@ def modules_page(
         {
             "registry": modules.REGISTRY, "by_code": modules.BY_CODE, "on": on, "done": done,
             "presets": modules.PRESETS, "closing": closing.policy(db),
+            "style": print_style.current(db), "colours": print_style.COLOURS,
+            "accent": request.app.state.settings.hospital_accent,
             "day_ends_choices": DAY_ENDS_CHOICES, "problem": problem, "nav": "settings",
         },
     )  # fmt: skip
@@ -67,6 +70,22 @@ async def closing_save(request: Request, db: DbSession, user: Manager, now: Now)
                            actor_id=user.user_id, now=now)  # fmt: skip
         db.commit()
     except closing.ClosingError as error:
+        db.rollback()
+        return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
+    return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
+
+
+@router.post("/settings/modules/printing")
+async def printing_save(request: Request, db: DbSession, user: Manager, now: Now) -> Response:
+    """The header colour on every printout and the style of printed reports."""
+    form = await request.form()
+    try:
+        print_style.choose(
+            db, header_colour=formparse.text(form, "header_colour"),
+            report_theme=formparse.text(form, "report_theme"), actor_id=user.user_id, now=now,
+        )  # fmt: skip
+        db.commit()
+    except print_style.StyleError as error:
         db.rollback()
         return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
     return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)

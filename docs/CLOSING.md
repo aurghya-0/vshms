@@ -77,3 +77,23 @@ computer that cancelled it, because that is when and where the money went back.
    - doctor-wise revenue (OPD bills by doctor; IPD charges by admitting doctor);
    - pharmacy sales value and stock (from stock movements at MRP; no payments);
    - outstanding dues: OPD bills not fully paid, IPD balances still owed.
+
+   **Done (08-12-2026, part 3, except pharmacy).** `/reports` ("Reports" in the menu, letter V),
+   one tab per report, `vshms.reports.services` underneath; migration b8d41f6c2e09 grants
+   `reports.view` to existing manager, billing and administrator roles (a grant removed by hand
+   stays removed). Decisions taken while building it:
+   - Closings and collections use the hospital's day (ends at the closing time); the census and
+     doctor-wise revenue use calendar days in Indian time, like bill dates; dues are as of now.
+   - Collections put money given back (a cancelled bill or receipt) on the day and computer that
+     gave it back. Tariff-card IPD bills show as "IPD bills", apart from OPD bills.
+   - The census counts a token as an OPD visit, and a "first visit" when it is the patient's
+     earliest token. Stays in a bed and tariff-card stays (bill not cancelled) both count as
+     admissions; "in hospital" is counted at midnight.
+   - Doctor-wise revenue is billed, not collected: OPD and tariff-card bills by their date and the
+     doctor named on them (net of discount, cancelled bills left out); charges on stays in a bed
+     by the day they are for, under the admitting doctor.
+   - Dues: bills paid less than their net amount, and stays in a bed whose charges (including
+     days not yet posted and room GST) exceed the deposits kept.
+   - At most a year per report. CSV files have plain figures (no lakh commas) and a BOM so Excel
+     reads Indian scripts; the printout is A4 landscape.
+   - Pharmacy sales stays with the pharmacy daily report, next in the work order.

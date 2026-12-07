@@ -21,8 +21,9 @@ The pharmacy counter is not included: its sales record stock, not payments (owne
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import select, true
 from sqlalchemy.orm import Session
 
 from vshms.billing.models import (
@@ -56,6 +57,7 @@ class Entry:
     number: str  # the bill or receipt number
     mode: str  # Cash, UPI, Card
     amount_paise: int  # signed: money in is positive
+    device: str = ""  # the computer it was recorded on
 
 
 @dataclass
@@ -155,51 +157,73 @@ def takings(session: Session, *, device_id: str, day: date) -> Takings:
     return Takings(_entries(session, device_id, start, end))
 
 
-def _entries(session: Session, device_id: str, start: datetime, end: datetime) -> list[Entry]:
+def entries_between(
+    session: Session, start: datetime, end: datetime, device_id: str | None = None
+) -> list[Entry]:
+    """Money entries recorded between ``start`` and ``end`` (UTC without a zone), on one computer
+    or, with ``device_id`` None, on every computer; oldest first."""
+    return _entries(session, device_id, start, end)
+
+
+def _entries(
+    session: Session, device_id: str | None, start: datetime, end: datetime
+) -> list[Entry]:
     found: list[Entry] = []
+
+    def on(model: Any) -> Any:  # a condition on any money model's computer
+        return model.device_id == device_id if device_id is not None else true()
 
     paid = session.execute(
         select(Payment, Invoice.number)
         .join(Invoice, Invoice.id == Payment.invoice_id)
-        .where(Payment.device_id == device_id)
+        .where(on(Payment))
         .where(Payment.received_at >= start, Payment.received_at < end)
     )
     found += [
-        Entry(_aware(p.received_at), "opd_bill", number, p.mode, p.amount_paise)
+        Entry(_aware(p.received_at), "opd_bill", number, p.mode, p.amount_paise, p.device_id)
         for p, number in paid
     ]
 
     cancelled = session.execute(
         select(InvoiceVoid, Invoice.number)
         .join(Invoice, Invoice.id == InvoiceVoid.invoice_id)
-        .where(InvoiceVoid.device_id == device_id)
+        .where(on(InvoiceVoid))
         .where(InvoiceVoid.voided_at >= start, InvoiceVoid.voided_at < end)
     )
     for void, number in cancelled:
         for p in session.scalars(select(Payment).where(Payment.invoice_id == void.invoice_id)):
             at = _aware(void.voided_at)
-            found.append(Entry(at, "opd_cancel", number, p.mode, -p.amount_paise))
+            found.append(Entry(at, "opd_cancel", number, p.mode, -p.amount_paise, void.device_id))
 
     receipts = session.scalars(
         select(IpdReceipt)
-        .where(IpdReceipt.device_id == device_id)
+        .where(on(IpdReceipt))
         .where(IpdReceipt.received_at >= start, IpdReceipt.received_at < end)
     )
     for r in receipts:
         refund = r.kind == ReceiptKind.REFUND
         source = "ipd_refund" if refund else "ipd_deposit"
         amount = -r.amount_paise if refund else r.amount_paise
-        found.append(Entry(_aware(r.received_at), source, r.number, r.mode, amount))
+        found.append(Entry(_aware(r.received_at), source, r.number, r.mode, amount, r.device_id))
 
     voided = session.execute(
         select(IpdVoid, IpdReceipt)
         .join(IpdReceipt, IpdReceipt.id == IpdVoid.target_id)
-        .where(IpdVoid.target_kind == "receipt", IpdVoid.device_id == device_id)
+        .where(IpdVoid.target_kind == "receipt", on(IpdVoid))
         .where(IpdVoid.voided_at >= start, IpdVoid.voided_at < end)
     )
     for ipd_void, r in voided:
         amount = r.amount_paise if r.kind == ReceiptKind.REFUND else -r.amount_paise
-        found.append(Entry(_aware(ipd_void.voided_at), "ipd_cancel", r.number, r.mode, amount))
+        found.append(
+            Entry(
+                _aware(ipd_void.voided_at),
+                "ipd_cancel",
+                r.number,
+                r.mode,
+                amount,
+                ipd_void.device_id,
+            )
+        )
 
     return sorted(found, key=lambda e: (e.at, e.number))
 
