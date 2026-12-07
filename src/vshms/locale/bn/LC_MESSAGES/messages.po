@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 13:18+0530\n"
+"POT-Creation-Date: 2026-12-07 15:01+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -56,6 +56,9 @@ msgid ""
 "31-03-2028, or a month such as 03/2028 (read as the last day of the "
 "month)."
 msgstr "31-03-2028, অথবা 03/2028-এর মতো মাস (মাসের শেষ দিন ধরা হয়)।"
+
+msgid "4-digit PIN"
+msgstr "৪ অঙ্কের পিন"
 
 msgid "500 mg, 1 tablet"
 msgstr ""
@@ -1134,6 +1137,9 @@ msgstr "শুরুর স্টক লিখুন"
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s-এর পিন লিখুন, অথবা অন্য কাউকে বেছে নিন।"
 
+msgid "Enter the name and a username."
+msgstr "নাম ও ইউজারনেম লিখুন।"
+
 msgid "Enter the stay"
 msgstr "ভর্তি লিখুন"
 
@@ -2198,8 +2204,12 @@ msgstr ""
 "এখনও কারও PIN নেই। এই কম্পিউটারে VSHMS ফোল্ডারে একটি টার্মিনাল খুলুন এবং "
 "এই কমান্ড দিয়ে প্রশাসককে একটি PIN দিন:"
 
-msgid "No one has been set up yet"
-msgstr "এখনও কোনো ব্যবহারকারী তৈরি করা হয়নি"
+msgid ""
+"No one has been set up on this computer yet. The administrator adds "
+"everyone else later, under Settings, Staff."
+msgstr ""
+"এই কম্পিউটারে এখনও কাউকে সেট আপ করা হয়নি। বাকি সবাইকে অ্যাডমিনিস্ট্রেটর "
+"পরে Settings, Staff-এ যোগ করবেন।"
 
 msgid "No one has signed in on this computer yet"
 msgstr "এই কম্পিউটারে এখনও কেউ সাইন ইন করেননি"
@@ -2423,9 +2433,6 @@ msgstr ""
 
 msgid "On oxygen"
 msgstr "অক্সিজেনে"
-
-msgid "On this computer, open a terminal in the VSHMS folder and run:"
-msgstr "এই কম্পিউটারে VSHMS ফোল্ডারে টার্মিনাল খুলে চালান:"
 
 msgid "Once a stay"
 msgstr "ভর্তিতে একবার"
@@ -3174,6 +3181,12 @@ msgstr ""
 "এগুলি .env ফাইলে (VSHMS_HOSPITAL_...) নির্ধারণ করে আবার চালু করুন। ততদিন "
 "এগুলি কাগজে ছাপা হবে না।"
 
+msgid "Set up and sign in"
+msgstr "সেট আপ করে সাইন ইন করুন"
+
+msgid "Set up the first administrator"
+msgstr "প্রথম অ্যাডমিনিস্ট্রেটর সেট আপ করুন"
+
 msgid "Set up this computer"
 msgstr "এই কম্পিউটার সেট আপ করুন"
 
@@ -3513,6 +3526,9 @@ msgstr "এই পিনটি সঠিক নয়। আর %(left)d বা�
 msgid "That PIN is not right. 1 try left."
 msgstr "এই পিনটি সঠিক নয়। আর ১ বার চেষ্টা করা যাবে।"
 
+msgid "The PIN must be 4 digits."
+msgstr "পিন ৪ অঙ্কের হতে হবে।"
+
 msgid "The address must start with https:// and have no spaces."
 msgstr "ঠিকানা https:// দিয়ে শুরু হতে হবে এবং তাতে ফাঁকা জায়গা থাকবে না।"
 
@@ -3615,6 +3631,9 @@ msgstr ""
 "আইপিডি বিলের মূল্য তালিকা। এখানে বদলানো হার এখন থেকে তৈরি বিলে খাটে; আগের"
 " বিলের হার একই থাকে।"
 
+msgid "The same PIN again"
+msgstr "একই পিন আবার"
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
 
@@ -3637,14 +3656,14 @@ msgstr "ট্যারিফ কার্ড খালি"
 msgid "The two PINs are not the same."
 msgstr ""
 
+msgid "The two PINs do not match."
+msgstr "দুটি পিন মিলছে না।"
+
 msgid "The ward sees this reason."
 msgstr ""
 
 msgid "The whole amount"
 msgstr "পুরো টাকা"
-
-msgid "Then reload this page and sign in."
-msgstr "তারপর এই পেজটি আবার খুলুন এবং সাইন ইন করুন।"
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4576,4 +4595,13 @@ msgstr "বছর"
 
 #~ msgid "Purchase orders"
 #~ msgstr "ক্রয়ের আদেশ"
+
+#~ msgid "No one has been set up yet"
+#~ msgstr "এখনও কোনো ব্যবহারকারী তৈরি করা হয়নি"
+
+#~ msgid "On this computer, open a terminal in the VSHMS folder and run:"
+#~ msgstr "এই কম্পিউটারে VSHMS ফোল্ডারে টার্মিনাল খুলে চালান:"
+
+#~ msgid "Then reload this page and sign in."
+#~ msgstr "তারপর এই পেজটি আবার খুলুন এবং সাইন ইন করুন।"
 

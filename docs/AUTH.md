@@ -4,6 +4,8 @@ Status: built and tested; **needs the mentor's security review before it is merg
 
 ## First run
 
+In the installed program, the sign-in screen asks for the first administrator (full name, username and a 4-digit PIN twice) while no one has been set up on the computer, then signs them in. It is not offered on a computer connected to the cloud, where people come from the hospital's records. From a development copy, the console does the same:
+
 ```bash
 uv run vshms create-admin --username owner --name "Owner Name"   # asks for a 4-digit PIN twice
 uv run vshms set-pin owner                                          # resets a PIN (and lifts a lockout)

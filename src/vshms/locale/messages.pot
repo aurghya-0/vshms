@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 13:18+0530\n"
+"POT-Creation-Date: 2026-12-07 15:01+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,6 +52,9 @@ msgstr ""
 msgid ""
 "31-03-2028, or a month such as 03/2028 (read as the last day of the "
 "month)."
+msgstr ""
+
+msgid "4-digit PIN"
 msgstr ""
 
 msgid "500 mg, 1 tablet"
@@ -1101,6 +1104,9 @@ msgstr ""
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr ""
 
+msgid "Enter the name and a username."
+msgstr ""
+
 msgid "Enter the stay"
 msgstr ""
 
@@ -2126,7 +2132,9 @@ msgid ""
 "folder and give the administrator one with:"
 msgstr ""
 
-msgid "No one has been set up yet"
+msgid ""
+"No one has been set up on this computer yet. The administrator adds "
+"everyone else later, under Settings, Staff."
 msgstr ""
 
 msgid "No one has signed in on this computer yet"
@@ -2348,9 +2356,6 @@ msgid "On hand"
 msgstr ""
 
 msgid "On oxygen"
-msgstr ""
-
-msgid "On this computer, open a terminal in the VSHMS folder and run:"
 msgstr ""
 
 msgid "Once a stay"
@@ -3080,6 +3085,12 @@ msgid ""
 " off the paper until then."
 msgstr ""
 
+msgid "Set up and sign in"
+msgstr ""
+
+msgid "Set up the first administrator"
+msgstr ""
+
 msgid "Set up this computer"
 msgstr ""
 
@@ -3410,6 +3421,9 @@ msgstr ""
 msgid "That PIN is not right. 1 try left."
 msgstr ""
 
+msgid "The PIN must be 4 digits."
+msgstr ""
+
 msgid "The address must start with https:// and have no spaces."
 msgstr ""
 
@@ -3496,6 +3510,9 @@ msgid ""
 "from now on; bills already made keep their rates."
 msgstr ""
 
+msgid "The same PIN again"
+msgstr ""
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr ""
 
@@ -3516,13 +3533,13 @@ msgstr ""
 msgid "The two PINs are not the same."
 msgstr ""
 
+msgid "The two PINs do not match."
+msgstr ""
+
 msgid "The ward sees this reason."
 msgstr ""
 
 msgid "The whole amount"
-msgstr ""
-
-msgid "Then reload this page and sign in."
 msgstr ""
 
 msgid ""

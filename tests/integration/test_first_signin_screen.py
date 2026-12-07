@@ -133,3 +133,21 @@ def test_an_offline_install_has_no_password_sign_in(app: FastAPI) -> None:
 
     assert first.headers["location"] == "/login"
     assert "/login/first" not in client.get("/login").text
+
+
+def test_a_connected_computer_does_not_offer_or_allow_the_local_administrator_setup(
+    connected: FastAPI,
+) -> None:
+    """There, people come from the hospital's records: the first administrator is made on
+    the relay and signs in with a password."""
+    client = TestClient(connected, follow_redirects=False)
+    page = client.get("/login").text
+    form_page = client.get("/login/first").text  # this session's token, from a page with a form
+
+    response = client.post("/login/setup", data={"csrf_token": token(form_page), "full_name": "X",
+                           "username": "x", "pin": "1111", "pin_again": "1111"})  # fmt: skip
+
+    assert "Set up the first administrator" not in page
+    assert response.status_code == 303
+    with connected.state.session_factory() as session:
+        assert not auth.has_users(session)

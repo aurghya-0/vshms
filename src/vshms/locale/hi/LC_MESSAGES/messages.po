@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:18+0530\n"
+"POT-Creation-Date: 2026-12-07 15:01+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -56,6 +56,9 @@ msgid ""
 "31-03-2028, or a month such as 03/2028 (read as the last day of the "
 "month)."
 msgstr "31-03-2028, या 03/2028 जैसा महीना (महीने का आख़िरी दिन माना जाता है)।"
+
+msgid "4-digit PIN"
+msgstr "4 अंकों का पिन"
 
 msgid "500 mg, 1 tablet"
 msgstr ""
@@ -1142,6 +1145,9 @@ msgstr "शुरुआती स्टॉक लिखें"
 msgid "Enter the PIN for %(name)s, or choose someone else."
 msgstr "%(name)s का पिन डालें, या किसी और को चुनें।"
 
+msgid "Enter the name and a username."
+msgstr "नाम और यूज़रनेम भरें।"
+
 msgid "Enter the stay"
 msgstr "भर्ती दर्ज करें"
 
@@ -2209,8 +2215,12 @@ msgstr ""
 "अभी किसी के पास PIN नहीं है। इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल "
 "खोलें और इस कमांड से प्रशासक को PIN दें:"
 
-msgid "No one has been set up yet"
-msgstr "अभी तक कोई उपयोगकर्ता नहीं बनाया गया है"
+msgid ""
+"No one has been set up on this computer yet. The administrator adds "
+"everyone else later, under Settings, Staff."
+msgstr ""
+"इस कंप्यूटर पर अभी तक किसी को सेट अप नहीं किया गया है। बाकी सभी को "
+"एडमिनिस्ट्रेटर बाद में Settings, Staff में जोड़ते हैं।"
 
 msgid "No one has signed in on this computer yet"
 msgstr "इस कंप्यूटर पर अभी तक किसी ने साइन इन नहीं किया है"
@@ -2434,9 +2444,6 @@ msgstr ""
 
 msgid "On oxygen"
 msgstr "ऑक्सीजन पर"
-
-msgid "On this computer, open a terminal in the VSHMS folder and run:"
-msgstr "इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल खोलें और चलाएँ:"
 
 msgid "Once a stay"
 msgstr "एक बार प्रति भर्ती"
@@ -3187,6 +3194,12 @@ msgstr ""
 "इन्हें .env फ़ाइल (VSHMS_HOSPITAL_...) में सेट करें और पुनः आरंभ करें। तब"
 " तक ये कागज़ पर नहीं छपेंगे।"
 
+msgid "Set up and sign in"
+msgstr "सेट अप करें और साइन इन करें"
+
+msgid "Set up the first administrator"
+msgstr "पहला एडमिनिस्ट्रेटर सेट अप करें"
+
 msgid "Set up this computer"
 msgstr "यह कंप्यूटर सेट करें"
 
@@ -3524,6 +3537,9 @@ msgstr "यह पिन सही नहीं है। %(left)d प्रय�
 msgid "That PIN is not right. 1 try left."
 msgstr "यह पिन सही नहीं है। 1 प्रयास बाकी है।"
 
+msgid "The PIN must be 4 digits."
+msgstr "पिन 4 अंकों का होना चाहिए।"
+
 msgid "The address must start with https:// and have no spaces."
 msgstr "पता https:// से शुरू होना चाहिए और उसमें खाली जगह नहीं होनी चाहिए।"
 
@@ -3628,6 +3644,9 @@ msgstr ""
 "आईपीडी बिलों की दर सूची। यहाँ बदली दर अब से बनने वाले बिलों पर लगती है; "
 "पहले बने बिलों की दरें वही रहती हैं।"
 
+msgid "The same PIN again"
+msgstr "वही पिन फिर से"
+
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टी वह सीमा है जिसका NEWS2 में अंक 0 है।"
 
@@ -3650,14 +3669,14 @@ msgstr "टैरिफ कार्ड खाली है"
 msgid "The two PINs are not the same."
 msgstr ""
 
+msgid "The two PINs do not match."
+msgstr "दोनों पिन मेल नहीं खाते।"
+
 msgid "The ward sees this reason."
 msgstr ""
 
 msgid "The whole amount"
 msgstr "पूरी राशि"
-
-msgid "Then reload this page and sign in."
-msgstr "फिर इस पेज को दोबारा खोलें और साइन इन करें।"
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4600,4 +4619,13 @@ msgstr "वर्ष"
 
 #~ msgid "Purchase orders"
 #~ msgstr "खरीद आदेश"
+
+#~ msgid "No one has been set up yet"
+#~ msgstr "अभी तक कोई उपयोगकर्ता नहीं बनाया गया है"
+
+#~ msgid "On this computer, open a terminal in the VSHMS folder and run:"
+#~ msgstr "इस कंप्यूटर पर VSHMS फ़ोल्डर में टर्मिनल खोलें और चलाएँ:"
+
+#~ msgid "Then reload this page and sign in."
+#~ msgstr "फिर इस पेज को दोबारा खोलें और साइन इन करें।"
 
