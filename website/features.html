@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features: what VSHMS does today | VSHMS</title>
+  <meta name="description" content="Reception and OPD billing, the pharmacy counter, stock and purchasing, IPD bills from a tariff card, wards and nursing charts: what VSHMS does today and what is coming.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="band">
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="40" height="40">VSHMS</a>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" aria-current="page">Features</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="index.html#start">Getting started</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap page-head">
+    <h1>What VSHMS does today</h1>
+    <p>Each part below is in the program now, unless it says “coming”. The screens shown are drawn to look like the program; every name and amount in them is invented.</p>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="wrap" aria-label="On this page" style="padding-top: 2rem">
+    <ul class="toc">
+      <li><a href="#reception">Reception and OPD</a></li>
+      <li><a href="#pharmacy">Pharmacy counter</a></li>
+      <li><a href="#stock">Stock and purchasing</a></li>
+      <li><a href="#ipd-bill">IPD bills</a></li>
+      <li><a href="#wards">Wards and nursing</a></li>
+      <li><a href="#running">Running the hospital</a></li>
+      <li><a href="#coming">Coming next</a></li>
+    </ul>
+  </nav>
+
+  <section id="reception" aria-labelledby="reception-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="reception-h">Reception and OPD</h2>
+        <p>The receptionist registers a patient, gives a token and takes payment from one screen, mostly with the keyboard.</p>
+        <ul>
+          <li>Every patient gets a UHID that includes this computer’s code, so two computers never give the same number.</li>
+          <li>An approximate age is fine when the date of birth is not known.</li>
+          <li>A patient with the same mobile number is shown before saving, so families sharing a phone are not registered twice by mistake.</li>
+          <li>OPD bills with cash, UPI or card, and a balance if not fully paid.</li>
+          <li>Prints an 80 mm receipt, an A4 bill and a patient card with a barcode.</li>
+          <li>A wrong bill is cancelled with a reason and made again. The cancelled bill stays on record.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample OPD queue screen">
+        <div class="title"><span>OPD queue</span><span>Reception</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <h4>Today’s queue</h4>
+            <table>
+              <thead><tr><th>Token</th><th>UHID</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>12</td><td>A1-000245</td><td>Ramesh Yadav, 58 y/M</td><td>Dr. Kumar</td><td><span class="tag tag--ok">Billed</span></td></tr>
+                <tr class="sel"><td>13</td><td>A1-000248</td><td>Sunita Devi, 46 y/F</td><td>Dr. Kumar</td><td><span class="tag tag--warn">Waiting</span></td></tr>
+                <tr><td>14</td><td>A1-000249</td><td>Baby of Rekha, 3 m/F</td><td>Dr. Sen</td><td><span class="tag tag--warn">Waiting</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>F2</kbd>New patient</span>
+            <span><kbd>F3</kbd>Find</span>
+            <span><kbd>F5</kbd>Bill</span>
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+        <div class="sbar"><span>Works offline</span><span>Last backup 12 min ago</span><span>Computer 1</span><span>07-12-2026</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pharmacy" aria-labelledby="pharmacy-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="pharmacy-h">Pharmacy counter</h2>
+        <p>Find a medicine by name, type the quantity, and VSHMS picks the batch that expires first. Expired stock is never sold.</p>
+        <ul>
+          <li>Sells by the strip or by the tablet; the price of a loose tablet is worked out from the strip’s MRP.</li>
+          <li>For Schedule H, H1, X and narcotic drugs it asks for the prescription details, and H1, X and narcotic sales go into the register automatically.</li>
+          <li>MRP is optional on a batch. A batch without one is still given out, with no amount shown.</li>
+          <li>Each sale keeps the MRP it was sold at, so a later price change never alters an old sale.</li>
+          <li>Medicines brought back are taken back into stock from the sale.</li>
+          <li>Can run on its own: choose “Pharmacy and stock only” and the program opens at the counter.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample pharmacy counter screen">
+        <div class="title"><span>Sell medicines</span><span>Pharmacy</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <h4>Sale</h4>
+            <table>
+              <thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="w">Paracetamol 500 mg tablet</td><td>PCM2411</td><td>31-08-2027</td><td class="r">10</td><td class="r">30.00</td></tr>
+                <tr class="sel"><td class="w">Amoxicillin 500 mg capsule <span class="tag tag--bad">Schedule H</span></td><td>AMX2502</td><td>28-02-2027</td><td class="r">15</td><td class="r">142.50</td></tr>
+                <tr><td class="w">Cotton roll 100 g</td><td>CR0925</td><td>30-09-2028</td><td class="r">1</td><td class="r">–</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="4">Total ₹</td><td class="r">172.50</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>F4</kbd>Find a medicine</span>
+            <span><kbd>F5</kbd>Dispense</span>
+            <span><kbd>F8</kbd>Stock in hand</span>
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+        <div class="sbar"><span>Works offline</span><span>Computer 2</span><span>07-12-2026</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="stock" aria-labelledby="stock-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="stock-h">Stock and purchasing</h2>
+        <p>Stock is kept like a Tally stock register: every movement is a line, and the balance is worked out from the lines. Nothing is overwritten.</p>
+        <ul>
+          <li><strong>Goods received</strong> from a supplier’s bill, batch by batch, with expiry and MRP.</li>
+          <li><strong>Orders to suppliers</strong>: raise, approve, receive against the order, and see what is still on order.</li>
+          <li><strong>Ward indents</strong>: a ward asks for stock, the store approves and issues it.</li>
+          <li><strong>Opening stock</strong>: load what is already on the shelves from a spreadsheet (CSV) file, or type it in.</li>
+          <li><strong>Stock card</strong> for every medicine and batch, with the running balance.</li>
+          <li><strong>Medicine list</strong>: about 2,580 government generics (Jan Aushadhi list up to 31-12-2025, and NLEM 2022) are built in, to pick from when adding a medicine. You set the MRP, GST rate and schedule.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample stock card">
+        <div class="title"><span>Stock card</span><span>Main store</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <h4>Paracetamol 500 mg tablet, batch PCM2411</h4>
+            <table>
+              <thead><tr><th>Date</th><th>Particulars</th><th class="r">In</th><th class="r">Out</th><th class="r">Closing</th></tr></thead>
+              <tbody>
+                <tr><td>01-12-2026</td><td>Opening stock</td><td class="r">1,000</td><td class="r"></td><td class="r">1,000</td></tr>
+                <tr><td>03-12-2026</td><td>Counter sale</td><td class="r"></td><td class="r">20</td><td class="r">980</td></tr>
+                <tr><td>04-12-2026</td><td>Goods received G1/26-27/00012</td><td class="r">500</td><td class="r"></td><td class="r">1,480</td></tr>
+                <tr><td>05-12-2026</td><td>Indent I1/26-27/00004, Ward 2</td><td class="r"></td><td class="r">100</td><td class="r">1,380</td></tr>
+                <tr class="void"><td>06-12-2026</td><td>Counter sale</td><td class="r"></td><td class="r">10</td><td class="r">1,370</td></tr>
+                <tr><td>06-12-2026</td><td>Void: wrong batch picked</td><td class="r">10</td><td class="r"></td><td class="r">1,380</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>F6</kbd>Goods received</span>
+            <span><kbd>F8</kbd>Stock in hand</span>
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ipd-bill" aria-labelledby="ipd-bill-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="ipd-bill-h">IPD bills from your tariff card</h2>
+        <p>Many hospitals still admit on paper. They can start with the bill: type in the hospital’s printed price card once, then make each discharge bill in a few minutes.</p>
+        <ul>
+          <li>Room categories (General, Semi-private, ICU and so on) with their own rates.</li>
+          <li>Admission charged once; bed, consultation, nursing, RMO and BMW charged per day; extras such as oxygen or ECG per day or each time.</li>
+          <li>A stay that moves from ICU to General is billed room by room. The dearer room takes the day of the move.</li>
+          <li>Days are counted by the hospital’s rule: calendar days, with a noon cut-off for the discharge day, unless you choose otherwise.</li>
+          <li>GST on room rent is added only where the room rate is above the daily limit set in the program’s configuration.</li>
+          <li>Rates are copied into the bill, so changing the card later never changes an old bill.</li>
+          <li>VSHMS comes with the usual charge names only. Every hospital enters its own rates.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample IPD bill made from a tariff card">
+        <div class="title"><span>IPD bill H1/26-27/00009</span><span>Billing</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <dl class="kv">
+              <dt>Patient :</dt><dd>Mohan Lal, 67 y/M, A1-000231</dd>
+              <dt>Stay :</dt><dd>26-11-2026 to 06-12-2026, 11 days</dd>
+            </dl>
+            <table>
+              <thead><tr><th>Particulars</th><th class="r">Days</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="w">Admission</td><td class="r">1</td><td class="r">1,000.00</td><td class="r">1,000.00</td></tr>
+                <tr><td class="w">ICU bed</td><td class="r">6</td><td class="r">8,000.00</td><td class="r">48,000.00</td></tr>
+                <tr><td class="w">ICU consultation, nursing, monitor</td><td class="r">6</td><td class="r">3,500.00</td><td class="r">21,000.00</td></tr>
+                <tr><td class="w">General bed</td><td class="r">5</td><td class="r">1,200.00</td><td class="r">6,000.00</td></tr>
+                <tr><td class="w">General consultation, nursing</td><td class="r">5</td><td class="r">1,300.00</td><td class="r">6,500.00</td></tr>
+                <tr><td class="w">Oxygen</td><td class="r">6</td><td class="r">2,000.00</td><td class="r">12,000.00</td></tr>
+                <tr><td class="w">Syringe pump, ECG, BMW</td><td class="r"></td><td class="r"></td><td class="r">7,100.00</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="3">Total ₹</td><td class="r">1,01,600.00</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>Alt+N</kbd>New patient</span>
+            <span><kbd>Ctrl+S</kbd>Save</span>
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="wards" aria-labelledby="wards-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="wards-h">Wards, admissions and nursing</h2>
+        <p>For hospitals ready to move admissions off paper, the full IPD part adds beds, a bed board and nursing charts made for a tablet on rounds.</p>
+        <ul>
+          <li>Wards and beds with categories and rates; a bed board showing who is where.</li>
+          <li>Admit, transfer and discharge. An admission forgotten in the rush can be entered later, with a reason, by a manager.</li>
+          <li>Deposits and refunds, interim bills during the stay, a final bill and a discharge slip.</li>
+          <li>Medicines issued from the pharmacy appear on the IPD bill. The patient does not pay at the counter during the stay.</li>
+          <li>Vitals with the NEWS2 early-warning score and its risk level. The program flags; it does not decide treatment.</li>
+          <li>Intake and output, nursing notes, shift handover in SBAR form, and a printed handover sheet per ward.</li>
+          <li>A drug chart: each dose due is marked given, held, refused or missed, with a reason when not given.</li>
+          <li>Temperature in °F or °C, as the hospital chooses.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample vitals chart with NEWS2 scores">
+        <div class="title"><span>Vitals: bed 4, Ward 2</span><span>Nursing</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <h4>Vitals</h4>
+            <table>
+              <thead><tr><th>Time</th><th class="r">Temp °F</th><th class="r">Pulse</th><th class="r">BP</th><th class="r">Resp.</th><th class="r">SpO₂</th><th>NEWS2</th></tr></thead>
+              <tbody>
+                <tr><td>06:00</td><td class="r">99.0</td><td class="r">92</td><td class="r">124/80</td><td class="r">18</td><td class="r">97%</td><td><span class="tag tag--ok">1 Low</span></td></tr>
+                <tr class="sel"><td>10:00</td><td class="r">101.1</td><td class="r">112</td><td class="r">118/76</td><td class="r">21</td><td class="r">96%</td><td><span class="tag tag--warn">5 Medium</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>Ctrl+S</kbd>Save</span>
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="running" aria-labelledby="running-h">
+    <div class="wrap">
+      <h2 id="running-h">Running the hospital</h2>
+      <div class="split">
+        <div>
+          <h3>People and permissions</h3>
+          <ul>
+            <li>Staff with one or more roles: reception, doctor, nurse, pharmacist, billing, manager, administrator.</li>
+            <li>Switch users on a shared computer with a 4-digit PIN. The screen locks after a set number of idle minutes.</li>
+            <li>Turn parts of the program on or off. A part that is off disappears from the menus; its records are kept.</li>
+          </ul>
+          <h3>Keyboard first</h3>
+          <ul>
+            <li>F-keys for the common jobs, shown on every screen: F2 new patient, F6 goods received, F7 sell medicines, F8 stock in hand, Esc to go back.</li>
+            <li>Works with a mouse and on a touch screen as well.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Printing</h3>
+          <ul>
+            <li>A4 bills, 80 mm thermal receipts and patient cards, with the hospital’s name, address, registration number and GSTIN.</li>
+            <li>A4 IPD bills, an A5 discharge slip and a ward handover sheet.</li>
+            <li>Bill numbers carry the computer code and financial year, for example R1/26-27/00124, and start again each April.</li>
+          </ul>
+          <h3>Backups and more computers</h3>
+          <ul>
+            <li>A copy of the data is taken before every update. Backups are checked before they are restored, and the data being replaced is kept.</li>
+            <li>The status bar shows when the last backup was made.</li>
+            <li>Optional online sync lets several computers or branches share patients, staff, price lists and the medicine list. Stock stays with each branch. It is set up by your VSHMS provider.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coming" aria-labelledby="coming-h">
+    <div class="wrap">
+      <h2 id="coming-h">Coming next</h2>
+      <p class="prose">These are planned and being built. They are not in the program yet.</p>
+      <ul class="coming">
+        <li><strong>Doctor’s screen and e-prescription:</strong> consultation notes, favourite diagnoses, dose shorthand such as 1-0-1, an allergy warning, and an A5 prescription with instructions in English and the patient’s language.</li>
+        <li><strong>Pharmacy from a prescription:</strong> the counter fills the sale from the doctor’s prescription.</li>
+        <li><strong>Brand list:</strong> about 2.5 lakh brand names with their composition, to search at the counter.</li>
+        <li><strong>Day-end closing:</strong> each counter’s takings by cash, UPI and card, with the cash counted.</li>
+        <li><strong>Reports:</strong> collections, daily census, doctor-wise revenue, pharmacy sales and dues, as CSV files that open in Excel.</li>
+        <li><strong>Nursing care plans</strong> and a ward view for nurses with doses due and the latest NEWS2.</li>
+        <li><strong>Backups on a schedule</strong> from inside the program.</li>
+        <li><strong>Translated pharmacy and stock screens</strong> in Hindi, Bengali and Marathi.</li>
+        <li><strong>Laboratory:</strong> lab orders and reports.</li>
+      </ul>
+      <p style="margin-top: 1.5rem"><a class="btn btn--green" href="index.html#start">How to get started</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><b>VSHMS</b>, hospital software for small Indian hospitals.</p>
+      <p>Every name, number and amount shown on this site is invented for illustration.</p>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="faq.html">Questions</a></li>
+      <li><a href="mailto:CONTACT_EMAIL_TODO">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

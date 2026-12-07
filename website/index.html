@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSHMS: hospital software for small Indian hospitals that works without internet</title>
+  <meta name="description" content="VSHMS runs reception, OPD billing, pharmacy, stock, IPD billing and nursing charts for 5 to 50 bed hospitals on one Windows PC. No internet needed.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="band">
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="40" height="40">VSHMS</a>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="faq.html">Questions</a></li>
+        <li><a href="index.html#start">Getting started</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Hospital software that keeps working when the internet doesn’t.</h1>
+      <p class="lede">VSHMS runs a <strong>5 to 50 bed hospital</strong> on one Windows computer: reception, OPD bills, the pharmacy counter, stock, inpatient bills and nursing charts. <strong>No internet needed.</strong></p>
+      <div class="actions">
+        <a class="btn btn--light" href="DOWNLOAD_LINK_TODO">Download for Windows</a>
+        <a class="btn btn--line" href="features.html">See what it does</a>
+      </div>
+    </div>
+
+    <figure class="slip">
+      <div class="receipt" role="img" aria-label="A sample 80 mm receipt as VSHMS prints it: receipt R1/26-27/00124 dated 07-12-2026, consultation ₹300.00 and registration ₹50.00, total ₹350.00 paid by UPI.">
+        <div class="c hosp">Sample Hospital</div>
+        <div class="c">Station Road, Your Town</div>
+        <div class="c">Ph. 00000 00000</div>
+        <div class="dash"></div>
+        <div class="c head">RECEIPT</div>
+        <div class="dash"></div>
+        <div class="rw"><span>Receipt</span><span><b>R1/26-27/00124</b></span></div>
+        <div class="rw"><span>Date</span><span>07-12-2026 10:42</span></div>
+        <div class="rw"><span>UHID</span><span>A1-000248</span></div>
+        <div class="rw"><span>Patient</span><span>Sunita Devi, 46 y/F</span></div>
+        <div class="rw"><span>Doctor</span><span>Dr. A. Kumar</span></div>
+        <div class="dash"></div>
+        <div class="rw"><span>Consultation</span><span>300.00</span></div>
+        <div class="rw"><span>Registration</span><span>50.00</span></div>
+        <div class="dash"></div>
+        <div class="rw total"><span>TOTAL ₹</span><span>350.00</span></div>
+        <div class="rw"><span>Paid by UPI</span><span>350.00</span></div>
+        <div class="rw"><span>Balance</span><span>0.00</span></div>
+        <div class="dash"></div>
+        <div class="bars"></div>
+        <div class="c">R1/26-27/00124</div>
+        <div class="c"><b>Thank you. Get well soon.</b></div>
+        <div class="c hi" lang="hi">धन्यवाद। जल्दी स्वस्थ हों।</div>
+      </div>
+      <figcaption>The 80 mm receipt VSHMS prints at reception. Hospital, patient and amounts are invented.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="who">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="who">Made for small hospitals and nursing homes</h2>
+        <p class="lead">Most hospital software is built for big hospitals with an IT department and a fast internet line. VSHMS is built for the other kind.</p>
+        <p>One computer at reception can run the whole hospital. The power goes off, the internet goes down, and VSHMS carries on: everything is saved on the computer itself. When the hospital grows, more computers can be added.</p>
+      </div>
+      <div>
+        <h3>The people who use it</h3>
+        <ul class="jobs">
+          <li><b>Reception</b> registers patients, gives tokens and takes payment.</li>
+          <li><b>The pharmacist</b> sells medicines from the right batch.</li>
+          <li><b>The store</b> receives goods and issues stock to wards.</li>
+          <li><b>Nurses</b> chart vitals, fluids and doses on a tablet or PC.</li>
+          <li><b>Billing</b> makes the inpatient bill at discharge.</li>
+          <li><b>The owner</b> sets rates, staff and what each person may do.</li>
+        </ul>
+        <p class="muted small">One person often does several of these jobs. A person can hold more than one role, and switch users with a 4-digit PIN.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="modules">
+    <div class="wrap">
+      <h2 id="modules">What is in it</h2>
+      <p class="prose">Turn on only the parts you need. A hospital that only wants the pharmacy and stock can use just those. Items marked “coming” are being built and are not in the program yet.</p>
+      <div class="register-wrap">
+        <table class="register">
+          <thead>
+            <tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Reception and OPD</th><td>Register patients with a UHID, warn about a possible duplicate, give queue tokens, make OPD bills, print receipts and patient cards with a barcode.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Pharmacy counter</th><td>Sell medicines batch by batch, earliest expiry first. Asks for prescription details for scheduled drugs and writes the Schedule H1, X and narcotic register for you.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Stock and purchasing</th><td>Goods received, orders to suppliers, ward indents, opening stock from a spreadsheet file, and a stock card for every medicine.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Medicine list</th><td>About 2,580 government generics (Jan Aushadhi and NLEM 2022) built in, to pick from when adding a medicine.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Brand list</th><td>About 2.5 lakh brand names with their composition, to search at the counter.</td><td class="status status--coming">Coming</td></tr>
+            <tr><th scope="row">IPD bills from a tariff card</th><td>Type in your hospital’s price card once. Make a discharge bill from room days, daily charges and extras, without setting up beds.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">IPD and wards</th><td>Admissions, a bed board, transfers, deposits and refunds, interim and final bills, and a discharge slip.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Nursing</th><td>Vitals with the NEWS2 early-warning score, intake and output, nursing notes, shift handover and a drug chart for each dose.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Doctor’s screen and e-prescription</th><td>Consultation notes and a printed prescription with instructions in the patient’s language.</td><td class="status status--coming">Coming</td></tr>
+            <tr><th scope="row">Day-end closing and reports</th><td>Close each counter’s cash for the day; collection, census and pharmacy reports.</td><td class="status status--coming">Coming</td></tr>
+            <tr><th scope="row">Laboratory</th><td>Lab orders and reports.</td><td class="status status--coming">Coming</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top: 1rem"><a href="features.html">Read more about each part</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="offline">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="offline">Works without internet</h2>
+        <p class="lead">VSHMS keeps the hospital’s records on the computer it is installed on. Registering a patient, selling a strip of tablets or printing a bill never waits for the internet.</p>
+        <p>The bar at the bottom of every screen tells staff the truth: whether this computer is working on its own or in sync, and when the last backup was made.</p>
+      </div>
+      <div>
+        <div class="statusbar" role="img" aria-label="The status bar of VSHMS: works offline, last backup 12 minutes ago, computer 1, 07-12-2026.">
+          <span class="on">Solo, works offline</span><span>Last backup 12 min ago</span><span class="fill"></span><span>Computer 1</span><span>07-12-2026</span>
+        </div>
+        <p class="screen-cap">The status bar along the bottom of the program.</p>
+        <ul class="facts">
+          <li><b>Power cuts:</b> the program is tested by stopping it dead in the middle of saving, as a power cut would, 500 times in a row. Each time the data is checked: nothing half-saved, nothing lost.</li>
+          <li><b>Backups:</b> a copy is taken before every update. Backups can be checked and restored, and the old data is always kept beside the restored copy.</li>
+          <li><b>Records are never silently changed:</b> a wrong bill or entry is cancelled with a reason and made again. The original stays visible.</li>
+          <li><b>More computers, optional:</b> several computers, or branches, can share one hospital’s records through an online link, when the internet is there. Work carries on when it is not.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="languages">
+    <div class="wrap">
+      <h2 id="languages">In your staff’s language</h2>
+      <p class="prose">Each person chooses their own screen language: English, Hindi, Bengali or Marathi. Reception, sign-in and the printed bills and receipts are translated today. The pharmacy and stock screens are in English for now; their translations are coming.</p>
+      <div class="langs">
+        <div class="lang"><h3>English</h3><ul><li>New patient</li><li>Sell medicines</li><li>Stock in hand</li><li>Works offline</li></ul></div>
+        <div class="lang"><h3>Hindi</h3><ul lang="hi"><li>नया मरीज़</li><li>दवाइयाँ बेचें</li><li>उपलब्ध स्टॉक</li><li>ऑफ़लाइन चलता है</li></ul></div>
+        <div class="lang"><h3>Bengali</h3><ul lang="bn"><li>নতুন রোগী</li><li>ওষুধ বিক্রি</li><li>মজুত স্টক</li><li>অফলাইনে চলে</li></ul></div>
+        <div class="lang"><h3>Marathi</h3><ul lang="mr"><li>नवीन रुग्ण</li><li>औषधे विक्री</li><li>उपलब्ध साठा</li><li>ऑफलाइन चालते</li></ul></div>
+      </div>
+      <p class="muted small prose">Words as they appear in the program. The translations are drafts: have a staff member who reads the language check them before you rely on them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="start" id="start">
+    <div class="wrap">
+      <h2 id="start-h">Getting started</h2>
+      <ol class="steps" aria-labelledby="start-h">
+        <li>
+          <h3>Check the computer</h3>
+          <p>VSHMS is made for an ordinary office PC: Windows 10 or 11 (64-bit), with 4 GB of memory. Any A4 printer works for bills, and an 80 mm thermal printer for receipts. A UPS is strongly advised.</p>
+        </li>
+        <li>
+          <h3>Download and install</h3>
+          <p>One installer serves every hospital. <a href="DOWNLOAD_LINK_TODO">Download VSHMS for Windows</a> and run it. Installing a newer version later keeps all your data.</p>
+        </li>
+        <li>
+          <h3>Answer the first-start questions</h3>
+          <p>Hospital name, address and phone (printed on every bill), registration number and GSTIN, whether you use the whole hospital or only pharmacy and stock, a short code for this computer, and the screen language.</p>
+        </li>
+        <li>
+          <h3>Add your people and your prices</h3>
+          <p>The person installing VSHMS creates the first administrator. The administrator adds staff with their roles and PINs, the doctors, the tariff card, and the medicines already on the shelves, which can be loaded from a spreadsheet file.</p>
+        </li>
+        <li>
+          <h3>Start work</h3>
+          <p>Register the first patient. Bill numbers start at 1 for each computer and begin again every April, with the financial year in the number, for example R1/26-27/00001.</p>
+        </li>
+      </ol>
+      <div class="note">
+        <p>Want to try it, or ask whether it fits your hospital? Write to <a href="mailto:CONTACT_EMAIL_TODO">CONTACT_EMAIL_TODO</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><b>VSHMS</b>, hospital software for small Indian hospitals.</p>
+      <p>Every name, number and amount shown on this site is invented for illustration.</p>
+    </div>
+    <ul>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="faq.html">Questions</a></li>
+      <li><a href="mailto:CONTACT_EMAIL_TODO">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
