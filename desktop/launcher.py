@@ -193,20 +193,30 @@ def window_title(hospital_name: str) -> str:
 
 class WindowApi:
     """What the page may ask of the window (``window.pywebview.api`` in app.js): to close, and
-    to switch full screen on or off (F11)."""
+    to switch full screen on or off (F11).
+
+    pywebview gives the page every public attribute of this object, walking into each one from
+    a background thread. Keep the window private (``_window``, set by ``attach``): a public one
+    made it walk the native window, which WebView2 refuses off its own thread, and the app froze
+    and crashed on screen changes."""
 
     def __init__(self) -> None:
-        self.window: object | None = None
+        self._window: object | None = None
 
     def quit(self) -> None:
-        destroy = getattr(self.window, "destroy", None)
+        destroy = getattr(self._window, "destroy", None)
         if destroy is not None:
             destroy()
 
     def toggle_full_screen(self) -> None:
-        toggle = getattr(self.window, "toggle_fullscreen", None)
+        toggle = getattr(self._window, "toggle_fullscreen", None)
         if toggle is not None:
             toggle()
+
+
+def attach(api: WindowApi, window: object) -> None:
+    """Give the page's helper its window, out of the page's sight."""
+    api._window = window
 
 
 def start_url(server_url: str) -> str:
@@ -220,10 +230,11 @@ def open_window(  # pragma: no cover - needs a display
     import webview  # type: ignore[import-not-found,unused-ignore]
 
     api = WindowApi()
-    api.window = webview.create_window(
+    window = webview.create_window(
         title, url, js_api=api, width=1366, height=768, min_size=(1024, 640), maximized=True,
         fullscreen=True, background_color=WINDOW_COLOUR, zoomable=False,
     )  # fmt: skip  # full screen like a counter program; F11 or View > Full screen leaves it
+    attach(api, window)
     # A kept profile (in the data folder) remembers the text size; sign-in still ends with the
     # window, because the session cookie has no expiry date.
     storage = str(data_dir / "window") if data_dir else None

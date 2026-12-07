@@ -96,6 +96,20 @@ def test_the_window_is_named_after_the_hospital() -> None:
     assert launcher.window_title("  ") == "VSHMS"
 
 
+def test_the_page_sees_only_the_windows_two_actions_never_the_window_itself() -> None:
+    """pywebview hands every public attribute of the js_api object to the page, walking into
+    it from a background thread. A public ``window`` attribute made it walk the whole native
+    window (WebView2 refuses that off its own thread), which froze and crashed the app on
+    every screen change."""
+    api = launcher.WindowApi()
+
+    launcher.attach(api, object())
+
+    public = {name for name in dir(api) if not name.startswith("_")}
+    assert public == {"quit", "toggle_full_screen"}
+    assert not [name for name in vars(api) if not name.startswith("_")]
+
+
 def test_exit_closes_the_window_and_does_nothing_before_it_exists() -> None:
     closed: list[bool] = []
 
@@ -105,7 +119,7 @@ def test_exit_closes_the_window_and_does_nothing_before_it_exists() -> None:
 
     api = launcher.WindowApi()
     api.quit()
-    api.window = Window()
+    launcher.attach(api, Window())
     api.quit()
 
     assert closed == [True]
@@ -124,7 +138,7 @@ def test_f11_switches_full_screen_and_does_nothing_before_the_window_exists() ->
 
     api = launcher.WindowApi()
     api.toggle_full_screen()
-    api.window = Window()
+    launcher.attach(api, Window())
     api.toggle_full_screen()
 
     assert switched == [True]
