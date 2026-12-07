@@ -2,13 +2,13 @@
 {% from "partials/_icon.html" import icon %}
 {% from "partials/_keys.html" import key %}
 {% from "stock/_macros.html" import flash, status_badge %}
-{% block title %}{{ _('Purchase orders') }}{% endblock %}
+{% block title %}{{ _('Orders to suppliers') }}{% endblock %}
 {% block back %}/stock{% endblock %}
 {% block keys %}
 {{ key('Alt+C', _('New order'), href='/stock/orders/new', primary=True) }}
 {% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Purchase orders') }}</h1><p>{{ _("Newest first.") }}</p></div>
+<div class="page-head"><h1>{{ _('Orders to suppliers') }}</h1><p>{{ _("Newest first.") }}</p></div>
 {{ flash(done, problem) }}
 <nav class="tabs" aria-label="{{ _('Order views') }}">
   {% for key, label in [('open', _('Waiting for delivery')), ('pending', _('Waiting for approval')), ('all', _('All orders'))] %}

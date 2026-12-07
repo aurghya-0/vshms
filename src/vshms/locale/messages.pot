@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 15:10+0530\n"
+"POT-Creation-Date: 2026-12-07 13:18+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -317,13 +317,13 @@ msgstr ""
 msgid "All doctors"
 msgstr ""
 
-msgid "All indents"
-msgstr ""
-
 msgid "All orders"
 msgstr ""
 
 msgid "All stock"
+msgstr ""
+
+msgid "All ward requests"
 msgstr ""
 
 msgid "Allergy"
@@ -1576,13 +1576,7 @@ msgstr ""
 msgid "In use"
 msgstr ""
 
-msgid "Indent"
-msgstr ""
-
 msgid "Indent views"
-msgstr ""
-
-msgid "Indents"
 msgstr ""
 
 msgid "Inpatients"
@@ -1853,13 +1847,13 @@ msgstr ""
 msgid "Medicine"
 msgstr ""
 
+msgid "Medicine list"
+msgstr ""
+
 msgid "Medicine name"
 msgstr ""
 
 msgid "Medicines"
-msgstr ""
-
-msgid "Medicines and suppliers"
 msgstr ""
 
 msgid "Medicines are charged at MRP, which includes GST."
@@ -2010,9 +2004,6 @@ msgstr ""
 msgid "New confusion"
 msgstr ""
 
-msgid "New indent"
-msgstr ""
-
 msgid "New medicine"
 msgstr ""
 
@@ -2020,6 +2011,9 @@ msgid "New medicines"
 msgstr ""
 
 msgid "New order"
+msgstr ""
+
+msgid "New order to supplier"
 msgstr ""
 
 msgid "New password"
@@ -2031,10 +2025,10 @@ msgstr ""
 msgid "New patient"
 msgstr ""
 
-msgid "New purchase order"
+msgid "New sale"
 msgstr ""
 
-msgid "New sale"
+msgid "New ward request"
 msgstr ""
 
 msgid "Newest first."
@@ -2440,6 +2434,9 @@ msgstr ""
 msgid "Orders are transcribed by nurses with permission to transcribe."
 msgstr ""
 
+msgid "Orders to suppliers"
+msgstr ""
+
 msgid "Original"
 msgstr ""
 
@@ -2578,9 +2575,6 @@ msgstr ""
 msgid "Pharmacy and stock only"
 msgstr ""
 
-msgid "Pharmacy counter"
-msgstr ""
-
 msgid "Phone"
 msgstr ""
 
@@ -2664,9 +2658,6 @@ msgid "Pulse"
 msgstr ""
 
 msgid "Pulse /min"
-msgstr ""
-
-msgid "Purchase orders"
 msgstr ""
 
 msgid "Qty"
@@ -3055,6 +3046,9 @@ msgstr ""
 msgid "Self pay"
 msgstr ""
 
+msgid "Sell medicines"
+msgstr ""
+
 msgid "Send indent"
 msgstr ""
 
@@ -3260,6 +3254,9 @@ msgid "Stock count"
 msgstr ""
 
 msgid "Stock has been updated."
+msgstr ""
+
+msgid "Stock in hand"
 msgstr ""
 
 msgid "Stock item"
@@ -3817,6 +3814,12 @@ msgid "Ward"
 msgstr ""
 
 msgid "Ward name"
+msgstr ""
+
+msgid "Ward request"
+msgstr ""
+
+msgid "Ward requests"
 msgstr ""
 
 msgid "Wards and beds"

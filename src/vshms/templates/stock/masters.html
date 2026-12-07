@@ -5,7 +5,7 @@
 {% from "partials/_keys.html" import key %}
 {% from "partials/_dialog.html" import dialog_form with context %}
 {% from "stock/_macros.html" import flash %}
-{% block title %}{{ _('Medicines and suppliers') }}{% endblock %}
+{% block title %}{{ _('Medicine list') }}{% endblock %}
 {% block back %}/stock{% endblock %}
 {% block keys %}
 {{ key('Alt+C', _('Add a medicine or item'), click="openDialog('item')", primary=True) }}
@@ -16,7 +16,7 @@
 {{ key('Alt+I', _('Import opening stock from a CSV file'), href='/stock/opening') }}{% endif %}
 {% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Medicines and suppliers') }}</h1><p>{{ total }} {{ _('items') }} · {{ suppliers|length }} {{ _('suppliers') }} · {{ stores|length }} {{ _('stores') }}</p></div>
+<div class="page-head"><h1>{{ _('Medicine list') }}</h1><p>{{ total }} {{ _('items') }} · {{ suppliers|length }} {{ _('suppliers') }} · {{ stores|length }} {{ _('stores') }}</p></div>
 {{ flash(done, problem) }}
 <form method="get" action="/stock/masters" class="search listsearch" role="search"><label class="visually-hidden" for="q">{{ _('Search items') }}</label>{{ icon('search') }}<input id="q" class="input" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search items by name, generic name or code') }}" autofocus></form>
 <section class="panel">
@@ -70,7 +70,7 @@
   {% if suppliers %}<p class="hint">{{ _('Existing') }}: {% for s in suppliers %}{{ s.name }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
 {% endcall %}
 {% call dialog_form('store', _('Add a store'), '/stock/masters/stores', ok=_('Add store')) %}
-      <div class="field"><label for="st-name">{{ _('Store name') }} <span class="req">*</span></label><input id="st-name" class="input" name="name" required autocomplete="off" placeholder="{{ _('Pharmacy counter') }}"></div>
+      <div class="field"><label for="st-name">{{ _('Store name') }} <span class="req">*</span></label><input id="st-name" class="input" name="name" required autocomplete="off" placeholder="{{ _('Sell medicines') }}"></div>
       <div class="field"><label for="st-code">{{ _('Store code') }} <span class="req">*</span></label><input id="st-code" class="input" name="code" required autocomplete="off" placeholder="PH1"></div>
       <div class="field"><label for="st-kind">{{ _('Kind') }}</label><select id="st-kind" class="input" name="kind"><option value="pharmacy">{{ _('Pharmacy') }}</option><option value="hospital">{{ _('General store') }}</option></select></div>
   {% if stores %}<p class="hint">{{ _('Existing') }}: {% for s in stores %}{{ s.name }} ({{ s.code }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 15:10+0530\n"
+"POT-Creation-Date: 2026-12-07 13:18+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -336,14 +336,14 @@ msgstr "सजग"
 msgid "All doctors"
 msgstr "सर्व डॉक्टर"
 
-msgid "All indents"
-msgstr ""
-
 msgid "All orders"
 msgstr ""
 
 msgid "All stock"
 msgstr ""
+
+msgid "All ward requests"
+msgstr "वॉर्डच्या सर्व मागण्या"
 
 msgid "Allergy"
 msgstr "ॲलर्जी"
@@ -1465,7 +1465,7 @@ msgid "Go to"
 msgstr "येथे जा"
 
 msgid "Goods received"
-msgstr ""
+msgstr "मिळालेला माल"
 
 msgid ""
 "Government generics from the Jan Aushadhi list and the National List of "
@@ -1638,14 +1638,8 @@ msgstr ""
 msgid "In use"
 msgstr "वापरात"
 
-msgid "Indent"
-msgstr ""
-
 msgid "Indent views"
 msgstr ""
-
-msgid "Indents"
-msgstr "इंडेंट"
 
 msgid "Inpatients"
 msgstr "दाखल रुग्ण"
@@ -1926,14 +1920,14 @@ msgstr "वैद्यकीय परिषद"
 msgid "Medicine"
 msgstr "औषध"
 
+msgid "Medicine list"
+msgstr "औषधांची यादी"
+
 msgid "Medicine name"
 msgstr "औषधाचे नाव"
 
 msgid "Medicines"
 msgstr "औषधे"
-
-msgid "Medicines and suppliers"
-msgstr "औषधे आणि पुरवठादार"
 
 msgid "Medicines are charged at MRP, which includes GST."
 msgstr "औषधे एमआरपीने आकारली जातात, त्यात जीएसटी समाविष्ट आहे."
@@ -2085,9 +2079,6 @@ msgstr ""
 msgid "New confusion"
 msgstr "नवीन गोंधळ"
 
-msgid "New indent"
-msgstr ""
-
 msgid "New medicine"
 msgstr "नवीन औषध"
 
@@ -2096,6 +2087,9 @@ msgstr "नवीन औषधे"
 
 msgid "New order"
 msgstr ""
+
+msgid "New order to supplier"
+msgstr "पुरवठादाराला नवीन ऑर्डर"
 
 msgid "New password"
 msgstr "नवीन पासवर्ड"
@@ -2106,11 +2100,11 @@ msgstr "नवीन पासवर्ड पुन्हा"
 msgid "New patient"
 msgstr "नवीन रुग्ण"
 
-msgid "New purchase order"
-msgstr ""
-
 msgid "New sale"
 msgstr ""
+
+msgid "New ward request"
+msgstr "वॉर्डची नवीन मागणी"
 
 msgid "Newest first."
 msgstr ""
@@ -2527,6 +2521,9 @@ msgstr ""
 msgid "Orders are transcribed by nurses with permission to transcribe."
 msgstr ""
 
+msgid "Orders to suppliers"
+msgstr "पुरवठादारांना ऑर्डर"
+
 msgid "Original"
 msgstr "मूळ प्रत"
 
@@ -2665,9 +2662,6 @@ msgstr "फार्मसी आणि साठा"
 msgid "Pharmacy and stock only"
 msgstr "फक्त फार्मसी आणि साठा"
 
-msgid "Pharmacy counter"
-msgstr "फार्मसी काउंटर"
-
 msgid "Phone"
 msgstr "फोन"
 
@@ -2756,9 +2750,6 @@ msgstr "नाडी"
 
 msgid "Pulse /min"
 msgstr "नाडी /मिनिट"
-
-msgid "Purchase orders"
-msgstr "खरेदी आदेश"
 
 msgid "Qty"
 msgstr "प्रमाण"
@@ -3153,6 +3144,9 @@ msgstr "रुग्ण, बिले आणि साठा पाहतात;
 msgid "Self pay"
 msgstr "स्वतः भरणा"
 
+msgid "Sell medicines"
+msgstr "औषधे विक्री"
+
 msgid "Send indent"
 msgstr "इंडेंट पाठवा"
 
@@ -3371,6 +3365,9 @@ msgstr ""
 
 msgid "Stock has been updated."
 msgstr ""
+
+msgid "Stock in hand"
+msgstr "उपलब्ध साठा"
 
 msgid "Stock item"
 msgstr ""
@@ -3959,6 +3956,12 @@ msgstr "वॉर्ड"
 
 msgid "Ward name"
 msgstr "वॉर्डचे नाव"
+
+msgid "Ward request"
+msgstr "वॉर्डची मागणी"
+
+msgid "Ward requests"
+msgstr "वॉर्डची मागणी"
 
 msgid "Wards and beds"
 msgstr "वॉर्ड आणि खाटा"
@@ -4551,4 +4554,28 @@ msgstr "वर्षे"
 
 #~ msgid "Wrong username or password."
 #~ msgstr "वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे."
+
+#~ msgid "All indents"
+#~ msgstr ""
+
+#~ msgid "Indent"
+#~ msgstr ""
+
+#~ msgid "Indents"
+#~ msgstr "इंडेंट"
+
+#~ msgid "Medicines and suppliers"
+#~ msgstr "औषधे आणि पुरवठादार"
+
+#~ msgid "New indent"
+#~ msgstr ""
+
+#~ msgid "New purchase order"
+#~ msgstr ""
+
+#~ msgid "Pharmacy counter"
+#~ msgstr "फार्मसी काउंटर"
+
+#~ msgid "Purchase orders"
+#~ msgstr "खरेदी आदेश"
 

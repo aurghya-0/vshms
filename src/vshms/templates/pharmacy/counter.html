@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/_keys.html" import key %}
 {% from "partials/_icon.html" import icon %}
-{% block title %}{{ _('Pharmacy counter') }}{% endblock %}
+{% block title %}{{ _('Sell medicines') }}{% endblock %}
 {% block back %}/{% endblock %}
 {% block keys %}
 {{ key('F4', _('Find a medicine'), focus='svc-q') }}
@@ -12,7 +12,7 @@
 
 {% block content %}
 <div class="page-head">
-  <h1>{{ _('Pharmacy counter') }}</h1>
+  <h1>{{ _('Sell medicines') }}</h1>
   <p>{% if c.store %}{{ c.store.name }} · {% endif %}{{ today|dmy }}</p>
 </div>
 

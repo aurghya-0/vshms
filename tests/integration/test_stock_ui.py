@@ -334,7 +334,7 @@ def test_receive_page_renders(ui: TestClient) -> None:
     response = ui.get("/stock/receive")
 
     assert response.status_code == 200
-    assert "Receive goods" in response.text
+    assert "Goods received" in response.text
 
 
 def test_receive_item_search(ui: TestClient) -> None:
@@ -450,8 +450,8 @@ def make_order(app: FastAPI, ui: TestClient, packs: str = "5") -> str:
 
 
 def test_order_list_and_new_pages_render(ui: TestClient) -> None:
-    assert "Purchase orders" in ui.get("/stock/orders").text
-    assert "New purchase order" in ui.get("/stock/orders/new").text
+    assert "Orders to suppliers" in ui.get("/stock/orders").text
+    assert "New order to supplier" in ui.get("/stock/orders/new").text
 
 
 def test_new_order_can_start_from_low_stock_suggestions(ui: TestClient) -> None:
@@ -580,8 +580,8 @@ def make_indent(app: FastAPI, ui: TestClient, qty: str = "30") -> str:
 
 
 def test_indent_pages_render(ui: TestClient) -> None:
-    assert "Indents" in ui.get("/stock/indents").text
-    assert "New indent" in ui.get("/stock/indents/new").text
+    assert "Ward requests" in ui.get("/stock/indents").text
+    assert "New ward request" in ui.get("/stock/indents/new").text
     assert "Paracetamol" in ui.get("/stock/indents/items?q=para").text
 
 
@@ -711,7 +711,7 @@ def counter_form(app: FastAPI, code: str = "PARA500", qty: str = "10", **extra: 
 
 
 def test_counter_renders_and_searches(ui: TestClient) -> None:
-    assert "Pharmacy counter" in ui.get("/pharmacy").text
+    assert "Sell medicines" in ui.get("/pharmacy").text
     found = ui.get("/pharmacy/items?q=amox")
     assert "Amoxicillin" in found.text and "Schedule H" in found.text
     assert ui.get("/pharmacy/items?q=").text.strip() == ""
@@ -905,7 +905,7 @@ def test_pharmacy_only_hospital_loses_opd_screens_and_nav(ui: TestClient) -> Non
     assert ui.get("/billing/new").status_code == 404
     assert ui.get("/queue").status_code == 404
     page = ui.get("/pharmacy").text
-    assert "Pharmacy counter" in page
+    assert "Sell medicines" in page
     assert "Register patient" not in page
     assert 'href="/billing/new"' not in page
 
@@ -931,7 +931,7 @@ def test_opd_only_hospital_has_no_pharmacy_or_stock(app: FastAPI, ui: TestClient
     assert ui.get("/pharmacy").status_code == 404
     assert ui.get("/stock").status_code == 404
     assert ui.get("/stock/orders").status_code == 404
-    assert "Pharmacy counter" not in ui.get("/patients/new").text
+    assert "Sell medicines" not in ui.get("/patients/new").text
 
 
 def test_json_api_follows_the_switch(ui: TestClient) -> None:
@@ -1010,7 +1010,7 @@ def test_only_the_administrator_role_holds_the_administrator_only_permissions() 
             assert not ADMIN_ONLY & held, code
 
 
-# ---- Medicines and suppliers: adding masters from the screen ---------------------------------
+# ---- Medicine list: adding masters from the screen ---------------------------------
 
 
 def test_the_masters_screen_adds_a_medicine_with_its_gst_and_schedule(

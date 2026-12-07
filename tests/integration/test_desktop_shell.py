@@ -88,7 +88,7 @@ def test_the_main_menu_lists_the_jobs_with_their_letters(app: FastAPI) -> None:
 
     page = client.get("/menu").text
 
-    assert 'data-key="P"' in page and "Pharmacy counter" in page
+    assert 'data-key="P"' in page and "Sell medicines" in page
     assert 'data-key="N"' in page and "Register patient" in page
     assert "data-list-nav" in page and 'data-back=""' in page  # Esc here offers to close
 

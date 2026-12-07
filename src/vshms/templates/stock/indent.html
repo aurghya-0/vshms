@@ -2,7 +2,7 @@
 {% from "stock/_macros.html" import flash, status_badge %}
 {% from "partials/_keys.html" import key %}
 {% from "partials/_dialog.html" import dialog_form with context %}
-{% block title %}{{ _('Indent') }} {{ indent.number }}{% endblock %}
+{% block title %}{{ _('Ward request') }} {{ indent.number }}{% endblock %}
 {% block back %}/stock/indents{% endblock %}
 {% block keys %}
 {% if status.value in ('approved', 'part_issued') %}{{ key('F5', _('Issue stock'), form='issue-form', primary=True) }}{% endif %}
@@ -12,7 +12,7 @@
 {% if status.value == 'part_issued' %}{{ key('Alt+L', _('Close indent'), click="openDialog('close')") }}{% endif %}
 {% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ _('Indent') }} {{ indent.number }} {{ status_badge(status.value) }}</h1>
+<div class="page-head"><h1>{{ _('Ward request') }} {{ indent.number }} {{ status_badge(status.value) }}</h1>
   <p>{{ indent.department }} → {{ store.name if store }} · {{ indent.requested_on|dmy }}</p></div>
 {{ flash(done, problem) }}
 {% if indent.notes %}<p class="muted">{{ indent.notes }}</p>{% endif %}
