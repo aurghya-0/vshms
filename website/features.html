@@ -31,7 +31,7 @@
 </header>
 
 <main id="main">
-  <nav class="wrap" aria-label="On this page" style="padding-top: 2rem">
+  <nav class="wrap toc-nav" aria-label="On this page">
     <ul class="toc">
       <li><a href="#reception">Reception and OPD</a></li>
       <li><a href="#pharmacy">Pharmacy counter</a></li>
@@ -61,7 +61,7 @@
         <div class="title"><span>OPD queue</span><span>Reception</span></div>
         <div class="body">
           <div class="sheet scroll" tabindex="0">
-            <h4>Today’s queue</h4>
+            <p class="sheet-title">Today’s queue</p>
             <table>
               <thead><tr><th>Token</th><th>UHID</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
               <tbody>
@@ -87,8 +87,9 @@
     <div class="wrap feature">
       <div>
         <h2 id="pharmacy-h">Pharmacy counter</h2>
-        <p>Find a medicine by name, type the quantity, and VSHMS picks the batch that expires first. Expired stock is never sold.</p>
+        <p>Find a medicine by brand name or by composition, type the quantity, and VSHMS picks the batch that expires first. Expired stock is never sold.</p>
         <ul>
+          <li>Typing a composition, such as paracetamol 650, lists every brand of it you keep, those in stock first, so the pharmacist can offer an alternative.</li>
           <li>Sells by the strip or by the tablet; the price of a loose tablet is worked out from the strip’s MRP.</li>
           <li>For Schedule H, H1, X and narcotic drugs it asks for the prescription details, and H1, X and narcotic sales go into the register automatically.</li>
           <li>MRP is optional on a batch. A batch without one is still given out, with no amount shown.</li>
@@ -101,15 +102,15 @@
         <div class="title"><span>Sell medicines</span><span>Pharmacy</span></div>
         <div class="body">
           <div class="sheet scroll" tabindex="0">
-            <h4>Sale</h4>
+            <p class="sheet-title">Sale</p>
             <table>
-              <thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+              <thead><tr><th>Medicine</th><th class="opt">Batch</th><th>Expiry</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
               <tbody>
-                <tr><td class="w">Paracetamol 500 mg tablet</td><td>PCM2411</td><td>31-08-2027</td><td class="r">10</td><td class="r">30.00</td></tr>
-                <tr class="sel"><td class="w">Amoxicillin 500 mg capsule <span class="tag tag--bad">Schedule H</span></td><td>AMX2502</td><td>28-02-2027</td><td class="r">15</td><td class="r">142.50</td></tr>
-                <tr><td class="w">Cotton roll 100 g</td><td>CR0925</td><td>30-09-2028</td><td class="r">1</td><td class="r">–</td></tr>
+                <tr><td class="w">Paracetamol 500 mg tablet</td><td class="opt">PCM2411</td><td>31-08-2027</td><td class="r">10</td><td class="r">30.00</td></tr>
+                <tr class="sel"><td class="w">Amoxicillin 500 mg capsule <span class="tag tag--bad">Schedule H</span></td><td class="opt">AMX2502</td><td>28-02-2027</td><td class="r">15</td><td class="r">142.50</td></tr>
+                <tr><td class="w">Cotton roll 100 g</td><td class="opt">CR0925</td><td>30-09-2028</td><td class="r">1</td><td class="r">–</td></tr>
               </tbody>
-              <tfoot><tr><td colspan="4">Total ₹</td><td class="r">172.50</td></tr></tfoot>
+              <tfoot><tr><td colspan="3">Total ₹</td><td class="opt"></td><td class="r">172.50</td></tr></tfoot>
             </table>
           </div>
           <div class="keys" aria-label="Keys">
@@ -130,19 +131,19 @@
         <h2 id="stock-h">Stock and purchasing</h2>
         <p>Stock is kept like a Tally stock register: every movement is a line, and the balance is worked out from the lines. Nothing is overwritten.</p>
         <ul>
-          <li><strong>Goods received</strong> from a supplier’s bill, batch by batch, with expiry and MRP.</li>
-          <li><strong>Orders to suppliers</strong>: raise, approve, receive against the order, and see what is still on order.</li>
+          <li><strong>Goods received</strong> from a supplier’s bill, batch by batch, with expiry and MRP. A medicine not yet in your list is found in the catalogue and added in the same step.</li>
+          <li><strong>Orders to suppliers</strong>: raise, approve, receive against the order, and see what is still on order. Orders search the catalogue too.</li>
           <li><strong>Ward indents</strong>: a ward asks for stock, the store approves and issues it.</li>
           <li><strong>Opening stock</strong>: load what is already on the shelves from a spreadsheet (CSV) file, or type it in.</li>
           <li><strong>Stock card</strong> for every medicine and batch, with the running balance.</li>
-          <li><strong>Medicine list</strong>: about 2,580 government generics (Jan Aushadhi list up to 31-12-2025, and NLEM 2022) are built in, to pick from when adding a medicine. You set the MRP, GST rate and schedule.</li>
+          <li><strong>Medicine catalogue</strong>: about 2.5 lakh brands, plus about 2,600 government generics (Jan Aushadhi list up to 31-12-2025, and NLEM 2022), are built in. Picking a brand fills its name, composition and pack. A medicine that is not listed can be added by hand. You set the MRP, GST rate and schedule.</li>
         </ul>
       </div>
       <figure class="screen" role="group" aria-label="Sample stock card">
         <div class="title"><span>Stock card</span><span>Main store</span></div>
         <div class="body">
           <div class="sheet scroll" tabindex="0">
-            <h4>Paracetamol 500 mg tablet, batch PCM2411</h4>
+            <p class="sheet-title">Paracetamol 500 mg tablet, batch PCM2411</p>
             <table>
               <thead><tr><th>Date</th><th>Particulars</th><th class="r">In</th><th class="r">Out</th><th class="r">Closing</th></tr></thead>
               <tbody>
@@ -232,7 +233,7 @@
         <div class="title"><span>Vitals: bed 4, Ward 2</span><span>Nursing</span></div>
         <div class="body">
           <div class="sheet scroll" tabindex="0">
-            <h4>Vitals</h4>
+            <p class="sheet-title">Vitals</p>
             <table>
               <thead><tr><th>Time</th><th class="r">Temp °F</th><th class="r">Pulse</th><th class="r">BP</th><th class="r">Resp.</th><th class="r">SpO₂</th><th>NEWS2</th></tr></thead>
               <tbody>
@@ -292,15 +293,14 @@
       <ul class="coming">
         <li><strong>Doctor’s screen and e-prescription:</strong> consultation notes, favourite diagnoses, dose shorthand such as 1-0-1, an allergy warning, and an A5 prescription with instructions in English and the patient’s language.</li>
         <li><strong>Pharmacy from a prescription:</strong> the counter fills the sale from the doctor’s prescription.</li>
-        <li><strong>Brand list:</strong> about 2.5 lakh brand names with their composition, to search at the counter.</li>
-        <li><strong>Day-end closing:</strong> each counter’s takings by cash, UPI and card, with the cash counted.</li>
+        <li><strong>Day-end closing</strong> (being built now): each counter’s takings by cash, UPI and card, with the cash counted.</li>
         <li><strong>Reports:</strong> collections, daily census, doctor-wise revenue, pharmacy sales and dues, as CSV files that open in Excel.</li>
         <li><strong>Nursing care plans</strong> and a ward view for nurses with doses due and the latest NEWS2.</li>
         <li><strong>Backups on a schedule</strong> from inside the program.</li>
         <li><strong>Translated pharmacy and stock screens</strong> in Hindi, Bengali and Marathi.</li>
         <li><strong>Laboratory:</strong> lab orders and reports.</li>
       </ul>
-      <p style="margin-top: 1.5rem"><a class="btn btn--green" href="index.html#start">How to get started</a></p>
+      <p class="after-list"><a class="btn btn--green" href="index.html#start">How to get started</a></p>
     </div>
   </section>
 </main>

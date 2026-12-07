@@ -99,6 +99,12 @@ Text is left-aligned throughout. Content column 72rem wide at most; prose 40rem.
   light.
 - *Broadsheet hairlines everywhere:* the only ruled element is the module register, which is real
   tabular data. Sections are separated by space, not rules.
+- *A coloured bar down one side of a box:* used once, on purpose: the two thin red lines down the
+  parts table on the home page are the margin rule of an Indian account book, the one place the
+  ledger vernacular is meant to show. Nothing else has a side bar; the contact note uses a full
+  border and a pale green tint instead.
+- *Repeating-gradient stripes:* only the barcode on the receipt, which stands for the Code 128
+  barcode the real receipt prints. Not used as decoration anywhere else.
 - *Identical rounded cards with soft shadows and gradient washes:* none. Mock screens have the
   program's small 4 px radius and one flat border; the receipt has a single shadow because it is a
   piece of paper lying on the band. No gradients.

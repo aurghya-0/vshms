@@ -30,13 +30,16 @@ Search for `_TODO` to find them all.
 
 The site describes the program as it is on `main` at the time of writing. Update these when they change:
 
-- "Coming" items: the doctor's screen and e-prescription, pharmacy from a prescription, the brand
-  list (about 2.5 lakh brands), day-end closing, reports, nursing care plans and ward view, scheduled
+- "Coming" items: the doctor's screen and e-prescription, pharmacy from a prescription, day-end
+  closing (in progress), reports, nursing care plans and ward view, scheduled
   backups inside the program, translated pharmacy and stock screens, laboratory. Move each to "Ready"
   (home page register and features page) when it ships.
-- The first administrator is created by the person installing VSHMS (today a command; a screen for it
-  is in progress). Step 4 on the home page is worded to cover both.
-- Medicine list size (about 2,580 rows in `src/vshms/masters/data/drugs.csv`).
+- The first administrator is set up on the sign-in screen the first time VSHMS opens (commit 6b00566,
+  branch `claude/first-admin`). Step 4 on the home page and the FAQ say so.
+- The medicine catalogue: about 2.5 lakh brands plus about 2,600 Jan Aushadhi and NLEM generics,
+  and composition search at the counter and in the stock list (ADR 0010, commit 75251b5 on
+  `claude/first-admin`). If the site goes live before that branch is on `main`, these are not yet in
+  the released program.
 - The power-cut test result (500 cycles, docs/adr/0004; that run was on Linux).
 - Online sync stores data with Cloudflare in its Asia-Pacific location (docs/SYNC.md). If that
   changes, update the FAQ.
