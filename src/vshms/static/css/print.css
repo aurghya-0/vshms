@@ -235,6 +235,34 @@ html[data-letterhead="preprinted"] .letterhead {
 .sheet--a4 .grow {
   flex-grow: 1;
 }
+/* Printed report styles, chosen by the hospital (Settings, Printouts). Classic is the .tbl
+   above: a shaded heading row and a hairline under each row. */
+.report--ledger .tbl th,
+.report--ledger .tbl td {
+  padding: 5px 7px;
+  border: 1px solid var(--paper-rule);
+}
+.report--ledger .tbl th {
+  background: none;
+  font-weight: 700;
+}
+.report--ledger .tbl tfoot td {
+  border-top: 3px double var(--paper-rule);
+}
+.report--plain .tbl th {
+  padding: 6px 8px;
+  background: none;
+  border-top: 0;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+.report--plain .tbl td {
+  padding: 5px 8px;
+  border-bottom: 0;
+}
+.report--plain .tbl tfoot td {
+  border-top: 1.5px solid var(--paper-ink);
+}
+
 /* A report: A4 on its side, so wide tables fit; rows flow onto further pages. */
 .sheet--landscape {
   width: 297mm;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:55+0530\n"
+"POT-Creation-Date: 2026-12-08 00:19+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -603,6 +603,9 @@ msgstr "বিল"
 msgid "Bills shown"
 msgstr ""
 
+msgid "Black"
+msgstr "কালো"
+
 msgid "Blood"
 msgstr "রক্ত"
 
@@ -611,6 +614,9 @@ msgstr "রক্তচাপ mmHg"
 
 msgid "Blood sugar mg/dL"
 msgstr "রক্তে শর্করা mg/dL"
+
+msgid "Blue"
+msgstr "নীল"
 
 msgid "Branch"
 msgstr "শাখা"
@@ -820,6 +826,9 @@ msgstr "নিজের পাসওয়ার্ড বেছে নিন"
 
 msgid "Choose…"
 msgstr ""
+
+msgid "Classic"
+msgstr "ক্লাসিক"
 
 msgid "Clear"
 msgstr "মুছুন"
@@ -1243,6 +1252,9 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
+msgid "Every cell in a box, like a printed register."
+msgstr "প্রতিটি ঘর বাক্সে, ছাপা রেজিস্টারের মতো।"
+
 #, python-format
 msgid ""
 "Every computer connected to %(hospital)s. Revoke one that is lost, stolen"
@@ -1574,6 +1586,9 @@ msgstr "প্রাপ্ত মাল"
 msgid "Grace period in hours"
 msgstr "ছাড়ের সময় (ঘণ্টা)"
 
+msgid "Green"
+msgstr "সবুজ"
+
 msgid "Guardian"
 msgstr "অভিভাবক"
 
@@ -1598,6 +1613,9 @@ msgstr ""
 
 msgid "Handover sheet"
 msgstr "হ্যান্ডওভার শিট"
+
+msgid "Header colour"
+msgstr "হেডারের রং"
 
 msgid "Help"
 msgstr "সাহায্য"
@@ -1905,6 +1923,9 @@ msgstr "ঘর থেকে বেরোন, বন্ধ করুন বা �
 
 msgid "Leave without saving what you typed?"
 msgstr "যা লিখেছেন তা সেভ না করেই বেরোবেন?"
+
+msgid "Ledger"
+msgstr "লেজার"
 
 msgid "Left against medical advice (LAMA)"
 msgstr "চিকিৎসকের পরামর্শের বিরুদ্ধে গেছেন (LAMA)"
@@ -2398,6 +2419,9 @@ msgstr "কোনো পরিষেবা মেলেনি"
 msgid "No services on this bill yet"
 msgstr "এই বিলে এখনও কোনো পরিষেবা নেই"
 
+msgid "No shading or row lines: the most rows on a page."
+msgstr "কোনো ছায়া বা সারির রেখা নেই: এক পাতায় সবচেয়ে বেশি সারি।"
+
 msgid "No shifts set yet."
 msgstr "এখনও কোনো শিফট ঠিক করা হয়নি।"
 
@@ -2879,6 +2903,9 @@ msgstr "শুধু ফার্মেসি ও স্টক"
 msgid "Phone"
 msgstr "ফোন"
 
+msgid "Plain"
+msgstr "সাদামাটা"
+
 msgid "Please bring this bill and the patient card for the report."
 msgstr "রিপোর্টের জন্য অনুগ্রহ করে এই বিল ও রোগীর কার্ড সঙ্গে আনুন।"
 
@@ -2961,6 +2988,12 @@ msgstr "প্রিন্ট করা হয়েছে"
 
 msgid "Printed on bills, receipts and cards."
 msgstr "বিল, রসিদ ও কার্ডে ছাপা হয়।"
+
+msgid "Printed reports"
+msgstr "ছাপা রিপোর্ট"
+
+msgid "Printouts"
+msgstr "প্রিন্ট"
 
 msgid "Private room"
 msgstr "প্রাইভেট ঘর"
@@ -3059,6 +3092,9 @@ msgstr "সুপারিশ"
 
 msgid "Records"
 msgstr "রেকর্ড"
+
+msgid "Red"
+msgstr "লাল"
 
 msgid "Referred elsewhere"
 msgstr "অন্যত্র রেফার"
@@ -3353,6 +3389,9 @@ msgstr "দ্বিতীয় স্বাক্ষরকারী"
 msgid "Sections"
 msgstr "বিভাগ"
 
+msgid "See a printed report"
+msgstr "ছাপা রিপোর্ট দেখুন"
+
 msgid "See the stock"
 msgstr "স্টক দেখুন"
 
@@ -3430,6 +3469,9 @@ msgstr "সেটিংস সংরক্ষিত হয়েছে"
 
 msgid "Sex"
 msgstr "লিঙ্গ"
+
+msgid "Shaded heading row, a light line under each row."
+msgstr "ছায়াযুক্ত শিরোনাম সারি, প্রতিটি সারির নিচে হালকা রেখা।"
 
 msgid "Shift before"
 msgstr "আগের শিফট"
@@ -3824,6 +3866,13 @@ msgid ""
 msgstr ""
 "হাসপাতালের একাধিক শাখা আছে। এই কম্পিউটার যে শাখায় আছে সেটি বেছে নিন, এবং"
 " পাসওয়ার্ড আবার লিখুন।"
+
+msgid ""
+"The hospital name and the line under the header on bills, receipts, slips"
+" and reports. On a black-and-white printer every colour prints dark grey."
+msgstr ""
+"বিল, রসিদ, স্লিপ ও রিপোর্টে হাসপাতালের নাম ও হেডারের নিচের রেখা। "
+"সাদা-কালো প্রিন্টারে প্রতিটি রং গাঢ় ধূসর ছাপা হয়।"
 
 msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"

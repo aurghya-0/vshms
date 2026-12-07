@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:55+0530\n"
+"POT-Creation-Date: 2026-12-08 00:19+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -606,6 +606,9 @@ msgstr "बिले"
 msgid "Bills shown"
 msgstr ""
 
+msgid "Black"
+msgstr "काळा"
+
 msgid "Blood"
 msgstr "रक्त"
 
@@ -614,6 +617,9 @@ msgstr "रक्तदाब mmHg"
 
 msgid "Blood sugar mg/dL"
 msgstr "रक्तशर्करा mg/dL"
+
+msgid "Blue"
+msgstr "निळा"
 
 msgid "Branch"
 msgstr "शाखा"
@@ -823,6 +829,9 @@ msgstr "स्वतःचा पासवर्ड निवडा"
 
 msgid "Choose…"
 msgstr ""
+
+msgid "Classic"
+msgstr "क्लासिक"
 
 msgid "Clear"
 msgstr "काढा"
@@ -1246,6 +1255,9 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
+msgid "Every cell in a box, like a printed register."
+msgstr "प्रत्येक रकाना चौकटीत, छापील रजिस्टरसारखा."
+
 #, python-format
 msgid ""
 "Every computer connected to %(hospital)s. Revoke one that is lost, stolen"
@@ -1580,6 +1592,9 @@ msgstr "मिळालेला माल"
 msgid "Grace period in hours"
 msgstr "सवलतीचा कालावधी (तास)"
 
+msgid "Green"
+msgstr "हिरवा"
+
 msgid "Guardian"
 msgstr "पालक"
 
@@ -1604,6 +1619,9 @@ msgstr ""
 
 msgid "Handover sheet"
 msgstr "हँडओव्हर शीट"
+
+msgid "Header colour"
+msgstr "हेडरचा रंग"
 
 msgid "Help"
 msgstr "मदत"
@@ -1911,6 +1929,9 @@ msgstr "रकान्यातून बाहेर पडा, बंद क�
 
 msgid "Leave without saving what you typed?"
 msgstr "जे लिहिले ते जतन न करता बाहेर पडायचे?"
+
+msgid "Ledger"
+msgstr "लेजर"
 
 msgid "Left against medical advice (LAMA)"
 msgstr "वैद्यकीय सल्ल्याविरुद्ध गेले (LAMA)"
@@ -2406,6 +2427,9 @@ msgstr "कोणतीही सेवा जुळली नाही"
 msgid "No services on this bill yet"
 msgstr "या बिलात अजून कोणतीही सेवा नाही"
 
+msgid "No shading or row lines: the most rows on a page."
+msgstr "छाया किंवा ओळींच्या रेषा नाहीत: एका पानावर सर्वाधिक ओळी."
+
 msgid "No shifts set yet."
 msgstr "अजून शिफ्ट ठरवलेल्या नाहीत."
 
@@ -2889,6 +2913,9 @@ msgstr "फक्त फार्मसी आणि साठा"
 msgid "Phone"
 msgstr "फोन"
 
+msgid "Plain"
+msgstr "साधा"
+
 msgid "Please bring this bill and the patient card for the report."
 msgstr "रिपोर्टसाठी कृपया हे बिल आणि रुग्ण कार्ड सोबत आणा."
 
@@ -2971,6 +2998,12 @@ msgstr "प्रिंट केले"
 
 msgid "Printed on bills, receipts and cards."
 msgstr "बिल, पावती आणि कार्डवर छापले जाते."
+
+msgid "Printed reports"
+msgstr "छापील अहवाल"
+
+msgid "Printouts"
+msgstr "प्रिंट"
 
 msgid "Private room"
 msgstr "खाजगी खोली"
@@ -3071,6 +3104,9 @@ msgstr "शिफारस"
 
 msgid "Records"
 msgstr "नोंदी"
+
+msgid "Red"
+msgstr "लाल"
 
 msgid "Referred elsewhere"
 msgstr "दुसरीकडे रेफर"
@@ -3365,6 +3401,9 @@ msgstr "दुसरे स्वाक्षरीकर्ते"
 msgid "Sections"
 msgstr "विभाग"
 
+msgid "See a printed report"
+msgstr "छापील अहवाल पहा"
+
 msgid "See the stock"
 msgstr "स्टॉक पहा"
 
@@ -3442,6 +3481,9 @@ msgstr "सेटिंग्ज जतन झाल्या"
 
 msgid "Sex"
 msgstr "लिंग"
+
+msgid "Shaded heading row, a light line under each row."
+msgstr "छायांकित शीर्षक ओळ, प्रत्येक ओळीखाली हलकी रेषा."
 
 msgid "Shift before"
 msgstr "मागची शिफ्ट"
@@ -3834,6 +3876,13 @@ msgid ""
 msgstr ""
 "रुग्णालयाच्या अनेक शाखा आहेत. हा संगणक ज्या शाखेत आहे ती निवडा, आणि "
 "पासवर्ड पुन्हा टाका."
+
+msgid ""
+"The hospital name and the line under the header on bills, receipts, slips"
+" and reports. On a black-and-white printer every colour prints dark grey."
+msgstr ""
+"बिल, पावती, स्लिप आणि अहवालांवरील रुग्णालयाचे नाव आणि हेडरखालची रेषा. "
+"कृष्णधवल प्रिंटरवर प्रत्येक रंग गडद राखाडी छापला जातो."
 
 msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"

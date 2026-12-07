@@ -10,6 +10,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, Response
 
+from vshms.admin import print_style
 from vshms.api.deps import require_module
 from vshms.config import Settings
 from vshms.core.clock import INDIA, now_utc
@@ -80,8 +81,13 @@ def receipt_page_height_mm(invoice: Invoice, patient: Patient, hospital: dict[st
 
 
 def context(request: Request, back_url: str, **extra: Any) -> dict[str, Any]:
+    hospital = hospital_context(request.app.state.settings)
+    with request.app.state.session_factory() as session:  # the hospital's print style
+        style = print_style.current(session)
+    hospital["accent"] = style.accent(hospital["accent"])
     return {
-        "hospital": hospital_context(request.app.state.settings),
+        "hospital": hospital,
+        "report_theme": style.report_theme,
         "back_url": back_url,
         "printed_at": now_utc(request).astimezone(INDIA),
         **extra,

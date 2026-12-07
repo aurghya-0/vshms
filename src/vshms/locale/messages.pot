@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:55+0530\n"
+"POT-Creation-Date: 2026-12-08 00:19+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -577,6 +577,9 @@ msgstr ""
 msgid "Bills shown"
 msgstr ""
 
+msgid "Black"
+msgstr ""
+
 msgid "Blood"
 msgstr ""
 
@@ -584,6 +587,9 @@ msgid "Blood pressure mmHg"
 msgstr ""
 
 msgid "Blood sugar mg/dL"
+msgstr ""
+
+msgid "Blue"
 msgstr ""
 
 msgid "Branch"
@@ -785,6 +791,9 @@ msgid "Choose your own password"
 msgstr ""
 
 msgid "Choose…"
+msgstr ""
+
+msgid "Classic"
 msgstr ""
 
 msgid "Clear"
@@ -1205,6 +1214,9 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
+msgid "Every cell in a box, like a printed register."
+msgstr ""
+
 #, python-format
 msgid ""
 "Every computer connected to %(hospital)s. Revoke one that is lost, stolen"
@@ -1518,6 +1530,9 @@ msgstr ""
 msgid "Grace period in hours"
 msgstr ""
 
+msgid "Green"
+msgstr ""
+
 msgid "Guardian"
 msgstr ""
 
@@ -1539,6 +1554,9 @@ msgid ""
 msgstr ""
 
 msgid "Handover sheet"
+msgstr ""
+
+msgid "Header colour"
 msgstr ""
 
 msgid "Help"
@@ -1838,6 +1856,9 @@ msgid "Leave the field, close, or go back"
 msgstr ""
 
 msgid "Leave without saving what you typed?"
+msgstr ""
+
+msgid "Ledger"
 msgstr ""
 
 msgid "Left against medical advice (LAMA)"
@@ -2319,6 +2340,9 @@ msgstr ""
 msgid "No services on this bill yet"
 msgstr ""
 
+msgid "No shading or row lines: the most rows on a page."
+msgstr ""
+
 msgid "No shifts set yet."
 msgstr ""
 
@@ -2789,6 +2813,9 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+msgid "Plain"
+msgstr ""
+
 msgid "Please bring this bill and the patient card for the report."
 msgstr ""
 
@@ -2866,6 +2893,12 @@ msgid "Printed"
 msgstr ""
 
 msgid "Printed on bills, receipts and cards."
+msgstr ""
+
+msgid "Printed reports"
+msgstr ""
+
+msgid "Printouts"
 msgstr ""
 
 msgid "Private room"
@@ -2964,6 +2997,9 @@ msgid "Recommendation"
 msgstr ""
 
 msgid "Records"
+msgstr ""
+
+msgid "Red"
 msgstr ""
 
 msgid "Referred elsewhere"
@@ -3254,6 +3290,9 @@ msgstr ""
 msgid "Sections"
 msgstr ""
 
+msgid "See a printed report"
+msgstr ""
+
 msgid "See the stock"
 msgstr ""
 
@@ -3325,6 +3364,9 @@ msgid "Settings saved"
 msgstr ""
 
 msgid "Sex"
+msgstr ""
+
+msgid "Shaded heading row, a light line under each row."
 msgstr ""
 
 msgid "Shift before"
@@ -3704,6 +3746,11 @@ msgstr ""
 msgid ""
 "The hospital has several branches. Choose the one this computer is in, "
 "and type the password again."
+msgstr ""
+
+msgid ""
+"The hospital name and the line under the header on bills, receipts, slips"
+" and reports. On a black-and-white printer every colour prints dark grey."
 msgstr ""
 
 msgid ""

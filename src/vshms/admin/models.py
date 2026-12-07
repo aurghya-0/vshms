@@ -1,8 +1,10 @@
-"""Master data managed through the admin screens (task B4): departments and practitioners."""
+"""Master data managed through the admin screens (task B4): departments and practitioners, and
+how the hospital's printouts look."""
 
 from sqlalchemy import Boolean, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -45,3 +47,18 @@ class Practitioner(SyncBase, Base):
 
     def __str__(self) -> str:
         return self.full_name
+
+
+PRINT_STYLE_ID = fixed_id("print_style")  # one row, the same id on every computer
+
+
+class PrintStyle(SyncBase, Base):
+    """How printouts look, for the whole hospital (vshms.admin.print_style)."""
+
+    __tablename__ = "print_style"
+
+    # "green", "red", "blue" or "black"; "" keeps the colour in the settings file
+    header_colour: Mapped[str] = mapped_column(String(8), default="", server_default="")
+    report_theme: Mapped[str] = mapped_column(
+        String(8), default="classic", server_default="classic"
+    )
