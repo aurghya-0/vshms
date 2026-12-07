@@ -4,7 +4,8 @@
    ``<data_dir>/launcher.json`` and opens the existing server in a window instead.
 2. Bring the database up to this version (``vshms.dbupgrade``), copying it first if it holds
    records. If that fails, say so in a message box and stop: never run on a half-updated file.
-3. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a thread.
+3. Pick a free port on 127.0.0.1 and run Uvicorn (``vshms.main:create_app``) in a process of
+   its own (``serve``), so the window and the server never wait for each other.
 4. Wait until ``/health`` answers, then open a pywebview window on it. With no ``.env`` next to
    the program yet, the window opens on the first-start questions (``vshms.ui.first_start``).
 5. When the window closes, stop the server and exit, leaving no process behind.
@@ -17,6 +18,7 @@ needs a manual check. ``pywebview`` (extra ``desktop``) is imported only when th
 import http.client
 import json
 import logging
+import multiprocessing
 import os
 import socket
 import sys
@@ -26,6 +28,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+from typing import Protocol
 from urllib.parse import urlsplit
 
 import uvicorn
@@ -34,7 +37,6 @@ from pydantic import ValidationError
 from vshms import dbupgrade
 from vshms.config import Settings
 from vshms.i18n import load_translations, translate
-from vshms.main import create_app
 from vshms.ui.first_start import env_for_this_start
 
 HOST = "127.0.0.1"
@@ -46,6 +48,12 @@ LOG_FILE = "launcher.log"
 SETTINGS_WRONG = "VSHMS could not read its settings file. Ask your VSHMS provider to check it."
 
 log = logging.getLogger("vshms.launcher")
+
+
+class EventLike(Protocol):
+    """A multiprocessing Event, as the server process sees it."""
+
+    def wait(self, timeout: float | None = None) -> bool: ...
 
 
 def free_port(preferred: int = 0) -> int:
@@ -113,26 +121,80 @@ def forget_instance(data_dir: Path) -> None:
     (data_dir / STATE_FILE).unlink(missing_ok=True)
 
 
+STOP_WAIT = 10.0  # seconds a server is given to finish its requests before it is stopped
+
+
 class Server:
-    """Uvicorn in a background thread that can be stopped from outside."""
+    """Uvicorn in its own process, so the window and the server never wait for each other (in
+    one process they share Python's single lock, and every screen change waited for the
+    window). The window's settings are handed over as they are: both use the same ones."""
 
     def __init__(self, settings: Settings, port: int, first_start_env: Path | None = None) -> None:
-        app = create_app(settings, first_start_env=first_start_env)
-        # log_config=None: Uvicorn's own console logging needs a console, and the installed
-        # program has none (its formatter calls sys.stdout.isatty(), and sys.stdout is None).
-        # Its messages go to the root logger instead: the log file when installed.
-        config = uvicorn.Config(
-            app, host=HOST, port=port, log_level="warning", log_config=None, lifespan="on"
-        )
-        self.server = uvicorn.Server(config)
-        self.thread = threading.Thread(target=self.server.run, name="vshms-server", daemon=True)
+        context = multiprocessing.get_context("spawn")
+        self.stopping = context.Event()
+        self.process = context.Process(
+            target=serve, args=(settings, port, first_start_env, self.stopping, os.getpid()),
+            name="vshms-server", daemon=True,
+        )  # fmt: skip
 
     def start(self) -> None:
-        self.thread.start()
+        self.process.start()
 
-    def stop(self, *, timeout: float = 10.0) -> None:
-        self.server.should_exit = True
-        self.thread.join(timeout)
+    def stop(self, *, timeout: float = STOP_WAIT) -> None:
+        """Ask the server to finish its requests and wait; stop it if it does not."""
+        self.stopping.set()
+        self.process.join(timeout)
+        if self.process.is_alive():
+            log.warning("the server did not stop within %s s; stopping it", timeout)
+            self.process.terminate()
+            self.process.join(timeout)
+
+
+def window_alive(pid: int) -> bool:
+    """Whether the window's process is still running (a crashed window leaves no server)."""
+    if sys.platform == "win32":
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined,unused-ignore]
+        handle = kernel32.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+        if not handle:
+            return False
+        try:
+            return bool(kernel32.WaitForSingleObject(handle, 0) == 0x102)  # WAIT_TIMEOUT
+        finally:
+            kernel32.CloseHandle(handle)
+    try:  # pragma: no cover - Windows is where it runs
+        os.kill(pid, 0)
+    except OSError:  # pragma: no cover
+        return False
+    return True  # pragma: no cover
+
+
+def serve(
+    settings: Settings, port: int, first_start_env: Path | None, stopping: EventLike,
+    window_pid: int,
+) -> None:  # fmt: skip
+    """The server process. Stops when asked, or by itself when the window's process is gone."""
+    from vshms.main import create_app
+
+    if getattr(sys, "frozen", False):
+        start_log(settings.data_dir)
+    app = create_app(settings, first_start_env=first_start_env)
+    # log_config=None: Uvicorn's own console logging needs a console, and the installed
+    # program has none (its formatter calls sys.stdout.isatty(), and sys.stdout is None).
+    # Its messages go to the root logger instead: the log file when installed.
+    config = uvicorn.Config(
+        app, host=HOST, port=port, log_level="warning", log_config=None, lifespan="on"
+    )
+    server = uvicorn.Server(config)
+
+    def stop_with_the_window() -> None:
+        while not stopping.wait(1.0) and window_alive(window_pid):
+            pass
+        server.should_exit = True
+
+    threading.Thread(target=stop_with_the_window, name="vshms-watch", daemon=True).start()
+    server.run()
 
 
 def start_log(data_dir: Path) -> Path:
@@ -304,4 +366,5 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs a di
 
 
 if __name__ == "__main__":  # pragma: no cover
+    multiprocessing.freeze_support()  # the installed program also starts its server process
     raise SystemExit(main())

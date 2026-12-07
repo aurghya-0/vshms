@@ -1,5 +1,8 @@
+import multiprocessing
+import os
 import socket
 from pathlib import Path
+from urllib.request import urlopen
 
 from desktop import launcher
 from vshms.config import Settings
@@ -51,18 +54,39 @@ def test_the_record_is_removed_on_exit(tmp_path: Path) -> None:
     assert not (tmp_path / launcher.STATE_FILE).exists()
 
 
-def test_the_server_starts_answers_health_and_stops_cleanly(tmp_path: Path) -> None:
+def test_the_server_runs_in_its_own_process_answers_and_stops_cleanly(tmp_path: Path) -> None:
+    """In its own process the server never waits for the window (they used to share one
+    process, and Python's single lock, and screen changes were slow)."""
+    settings = Settings(data_dir=tmp_path, hospital_name="Test Nursing Home")
+    assert launcher.prepare_database(settings, tell=print)  # as the window does first
     port = launcher.free_port()
-    server = launcher.Server(Settings(data_dir=tmp_path), port)
+    server = launcher.Server(settings, port)
 
     server.start()
     try:
-        assert launcher.wait_until_healthy(f"http://{launcher.HOST}:{port}", timeout=15)
+        assert launcher.wait_until_healthy(f"http://{launcher.HOST}:{port}", timeout=30)
+        page = urlopen(f"http://{launcher.HOST}:{port}/login", timeout=10).read().decode()
+        assert server.process.pid != os.getpid()
     finally:
         server.stop()
 
-    assert not server.thread.is_alive()
+    assert "Test Nursing Home" in page  # the window's settings, handed over as they are
+    assert not server.process.is_alive() and server.process.exitcode == 0  # stopped, not killed
     assert not launcher.healthy(f"http://{launcher.HOST}:{port}", timeout=0.3)
+
+
+def _exit_at_once() -> None:
+    return None
+
+
+def test_the_server_can_tell_when_the_windows_process_is_gone() -> None:
+    """A crashed window must not leave a server behind holding the port."""
+    gone = multiprocessing.get_context("spawn").Process(target=_exit_at_once)
+    gone.start()
+    gone.join(30)
+
+    assert launcher.window_alive(os.getpid())
+    assert gone.pid is not None and not launcher.window_alive(gone.pid)
 
 
 def test_check_mode_starts_the_server_and_records_the_result(tmp_path: Path) -> None:
