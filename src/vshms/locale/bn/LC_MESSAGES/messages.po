@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 10:49+0530\n"
+"POT-Creation-Date: 2026-12-08 12:17+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -1706,6 +1706,9 @@ msgstr "হ্যান্ডওভার শিট"
 msgid "Header colour"
 msgstr "হেডারের রং"
 
+msgid "Height cm"
+msgstr "উচ্চতা সেমি"
+
 msgid "Help"
 msgstr "সাহায্য"
 
@@ -2012,6 +2015,9 @@ msgstr "হাসপাতাল নিবন্ধিত না হলে ফ�
 
 msgid "Leave out what was not taken."
 msgstr "যা নেওয়া হয়নি তা ফাঁকা রাখুন।"
+
+msgid "Leave out what was not taken. Nothing here holds up the queue."
+msgstr "যা নেওয়া হয়নি তা বাদ দিন। এতে সারি আটকায় না।"
 
 msgid "Leave the field, close, or go back"
 msgstr "ঘর থেকে বেরোন, বন্ধ করুন বা ফিরে যান"
@@ -3489,6 +3495,9 @@ msgstr "কার্ড সংরক্ষণ করুন"
 msgid "Save this bill?"
 msgstr "এই বিল সংরক্ষণ করবেন?"
 
+msgid "Save vitals"
+msgstr "ভাইটালস সংরক্ষণ করুন"
+
 msgid "Save, dispense or accept"
 msgstr "সেভ করুন, ওষুধ দিন বা গ্রহণ করুন"
 
@@ -3965,6 +3974,9 @@ msgid "Take out of service"
 msgstr "বন্ধ করুন"
 
 msgid "Taken"
+msgstr "নেওয়া হয়েছে"
+
+msgid "Taken at"
 msgstr "নেওয়া হয়েছে"
 
 msgid "Taken over by"
@@ -4486,6 +4498,9 @@ msgstr "ভিজিটিং"
 msgid "Vitals"
 msgstr "ভাইটালস"
 
+msgid "Vitals again"
+msgstr "আবার ভাইটালস"
+
 msgid "Vitals chart"
 msgstr "ভাইটালস চার্ট"
 
@@ -4537,6 +4552,9 @@ msgstr "ওয়ার্ডের চাহিদা"
 
 msgid "Wards and beds"
 msgstr "ওয়ার্ড ও বেড"
+
+msgid "Weight kg"
+msgstr "ওজন কেজি"
 
 msgid "What"
 msgstr "কী"

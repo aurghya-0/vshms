@@ -52,7 +52,7 @@ Each part is small, tested, and merged after the full check.
 1. **Done (05-12-2026). Records and rules** (no screens; `opd/consult.py`, `prescriptions/shorthand.py`): the three tables, the patient's language, the two
    permissions, dose shorthand parsing and expansion (English and the three languages), versioning
    and the allergy match. Services take a `Session`.
-2. **Triage** from the queue: reception or a nurse records vitals for a waiting patient.
+2. **Done (08-12-2026). Triage** from the queue (`ui/triage_routes.py`): a Vitals button on each waiting patient for anyone with `opd.triage`; the newest set shows under the name in the queue. The temperature uses the hospital unit set for the wards.
 3. **The doctor's screen:** the doctor's own queue; the consultation form with prescription lines
    (search the stock items and the medicine catalogue), shorthand, favourite diagnoses, "repeat
    last prescription", the allergy warning; signing moves the token on to billing.

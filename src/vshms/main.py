@@ -51,6 +51,7 @@ from vshms.ui.routes import router as ui_router
 from vshms.ui.stock_routes import router as stock_ui_router
 from vshms.ui.tariff_routes import router as tariff_ui_router
 from vshms.ui.templating import PACKAGE_DIR
+from vshms.ui.triage_routes import router as triage_ui_router
 from vshms.ui.ward_routes import router as ward_ui_router
 
 
@@ -136,6 +137,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(masters_ui_router)
     app.include_router(opening_ui_router)
     app.include_router(patient_import_ui_router)
+    app.include_router(triage_ui_router)
     app.include_router(people_ui_router)
     app.include_router(computers_ui_router)
     app.include_router(ward_ui_router)
