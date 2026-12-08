@@ -21,6 +21,7 @@ from vshms.core import auth, modules
 from vshms.core.clock import system_clock
 from vshms.core.hlc import HybridClock
 from vshms.db import make_engine, make_session_factory
+from vshms.masters import catalogue
 from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
 from vshms.sync.runner import SyncRunner
@@ -69,6 +70,13 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.sync_runner = runner
     if runner is not None:
         runner.start()
+    # The medicine catalogue loads on its own thread, so the first medicine search finds it
+    # ready. Tests turn this off (``app.state.load_catalogue``) and load a small one themselves.
+    app.state.catalogue_loader = None
+    if getattr(app.state, "load_catalogue", True):
+        app.state.catalogue_loader = catalogue.load_in_background(
+            app.state.session_factory, lambda: getattr(app.state, "clock", system_clock)()
+        )
     # Tests turn this off (``app.state.close_days``) so no thread writes to their database.
     closer = None
     if getattr(app.state, "close_days", True):

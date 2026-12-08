@@ -224,3 +224,35 @@ def test_the_shipped_brand_file_loads_without_a_bad_or_repeated_row() -> None:
     assert all(int(r["pack_size"]) >= 1 and len(r["unit"]) <= 16 for r in shipped)
     seen = {(r["brand"].lower(), r["maker"].lower(), r["unit"], r["pack"]) for r in shipped}
     assert len(seen) == len(shipped)
+
+
+def test_the_load_saves_a_batch_at_a_time_so_other_saves_never_wait_long(
+    session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The brand list takes seconds to load and SQLite has one writer: one long transaction
+    made a bill or a consultation saved meanwhile fail ("database is locked") once its 5 s wait
+    ran out. Committing each batch lets other saves in between."""
+    from sqlalchemy import event
+
+    monkeypatch.setattr(catalogue, "CHUNK", 2)
+    monkeypatch.setattr(drug_index, "BATCH", 2)
+    commits: list[int] = []
+    event.listen(session, "after_commit", lambda s: commits.append(1))
+
+    catalogue.ensure_loaded(session, NOW, SAMPLE_BRANDS)
+
+    assert len(commits) >= 6  # several batches of rows, of the index, and the swap
+    assert catalogue.search(session, "testolo")[0].brand == "Testolo 650 Tablet"
+
+
+def test_rebuilding_the_index_in_steps_leaves_one_index_and_no_half_built_table(
+    session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    catalogue.ensure_loaded(session, NOW, SAMPLE_BRANDS)
+    monkeypatch.setattr(drug_index, "BATCH", 2)
+
+    assert drug_index.rebuild_in_steps(session) is True
+
+    tables = set(session.scalars(text("SELECT name FROM sqlite_master WHERE type = 'table'")))
+    assert "ref_drug_index" in tables and "ref_drug_index_new" not in tables
+    assert catalogue.search(session, "tazee")[0].brand == "Tazee 500 Tablet"

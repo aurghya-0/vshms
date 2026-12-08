@@ -15,8 +15,9 @@ legal values on the medicine.
 import functools
 import hashlib
 import itertools
+import logging
 import threading
-from collections.abc import Collection, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,8 @@ from sqlalchemy.orm import Session
 
 from vshms.masters import drug_index, loader
 from vshms.masters.models import Dataset, GenericDrug
+
+log = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_FILE = DATA_DIR / "drugs.csv"
@@ -90,8 +93,12 @@ def ensure_loaded(session: Session, now: datetime, paths: Paths | None = None) -
     if it loaded; False if there was nothing to do or another load is under way. The shipped
     rows replace those of the same sources (PMBJP, NLEM 2022, BRAND); a file loaded by hand with
     ``vshms masters load drugs`` under another source is kept. Medicines already in stock keep
-    their own copy of what was picked, so nothing else changes. All or nothing: a bad row
-    anywhere loads nothing. Commits, so the write lock is not held longer than needed."""
+    their own copy of what was picked, so nothing else changes. A bad row anywhere loads
+    nothing: every row is checked before the first is written. The rows then go in a batch at a
+    time, each committed, so a bill or a consultation saved meanwhile waits for one batch at
+    most (SQLite has one writer; a save gives up after 5 s). Searches meanwhile see what is in
+    so far. A load cut short (the app closed) is done again at the next start: the file's
+    checksum is recorded only at the end."""
     files = [path for path in _files(paths) if path.exists()]
     if not files:
         return False
@@ -107,10 +114,33 @@ def ensure_loaded(session: Session, now: datetime, paths: Paths | None = None) -
         _loading.release()
 
 
+def load_in_background(
+    session_factory: Callable[[], Session], clock: Callable[[], datetime]
+) -> threading.Thread:
+    """Load the catalogue on its own thread when the app starts (owner's decision, 08-12-2026),
+    so the first medicine search finds it ready instead of starting the load itself."""
+
+    def run() -> None:
+        try:
+            with session_factory() as session:
+                if ensure_loaded(session, clock()):
+                    log.info("medicine catalogue loaded")
+        except Exception as error:  # the next search tries again
+            log.error("loading the medicine catalogue failed: %s", type(error).__name__)
+
+    thread = threading.Thread(target=run, name="vshms-catalogue", daemon=True)
+    thread.start()
+    return thread
+
+
 def _load(session: Session, now: datetime, files: list[Path], checksum: str) -> bool:
     record = session.get(Dataset, DATASET)
     if record is not None and record.checksum == checksum:  # loaded while we waited
         return False
+    for path in files:  # check every row first: a bad row raises MastersError, nothing written
+        with loader.open_csv(path) as handle:
+            for _ in loader.iter_parsed(DATASET, handle):
+                pass
     cleared: set[str] = set()
     count = 0
     try:
@@ -124,8 +154,9 @@ def _load(session: Session, now: datetime, files: list[Path], checksum: str) -> 
                         session.execute(delete(GenericDrug).where(GenericDrug.source == source))
                         cleared.add(source)
                     session.execute(insert(GenericDrug), list(chunk))
+                    session.commit()
                     count += len(chunk)
-        drug_index.rebuild(session)
+        drug_index.rebuild_in_steps(session)
         record = loader.record_load(
             session, DATASET, source=SOURCE, licence=LICENCE, now=now,
             detail={"inserted": count},
@@ -133,7 +164,7 @@ def _load(session: Session, now: datetime, files: list[Path], checksum: str) -> 
         record.checksum = checksum
         session.commit()
     except loader.MastersError:
-        session.rollback()  # a bad row: nothing of this load is kept
+        session.rollback()  # cannot happen after the check above; kept as a guard
         raise
     except IntegrityError:  # another computer process loaded it at the same moment
         session.rollback()

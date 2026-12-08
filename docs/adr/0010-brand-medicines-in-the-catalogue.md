@@ -14,10 +14,16 @@ a brand list of 253,973 rows, 245,888 of them current, unique brands.
   `brand` and `maker`, and source `BRAND`. Picking one fills the medicine's name with the brand
   and its generic composition with the composition. One table keeps one search box.
 - The file ships gzip-compressed (`masters/data/brands.csv.gz`, about 5 MB) and is loaded on
-  each computer the first time the catalogue is searched or, in the desktop program, in the
-  background as the server starts. It goes in with one bulk insert (about 10 seconds), replacing
-  the shipped sources' rows; a list loaded by hand under another source is kept. The table is
-  reference data, not synced, so replacing rows does not touch the append-only or sync rules.
+  each computer in the background as the app starts (a search that finds it not loaded still
+  starts the load). Every row is checked first, so a bad row loads nothing; the rows then go in
+  5,000 at a time, each batch committed, replacing the shipped sources' rows; a list loaded by
+  hand under another source is kept. The table is reference data, not synced, so replacing rows
+  does not touch the append-only or sync rules.
+  *Changed 08-12-2026:* the first version loaded in one transaction (about 10 seconds) at the
+  first search, and nothing loaded it at start-up. SQLite has one writer and a save waits 5
+  seconds, so a bill saved during the load failed ("database is locked"). Now a save waits for
+  one batch at most (measured: 0.3 s during a 17 s load), and the index is built in batches
+  beside the old one and swapped in.
 - Search matches every typed word at the start of a word, so "ls" finds "Ascoril LS" but not
   "tabLetS". It goes through an SQLite FTS5 word index (`ref_drug_index`, built into SQLite, no
   new dependency) rebuilt whenever the catalogue loads: 1 to 60 ms a search. The index is derived
