@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 13:21+0530\n"
+"POT-Creation-Date: 2026-12-08 13:54+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -108,6 +108,11 @@ msgid "A pharmacy store holds the medicines you sell."
 msgstr ""
 
 msgid "A prescription is needed for"
+msgstr ""
+
+msgid ""
+"A prescription must show the doctor’s registration number. An "
+"administrator adds it under Doctors."
 msgstr ""
 
 msgid "A room charge: on every bill, a rate for each room"
@@ -936,6 +941,9 @@ msgstr ""
 msgid "Columns not used"
 msgstr ""
 
+msgid "Come again on"
+msgstr ""
+
 msgid "Coming later"
 msgstr ""
 
@@ -1271,6 +1279,9 @@ msgid "Emergency, 24 hours"
 msgstr ""
 
 msgid "Ends"
+msgstr ""
+
+msgid "English only"
 msgstr ""
 
 msgid "Enter a delivery as it reads on the supplier invoice."
@@ -1747,6 +1758,9 @@ msgstr ""
 msgid "How to reach them"
 msgstr ""
 
+msgid "How to take"
+msgstr ""
+
 msgid "I/O today"
 msgstr ""
 
@@ -1863,6 +1877,9 @@ msgid "Inpatients"
 msgstr ""
 
 msgid "Instructions"
+msgstr ""
+
+msgid "Instructions also in"
 msgstr ""
 
 msgid "Intake"
@@ -2921,6 +2938,9 @@ msgstr ""
 msgid "PIN digit"
 msgstr ""
 
+msgid "PRESCRIPTION"
+msgstr ""
+
 msgid "Pack"
 msgstr ""
 
@@ -3085,6 +3105,9 @@ msgid "Print card"
 msgstr ""
 
 msgid "Print patient card"
+msgstr ""
+
+msgid "Print prescription"
 msgstr ""
 
 msgid "Print receipt (80 mm)"
@@ -4399,6 +4422,9 @@ msgstr ""
 msgid "Usable now"
 msgstr ""
 
+msgid "Use"
+msgstr ""
+
 msgid "Use 1 to 3 letters or digits, with no spaces or dashes."
 msgstr ""
 
@@ -4765,6 +4791,9 @@ msgid "given"
 msgstr ""
 
 msgid "given on import"
+msgstr ""
+
+msgid "has no registration number"
 msgstr ""
 
 msgid "hours"

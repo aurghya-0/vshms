@@ -1,0 +1,76 @@
+{% extends "print/_frame.html" %}
+{% set c = consult %}
+{% block title %}{{ _('Prescription') }} · {{ patient.name }}{% endblock %}
+{% block page_rule %}@page { size: 148mm 210mm; margin: 9mm 10mm 8mm; }{% endblock %}
+{% block heading %}{{ _('Prescription') }} · {{ patient.name }} · A5{% endblock %}
+{% block options %}
+<form method="post" action="/doctor/visits/{{ token.id }}/print/language" class="row-form" x-data>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label class="check" for="rx-lang">{{ _('Instructions also in') }}</label>
+  <select id="rx-lang" class="input" name="language" @change="$el.form.submit()">
+    <option value="" {{ 'selected' if not language }}>{{ _('English only') }}</option>
+    {% for code, name in languages.items() %}<option value="{{ code }}" {{ 'selected' if language == code }}>{{ name }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn" type="submit">{{ _('Use') }}</button></noscript>
+</form>
+<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>
+{% endblock %}
+{% block notes %}
+{% if doctor and not doctor.registration_number %}
+<div class="notice notice--warn" role="status">{{ icon('info') }}<div class="notice__body"><strong>{{ doctor.full_name }} {{ _('has no registration number') }}</strong><span>{{ _('A prescription must show the doctor’s registration number. An administrator adds it under Doctors.') }}</span></div></div>
+{% endif %}
+{% endblock %}
+
+{% block sheet %}
+<article class="sheet sheet--a5 rx-sheet" aria-label="{{ _('Prescription') }}">
+  <header class="letterhead">
+    {% include "print/_letterhead.html" %}
+    <div class="doc-title"><strong>{{ _('PRESCRIPTION') }}</strong><span class="k">{{ c.signed_at|ist|dmy }}</span></div>
+  </header>
+
+  <section class="box">
+    <div class="k">{{ _('Patient') }}</div><div class="v" style="font-weight: 700">{{ patient.name }}</div>
+    <div class="k">{{ _('Age / sex') }}</div><div class="v">{{ patient.age_label }} / {{ sex_word }}</div>
+    <div class="k">{{ _('UHID') }}</div><div class="v">{{ patient.uhid }}{% if token.token %} · {{ _('Token') }} {{ token.token }}{% endif %}</div>
+    {% if vitals %}<div class="k">{{ _('Vitals') }}</div><div class="v">{{ vitals }}</div>{% endif %}
+    {% if patient.allergy %}<div class="k">{{ _('Allergy') }}</div><div class="v" style="font-weight: 700">{{ patient.allergy }}</div>{% endif %}
+  </section>
+
+  {% for label, value in [(_('Complaints'), c.complaints), (_('Findings'), c.findings), (_('Diagnosis'), c.diagnosis)] if value %}
+  <p class="rx-note"><span class="k">{{ label }}:</span> {{ value }}</p>
+  {% endfor %}
+
+  {% if lines %}
+  <table class="tbl tbl--dense rx-lines">
+    <thead><tr><th>#</th><th>{{ _('Medicine') }}</th><th>{{ _('How to take') }}</th><th class="r">{{ _('Qty') }}</th></tr></thead>
+    <tbody>
+    {% for line, english, own in lines %}
+      <tr>
+        <td>{{ line.position }}</td>
+        <td><b>{{ line.generic }}</b>{% if line.brand %}<br><span class="k">{{ line.brand }}</span>{% endif %}</td>
+        <td>{{ english|join(' · ') }}{% if own %}<br><span lang="{{ language }}">{{ own|join(' · ') }}</span>{% endif %}{% if line.instructions %}<br><i>{{ line.instructions }}</i>{% endif %}</td>
+        <td class="r">{{ line.quantity or '' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if c.advice %}<p class="rx-note"><span class="k">{{ _('Advice') }}:</span> {{ c.advice }}</p>{% endif %}
+  {% if c.follow_up_on %}<p class="rx-note" style="font-weight: 700">{{ _('Come again on') }} {{ c.follow_up_on|dmy }}</p>{% endif %}
+
+  <div class="grow"></div>
+
+  <section class="rx-sign">
+    <div class="rx-sign__line"></div>
+    <strong>{{ doctor.full_name }}</strong>
+    {% if doctor.qualification %}<span>{{ doctor.qualification }}</span>{% endif %}
+    <span>{{ _('Reg. No.') }} {% if doctor.council %}{{ doctor.council }} {% endif %}{{ doctor.registration_number }}</span>
+  </section>
+
+  <footer class="foot">
+    <span class="k">{{ patient.uhid }}{% if c.version > 1 %} · {{ _('Version') }} {{ c.version }}{% endif %}</span>
+    <span class="k">{{ _('Printed') }} {{ printed_at|dmy }} {{ printed_at|hm }}</span>
+  </footer>
+</article>
+{% endblock %}

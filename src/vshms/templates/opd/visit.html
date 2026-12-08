@@ -5,6 +5,7 @@
 {% block title %}{{ _('Consultation') }} · {{ patient.name }}{% endblock %}
 {% block back %}/doctor?doctor={{ token.practitioner_id }}{% endblock %}
 {% block keys %}
+{% if signed and not changing %}{{ key('Alt+P', _('Print prescription'), href='/doctor/visits/' ~ token.id ~ '/print', primary=True) }}{% endif %}
 {% if not signed or changing %}{{ key('F5', _('Save the change') if changing else _('Sign'), form='visit-form', primary=True) }}{% endif %}
 {% endblock %}
 {% block content %}
@@ -26,7 +27,7 @@
     {% endif %}
     {% if signed.follow_up_on %}<p><b>{{ _('Follow-up on') }}</b> {{ signed.follow_up_on|dmy }}</p>{% endif %}
     {% if signed.change_reason %}<p class="hint">{{ _('Changed because:') }} {{ signed.change_reason }}</p>{% endif %}
-    <p style="margin-top: 12px"><a class="btn" href="/doctor/visits/{{ token.id }}/change">{{ icon('undo') }}{{ _('Change this consultation') }}</a> <span class="hint">{{ _('The change is saved as a new version; this one stays on record.') }}</span></p>
+    <p style="margin-top: 12px"><a class="btn btn--primary" href="/doctor/visits/{{ token.id }}/print">{{ icon('printer') }}{{ _('Print prescription') }}<kbd class="kbd">Alt P</kbd></a> <a class="btn" href="/doctor/visits/{{ token.id }}/change">{{ icon('undo') }}{{ _('Change this consultation') }}</a> <span class="hint">{{ _('The change is saved as a new version; this one stays on record.') }}</span></p>
   </div></section>
 {% else %}
   {{ flash('', problem) }}
