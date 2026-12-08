@@ -71,7 +71,9 @@ SECTIONS: tuple[Section, ...] = (
              lambda s: s.on("opd", "ipdbill") and s.may("billing.view")),
         Item("J", _("Close the day"), "/billing/closing",
              lambda s: s.on("opd", "ipd", "ipdbill") and s.may("billing.close")),
-        Item("V", _("Reports"), "/reports", lambda s: s.may("reports.view")),
+        Item("V", _("Reports"), "/reports",
+             lambda s: s.may("reports.view")
+             or (s.may("pharmacy.dispense_scheduled") and s.on("pharmacy"))),
         Item("G", _("Opening stock"), "/stock/opening/enter",
              lambda s: s.on("stock") and s.may("stock.masters", "stock.adjust")),
         Item("M", _("Medicine list"), "/stock/masters",

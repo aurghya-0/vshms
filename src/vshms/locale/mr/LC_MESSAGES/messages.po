@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 06:51+0530\n"
+"POT-Creation-Date: 2026-12-08 07:00+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -974,6 +974,13 @@ msgstr "साठा मोजा"
 msgid "Counted on the shelf"
 msgstr ""
 
+msgid ""
+"Counter sales and returns at MRP by day, and medicines charged to "
+"inpatients."
+msgstr ""
+"काउंटरवरील विक्री आणि परतावा MRP वर, दिवसानुसार, आणि दाखल रुग्णांच्या "
+"बिलात लावलेली औषधे."
+
 msgid "Create an order from the low-stock list, or start a blank one."
 msgstr ""
 
@@ -1100,6 +1107,9 @@ msgstr "सवलत ₹"
 msgid "Dispense"
 msgstr "औषध द्या"
 
+msgid "Dispensed by"
+msgstr "औषध देणारे"
+
 msgid "Dispenses ordinary medicines, sees stock, asks the store for stock"
 msgstr "साधी औषधे देतात, साठा पाहतात, भांडारातून साठा मागवतात"
 
@@ -1187,6 +1197,13 @@ msgstr "डुप्लिकेट प्रत"
 
 msgid "Each computer's closing for each day, and whether cash was counted."
 msgstr "प्रत्येक दिवशी प्रत्येक संगणकाची क्लोजिंग, आणि रोख मोजली की नाही."
+
+msgid ""
+"Each medicine sold, returned and net over the days, counter and "
+"inpatients together."
+msgstr ""
+"या दिवसांत प्रत्येक औषधाची विक्री, परतावा आणि निव्वळ, काउंटर आणि दाखल "
+"रुग्ण मिळून."
 
 msgid "Each person can change their own."
 msgstr "प्रत्येक जण स्वतःची भाषा बदलू शकतो."
@@ -1960,6 +1977,9 @@ msgstr "आता लागू नसलेल्या दिवसांच्
 msgid "Lines sold"
 msgstr ""
 
+msgid "Lines with no MRP"
+msgstr "MRP नसलेल्या ओळी"
+
 msgid "Lines without an MRP have no amount."
 msgstr "एमआरपी नसलेल्या ओळींना रक्कम नाही."
 
@@ -2215,11 +2235,17 @@ msgstr "भरती 30 मिनिटांपूर्वी झाली अ
 msgid "Needs"
 msgstr "गरज"
 
+msgid "Net"
+msgstr "निव्वळ"
+
 msgid "Net amount"
 msgstr "निव्वळ रक्कम"
 
 msgid "Net amount ₹"
 msgstr "निव्वळ रक्कम ₹"
+
+msgid "Net ₹"
+msgstr "निव्वळ ₹"
 
 msgid "Never admitted."
 msgstr "कधीही दाखल झाले नाहीत."
@@ -2910,6 +2936,9 @@ msgstr "फार्मसी आणि साठा"
 msgid "Pharmacy and stock only"
 msgstr "फक्त फार्मसी आणि साठा"
 
+msgid "Pharmacy sales"
+msgstr "फार्मसी विक्री"
+
 msgid "Phone"
 msgstr "फोन"
 
@@ -2929,7 +2958,7 @@ msgid "Prescriber"
 msgstr "प्रिस्क्रिप्शन लिहिणारे डॉक्टर"
 
 msgid "Prescription"
-msgstr ""
+msgstr "चिठ्ठी"
 
 msgid "Prescription number or date"
 msgstr "प्रिस्क्रिप्शन क्रमांक किंवा तारीख"
@@ -3022,6 +3051,9 @@ msgstr "पात्रता"
 
 msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
+
+msgid "Quantities are in tablets, ml or pieces, not packs."
+msgstr "प्रमाण गोळ्या, ml किंवा नगांमध्ये आहे, पॅकमध्ये नाही."
 
 msgid "Quantity"
 msgstr "प्रमाण"
@@ -3149,6 +3181,9 @@ msgstr "रुग्णांची नोंदणी, टोकन, बिल�
 msgid "Registration"
 msgstr "नोंदणी"
 
+msgid "Registration no."
+msgstr "नोंदणी क्र."
+
 msgid "Registration number"
 msgstr "नोंदणी क्रमांक"
 
@@ -3202,6 +3237,12 @@ msgstr "आवाजाला प्रतिसाद"
 
 msgid "Return"
 msgstr "परत घ्या"
+
+msgid "Returned"
+msgstr "परत"
+
+msgid "Returns ₹"
+msgstr "परतावा ₹"
 
 msgid "Reversal"
 msgstr "उलट नोंद"
@@ -3271,6 +3312,22 @@ msgstr ""
 msgid "Sale total"
 msgstr ""
 
+msgid "Sales"
+msgstr "विक्री"
+
+msgid "Sales by medicine"
+msgstr "औषधानुसार विक्री"
+
+msgid "Sales ₹"
+msgstr "विक्री ₹"
+
+msgid ""
+"Sales, returns and net are counter money at the MRP sold at. Medicines "
+"for inpatients are charged on their IPD bill instead."
+msgstr ""
+"विक्री, परतावा आणि निव्वळ हे काउंटरचे पैसे आहेत, विक्रीच्या वेळच्या MRP "
+"वर. दाखल रुग्णांची औषधे त्यांच्या IPD बिलात लावली जातात."
+
 msgid "Save"
 msgstr "जतन करा"
 
@@ -3339,6 +3396,9 @@ msgstr ""
 
 msgid "Schedule"
 msgstr "अनुसूची"
+
+msgid "Schedule H1 register"
+msgstr "शेड्यूल H1 रजिस्टर"
 
 msgid ""
 "Schedule H1, X and narcotic sales are entered in the statutory register "
@@ -3563,6 +3623,9 @@ msgstr "अ. क्र."
 
 msgid "Smaller text"
 msgstr "लहान अक्षरे"
+
+msgid "Sold"
+msgstr "विकले"
 
 msgid "Solo · works offline"
 msgstr "एकल · ऑफलाइन चालते"
@@ -4065,6 +4128,9 @@ msgstr "एखादी ओळ दुरुस्त करण्यासाठ
 msgid "To import"
 msgstr "इम्पोर्ट होतील"
 
+msgid "To inpatients ₹"
+msgstr "दाखल रुग्णांना ₹"
+
 msgid "To issue"
 msgstr ""
 
@@ -4368,6 +4434,13 @@ msgstr "हा संगणक कोण वापरत आहे?"
 
 msgid "Who stopped it, and why"
 msgstr ""
+
+msgid ""
+"Who was given each Schedule H1 medicine, on whose prescription. Every "
+"look at the register is recorded."
+msgstr ""
+"प्रत्येक शेड्यूल H1 औषध कोणाला दिले, कोणाच्या चिठ्ठीवर. रजिस्टर प्रत्येक "
+"वेळी पाहिल्याची नोंद होते."
 
 msgid "Whole hospital"
 msgstr "संपूर्ण रुग्णालय"

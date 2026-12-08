@@ -97,3 +97,14 @@ computer that cancelled it, because that is when and where the money went back.
    - At most a year per report. CSV files have plain figures (no lakh commas) and a BOM so Excel
      reads Indian scripts; the printout is A4 landscape.
    - Pharmacy sales stays with the pharmacy daily report, next in the work order.
+
+   **Pharmacy reports (08-12-2026).** Three more tabs on `/reports`, shown while the pharmacy is
+   switched on, to `reports.view` and to whoever may dispense scheduled drugs (pharmacists, who
+   see only these tabs). Owner's choices:
+   - Calendar days in Indian time, like the register, not the 10 pm closing day.
+   - Pharmacy sales by day: counter sales, sales, returns and net at the MRP each sale was made
+     at, lines sold with no MRP, and medicines charged to inpatients kept in their own column
+     (they are paid on the IPD bill, not at the counter). Voided sales and returns are left out.
+   - Sales by medicine: units and money sold, returned and net, counter and inpatients together.
+   - Schedule H1 register for the days chosen. Every read (screen, CSV, print) is audited as
+     `pharmacy.register_read`, because the register holds patients' names and addresses.

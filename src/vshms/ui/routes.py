@@ -86,7 +86,15 @@ def render(
         "can_manage_modules": user is not None and "settings.modules" in user.permissions,
         "can_view_bills": user is not None and "billing.view" in user.permissions,
         "can_close_day": user is not None and "billing.close" in user.permissions,
-        "can_view_reports": user is not None and "reports.view" in user.permissions,
+        # Reports: everything with reports.view; only the pharmacy tabs for pharmacists.
+        "can_view_reports": user is not None
+        and (
+            "reports.view" in user.permissions
+            or (
+                "pharmacy.dispense_scheduled" in user.permissions
+                and "pharmacy" in enabled_for(request)
+            )
+        ),
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
         # Connected to the hospital's cloud sync: staff get passwords, and computers are listed.
         "online": bool(
