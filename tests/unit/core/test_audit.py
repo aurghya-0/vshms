@@ -1,5 +1,5 @@
 import time
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 from hypothesis import given, settings
@@ -239,3 +239,40 @@ def test_this_databases_chain_id_stays_the_same(session: Session) -> None:
     session.commit()
 
     assert audit.own_chain(session) == first and len(first) == 32
+
+
+IST = datetime(2026, 12, 3, 22, 0, tzinfo=timezone(timedelta(hours=5, minutes=30)))
+
+
+def test_an_event_recorded_in_indian_time_still_verifies_when_read_back(session: Session) -> None:
+    """Bug: SQLite keeps a timestamp's wall-clock time without its zone, so an event recorded
+    with an Indian-time clock read back as UTC and looked changed."""
+    audit.record(session, action="day.closed", now=IST)
+    session.commit()
+    session.expire_all()
+
+    event = session.scalars(select(audit.AuditEvent)).one()
+
+    assert audit.verify_chain(session) == audit.ChainResult(True, 1)
+    assert event.occurred_at.replace(tzinfo=UTC) == IST.astimezone(UTC)
+
+
+def test_an_event_already_stored_in_indian_wall_clock_time_still_verifies(
+    session: Session,
+) -> None:
+    """Events written before the fix hold the Indian wall-clock time; they are still read
+    correctly, and still fail if changed."""
+    chain = audit.own_chain(session)
+    canonical = audit._canonical(1, IST, "", "day.closed", "", "", "{}")
+    session.add(audit.AuditEvent(
+        chain=chain, seq=1, occurred_at=IST.replace(tzinfo=None), actor_id="",
+        action="day.closed", entity_type="", entity_id="", detail="{}",
+        prev_hash=audit.GENESIS, hash=audit._hash(audit.GENESIS, canonical),
+    ))  # fmt: skip
+    session.commit()
+    session.expire_all()
+
+    assert audit.verify_chain(session) == audit.ChainResult(True, 1)
+    session.execute(text("update core_audit_event set action = 'day.opened'"))
+    session.commit()
+    assert not audit.verify_chain(session).ok
