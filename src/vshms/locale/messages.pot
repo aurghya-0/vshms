@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:59+0530\n"
+"POT-Creation-Date: 2026-12-08 15:37+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -188,6 +188,9 @@ msgid "Accept: save this screen"
 msgstr ""
 
 msgid "Account"
+msgstr ""
+
+msgid "Action"
 msgstr ""
 
 msgid "Actions"
@@ -453,6 +456,9 @@ msgstr ""
 msgid "Approve order"
 msgstr ""
 
+msgid "Area"
+msgstr ""
+
 msgid "As printed on the box, like Crocin 500"
 msgstr ""
 
@@ -482,6 +488,9 @@ msgstr ""
 msgid ""
 "At least 8 characters. Tell it to the person: they sign in with it the "
 "first time, then choose their own password and a PIN."
+msgstr ""
+
+msgid "Audit log"
 msgstr ""
 
 msgid "Authorised signatory"
@@ -817,6 +826,9 @@ msgstr ""
 msgid "Check the file"
 msgstr ""
 
+msgid "Check the log"
+msgstr ""
+
 msgid "Check the spelling, or register the patient first."
 msgstr ""
 
@@ -854,6 +866,9 @@ msgid "Choose another file"
 msgstr ""
 
 msgid "Choose one of the languages in the list."
+msgstr ""
+
+msgid "Choose other days, another person or Everything."
 msgstr ""
 
 msgid "Choose the bed"
@@ -1234,6 +1249,9 @@ msgstr ""
 msgid "Doses struck out"
 msgstr ""
 
+msgid "Download CSV"
+msgstr ""
+
 msgid "Download the sample file"
 msgstr ""
 
@@ -1361,9 +1379,15 @@ msgstr ""
 msgid "Every item is above its reorder level."
 msgstr ""
 
+msgid "Everyone"
+msgstr ""
+
 msgid ""
 "Everyone who uses VSHMS. Each person signs in by choosing their name and "
 "typing their 4-digit PIN."
+msgstr ""
+
+msgid "Everything"
 msgstr ""
 
 msgid "Everything, including staff and settings"
@@ -2009,6 +2033,11 @@ msgstr ""
 msgid "Items received"
 msgstr ""
 
+msgid ""
+"Keep a backup of this computer as it is and tell the hospital’s "
+"administrator."
+msgstr ""
+
 msgid "Kept in"
 msgstr ""
 
@@ -2442,6 +2471,9 @@ msgstr ""
 msgid "New ward request"
 msgstr ""
 
+msgid "Newer"
+msgstr ""
+
 msgid "Newest first."
 msgstr ""
 
@@ -2729,6 +2761,9 @@ msgstr ""
 msgid "Nothing here"
 msgstr ""
 
+msgid "Nothing in the log for this choice"
+msgstr ""
+
 msgid "Nothing is imported until you have seen the check."
 msgstr ""
 
@@ -2830,6 +2865,9 @@ msgid "Offline since %(when)s"
 msgstr ""
 
 msgid "Old number"
+msgstr ""
+
+msgid "Older"
 msgstr ""
 
 msgid ""
@@ -3085,6 +3123,9 @@ msgstr ""
 msgid "Per day"
 msgstr ""
 
+msgid "Person"
+msgstr ""
+
 msgid "Pharmacist"
 msgstr ""
 
@@ -3296,6 +3337,9 @@ msgid "Reception and OPD, the pharmacy and stock. IPD stays as it is."
 msgstr ""
 
 msgid "Recommendation"
+msgstr ""
+
+msgid "Record"
 msgstr ""
 
 msgid "Record consent"
@@ -4008,6 +4052,9 @@ msgstr ""
 msgid "Syncing"
 msgstr ""
 
+msgid "System"
+msgstr ""
+
 msgid "TOTAL ₹"
 msgstr ""
 
@@ -4141,6 +4188,17 @@ msgstr ""
 msgid ""
 "The item code in VSHMS, if the medicine is already there. Optional; it is"
 " matched before the name."
+msgstr ""
+
+msgid "The log has been altered at entry"
+msgstr ""
+
+msgid "The log is intact."
+msgstr ""
+
+msgid ""
+"The log keeps every change to records, sign-ins and settings. Nothing in "
+"it can be edited or deleted."
 msgstr ""
 
 msgid ""
@@ -4769,6 +4827,9 @@ msgstr ""
 msgid "afternoon"
 msgstr ""
 
+msgid "an event is missing or out of order"
+msgstr ""
+
 msgid "asked for"
 msgstr ""
 
@@ -4812,6 +4873,12 @@ msgid "e.g. NS 500 ml, RT feed"
 msgstr ""
 
 msgid "e.g. nil by mouth, BP 84/50, patient asleep"
+msgstr ""
+
+msgid "entries"
+msgstr ""
+
+msgid "entries checked: none was changed, removed or put out of order."
 msgstr ""
 
 msgid "evening"
@@ -4978,6 +5045,9 @@ msgstr ""
 msgid "pack of"
 msgstr ""
 
+msgid "page"
+msgstr ""
+
 msgid "paid consultation on"
 msgstr ""
 
@@ -5042,6 +5112,12 @@ msgid "taken back"
 msgstr ""
 
 msgid "taken back into stock."
+msgstr ""
+
+msgid "the event was changed"
+msgstr ""
+
+msgid "the link to the previous event is broken"
 msgstr ""
 
 msgid "the queue"

@@ -26,6 +26,7 @@ from vshms.pharmacy.routes import router as pharmacy_router
 from vshms.stock.routes import router as stock_router
 from vshms.sync.runner import SyncRunner
 from vshms.ui.access import install_denied_page
+from vshms.ui.audit_routes import router as audit_ui_router
 from vshms.ui.auth_routes import router as auth_ui_router
 from vshms.ui.bills_routes import router as bills_ui_router
 from vshms.ui.closing_routes import router as closing_ui_router
@@ -162,6 +163,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(orders_ui_router)
     app.include_router(pharmacy_router)
     app.include_router(modules_ui_router)
+    app.include_router(audit_ui_router)
     app.include_router(gateway_router)
     app.include_router(ui_router)
     app.include_router(print_router)

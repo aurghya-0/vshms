@@ -28,6 +28,7 @@ from sqlalchemy import DateTime, Integer, String, UniqueConstraint, select, text
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from vshms.core.append_only import append_only
+from vshms.core.clock import INDIA
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -97,6 +98,14 @@ def _iso(moment: datetime) -> str:
     return moment.astimezone(UTC).isoformat()
 
 
+def _readings(stored: datetime) -> list[datetime]:
+    """The moments a stored time may stand for: as UTC, and (for an event recorded with an
+    Indian-time clock before times were kept in UTC) as Indian wall-clock time."""
+    if stored.tzinfo is not None:
+        return [stored]
+    return [stored.replace(tzinfo=UTC), stored.replace(tzinfo=INDIA)]
+
+
 def _hash(prev_hash: str, canonical: str) -> str:
     return hashlib.sha256((prev_hash + canonical).encode("utf-8")).hexdigest()
 
@@ -136,6 +145,10 @@ def record(
         .limit(1)
     ).first()
     seq, prev_hash = (last[0] + 1, last[1]) if last else (1, GENESIS)
+    # Kept in UTC: SQLite stores a timestamp's wall-clock time without its zone and reads it
+    # back as UTC, so any other zone would no longer match the hash.
+    if now.tzinfo is not None:
+        now = now.astimezone(UTC)
     detail_json = _clean_detail(detail)
     canonical = _canonical(seq, now, actor_id, action, entity_type, entity_id, detail_json)
     event = AuditEvent(
@@ -181,11 +194,10 @@ def _verify_one(session: Session, chain: str) -> ChainResult:
             return ChainResult(
                 False, checked, event.seq, "the link to the previous event is broken"
             )
-        canonical = _canonical(
-            event.seq, event.occurred_at, event.actor_id, event.action, event.entity_type,
+        if not any(event.hash == _hash(prev_hash, _canonical(
+            event.seq, moment, event.actor_id, event.action, event.entity_type,
             event.entity_id, event.detail,
-        )  # fmt: skip
-        if event.hash != _hash(prev_hash, canonical):
+        )) for moment in _readings(event.occurred_at)):  # fmt: skip
             return ChainResult(False, checked, event.seq, "the event was changed")
         prev_hash, expected_seq, checked = event.hash, expected_seq + 1, checked + 1
     return ChainResult(True, checked)
