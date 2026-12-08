@@ -64,13 +64,13 @@ Server-rendered pages (Jinja2 + HTMX) in `src/vshms/ui/{pharmacy,stock,orders}_r
 - **Opening stock** (owner's decisions, 05-12-2026): one CSV row per batch; the file is checked first (the import runs and is rolled back, so the check shows exactly what will happen), then imported. A medicine not in VSHMS is created from the row, matched by item code, then by exact name. `quantity` is loose units. Every row is an `OPENING` movement (not a receipt or a stock count) with reference `opening:<id>` and one `stock.opening_imported` audit entry. A batch that already has any movement in the store is refused, so importing the same file again adds only rows that were refused before. A wrong opening line is voided like any other movement. The sample file is at `/stock/opening/sample.csv`.
 - **Opening stock typed in** (`/stock/opening/enter`): search finds medicines already in VSHMS (names starting with what was typed first), then the medicine catalogue. A catalogue pick fills the new medicine's composition, unit and pack size, and the medicine and its stock are saved in one step (`opening.enter_line`, one `stock.opening_entered` audit entry each). Same rules as a file row, including the refusal of a batch already in the store.
 - **Try it with sample stock:** `uv run alembic upgrade head`, then `uv run python -m vshms.stock.demo_seed`. It creates a pharmacy, a general store, two suppliers and 22 invented items that show every alert. It does nothing if stores already exist. Prices are illustrative, not a price list.
-- **Not on screen yet:** a printed pharmacy invoice, a register report (needs the audit log), barcode scanning by camera (a scanner that types works in the search box).
+- **Registers:** Reports → Schedule H1, Schedule X and Narcotics (NDPS) register tabs; every read is audited (docs/CLOSING.md). The narcotics stock book is not built yet.
+- **Not on screen yet:** a printed pharmacy invoice, barcode scanning by camera (a scanner that types works in the search box).
 
 ## Not done yet (needs other tracks)
 
 - Real sign-in and roles (B2, B3).
-- A route that **reads** the H1/X/NDPS registers: every read must be audited and the audit log (A2) does not exist yet.
-- The narcotics second signer is a user id the caller supplies; it is not yet authenticated (needs the PIN switch from B3).
+- The narcotics second signer is typed at the counter (a name) or supplied by the caller; it is not authenticated (needs the PIN switch from B3).
 - Outbox, HLC stamping and `site_id`/`device_id` on rows (sync tasks A1–A3). `SyncBase` holds the columns with default values until then.
 - Audit entries (A2) for register reads and stock adjustments.
 - A supplier ledger and payments, and purchase returns against an order.

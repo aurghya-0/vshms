@@ -1,5 +1,6 @@
-"""The pharmacy tabs of Reports: sales by day, sales by medicine and the Schedule H1 register, on
-screen, as CSV and printed; pharmacists see these and nothing else. Synthetic data only."""
+"""The pharmacy tabs of Reports: sales by day, sales by medicine and the Schedule H1, X and
+narcotics registers, on screen, as CSV and printed; pharmacists see these and nothing else.
+Synthetic data only."""
 
 import csv
 import io
@@ -15,6 +16,7 @@ from sqlalchemy import select
 from tests.helpers import restrict, signed_in_client
 from tests.unit.stock.factories import USER, make_item, receive
 from vshms.core import modules
+from vshms.core.accounts import User
 from vshms.core.audit import AuditEvent
 from vshms.core.clock import INDIA
 from vshms.db import Base
@@ -46,6 +48,15 @@ def ui(app: FastAPI) -> Iterator[TestClient]:
                     patient=PatientRef("p-1", "Test Patient Roy", "12 Sample Road"),
                     prescriber=Prescriber("Dr Test Sen", "WBMC-0000"), prescription_ref="Rx 41",
                     **sell)  # type: ignore[arg-type]  # fmt: skip
+        session.add(User(id="u-second", username="second", full_name="Test Pharmacist Two"))
+        for code, schedule in (("ALPRAX", DrugSchedule.X), ("MORPH", DrugSchedule.NDPS)):
+            drug = make_item(session, code, schedule=schedule)
+            receive(session, store, supplier, drug, quantity=50, today=date(2026, 12, 1))
+            ph.dispense(session, requests=[DispenseRequest(drug.id, 4)],
+                        patient=PatientRef("p-2", "Test Patient Pal", "3 Sample Lane"),
+                        prescriber=Prescriber("Dr Test Ghosh", "WBMC-1111"),
+                        prescription_ref=f"Rx {code}", second_signer_id="u-second",
+                        **sell)  # type: ignore[arg-type]  # fmt: skip
         session.commit()
     with signed_in_client(app) as client:
         yield client
@@ -55,7 +66,7 @@ def test_pharmacy_sales_show_the_days_counter_money(ui: TestClient) -> None:
     page = ui.get(f"/reports?kind=pharmacy&{RANGE}").text
 
     assert "Pharmacy sales" in page and "10-12-2026" in page
-    assert "90.00" in page  # 20 tablets at 3.00 and 10 at 3.00
+    assert "114.00" in page  # 20 + 10 + 4 + 4 tablets, each at 3.00
 
 
 def test_sales_by_medicine_list_each_medicine(ui: TestClient) -> None:
@@ -81,6 +92,40 @@ def test_the_h1_register_shows_the_patient_and_prescriber_and_is_audited(
     assert len(reads) == 3 and json.loads(reads[0].detail)["first"] == "2026-12-10"
 
 
+def test_the_schedule_x_register_lists_only_schedule_x(ui: TestClient) -> None:
+    page = ui.get(f"/reports?kind=x&{RANGE}").text
+
+    assert "Schedule X register" in page and "Item ALPRAX" in page and "Test Patient Pal" in page
+    assert "Item CEFIX" not in page and "Item MORPH" not in page
+
+
+def test_the_narcotics_register_shows_who_countersigned_in_print_and_csv(ui: TestClient) -> None:
+    page = ui.get(f"/reports?kind=ndps&{RANGE}").text
+    printed = ui.get(f"/reports/ndps/print?{RANGE}").text
+    rows = list(csv.reader(io.StringIO(ui.get(f"/reports/ndps.csv?{RANGE}").content
+                                       .decode("utf-8-sig"))))  # fmt: skip
+
+    assert "Narcotics (NDPS) register" in page and "Item MORPH" in page
+    assert "Item ALPRAX" not in page
+    assert "Countersigned by" in printed and "Test Pharmacist Two" in printed
+    assert rows[0][-1] == "Countersigned by" and rows[1][-1] == "Test Pharmacist Two"
+
+
+@pytest.mark.parametrize("kind", ["x", "ndps"])
+def test_every_look_at_the_x_and_narcotics_registers_is_audited(
+    app: FastAPI, ui: TestClient, kind: str
+) -> None:
+    ui.get(f"/reports?kind={kind}&{RANGE}")
+    ui.get(f"/reports/{kind}.csv?{RANGE}")
+    ui.get(f"/reports/{kind}/print?{RANGE}")
+
+    with app.state.session_factory() as session:
+        reads = session.scalars(
+            select(AuditEvent).where(AuditEvent.action == "pharmacy.register_read")
+        ).all()
+    assert [json.loads(r.detail)["schedule"] for r in reads] == [kind.upper()] * 3
+
+
 def test_the_pharmacy_reports_save_as_csv_and_print(ui: TestClient) -> None:
     response = ui.get(f"/reports/pharmacy.csv?{RANGE}")
     printed = ui.get(f"/reports/medicines/print?{RANGE}").text
@@ -97,7 +142,8 @@ def test_a_pharmacist_sees_the_pharmacy_reports_only(app: FastAPI, ui: TestClien
     counter = ui.get("/pharmacy").text
 
     assert "Pharmacy sales" in opened and "Collections" not in opened
-    assert ui.get(f"/reports?kind=h1&{RANGE}").status_code == 200
+    for kind in ("h1", "x", "ndps"):
+        assert ui.get(f"/reports?kind={kind}&{RANGE}").status_code == 200
     assert ui.get(f"/reports/medicines.csv?{RANGE}").status_code == 200
     for kind in ("collections", "dues"):
         assert ui.get(f"/reports?kind={kind}").status_code == 403
@@ -113,7 +159,9 @@ def test_the_pharmacy_reports_need_reports_or_scheduled_dispensing(
 
     assert ui.get("/reports").status_code == 403
     assert ui.get(f"/reports?kind=h1&{RANGE}").status_code == 403
-    assert ui.get(f"/reports/h1.csv?{RANGE}").status_code == 403
+    for kind in ("h1", "x", "ndps"):
+        assert ui.get(f"/reports/{kind}.csv?{RANGE}").status_code == 403
+        assert ui.get(f"/reports/{kind}/print?{RANGE}").status_code == 403
     assert 'href="/reports"' not in ui.get("/pharmacy").text
 
 

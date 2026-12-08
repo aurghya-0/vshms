@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 07:50+0530\n"
+"POT-Creation-Date: 2026-12-08 10:09+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -954,6 +954,9 @@ msgstr ""
 msgid ""
 "Counter sales and returns at MRP by day, and medicines charged to "
 "inpatients."
+msgstr ""
+
+msgid "Countersigned by"
 msgstr ""
 
 msgid "Create an order from the low-stock list, or start a blank one."
@@ -2159,6 +2162,9 @@ msgstr ""
 msgid "Narcotic drugs only."
 msgstr ""
 
+msgid "Narcotics (NDPS) register"
+msgstr ""
+
 msgid "Needed to add staff on an online hospital. This needs the internet."
 msgstr ""
 
@@ -3314,6 +3320,9 @@ msgid ""
 "automatically."
 msgstr ""
 
+msgid "Schedule X register"
+msgstr ""
+
 msgid "Screen language"
 msgstr ""
 
@@ -4312,6 +4321,16 @@ msgstr ""
 msgid ""
 "Who was given each Schedule H1 medicine, on whose prescription. Every "
 "look at the register is recorded."
+msgstr ""
+
+msgid ""
+"Who was given each Schedule X medicine, on whose prescription. Every look"
+" at the register is recorded."
+msgstr ""
+
+msgid ""
+"Who was given each narcotic, on whose prescription, and who "
+"countersigned. Every look at the register is recorded."
 msgstr ""
 
 msgid "Whole hospital"

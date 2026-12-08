@@ -1,5 +1,6 @@
-"""The pharmacy daily report, sales by medicine and the Schedule H1 register (owner's decisions,
-08-12-2026). Read-only views over the stock ledger and the pharmacy register.
+"""The pharmacy daily report, sales by medicine and the Schedule H1, X and narcotics (NDPS)
+registers (owner's decisions, 08-12-2026). Read-only views over the stock ledger and the
+pharmacy register.
 
 - Days are calendar days in Indian time, like the register's dates, not the hospital's 10 pm
   closing day: the pharmacy is outside the closing (docs/CLOSING.md).
@@ -7,7 +8,13 @@
   medicines charged to inpatients, which are paid on the IPD bill, so the counter figure is what
   the pharmacy's cash and UPI should come to.
 - A voided sale or return is left out, as if it had never been made.
-- Each read of the H1 register is audited: it holds patients' names and addresses.
+- Each read of a register is audited: it holds patients' names and addresses.
+- The registers list what each sale recorded: date, patient and address, prescriber and
+  registration number, prescription, medicine, batch, quantity, who dispensed it and, for a
+  narcotic, who countersigned. The narcotics stock book (opening, received, given out, wasted,
+  closing for each drug) that PLAN.md asks for is not built yet (owner's decision, 08-12-2026).
+  TODO(compliance): verify these columns against Drugs and Cosmetics Rules 1945 rule 65 (H1, X)
+  and the NDPS Rules with the mentor or a compliance consultant.
 """
 
 from collections import defaultdict
@@ -170,7 +177,9 @@ def medicines(session: Session, first: date, last: date) -> list[MedicineRow]:
     return sorted(rows, key=lambda r: (-r.net_paise, -r.net_units, r.medicine))
 
 
-# ---- Schedule H1 register ------------------------------------------------------------------------
+# ---- Schedule H1, X and narcotics registers ------------------------------------------------------
+
+REGISTERS = (DrugSchedule.H1, DrugSchedule.X, DrugSchedule.NDPS)
 
 
 @dataclass(frozen=True)
@@ -185,18 +194,22 @@ class RegisterRow:
     batch_no: str
     quantity: int
     dispensed_by: str
+    countersigned_by: str  # narcotics only: the second person who signed (a user, or as typed)
 
 
-def h1_register(
-    session: Session, first: date, last: date, *, actor_id: str, now: datetime
-) -> list[RegisterRow]:
-    """The Schedule H1 register for the range, oldest first. The read is audited; the caller
-    commits."""
+def register(
+    session: Session, schedule: DrugSchedule, first: date, last: date, *, actor_id: str,
+    now: datetime,
+) -> list[RegisterRow]:  # fmt: skip
+    """The H1, Schedule X or narcotics register for the range, oldest first. The read is audited;
+    the caller commits."""
+    if schedule not in REGISTERS:
+        raise ValueError(f"There is no register for schedule {schedule}.")
     check_range(first, last)
     entries = session.scalars(
         select(RegisterEntry)
         .where(
-            RegisterEntry.schedule == DrugSchedule.H1,
+            RegisterEntry.schedule == schedule,
             RegisterEntry.dispensed_on >= first,
             RegisterEntry.dispensed_on <= last,
         )
@@ -212,9 +225,10 @@ def h1_register(
             entry.dispensed_on, entry.patient_name, entry.patient_address, entry.prescriber_name,
             entry.prescriber_reg_no, entry.prescription_ref, item.name, batch.batch_no,
             entry.quantity, names.get(entry.dispensed_by, ""),
+            names.get(entry.second_signer, entry.second_signer),  # a user, or a name as typed
         ))  # fmt: skip
     audit.record(session, action="pharmacy.register_read", now=now, actor_id=actor_id,
                  entity_type="pharmacy_register",
-                 detail={"schedule": "H1", "first": first.isoformat(), "last": last.isoformat(),
-                         "lines": len(rows)})  # fmt: skip
+                 detail={"schedule": str(schedule), "first": first.isoformat(),
+                         "last": last.isoformat(), "lines": len(rows)})  # fmt: skip
     return rows
