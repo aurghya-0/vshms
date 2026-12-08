@@ -63,8 +63,10 @@ Each part is small, tested, and merged after the full check.
    advice and a follow-up date. A medicine matching the allergy on record asks once before
    signing; it never blocks. The allergy shows in the title bar at every width. Signing (F5)
    moves the token on to billing, or straight to done when the visit was billed before the
-   doctor saw the patient. *Still to do:* "repeat last prescription" and changing a signed
-   consultation (a new version with a reason; the records already support it).
+   doctor saw the patient. *Second half done (08-12-2026):* "Repeat last prescription" fills
+   the medicine rows from the patient's last prescription (quantities worked out again from
+   the doses; nothing saved until signing). "Change this consultation" opens the signed one in
+   the form; saving needs a reason and makes a new version, the signed one stays as it was.
 4. **The printout:** A5 prescription with the letterhead, the doctor's registration number, the
    generic-first drug list, bilingual instructions and the follow-up date; reprint and versions.
 5. **Pharmacy against a prescription:** the counter opens a patient's signed prescription and

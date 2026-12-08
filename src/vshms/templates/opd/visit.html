@@ -5,7 +5,7 @@
 {% block title %}{{ _('Consultation') }} · {{ patient.name }}{% endblock %}
 {% block back %}/doctor?doctor={{ token.practitioner_id }}{% endblock %}
 {% block keys %}
-{% if not signed %}{{ key('F5', _('Sign'), form='visit-form', primary=True) }}{% endif %}
+{% if not signed or changing %}{{ key('F5', _('Save the change') if changing else _('Sign'), form='visit-form', primary=True) }}{% endif %}
 {% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ patient.name }}</h1>
@@ -13,8 +13,8 @@
 
 <div class="home">
 <div>
-{% if signed %}
-  <div class="notice notice--ok" role="status" style="margin-bottom: 16px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ _('Signed') }} {{ signed.signed_at|ist|hm }}</strong>{% if signed.version > 1 %} · {{ _('Version') }} {{ signed.version }}{% endif %}</div></div>
+{% if signed and not changing %}
+  <div class="notice notice--ok" role="status" style="margin-bottom: 16px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ _('Signed') }} {{ signed.signed_at|ist|hm }}{% if signed.version > 1 %} · {{ _('Version') }} {{ signed.version }}{% endif %}</strong></div></div>
   <section class="panel rx"><div class="rx__body">
     {% for label, value in [(_('Complaints'), signed.complaints), (_('Findings'), signed.findings), (_('Diagnosis'), signed.diagnosis), (_('Advice'), signed.advice)] if value %}
     <h2>{{ label }}</h2><p style="white-space: pre-line">{{ value }}</p>
@@ -25,6 +25,8 @@
       <tbody>{% for line in signed_lines %}<tr><td>{{ line.position }}</td><td><b>{{ line.generic }}</b>{% if line.brand %} <span class="hint">({{ line.brand }})</span>{% endif %}{% if line.instructions %}<br><span class="hint">{{ line.instructions }}</span>{% endif %}</td><td>{{ line.dose }}</td><td class="num">{{ line.quantity or '' }}</td></tr>{% endfor %}</tbody></table>
     {% endif %}
     {% if signed.follow_up_on %}<p><b>{{ _('Follow-up on') }}</b> {{ signed.follow_up_on|dmy }}</p>{% endif %}
+    {% if signed.change_reason %}<p class="hint">{{ _('Changed because:') }} {{ signed.change_reason }}</p>{% endif %}
+    <p style="margin-top: 12px"><a class="btn" href="/doctor/visits/{{ token.id }}/change">{{ icon('undo') }}{{ _('Change this consultation') }}</a> <span class="hint">{{ _('The change is saved as a new version; this one stays on record.') }}</span></p>
   </div></section>
 {% else %}
   {{ flash('', problem) }}
@@ -34,7 +36,8 @@
     <p>{{ _('These medicines match an allergy on the patient’s record:') }} {{ allergy_hits|join(', ') }}</p>
     <p class="hint">{{ _('The match is on the words written; it cannot know drug classes. Change the medicine, or sign if it is safe.') }}</p></div></div>
   {% endif %}
-  <form id="visit-form" method="post" action="/doctor/visits/{{ token.id }}" novalidate class="panel rx" x-data="{ diagnosis: {{ (values.diagnosis or '')|tojson|forceescape }} }"><div class="rx__body">
+  {% if changing %}<div class="notice notice--warn" role="status" style="margin-bottom: 16px">{{ icon('info') }}<div class="notice__body"><strong>{{ _('Changing the signed consultation') }}</strong><p>{{ _('Saving makes version') }} {{ signed.version + 1 }}. {{ _('The signed version stays on record as it was.') }}</p></div></div>{% endif %}
+  <form id="visit-form" method="post" action="/doctor/visits/{{ token.id }}{{ '/change' if changing }}" novalidate class="panel rx" x-data="{ diagnosis: {{ (values.diagnosis or '')|tojson|forceescape }} }"><div class="rx__body">
     {% if allergy_hits %}<input type="hidden" name="allergy_checked" value="1">{% endif %}
     <div class="grid">
       <div class="field c6"><label for="c-complaints">{{ _('Complaints') }}</label><textarea id="c-complaints" class="input" name="complaints" rows="2" autofocus>{{ values.complaints }}</textarea></div>
@@ -43,7 +46,7 @@
         {% if favourites %}<p class="hint" style="margin-top: 4px">{{ _('Frequent:') }} {% for f in favourites %}<button type="button" class="btn btn--sm" @click="diagnosis = {{ f|tojson|forceescape }}">{{ f }}</button> {% endfor %}</p>{% endif %}</div>
     </div>
 
-    <h2 style="margin-top: 16px">{{ _('Medicines') }}</h2>
+    <h2 style="margin-top: 16px">{{ _('Medicines') }}{% if can_repeat %} <a class="btn btn--sm" href="/doctor/visits/{{ token.id }}?repeat=1" style="margin-left: 8px">{{ icon('undo') }}{{ _('Repeat last prescription') }}</a>{% endif %}</h2>
     <p class="hint">{{ _('Generic name first; the brand is optional. Dose as shorthand, like 1-0-1 x5d AF, or BD x3d, or SOS. The quantity is worked out from the dose when left empty.') }}</p>
     <datalist id="rx-names"></datalist>
     <table class="table rx-lines">
@@ -67,7 +70,9 @@
       <div class="field c8"><label for="c-advice">{{ _('Advice') }}</label><textarea id="c-advice" class="input" name="advice" rows="2">{{ values.advice }}</textarea></div>
       <div class="field c4"><label for="c-follow">{{ _('Follow-up on') }}</label><input id="c-follow" class="input" type="date" name="follow_up_on" value="{{ values.follow_up_on }}" min="{{ today.isoformat() }}"></div>
     </div>
-    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Sign anyway') if allergy_hits else _('Sign') }}<kbd class="kbd">F5</kbd></button> <span class="hint">{{ _('Signing sends the patient to billing. A change after signing is saved as a new version.') }}</span></p>
+    {% if changing %}<div class="grid" style="margin-top: 12px"><div class="field c12"><label for="c-reason">{{ _('Why it is being changed') }} <span class="req">*</span></label><input id="c-reason" class="input" name="reason" value="{{ values.reason }}" autocomplete="off" maxlength="400"></div></div>{% endif %}
+    <p style="margin-top: 12px">{% if changing %}<button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save the change') }}<kbd class="kbd">F5</kbd></button> <a class="btn" href="/doctor/visits/{{ token.id }}">{{ _('Cancel') }}</a>
+      {% else %}<button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Sign anyway') if allergy_hits else _('Sign') }}<kbd class="kbd">F5</kbd></button> <span class="hint">{{ _('Signing sends the patient to billing. A change after signing is saved as a new version.') }}</span>{% endif %}</p>
   </div></form>
 {% endif %}
 </div>

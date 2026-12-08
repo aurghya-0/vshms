@@ -203,3 +203,102 @@ def test_typing_a_brand_offers_its_generic_name(app: FastAPI, ui: TestClient) ->
     names = ui.get("/doctor/medicine-names?generic=testdolo").text
 
     assert '<option value="Paracetamol 650 mg">' in names
+
+
+# ---- repeat the last prescription; change a signed consultation (part 3, second half) ------
+
+
+def earlier_visit(app: FastAPI) -> None:
+    """Rafiq Ali (KM1-002871) saw Dr. A. Rao a week ago and was prescribed two medicines."""
+    from datetime import timedelta
+
+    from tests.helpers import IST_NOW
+    from vshms.opd import consult, services
+    from vshms.patients.models import Patient
+
+    week_ago = IST_NOW - timedelta(days=7)
+    with app.state.session_factory() as session:
+        patient = session.scalars(select(Patient).where(Patient.uhid == "KM1-002871")).one()
+        doctor = session.get(Practitioner, doctor_id(app))
+        assert doctor is not None
+        old = services.issue_token(session, patient_id=patient.id, doctor=doctor, now=week_ago,
+                                   today=week_ago.date())  # fmt: skip
+        given = consult.ConsultInput(diagnosis="Test hypertension", lines=[
+            consult.LineInput(generic="Amlodipine 5 mg", dose="1-0-0 x30d", brand="Testamlo"),
+            consult.LineInput(generic="Aspirin 75 mg", dose="0-1-0 x30d AF"),
+        ])  # fmt: skip
+        consult.sign(session, token_id=old.id, practitioner_id=doctor.id, given=given,
+                     actor_id="", now=week_ago)  # fmt: skip
+        session.commit()
+
+
+def test_the_last_prescription_can_be_repeated_into_the_form(app: FastAPI, ui: TestClient) -> None:
+    earlier_visit(app)
+    visit = token(app, "A-08")
+
+    form = ui.get(f"/doctor/visits/{visit.id}").text
+    repeated = ui.get(f"/doctor/visits/{visit.id}?repeat=1").text
+
+    assert "Repeat last prescription" in form and 'value="Amlodipine 5 mg"' not in form
+    assert 'value="Amlodipine 5 mg"' in repeated and 'value="1-0-0 x30d"' in repeated
+    assert 'value="Testamlo"' in repeated and 'value="Aspirin 75 mg"' in repeated
+    assert consults(app)[0].diagnosis == "Test hypertension"  # nothing new saved by repeating
+
+
+def test_repeat_is_not_offered_without_an_earlier_prescription(
+    app: FastAPI, ui: TestClient
+) -> None:
+    page = ui.get(f"/doctor/visits/{token(app, 'A-08').id}").text
+
+    assert "Repeat last prescription" not in page
+
+
+def test_a_signed_consultation_is_changed_by_a_new_version_with_a_reason(
+    app: FastAPI, ui: TestClient
+) -> None:
+    visit = token(app, "A-08")
+    ui.post(f"/doctor/visits/{visit.id}", data=VISIT)
+    changed = VISIT | {"dose": ["1-0-1 x3d AF", "", "0-0-1 x3d"], "reason": "Shorter course"}
+
+    form = ui.get(f"/doctor/visits/{visit.id}/change").text
+    response = ui.post(f"/doctor/visits/{visit.id}/change", data=changed)
+    page = ui.get(f"/doctor/visits/{visit.id}").text
+
+    assert 'value="1-0-1 x5d AF"' in form and 'name="reason"' in form  # opens with what was signed
+    assert response.status_code == 303
+    first, second = sorted(consults(app), key=lambda c: c.version)
+    assert second.supersedes_id == first.id and second.change_reason == "Shorter course"
+    assert "1-0-1 x3d AF" in page and "Version 2" in page
+    # The worked-out quantities are left empty in the form, to be worked out again from a
+    # changed dose (a shorter course must not keep the old 10 tablets).
+    assert 'value="10"' not in form
+    assert [r.dose for r in rx_lines(app)].count("1-0-1 x5d AF") == 1  # the first stays as it was
+
+
+def test_a_change_needs_a_reason(app: FastAPI, ui: TestClient) -> None:
+    visit = token(app, "A-08")
+    ui.post(f"/doctor/visits/{visit.id}", data=VISIT)
+
+    response = ui.post(f"/doctor/visits/{visit.id}/change", data=VISIT | {"reason": " "})
+
+    assert response.status_code == 422 and "Say why" in response.text
+    assert len(consults(app)) == 1
+
+
+def test_changing_needs_the_consult_permission(app: FastAPI, ui: TestClient) -> None:
+    visit = token(app, "A-08")
+    ui.post(f"/doctor/visits/{visit.id}", data=VISIT)
+    restrict(app, "patient.view", "queue.manage", "opd.triage")
+
+    response = ui.post(f"/doctor/visits/{visit.id}/change", data=VISIT | {"reason": "x"})
+
+    assert response.status_code == 403 and len(consults(app)) == 1
+
+
+def test_a_quantity_the_doctor_typed_is_kept_when_changing(app: FastAPI, ui: TestClient) -> None:
+    visit = token(app, "A-08")
+    ui.post(f"/doctor/visits/{visit.id}", data=VISIT | {"quantity": ["15", "", ""]})
+
+    form = ui.get(f"/doctor/visits/{visit.id}/change").text
+
+    assert 'value="15"' in form
