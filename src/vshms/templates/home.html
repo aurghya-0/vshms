@@ -55,6 +55,16 @@
         <li><span>{{ _('Done') }}</span><strong>{{ counts.done }}</strong></li>
       </ul>
     </section>
+    {% if due_back %}
+    <section>
+      <h2>{{ _('Due back today') }}</h2>
+      <ul class="list">
+        {% for p in due_back %}
+        <li><span><a href="/patients/{{ p.uhid }}">{{ p.name }}</a><small>{{ p.uhid }}</small></span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
     <section>
       <h2>{{ _('Doctors') }}</h2>
       <ul class="list">

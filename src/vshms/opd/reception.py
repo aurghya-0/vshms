@@ -21,7 +21,7 @@ from vshms.billing.models import ServiceRate
 from vshms.config import Settings
 from vshms.core.clock import INDIA, Clock
 from vshms.nursing import vitals
-from vshms.opd import consult
+from vshms.opd import consult, revisit
 from vshms.opd import services as queue
 from vshms.opd.models import QueueToken, Status, Triage
 from vshms.patients import services as patient_services
@@ -95,6 +95,8 @@ class QueueRow:
     invoice_sequence: str | None = None
     token_id: str = ""
     vitals: str = ""  # the newest triage set, in one line (vitals_line)
+    asked_back_on: date | None = None  # the follow-up date of the last consultation, if one
+    free_revisit: bool = False  # the consultation fee is not charged (vshms.opd.revisit)
 
 
 @dataclass(frozen=True)
@@ -105,6 +107,7 @@ class BillLine:
     qty: int
     rate: Decimal
     amount: Decimal
+    free: bool = False  # charged at nothing: a free revisit's consultation
 
 
 @dataclass(frozen=True)
@@ -265,6 +268,8 @@ class Reception:
                     else None,
                     token_id=token.id,
                     vitals=vitals_line(consult.latest_triage(self.session, token.id), unit),
+                    asked_back_on=revisit.asked_back(self.session, patient_row.id, self.today),
+                    free_revisit=revisit.free_revisit(self.session, token, self.today) is not None,
                 )
             )
         order = {Status.WITH_DOCTOR: 0, Status.WAITING: 1, Status.TO_BILLING: 2, Status.DONE: 3}
@@ -278,6 +283,26 @@ class Reception:
             .order_by(InvoiceRow.created.desc())
             .limit(1)
         )
+
+    def todays_token(self, uhid: str, token: str) -> QueueToken | None:
+        row = patient_services.get_by_uhid(self.session, uhid)
+        if row is None or not token:
+            return None
+        return self.session.scalars(
+            select(QueueToken).where(
+                QueueToken.patient_id == row.id, QueueToken.token == token,
+                QueueToken.queue_date == self.today,
+            )
+        ).first()  # fmt: skip
+
+    def free_revisit(self, uhid: str, token: str) -> revisit.FreeRevisit | None:
+        """Whether the consultation on this token is a free revisit (vshms.opd.revisit)."""
+        row = self.todays_token(uhid, token)
+        return revisit.free_revisit(self.session, row, self.today) if row else None
+
+    def due_back(self) -> list[Patient]:
+        """Patients the doctor asked to come back today who have no token yet."""
+        return [self._patient(p) for p in revisit.due_back(self.session, self.today)]
 
     def active_token(self, uhid: str) -> str:
         row = patient_services.get_by_uhid(self.session, uhid)
@@ -407,6 +432,9 @@ class Reception:
         practitioner = (
             self.session.get(Practitioner, token_row.practitioner_id) if token_row else None
         )
+        free = token_row is not None and revisit.free_revisit(
+            self.session, token_row, self.today
+        ) is not None  # fmt: skip
         row = billing_services.create_invoice(
             self.session,
             billing_services.BillRequest(
@@ -419,6 +447,7 @@ class Reception:
                 doctor_name=practitioner.full_name if practitioner else "",
                 billed_by_id=billed_by_id,
                 billed_by_name=billed_by_name,
+                free_codes=frozenset({revisit.CONSULT_CODE}) if free else frozenset(),
             ),
             device_code=self.settings.device_code,
             now=self.utc(),

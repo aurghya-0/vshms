@@ -86,5 +86,12 @@ Each part is small, tested, and merged after the full check.
    pharmacist changes brands and quantities as on any sale; batches go earliest expiry first.
    A sale against a prescription is audited against its first version, so the list marks it
    Given, the counter warns before giving again, and the sale page names the prescription.
-6. **Follow-up visits:** the follow-up date on the queue and the revisit fee rule (to decide with
-   the owner before building).
+6. **Follow-up visits.** *Done (08-12-2026)* (`opd/revisit.py`): the owner's rule is a free
+   revisit within a number of days an administrator sets (Settings → Modules → Free revisits;
+   0, the default, charges every visit), counted from the patient's last paid consultation with
+   the same doctor: a bill, not cancelled, with the `consult` tariff line charged for a token
+   with that doctor. The OPD bill for such a token carries the consultation at ₹0, named
+   "(free revisit)", so the visit is still numbered and on record; the rule is worked out on the
+   server, never taken from the form. The queue marks "Follow-up · asked for <date>" when the
+   last consultation gave a follow-up date, and "Free revisit"; Home lists who is "Due back
+   today" without a token yet.

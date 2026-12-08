@@ -20,7 +20,7 @@
         <tr>
           <td>
             <input type="hidden" name="sid" value="{{ line.service_id }}">
-            {{ line.name }}
+            {{ line.name }}{% if line.free %} <span class="badge badge--ok">{{ _('Free revisit') }}</span>{% endif %}
           </td>
           <td class="muted">{{ line.department }}</td>
           <td class="num"><input class="input input--num qty" name="qty" inputmode="numeric" value="{{ line.qty }}" aria-label="{{ _('Quantity of') }} {{ line.name }}"

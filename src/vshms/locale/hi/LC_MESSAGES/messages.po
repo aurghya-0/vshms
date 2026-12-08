@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:29+0530\n"
+"POT-Creation-Date: 2026-12-08 14:59+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -120,6 +120,15 @@ msgid ""
 msgstr ""
 "टोकन जारी होते ही मरीज़ यहाँ दिखेगा। पहला टोकन जारी करने के लिए नया मरीज़"
 " पंजीकृत करें, या पहले से दर्ज मरीज़ को खोजें।"
+
+msgid ""
+"A patient who comes back to the same doctor within this many days of a "
+"paid consultation is not charged the consultation fee. The bill still "
+"records the visit. 0 charges every visit."
+msgstr ""
+"जो रोगी सशुल्क परामर्श के इतने दिनों के भीतर उसी डॉक्टर के पास लौटता है, "
+"उससे परामर्श शुल्क नहीं लिया जाता। बिल में मुलाक़ात फिर भी दर्ज होती है। "
+"0 रखने पर हर मुलाक़ात का शुल्क लगता है।"
 
 msgid "A pharmacy store holds the medicines you sell."
 msgstr "फ़ार्मेसी स्टोर में वे दवाइयाँ रहती हैं जो आप बेचते हैं।"
@@ -1317,6 +1326,9 @@ msgstr "औषध अनुसूची"
 msgid "Due"
 msgstr ""
 
+msgid "Due back today"
+msgstr "आज वापस आना है"
+
 msgid "Duplicate copy"
 msgstr "डुप्लिकेट प्रति"
 
@@ -1585,6 +1597,9 @@ msgstr ""
 "से इम्पोर्ट हुई पंक्तियाँ दोहराव मानकर अस्वीकार होंगी, इसलिए केवल ठीक की "
 "गई पंक्तियाँ जुड़ेंगी।"
 
+msgid "Follow-up"
+msgstr "फ़ॉलो-अप"
+
 msgid "Follow-up on"
 msgstr "फ़ॉलो-अप की तारीख"
 
@@ -1663,11 +1678,20 @@ msgstr "चार अंक, दोहराए या क्रम वाले
 msgid "Free"
 msgstr "खाली"
 
+msgid "Free for (days)"
+msgstr "मुफ़्त (दिन)"
+
 msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
 msgstr ""
+
+msgid "Free revisit"
+msgstr "मुफ़्त पुनः दिखाना"
+
+msgid "Free revisits"
+msgstr "मुफ़्त पुनः दिखाना"
 
 msgid "Frequent:"
 msgstr "अक्सर:"
@@ -4979,6 +5003,9 @@ msgstr ""
 msgid "afternoon"
 msgstr "दोपहर"
 
+msgid "asked for"
+msgstr "कहा गया"
+
 msgid "at"
 msgstr ""
 
@@ -5059,6 +5086,9 @@ msgstr "1 हफ़्ते तक"
 
 msgid "four times a day"
 msgstr "दिन में चार बार"
+
+msgid "free until"
+msgstr "तक मुफ़्त"
 
 msgid "from"
 msgstr "से"
@@ -5181,6 +5211,9 @@ msgstr "पैक"
 
 msgid "pack of"
 msgstr ""
+
+msgid "paid consultation on"
+msgstr "सशुल्क परामर्श"
 
 msgid "patients in the queue"
 msgstr "कतार में मरीज़"

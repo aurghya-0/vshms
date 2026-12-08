@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:29+0530\n"
+"POT-Creation-Date: 2026-12-08 14:59+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -120,6 +120,15 @@ msgid ""
 msgstr ""
 "टोकन दिल्याबरोबर रुग्ण इथे दिसेल. पहिले टोकन देण्यासाठी नवीन रुग्ण "
 "नोंदवा, किंवा आधीच नोंद असलेल्या रुग्णाला शोधा."
+
+msgid ""
+"A patient who comes back to the same doctor within this many days of a "
+"paid consultation is not charged the consultation fee. The bill still "
+"records the visit. 0 charges every visit."
+msgstr ""
+"सशुल्क सल्ल्यानंतर इतक्या दिवसांत त्याच डॉक्टरांकडे परत येणाऱ्या "
+"रुग्णाकडून सल्ला शुल्क घेतले जात नाही. बिलात भेट तरीही नोंदवली जाते. 0 "
+"ठेवल्यास प्रत्येक भेटीचे शुल्क लागते."
 
 msgid "A pharmacy store holds the medicines you sell."
 msgstr "फार्मसी स्टोअरमध्ये तुम्ही विकत असलेली औषधे असतात."
@@ -1311,6 +1320,9 @@ msgstr "औषध अनुसूची"
 msgid "Due"
 msgstr ""
 
+msgid "Due back today"
+msgstr "आज परत यायचे"
+
 msgid "Duplicate copy"
 msgstr "डुप्लिकेट प्रत"
 
@@ -1581,6 +1593,9 @@ msgstr ""
 "इम्पोर्ट झालेल्या ओळी पुनरावृत्ती म्हणून नाकारल्या जातील, म्हणून फक्त "
 "दुरुस्त केलेल्या ओळी जोडल्या जातील."
 
+msgid "Follow-up"
+msgstr "फॉलो-अप"
+
 msgid "Follow-up on"
 msgstr "फॉलो-अपची तारीख"
 
@@ -1659,11 +1674,20 @@ msgstr "चार अंक, पुन्हा पुन्हा किंव�
 msgid "Free"
 msgstr "रिकामी"
 
+msgid "Free for (days)"
+msgstr "मोफत (दिवस)"
+
 msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
 msgstr ""
+
+msgid "Free revisit"
+msgstr "मोफत पुन्हा तपासणी"
+
+msgid "Free revisits"
+msgstr "मोफत पुन्हा तपासणी"
 
 msgid "Frequent:"
 msgstr "नेहमीचे:"
@@ -4964,6 +4988,9 @@ msgstr ""
 msgid "afternoon"
 msgstr "दुपारी"
 
+msgid "asked for"
+msgstr "सांगितले"
+
 msgid "at"
 msgstr ""
 
@@ -5044,6 +5071,9 @@ msgstr "1 आठवडा"
 
 msgid "four times a day"
 msgstr "दिवसातून चार वेळा"
+
+msgid "free until"
+msgstr "पर्यंत मोफत"
 
 msgid "from"
 msgstr "पासून"
@@ -5166,6 +5196,9 @@ msgstr "पॅक"
 
 msgid "pack of"
 msgstr ""
+
+msgid "paid consultation on"
+msgstr "सशुल्क सल्ला"
 
 msgid "patients in the queue"
 msgstr "रांगेतील रुग्ण"

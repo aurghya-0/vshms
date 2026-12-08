@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:29+0530\n"
+"POT-Creation-Date: 2026-12-08 14:59+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -118,6 +118,15 @@ msgid ""
 msgstr ""
 "টোকেন দেওয়া মাত্র রোগী এখানে দেখা যাবে। প্রথম টোকেন দিতে নতুন রোগী "
 "নিবন্ধন করুন, বা আগে থেকে নথিভুক্ত রোগীকে খুঁজুন।"
+
+msgid ""
+"A patient who comes back to the same doctor within this many days of a "
+"paid consultation is not charged the consultation fee. The bill still "
+"records the visit. 0 charges every visit."
+msgstr ""
+"যে রোগী সশুল্ক পরামর্শের এত দিনের মধ্যে একই ডাক্তারের কাছে ফেরেন, তাঁর "
+"পরামর্শ ফি নেওয়া হয় না। বিলে ভিজিটটি তবুও লেখা থাকে। 0 দিলে প্রতি "
+"ভিজিটে ফি লাগে।"
 
 msgid "A pharmacy store holds the medicines you sell."
 msgstr "ফার্মেসি স্টোরে সেই ওষুধগুলি থাকে যা আপনি বিক্রি করেন।"
@@ -1308,6 +1317,9 @@ msgstr "ওষুধের তফসিল"
 msgid "Due"
 msgstr ""
 
+msgid "Due back today"
+msgstr "আজ আবার আসার কথা"
+
 msgid "Duplicate copy"
 msgstr "ডুপ্লিকেট কপি"
 
@@ -1574,6 +1586,9 @@ msgstr ""
 "ফাইলে এই সারিগুলি ঠিক করে পুরো ফাইল আবার ইমপোর্ট করুন: আগে ইমপোর্ট হওয়া "
 "সারিগুলি পুনরাবৃত্তি হিসেবে বাতিল হবে, তাই শুধু ঠিক করা সারিগুলি যোগ হবে।"
 
+msgid "Follow-up"
+msgstr "ফলো-আপ"
+
 msgid "Follow-up on"
 msgstr "ফলো-আপের তারিখ"
 
@@ -1650,11 +1665,20 @@ msgstr "চারটি অঙ্ক, পুনরাবৃত্ত বা ক�
 msgid "Free"
 msgstr "খালি"
 
+msgid "Free for (days)"
+msgstr "বিনামূল্যে (দিন)"
+
 msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
 msgstr ""
+
+msgid "Free revisit"
+msgstr "বিনামূল্যে পুনরায় দেখানো"
+
+msgid "Free revisits"
+msgstr "বিনামূল্যে পুনরায় দেখানো"
 
 msgid "Frequent:"
 msgstr "প্রায়ই:"
@@ -4951,6 +4975,9 @@ msgstr ""
 msgid "afternoon"
 msgstr "দুপুর"
 
+msgid "asked for"
+msgstr "বলা হয়েছিল"
+
 msgid "at"
 msgstr ""
 
@@ -5031,6 +5058,9 @@ msgstr "1 সপ্তাহ ধরে"
 
 msgid "four times a day"
 msgstr "দিনে চারবার"
+
+msgid "free until"
+msgstr "পর্যন্ত বিনামূল্যে"
 
 msgid "from"
 msgstr "থেকে"
@@ -5153,6 +5183,9 @@ msgstr "প্যাক"
 
 msgid "pack of"
 msgstr ""
+
+msgid "paid consultation on"
+msgstr "সশুল্ক পরামর্শ"
 
 msgid "patients in the queue"
 msgstr "সারিতে রোগী"

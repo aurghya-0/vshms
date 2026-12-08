@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:29+0530\n"
+"POT-Creation-Date: 2026-12-08 14:59+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -102,6 +102,12 @@ msgid ""
 "A patient appears here as soon as a token is issued. Register a new "
 "patient, or search for one who is already on file, to issue the first "
 "token."
+msgstr ""
+
+msgid ""
+"A patient who comes back to the same doctor within this many days of a "
+"paid consultation is not charged the consultation fee. The bill still "
+"records the visit. 0 charges every visit."
 msgstr ""
 
 msgid "A pharmacy store holds the medicines you sell."
@@ -1255,6 +1261,9 @@ msgstr ""
 msgid "Due"
 msgstr ""
 
+msgid "Due back today"
+msgstr ""
+
 msgid "Duplicate copy"
 msgstr ""
 
@@ -1511,6 +1520,9 @@ msgid ""
 "added."
 msgstr ""
 
+msgid "Follow-up"
+msgstr ""
+
 msgid "Follow-up on"
 msgstr ""
 
@@ -1577,10 +1589,19 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
+msgid "Free for (days)"
+msgstr ""
+
 msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
+msgstr ""
+
+msgid "Free revisit"
+msgstr ""
+
+msgid "Free revisits"
 msgstr ""
 
 msgid "Frequent:"
@@ -4748,6 +4769,9 @@ msgstr ""
 msgid "afternoon"
 msgstr ""
 
+msgid "asked for"
+msgstr ""
+
 msgid "at"
 msgstr ""
 
@@ -4827,6 +4851,9 @@ msgid "for 1 week"
 msgstr ""
 
 msgid "four times a day"
+msgstr ""
+
+msgid "free until"
 msgstr ""
 
 msgid "from"
@@ -4949,6 +4976,9 @@ msgid "pack"
 msgstr ""
 
 msgid "pack of"
+msgstr ""
+
+msgid "paid consultation on"
 msgstr ""
 
 msgid "patients in the queue"
