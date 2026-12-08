@@ -352,3 +352,13 @@ def test_printouts_do_not_take_the_list_screens_sheet_border(ui: TestClient) -> 
     first_sheet_rule = css[css.index(".sheet {") : css.index("}", css.index(".sheet {"))]
     assert "border: 0" in first_sheet_rule
     assert "min-height: 0" in first_sheet_rule
+
+
+def test_the_print_toolbar_grows_to_hold_its_buttons(ui: TestClient) -> None:
+    """The main screens' toolbar has a fixed 40 px height (app.css); the print preview's bar is
+    also a .toolbar but holds 44 px controls, so print.css must let it grow or they hang out of
+    the bar."""
+    css = ui.get("/static/css/print.css").text
+
+    toolbar_rule = css[css.index(".toolbar {") : css.index("}", css.index(".toolbar {"))]
+    assert "height: auto" in toolbar_rule
