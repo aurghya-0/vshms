@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block sheet %}
-<article class="sheet sheet--a4" aria-label="{{ _('OPD bill') }} {{ invoice.number }}">
+<article class="sheet sheet--a4 theme--{{ report_theme }}" aria-label="{{ _('OPD bill') }} {{ invoice.number }}">
   <header class="letterhead">
     {% include "print/_letterhead.html" %}
     <div class="doc-title"><strong>{{ _('OPD BILL') }}</strong><span class="k" x-show='copy !== "duplicate"'>{{ _('Original') }}</span><span class="copy-mark" x-show='copy === "duplicate"' x-cloak>{{ _('DUPLICATE COPY') }}</span></div>

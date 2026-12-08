@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:19+0530\n"
+"POT-Creation-Date: 2026-12-08 05:51+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -1261,8 +1261,8 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
-msgid "Every cell in a box, like a printed register."
-msgstr "हर खाना बॉक्स में, छपे रजिस्टर की तरह।"
+msgid "Every cell and the totals in a box, like a printed register."
+msgstr "हर खाना और कुल रक़में बॉक्स में, छपे रजिस्टर की तरह।"
 
 #, python-format
 msgid ""
@@ -2435,8 +2435,8 @@ msgstr "कोई सेवा नहीं मिली"
 msgid "No services on this bill yet"
 msgstr "इस बिल में अभी कोई सेवा नहीं"
 
-msgid "No shading or row lines: the most rows on a page."
-msgstr "कोई छाया या पंक्ति-रेखा नहीं: एक पन्ने पर सबसे ज़्यादा पंक्तियाँ।"
+msgid "No shading, boxes or row lines: the most rows on a page."
+msgstr "कोई छाया, बॉक्स या पंक्ति-रेखा नहीं: एक पन्ने पर सबसे ज़्यादा पंक्तियाँ।"
 
 msgid "No shifts set yet."
 msgstr "अभी कोई शिफ़्ट सेट नहीं।"
@@ -3003,11 +3003,11 @@ msgstr "यह पेज प्रिंट करें"
 msgid "Printed"
 msgstr "प्रिंट किया गया"
 
+msgid "Printed bills and reports"
+msgstr "छपे बिल और रिपोर्ट"
+
 msgid "Printed on bills, receipts and cards."
 msgstr "बिल, रसीद और कार्ड पर छपता है।"
-
-msgid "Printed reports"
-msgstr "छपी रिपोर्ट"
 
 msgid "Printouts"
 msgstr "प्रिंट"
@@ -5021,4 +5021,13 @@ msgstr "वर्ष"
 #~ "दवा सूची 2022 की सरकारी जेनेरिक "
 #~ "दवाएँ। सूची में नहीं है? नीचे का"
 #~ " फ़ॉर्म हाथ से भरें।"
+
+#~ msgid "Every cell in a box, like a printed register."
+#~ msgstr "हर खाना बॉक्स में, छपे रजिस्टर की तरह।"
+
+#~ msgid "No shading or row lines: the most rows on a page."
+#~ msgstr "कोई छाया या पंक्ति-रेखा नहीं: एक पन्ने पर सबसे ज़्यादा पंक्तियाँ।"
+
+#~ msgid "Printed reports"
+#~ msgstr "छपी रिपोर्ट"
 

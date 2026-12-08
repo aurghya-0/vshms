@@ -73,12 +73,12 @@
           </label>
         {% endfor %}
         </div></fieldset>
-      <fieldset class="field c12" style="margin-top: 8px"><legend>{{ _('Printed reports') }}</legend>
+      <fieldset class="field c12" style="margin-top: 8px"><legend>{{ _('Printed bills and reports') }}</legend>
         <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px">
           {% for code, name, about in [
             ('classic', _('Classic'), _('Shaded heading row, a light line under each row.')),
-            ('ledger', _('Ledger'), _('Every cell in a box, like a printed register.')),
-            ('plain', _('Plain'), _('No shading or row lines: the most rows on a page.')),
+            ('ledger', _('Ledger'), _('Every cell and the totals in a box, like a printed register.')),
+            ('plain', _('Plain'), _('No shading, boxes or row lines: the most rows on a page.')),
           ] %}
           <label class="check" for="theme-{{ code }}">
             <input id="theme-{{ code }}" type="radio" name="report_theme" value="{{ code }}" {{ 'checked' if style.report_theme == code }}>

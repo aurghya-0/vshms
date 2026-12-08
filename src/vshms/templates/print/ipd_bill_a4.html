@@ -15,7 +15,7 @@
 {% endblock %}
 
 {% block sheet %}
-<article class="sheet sheet--a4" aria-label="{{ _('IPD bill') }} {{ b.number }}">
+<article class="sheet sheet--a4 theme--{{ report_theme }}" aria-label="{{ _('IPD bill') }} {{ b.number }}">
   <header class="letterhead">
     {% include "print/_letterhead.html" %}
     <div class="doc-title"><strong>{{ _('IPD FINAL BILL') if final else _('IPD INTERIM BILL') }}</strong>
