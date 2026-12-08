@@ -37,6 +37,9 @@ def small_medicine_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
     from vshms.masters import catalogue
 
     monkeypatch.setattr(catalogue, "DATA_FILES", (catalogue.DATA_FILE, SAMPLE_BRANDS))
+    # No catalogue load on its own thread beside a test, whichever way the test builds its app
+    # (tests/integration/test_catalogue_loads_at_start.py puts the real one back).
+    monkeypatch.setattr(catalogue, "load_in_background", lambda *args, **kwargs: None)
 
 
 @pytest.fixture
