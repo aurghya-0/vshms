@@ -9,6 +9,7 @@ from sqlalchemy import select
 
 from tests.helpers import restrict, signed_in_client
 from tests.unit.ipd.conftest import make_patient
+from vshms.admin import print_style
 from vshms.billing.models import Invoice, InvoiceVoid
 from vshms.core import modules
 from vshms.core.clock import INDIA
@@ -183,6 +184,21 @@ def test_saving_a_bill_opens_it_and_it_prints_and_is_listed(
     assert "3,700.00" in page and "Dr. Test" in page and 'data-key="Alt+P"' in page
     assert "IPD FINAL BILL" in printed and "General · 3 days" in printed
     assert f'href="/ipd-bills/{invoice.id}"' in listed
+
+
+def test_the_printed_ipd_bill_takes_the_hospitals_print_style(
+    app: FastAPI, ready: dict[str, str]
+) -> None:
+    with app.state.session_factory() as session:
+        print_style.choose(session, header_colour="black", report_theme="ledger", actor_id="a",
+                           now=NOW)  # fmt: skip
+        session.commit()
+
+    with signed_in_client(app, "billing.create", "billing.view") as client:
+        saved = client.post("/ipd-bills/new", data=bill_form(ready))
+        printed = client.get(saved.headers["location"] + "/print").text
+
+    assert "sheet--a4 theme--ledger" in printed
 
 
 def test_a_refused_bill_explains_and_keeps_what_was_typed(

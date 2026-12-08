@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 00:19+0530\n"
+"POT-Creation-Date: 2026-12-08 05:51+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1214,7 +1214,7 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
-msgid "Every cell in a box, like a printed register."
+msgid "Every cell and the totals in a box, like a printed register."
 msgstr ""
 
 #, python-format
@@ -2340,7 +2340,7 @@ msgstr ""
 msgid "No services on this bill yet"
 msgstr ""
 
-msgid "No shading or row lines: the most rows on a page."
+msgid "No shading, boxes or row lines: the most rows on a page."
 msgstr ""
 
 msgid "No shifts set yet."
@@ -2892,10 +2892,10 @@ msgstr ""
 msgid "Printed"
 msgstr ""
 
-msgid "Printed on bills, receipts and cards."
+msgid "Printed bills and reports"
 msgstr ""
 
-msgid "Printed reports"
+msgid "Printed on bills, receipts and cards."
 msgstr ""
 
 msgid "Printouts"

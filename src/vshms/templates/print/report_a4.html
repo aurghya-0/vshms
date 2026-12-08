@@ -4,7 +4,7 @@
 {% block heading %}{{ _(report.title) }} · A4{% endblock %}
 {% block options %}<label class="check"><input type="checkbox" x-model="pre" @change="apply()">{{ _('My paper has a letterhead') }}</label>{% endblock %}
 {% block sheet %}
-<article class="sheet sheet--a4 sheet--landscape report--{{ report_theme }}" aria-label="{{ _(report.title) }}">
+<article class="sheet sheet--a4 sheet--landscape theme--{{ report_theme }}" aria-label="{{ _(report.title) }}">
   <header class="letterhead">
     {% include "print/_letterhead.html" %}
     <div class="doc-title"><strong>{{ _(report.title) }}</strong>{% if report.dated %}{{ first|dmy }}{% if last != first %} {{ _('to') }} {{ last|dmy }}{% endif %}{% endif %}</div>

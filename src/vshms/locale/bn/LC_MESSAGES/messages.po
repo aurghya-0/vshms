@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 00:19+0530\n"
+"POT-Creation-Date: 2026-12-08 05:51+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -1252,8 +1252,8 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
-msgid "Every cell in a box, like a printed register."
-msgstr "প্রতিটি ঘর বাক্সে, ছাপা রেজিস্টারের মতো।"
+msgid "Every cell and the totals in a box, like a printed register."
+msgstr "প্রতিটি ঘর ও মোট অঙ্ক বাক্সে, ছাপা রেজিস্টারের মতো।"
 
 #, python-format
 msgid ""
@@ -2419,8 +2419,8 @@ msgstr "কোনো পরিষেবা মেলেনি"
 msgid "No services on this bill yet"
 msgstr "এই বিলে এখনও কোনো পরিষেবা নেই"
 
-msgid "No shading or row lines: the most rows on a page."
-msgstr "কোনো ছায়া বা সারির রেখা নেই: এক পাতায় সবচেয়ে বেশি সারি।"
+msgid "No shading, boxes or row lines: the most rows on a page."
+msgstr "কোনো ছায়া, বাক্স বা সারির রেখা নেই: এক পাতায় সবচেয়ে বেশি সারি।"
 
 msgid "No shifts set yet."
 msgstr "এখনও কোনো শিফট ঠিক করা হয়নি।"
@@ -2986,11 +2986,11 @@ msgstr "এই পাতা প্রিন্ট করুন"
 msgid "Printed"
 msgstr "প্রিন্ট করা হয়েছে"
 
+msgid "Printed bills and reports"
+msgstr "ছাপা বিল ও রিপোর্ট"
+
 msgid "Printed on bills, receipts and cards."
 msgstr "বিল, রসিদ ও কার্ডে ছাপা হয়।"
-
-msgid "Printed reports"
-msgstr "ছাপা রিপোর্ট"
 
 msgid "Printouts"
 msgstr "প্রিন্ট"
@@ -4989,4 +4989,13 @@ msgstr "বছর"
 #~ "ওষুধের তালিকা 2022-এর সরকারি জেনেরিক "
 #~ "ওষুধ। তালিকায় নেই? নিচের ফর্মটি হাতে"
 #~ " পূরণ করুন।"
+
+#~ msgid "Every cell in a box, like a printed register."
+#~ msgstr "প্রতিটি ঘর বাক্সে, ছাপা রেজিস্টারের মতো।"
+
+#~ msgid "No shading or row lines: the most rows on a page."
+#~ msgstr "কোনো ছায়া বা সারির রেখা নেই: এক পাতায় সবচেয়ে বেশি সারি।"
+
+#~ msgid "Printed reports"
+#~ msgstr "ছাপা রিপোর্ট"
 

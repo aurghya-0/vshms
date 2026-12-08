@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from tests.helpers import save_bill, seed_opd, signed_in_client
+from vshms.admin import print_style
 from vshms.config import Settings
 from vshms.core.clock import INDIA
 
@@ -70,6 +71,21 @@ def test_the_a4_bill_carries_the_bill_patient_and_amounts(ui: TestClient, bill: 
         "कृपया रिपोर्ट के लिए",
     ):
         assert expected in sheet, expected
+
+
+def test_the_a4_bill_takes_the_hospitals_print_style(
+    app: FastAPI, ui: TestClient, bill: str
+) -> None:
+    before = paper(ui.get(f"/billing/bills/{bill}/print").text)
+    with app.state.session_factory() as session:
+        print_style.choose(session, header_colour="red", report_theme="ledger", actor_id="a",
+                           now=datetime(2026, 12, 3, 15, 0, tzinfo=INDIA))  # fmt: skip
+        session.commit()
+
+    after = paper(ui.get(f"/billing/bills/{bill}/print").text)
+
+    assert "theme--classic" in before
+    assert "theme--ledger" in after
 
 
 def test_the_a4_page_is_declared_at_its_real_size_with_real_margins(

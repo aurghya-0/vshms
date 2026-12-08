@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 00:19+0530\n"
+"POT-Creation-Date: 2026-12-08 05:51+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -1255,8 +1255,8 @@ msgstr ""
 msgid "Every (hours)"
 msgstr ""
 
-msgid "Every cell in a box, like a printed register."
-msgstr "प्रत्येक रकाना चौकटीत, छापील रजिस्टरसारखा."
+msgid "Every cell and the totals in a box, like a printed register."
+msgstr "प्रत्येक रकाना आणि एकूण रक्कम चौकटीत, छापील रजिस्टरसारखे."
 
 #, python-format
 msgid ""
@@ -2427,8 +2427,8 @@ msgstr "कोणतीही सेवा जुळली नाही"
 msgid "No services on this bill yet"
 msgstr "या बिलात अजून कोणतीही सेवा नाही"
 
-msgid "No shading or row lines: the most rows on a page."
-msgstr "छाया किंवा ओळींच्या रेषा नाहीत: एका पानावर सर्वाधिक ओळी."
+msgid "No shading, boxes or row lines: the most rows on a page."
+msgstr "छटा, चौकटी किंवा ओळरेषा नाहीत: एका पानावर सर्वाधिक ओळी."
 
 msgid "No shifts set yet."
 msgstr "अजून शिफ्ट ठरवलेल्या नाहीत."
@@ -2996,11 +2996,11 @@ msgstr "हे पान प्रिंट करा"
 msgid "Printed"
 msgstr "प्रिंट केले"
 
+msgid "Printed bills and reports"
+msgstr "छापील बिले आणि अहवाल"
+
 msgid "Printed on bills, receipts and cards."
 msgstr "बिल, पावती आणि कार्डवर छापले जाते."
-
-msgid "Printed reports"
-msgstr "छापील अहवाल"
 
 msgid "Printouts"
 msgstr "प्रिंट"
@@ -4996,4 +4996,13 @@ msgstr "वर्षे"
 #~ " औषध यादी 2022 मधील सरकारी जेनेरिक"
 #~ " औषधे. यादीत नाही? खालील फॉर्म हाताने"
 #~ " भरा."
+
+#~ msgid "Every cell in a box, like a printed register."
+#~ msgstr "प्रत्येक रकाना चौकटीत, छापील रजिस्टरसारखा."
+
+#~ msgid "No shading or row lines: the most rows on a page."
+#~ msgstr "छाया किंवा ओळींच्या रेषा नाहीत: एका पानावर सर्वाधिक ओळी."
+
+#~ msgid "Printed reports"
+#~ msgstr "छापील अहवाल"
 

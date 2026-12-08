@@ -235,32 +235,61 @@ html[data-letterhead="preprinted"] .letterhead {
 .sheet--a4 .grow {
   flex-grow: 1;
 }
-/* Printed report styles, chosen by the hospital (Settings, Printouts). Classic is the .tbl
-   above: a shaded heading row and a hairline under each row. */
-.report--ledger .tbl th,
-.report--ledger .tbl td {
+/* Printed report and bill styles, chosen by the hospital (Settings, Printouts). Classic is the
+   rules above: a shaded heading row, a hairline under each row, boxed patient details. */
+.theme--ledger .tbl th,
+.theme--ledger .tbl td {
   padding: 5px 7px;
   border: 1px solid var(--paper-rule);
 }
-.report--ledger .tbl th {
+.theme--ledger .tbl th {
   background: none;
   font-weight: 700;
 }
-.report--ledger .tbl tfoot td {
+.theme--ledger .tbl tfoot td {
   border-top: 3px double var(--paper-rule);
 }
-.report--plain .tbl th {
+.theme--ledger .bill-totals {
+  padding: 0 10px;
+  border: 1px solid var(--paper-rule);
+}
+.theme--ledger .tot + .tot {
+  border-top: 1px solid var(--paper-hair);
+}
+.theme--ledger .tot--net,
+.theme--ledger .tot + .tot--net {
+  margin-top: 0;
+  padding-top: 6px;
+  border-top: 3px double var(--paper-rule);
+}
+.theme--plain .tbl th {
   padding: 6px 8px;
   background: none;
   border-top: 0;
   border-bottom: 1.5px solid var(--paper-ink);
 }
-.report--plain .tbl td {
+.theme--plain .tbl td {
   padding: 5px 8px;
   border-bottom: 0;
 }
-.report--plain .tbl tfoot td {
+.theme--plain .tbl tfoot td {
   border-top: 1.5px solid var(--paper-ink);
+}
+.theme--plain .box {
+  padding: 0;
+  border: 0;
+}
+.theme--plain .bill-totals {
+  border-top: 1.5px solid var(--paper-ink);
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+.theme--plain .tot--net {
+  border-top-color: var(--paper-ink);
+}
+.theme--plain .note-box {
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--paper-hair);
 }
 
 /* A report: A4 on its side, so wide tables fit; rows flow onto further pages. */

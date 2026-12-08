@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 from tests.helpers import signed_in_client
 from tests.unit.ipd.conftest import TODAY, make_patient
+from vshms.admin import print_style
 from vshms.core import modules
 from vshms.core.clock import INDIA
 from vshms.db import Base
@@ -114,3 +115,16 @@ def test_the_same_charge_on_several_days_prints_as_one_line(app: FastAPI) -> Non
     assert "08-12-2026" in bed[0] and "09-12-2026" in bed[0] and ">2<" in bed[0]
     assert "1,600.00" in bed[0]  # two days at 800
     assert rows[0] == bed[0]  # daily charges print first, bed before the rest
+
+
+def test_the_ipd_bill_takes_the_hospitals_print_style(app: FastAPI) -> None:
+    bill_id = make_bill(app)
+    with app.state.session_factory() as session:
+        print_style.choose(session, header_colour="blue", report_theme="plain", actor_id="a",
+                           now=NOW)  # fmt: skip
+        session.commit()
+
+    with signed_in_client(app, "ipd.view") as client:
+        page = client.get(f"/ipd/bills/{bill_id}/print").text
+
+    assert "sheet--a4 theme--plain" in page

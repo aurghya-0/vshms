@@ -35,7 +35,7 @@ def test_until_chosen_printouts_keep_the_settings_colour_and_classic_reports(
     page = ui.get(REPORT).text
 
     assert f"--paper-accent: {app.state.settings.hospital_accent}" in page
-    assert "report--classic" in page
+    assert "theme--classic" in page
 
 
 def test_a_chosen_colour_and_style_reach_the_printed_report(app: FastAPI, ui: TestClient) -> None:
@@ -46,7 +46,7 @@ def test_a_chosen_colour_and_style_reach_the_printed_report(app: FastAPI, ui: Te
 
     assert response.status_code == 303 and "Saved" in response.headers["location"]
     assert f"--paper-accent: {print_style.COLOURS['blue']}" in page
-    assert "report--plain" in page
+    assert "theme--plain" in page
 
 
 def test_a_colour_not_on_the_list_is_explained(ui: TestClient) -> None:
