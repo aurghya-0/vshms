@@ -459,8 +459,7 @@ section[id], [id] { scroll-margin-top: 5rem; }
   background: linear-gradient(#2c3a33, #1b2520); box-shadow: 0 8px 18px rgb(0 20 10 / 0.35);
 }
 .printer__mouth { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 6px; height: 4px; border-radius: 2px; background: #070b09; }
-.printer__led { position: absolute; right: 0.9rem; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #5bd98a;
-  box-shadow: 0 0 6px #5bd98a; animation: led 0.35s steps(2) 6 0.4s; }
+.printer__led { position: absolute; right: 0.9rem; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #5bd98a; animation: led 0.35s steps(2) 6 0.4s; }
 @keyframes led { 50% { opacity: 0.25; } }
 .feed { overflow: hidden; margin-top: -6px; padding: 0 10px 18px; margin-left: -10px; margin-right: -10px; }
 .feed .receipt { animation: print 2.4s 0.5s steps(26, end) both; transform: none; transform-origin: top center; }
@@ -485,7 +484,7 @@ section[id], [id] { scroll-margin-top: 5rem; }
 .tour__tab b { display: block; font-weight: 700; }
 .tour__tab span { display: block; font-size: var(--t-sm); color: var(--muted); line-height: 1.35; }
 .tour__tab:hover { border-color: var(--green); transform: translateY(-1px); }
-.tour__tab[aria-selected="true"] { border-color: var(--green); background: #e1efe6; box-shadow: inset 0 3px 0 var(--green); }
+.tour__tab[aria-selected="true"] { border-color: var(--green); background: #e1efe6; }
 .tour__time { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; }
 .tour.is-playing .tour__tab[aria-selected="true"] .tour__time { animation: tour-time var(--tour-ms, 6500ms) linear forwards; }
 @keyframes tour-time { to { transform: scaleX(1); } }
