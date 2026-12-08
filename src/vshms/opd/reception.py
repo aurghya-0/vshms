@@ -98,6 +98,7 @@ class Invoice:
     doctor: str = ""
     billed_by: str = ""
     cancelled: bool = False
+    cancel_reason: str = ""
 
 
 @dataclass
@@ -302,6 +303,7 @@ class Reception:
             )
             for line in billing_services.invoice_lines(self.session, row.id)
         )
+        void = billing_services.void_of(self.session, row.id)
         pays = billing_services.payments(self.session, row.id)
         received = sum((p.amount_paise for p in pays), 0)
         return Invoice(
@@ -319,7 +321,8 @@ class Reception:
             token=token.token if token else "",
             doctor=row.doctor_name,
             billed_by=row.billed_by_name,
-            cancelled=billing_services.voided(self.session, row.id),
+            cancelled=void is not None,
+            cancel_reason=void.reason if void else "",
         )
 
     # --- changing ----------------------------------------------------------------------

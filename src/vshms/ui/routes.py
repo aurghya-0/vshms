@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from vshms import __version__
 from vshms.api.deps import DbSession, Now, enabled_for, require_any_module, require_module
 from vshms.billing import closing
+from vshms.billing import services as billing_services
 from vshms.billing.services import BillingError
 from vshms.core import modules
 from vshms.core.auth import csrf_token
@@ -548,12 +549,41 @@ async def save_bill(
     response_class=HTMLResponse,
     dependencies=[Depends(require_ui("billing.view"))],
 )
-def saved_bill(request: Request, store: Desk, sequence: str) -> Response:
+def saved_bill(
+    request: Request, store: Desk, sequence: str, done: str = "", problem: str = ""
+) -> Response:
     invoice = store.invoice(sequence)
     patient = store.invoice_patient(sequence)
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
-    return render(request, "billing/bill.html", {"invoice": invoice, "patient": patient})
+    return render(request, "billing/bill.html", {
+        "invoice": invoice, "patient": patient,
+        "done": t(request, done) if done else "", "problem": t(request, problem) if problem else "",
+    })  # fmt: skip
+
+
+@opd.post("/billing/bills/{sequence}/cancel")
+async def cancel_bill(
+    request: Request,
+    store: Desk,
+    user: Annotated[Principal, Depends(require_ui("billing.refund"))],
+    now: Now,
+    sequence: str,
+) -> Response:
+    """Cancel a whole OPD bill with a reason (owner's decision, 08-12-2026): the money is given
+    back and the counter makes a new bill for what was done. The bill itself stays as it was."""
+    if store.invoice(sequence) is None:
+        return Response("Bill not found.", status_code=404)
+    form = await request.form()
+    page = f"/billing/bills/{sequence}"
+    try:
+        billing_services.void_invoice(store.session, sequence, reason=field(form, "reason"),
+                                      actor_id=user.user_id, now=now)  # fmt: skip
+    except BillingError as error:
+        store.session.rollback()
+        return RedirectResponse(f"{page}?problem={quote(str(error))}", status_code=303)
+    store.session.commit()
+    return RedirectResponse(f"{page}?done={quote('Bill cancelled')}", status_code=303)
 
 
 router.include_router(registration)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 07:00+0530\n"
+"POT-Creation-Date: 2026-12-08 07:42+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -134,6 +134,11 @@ msgid ""
 msgstr ""
 "त्याच दिवशीचा मुक्काम नेहमी 1 दिवस. रुग्ण दिवसात महाग खाटेवर गेल्यास तो "
 "दिवस महाग खाटेच्या दराने आकारला जातो."
+
+msgid ""
+"A saved bill cannot be edited. If it is wrong, cancel it and make a new "
+"bill."
+msgstr "जतन केलेले बिल बदलता येत नाही. चुकीचे असल्यास ते रद्द करून नवीन बिल करा."
 
 msgid "A settings file already exists"
 msgstr "सेटिंग्ज फाइल आधीच आहे"
@@ -424,6 +429,9 @@ msgid ""
 "here, and every computer gets the new code."
 msgstr ""
 
+msgid "Any money paid on it is counted as given back."
+msgstr "यावर भरलेले पैसे परत दिलेले धरले जातात."
+
 msgid "Approve"
 msgstr ""
 
@@ -664,6 +672,13 @@ msgstr ""
 
 msgid "Cancel the bill"
 msgstr "बिल रद्द करा"
+
+msgid ""
+"Cancel the whole bill? Any money paid is given back. The bill stays on "
+"record, marked cancelled; then make a new bill for what was done."
+msgstr ""
+"संपूर्ण बिल रद्द करायचे? भरलेले पैसे परत दिले जातात. बिल नोंदीत राहते, "
+"रद्द म्हणून; मग जे झाले त्याचे नवीन बिल करा."
 
 msgid "Cancel this admission"
 msgstr "हा दाखला रद्द करा"
@@ -1594,6 +1609,9 @@ msgstr "पैसे परत द्या"
 msgid "Give ours a new code"
 msgstr ""
 
+msgid "Given back"
+msgstr "परत दिले"
+
 msgid "Given by your VSHMS provider."
 msgstr "तुमच्या VSHMS पुरवठादाराने दिलेले."
 
@@ -1860,13 +1878,6 @@ msgid ""
 "hospital password."
 msgstr ""
 
-msgid ""
-"It is stored on this computer. A saved bill cannot be edited; if it is "
-"wrong, void it and issue a new one."
-msgstr ""
-"हे या संगणकावर जतन केले आहे. जतन केलेले बिल बदलता येत नाही; चुकीचे "
-"असल्यास ते रद्द करून नवीन बिल करा."
-
 msgid "It was written while these questions were open, so it was left as it is."
 msgstr "हे प्रश्न उघडे असताना ती लिहिली गेली, म्हणून ती तशीच ठेवली."
 
@@ -2057,6 +2068,9 @@ msgstr "आधी अंतिम बिल करा"
 
 msgid "Make the final bill? This locks the stay."
 msgstr "अंतिम बिल करायचे? त्यानंतर दाखल नोंद बदलता येणार नाही."
+
+msgid "Make the new bill"
+msgstr "नवीन बिल करा"
 
 msgid "Makes bills and refunds"
 msgstr "बिले आणि परतावे करतात"
@@ -4032,6 +4046,9 @@ msgstr "हा पिन कोड या संगणकावरील पि�
 msgid "This adds the remaining bed days and locks the stay."
 msgstr "यामुळे उरलेले खाट दिवस जोडले जातात आणि मुक्काम बंद होतो."
 
+msgid "This bill is cancelled"
+msgstr "हे बिल रद्द आहे"
+
 msgid "This computer"
 msgstr ""
 
@@ -5093,4 +5110,15 @@ msgstr "वर्षे"
 
 #~ msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
 #~ msgstr "1 ते 4 अक्षरे किंवा अंक वापरा, रिकामी जागा किंवा डॅश नको."
+
+#~ msgid ""
+#~ "It is stored on this computer. A"
+#~ " saved bill cannot be edited; if "
+#~ "it is wrong, void it and issue "
+#~ "a new one."
+#~ msgstr ""
+#~ "हे या संगणकावर जतन केले आहे. जतन"
+#~ " केलेले बिल बदलता येत नाही; चुकीचे"
+#~ " असल्यास ते रद्द करून नवीन बिल "
+#~ "करा."
 

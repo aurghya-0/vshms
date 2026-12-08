@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 07:00+0530\n"
+"POT-Creation-Date: 2026-12-08 07:42+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,6 +116,11 @@ msgstr ""
 msgid ""
 "A same-day stay is always 1 day. If the patient moved to a dearer bed "
 "during a day, that day is charged at the dearer bed."
+msgstr ""
+
+msgid ""
+"A saved bill cannot be edited. If it is wrong, cancel it and make a new "
+"bill."
 msgstr ""
 
 msgid "A settings file already exists"
@@ -399,6 +404,9 @@ msgid ""
 "here, and every computer gets the new code."
 msgstr ""
 
+msgid "Any money paid on it is counted as given back."
+msgstr ""
+
 msgid "Approve"
 msgstr ""
 
@@ -634,6 +642,11 @@ msgid "Cancel order"
 msgstr ""
 
 msgid "Cancel the bill"
+msgstr ""
+
+msgid ""
+"Cancel the whole bill? Any money paid is given back. The bill stays on "
+"record, marked cancelled; then make a new bill for what was done."
 msgstr ""
 
 msgid "Cancel this admission"
@@ -1528,6 +1541,9 @@ msgstr ""
 msgid "Give ours a new code"
 msgstr ""
 
+msgid "Given back"
+msgstr ""
+
 msgid "Given by your VSHMS provider."
 msgstr ""
 
@@ -1788,11 +1804,6 @@ msgid ""
 "hospital password."
 msgstr ""
 
-msgid ""
-"It is stored on this computer. A saved bill cannot be edited; if it is "
-"wrong, void it and issue a new one."
-msgstr ""
-
 msgid "It was written while these questions were open, so it was left as it is."
 msgstr ""
 
@@ -1975,6 +1986,9 @@ msgid "Make the final bill first"
 msgstr ""
 
 msgid "Make the final bill? This locks the stay."
+msgstr ""
+
+msgid "Make the new bill"
 msgstr ""
 
 msgid "Makes bills and refunds"
@@ -3885,6 +3899,9 @@ msgid ""
 msgstr ""
 
 msgid "This adds the remaining bed days and locks the stay."
+msgstr ""
+
+msgid "This bill is cancelled"
 msgstr ""
 
 msgid "This computer"

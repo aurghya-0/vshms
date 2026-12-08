@@ -1,22 +1,41 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
+{% from "stock/_macros.html" import flash %}
+{% from "partials/_dialog.html" import dialog_form with context %}
 {% set nav = "billing" %}
 {% block title %}{{ _('Bill') }} {{ invoice.number }}{% endblock %}
 {% block back %}/{% endblock %}
+{% block keys %}
+{{ key('Alt+P', _('Print bill (A4)'), href='/billing/bills/' ~ invoice.sequence ~ '/print', primary=True) }}
+{% if not invoice.cancelled and 'billing.refund' in user.permissions %}{{ key('Alt+X', _('Cancel this bill'), click="openDialog('cancel')") }}{% endif %}
+{% endblock %}
 
 {% block content %}
 <div class="page-head">
-  <h1>{{ _('Bill') }} {{ invoice.number }}</h1>
+  <h1>{{ _('Bill') }} {{ invoice.number }}{% if invoice.cancelled %} <span class="badge badge--danger">{{ _('Cancelled') }}</span>{% endif %}</h1>
   <p>{{ invoice.created_at|dmy }}, {{ invoice.created_at|hm }}</p>
 </div>
 
+{{ flash(done, problem) }}
+{% if invoice.cancelled %}
+<div class="notice notice--danger" role="status" style="margin-bottom: 20px">
+  {{ icon('alert') }}
+  <div class="notice__body">
+    <strong>{{ _('This bill is cancelled') }}</strong>
+    <span>{{ _('Reason') }}: {{ invoice.cancel_reason }}. {{ _('Any money paid on it is counted as given back.') }}</span>
+    {% if 'billing.create' in user.permissions %}<a class="btn btn--sm" style="margin-top: 6px; align-self: flex-start" href="/billing/new?uhid={{ patient.uhid|urlencode }}{% if invoice.token %}&amp;token={{ invoice.token|urlencode }}{% endif %}">{{ _('Make the new bill') }}</a>{% endif %}
+  </div>
+</div>
+{% elif not done %}
 <div class="notice notice--ok" role="status" style="margin-bottom: 20px">
   {{ icon('check-circle') }}
   <div class="notice__body">
     <strong>{{ _('Bill saved') }}</strong>
-    <span>{{ _('It is stored on this computer. A saved bill cannot be edited; if it is wrong, void it and issue a new one.') }}</span>
+    <span>{{ _('A saved bill cannot be edited. If it is wrong, cancel it and make a new bill.') }}</span>
   </div>
 </div>
+{% endif %}
 
 <div class="bill">
   <div>
@@ -69,7 +88,9 @@
     </dl>
     <div style="display: flex; justify-content: space-between; align-items: center">
       <span class="muted">{{ _('Balance') }}</span>
-      {% if invoice.balance == 0 %}
+      {% if invoice.cancelled %}
+        <span class="badge badge--danger">{{ _('Given back') }} ₹{{ invoice.received|inr }}</span>
+      {% elif invoice.balance == 0 %}
         <span class="badge badge--ok">{{ icon('check') }}{{ _('Paid in full') }}</span>
       {% else %}
         <span class="badge badge--warn">{{ icon('alert') }}{{ _('Balance due') }} ₹{{ invoice.balance|inr }}</span>
@@ -86,4 +107,9 @@
     <a class="btn btn--ghost" href="/billing/new">{{ _('Bill another patient') }}</a>
   </aside>
 </div>
+{% if not invoice.cancelled and 'billing.refund' in user.permissions %}
+{% call dialog_form('cancel', _('Cancel this bill'), '/billing/bills/' ~ invoice.sequence ~ '/cancel', ask=_('Cancel the whole bill? Any money paid is given back. The bill stays on record, marked cancelled; then make a new bill for what was done.'), ok=_('Cancel the bill')) %}
+  <div class="field"><label for="reason">{{ _('Why') }} <span class="req">*</span></label><input id="reason" class="input" name="reason" autocomplete="off"></div>
+{% endcall %}
+{% endif %}
 {% endblock %}
