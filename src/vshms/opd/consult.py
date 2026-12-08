@@ -12,10 +12,11 @@ from datetime import date, datetime
 from decimal import Decimal
 from fractions import Fraction
 
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session
 
 from vshms.admin.models import Practitioner
+from vshms.billing.models import Invoice, InvoiceVoid
 from vshms.core import audit
 from vshms.core.clock import INDIA
 from vshms.opd.models import Consult, QueueToken, RxLine, Status, Triage
@@ -195,8 +196,18 @@ def sign(
                     given=given, version=1, supersedes=None, reason="", actor_id=actor_id,
                     now=now)  # fmt: skip
     if token.status in (Status.WAITING.value, Status.WITH_DOCTOR.value):
-        token.status = Status.TO_BILLING.value  # the queue moves on: the patient goes to billing
+        # The queue moves on: to billing, or straight to done when the visit was paid for
+        # before the doctor saw the patient (many OPDs take the fee first).
+        token.status = Status.DONE.value if _billed(session, token.id) else Status.TO_BILLING.value
     return signed
+
+
+def _billed(session: Session, token_id: str) -> bool:
+    """A bill not cancelled was saved for this token."""
+    voided = exists().where(InvoiceVoid.invoice_id == Invoice.id)
+    return (
+        session.scalar(select(Invoice.id).where(Invoice.token_id == token_id, ~voided)) is not None
+    )
 
 
 def amend(

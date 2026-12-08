@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_ui.html" import status_badge %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Doctor’s queue') }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Doctor’s queue') }}{% if chosen %}: {{ chosen.full_name }}{% endif %}</h1>
+  <p>{{ _('Today’s patients for this doctor. Call the next one in, write the consultation and sign it; the patient then goes to billing.') }}</p>
+</div>
+{{ flash(done, '') }}
+{% if doctors|length > 1 %}
+<div class="tabs" role="tablist" aria-label="{{ _('Choose the doctor') }}" style="margin-bottom: 12px">
+  {% for d in doctors %}<a class="tab" role="tab" href="/doctor?doctor={{ d.id }}" aria-selected="{{ 'true' if chosen and d.id == chosen.id else 'false' }}">{{ d.full_name }}</a>{% endfor %}
+</div>
+{% endif %}
+
+{% if chosen and own and own.id != chosen.id %}<p class="hint" style="margin-bottom: 12px">{{ _('You are writing for another doctor. The consultation is saved in their name, and you as the person who typed it.') }}</p>{% endif %}
+
+{% if rows %}
+<div class="table-wrap">
+  <table class="table queue">
+    <thead><tr>
+      <th scope="col">{{ _('Token') }}</th><th scope="col">{{ _('Patient') }}</th>
+      <th scope="col">{{ _('Status') }}</th><th scope="col" class="num">{{ _('Wait') }}</th>
+      <th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td class="token">{{ row.token }}</td>
+        <td>
+          <div class="cell-name"><b>{{ row.patient.name }}</b><span>{{ row.patient.age_label }} · {{ row.patient.sex }} · {{ row.patient.uhid }}</span></div>
+          {% if row.patient.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ row.patient.allergy }}</span>{% endif %}
+          {% if row.vitals %}<span class="hint" style="display: block; margin-top: 4px">{{ row.vitals }}</span>{% endif %}
+        </td>
+        <td>{{ status_badge(row.status) }}</td>
+        <td class="num">{% if row.status.value == 'waiting' %}{{ row.waiting_minutes }} {{ _('min') }}{% else %}<span class="faint" aria-label="{{ _('not applicable') }}">–</span>{% endif %}</td>
+        <td class="actions">
+          {% if row.status.value == 'waiting' %}
+          <form method="post" action="/doctor/visits/{{ row.token_id }}/call" class="row-form"><button class="btn btn--sm btn--primary" type="submit">{{ icon('arrow-right') }}{{ _('Call in') }}</button></form>
+          {% elif row.status.value == 'with_doctor' %}
+          <a class="btn btn--sm btn--primary" href="/doctor/visits/{{ row.token_id }}">{{ icon('clipboard') }}{{ _('Write consultation') }}</a>
+          {% else %}
+          <a class="btn btn--sm" href="/doctor/visits/{{ row.token_id }}">{{ icon('clipboard') }}{{ _('See consultation') }}</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif chosen %}
+<p class="empty">{{ _('No patients for this doctor today yet. Reception issues the tokens.') }}</p>
+{% else %}
+<p class="empty">{{ _('No doctors are set up. An administrator adds them under Doctors.') }}</p>
+{% endif %}
+{% endblock %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:17+0530\n"
+"POT-Creation-Date: 2026-12-08 12:50+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -162,6 +162,9 @@ msgid "About the hospital"
 msgstr ""
 
 msgid "About this computer"
+msgstr ""
+
+msgid "About this patient"
 msgstr ""
 
 msgid "Absconded"
@@ -324,6 +327,9 @@ msgid "Admitted on"
 msgstr ""
 
 msgid "Admitted to"
+msgstr ""
+
+msgid "Advice"
 msgstr ""
 
 msgid "Against purchase order"
@@ -620,6 +626,9 @@ msgstr ""
 msgid "Branch"
 msgstr ""
 
+msgid "Brand"
+msgstr ""
+
 msgid "Breathing"
 msgstr ""
 
@@ -644,6 +653,9 @@ msgstr ""
 msgid ""
 "Calendar days: the discharge day counts only if the patient leaves after "
 "the cut-off hour"
+msgstr ""
+
+msgid "Call in"
 msgstr ""
 
 msgid "Can be changed for one admission when the patient is admitted."
@@ -764,6 +776,9 @@ msgstr ""
 msgid "Charts"
 msgstr ""
 
+msgid "Check the allergy before signing"
+msgstr ""
+
 msgid "Check the bed days to be added"
 msgstr ""
 
@@ -807,6 +822,9 @@ msgid "Choose one of the languages in the list."
 msgstr ""
 
 msgid "Choose the bed"
+msgstr ""
+
+msgid "Choose the doctor"
 msgstr ""
 
 msgid ""
@@ -912,6 +930,9 @@ msgstr ""
 msgid "Coming later"
 msgstr ""
 
+msgid "Complaints"
+msgstr ""
+
 msgid "Composition missing"
 msgstr ""
 
@@ -946,6 +967,9 @@ msgid "Consciousness (ACVPU)"
 msgstr ""
 
 msgid "Consent not taken"
+msgstr ""
+
+msgid "Consultation"
 msgstr ""
 
 msgid "Continue"
@@ -1068,6 +1092,9 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+msgid "Diagnosis"
+msgstr ""
+
 msgid "Diagnosis, history, what has been done"
 msgstr ""
 
@@ -1151,6 +1178,9 @@ msgstr ""
 msgid "Doctor’s name"
 msgstr ""
 
+msgid "Doctor’s queue"
+msgstr ""
+
 msgid "Done"
 msgstr ""
 
@@ -1214,6 +1244,9 @@ msgid "Earlier OPD and IPD bills, newest first. Open one to see or reprint it."
 msgstr ""
 
 msgid "Earlier closings of this day"
+msgstr ""
+
+msgid "Earlier visits"
 msgstr ""
 
 msgid "Earliest-expiring batches are used first."
@@ -1404,6 +1437,9 @@ msgstr ""
 msgid "Find this patient"
 msgstr ""
 
+msgid "Findings"
+msgstr ""
+
 msgid "First bed number"
 msgstr ""
 
@@ -1411,6 +1447,9 @@ msgid "First sign-in on this computer"
 msgstr ""
 
 msgid "First start"
+msgstr ""
+
+msgid "First visit with a consultation in VSHMS"
 msgstr ""
 
 msgid "First visits"
@@ -1429,6 +1468,9 @@ msgid ""
 "Fix these rows in the file and import the whole file again: the rows "
 "already imported are refused as repeats, so only the fixed rows are "
 "added."
+msgstr ""
+
+msgid "Follow-up on"
 msgstr ""
 
 msgid "For"
@@ -1498,6 +1540,9 @@ msgid "Free packs"
 msgstr ""
 
 msgid "Free packs of"
+msgstr ""
+
+msgid "Frequent:"
 msgstr ""
 
 msgid "From"
@@ -1575,6 +1620,12 @@ msgid "Generic composition"
 msgstr ""
 
 msgid "Generic name and strength, like amoxicillin 500"
+msgstr ""
+
+msgid ""
+"Generic name first; the brand is optional. Dose as shorthand, like 1-0-1 "
+"x5d AF, or BD x3d, or SOS. The quantity is worked out from the dose when "
+"left empty."
 msgstr ""
 
 msgid "Give handover"
@@ -2088,6 +2139,9 @@ msgstr ""
 msgid "Medicine"
 msgstr ""
 
+msgid "Medicine (generic)"
+msgstr ""
+
 msgid "Medicine list"
 msgstr ""
 
@@ -2365,7 +2419,13 @@ msgstr ""
 msgid "No deposits yet."
 msgstr ""
 
+msgid "No diagnosis written"
+msgstr ""
+
 msgid "No doctor named"
+msgstr ""
+
+msgid "No doctors are set up. An administrator adds them under Doctors."
 msgstr ""
 
 msgid "No doctors yet"
@@ -2437,6 +2497,9 @@ msgstr ""
 msgid "No patient matches"
 msgstr ""
 
+msgid "No patients for this doctor today yet. Reception issues the tokens."
+msgstr ""
+
 msgid "No patients in"
 msgstr ""
 
@@ -2490,6 +2553,9 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+msgid "None recorded"
+msgstr ""
+
 msgid "Normal size"
 msgstr ""
 
@@ -2539,6 +2605,9 @@ msgid "Not synced"
 msgstr ""
 
 msgid "Not synced yet"
+msgstr ""
+
+msgid "Not taken"
 msgstr ""
 
 msgid "Not taking patients"
@@ -3470,6 +3539,9 @@ msgstr ""
 msgid "See a printed report"
 msgstr ""
 
+msgid "See consultation"
+msgstr ""
+
 msgid "See the stock"
 msgstr ""
 
@@ -3582,6 +3654,12 @@ msgstr ""
 msgid "Showing the first"
 msgstr ""
 
+msgid "Sign"
+msgstr ""
+
+msgid "Sign anyway"
+msgstr ""
+
 msgid "Sign in"
 msgstr ""
 
@@ -3594,6 +3672,14 @@ msgid "Sign in with your password"
 msgstr ""
 
 msgid "Sign out"
+msgstr ""
+
+msgid "Signed"
+msgstr ""
+
+msgid ""
+"Signing sends the patient to billing. A change after signing is saved as "
+"a new version."
 msgstr ""
 
 msgid "Signs in"
@@ -3947,6 +4033,11 @@ msgid ""
 " matched before the name."
 msgstr ""
 
+msgid ""
+"The match is on the words written; it cannot know drug classes. Change "
+"the medicine, or sign if it is safe."
+msgstr ""
+
 msgid "The medicine catalogue is still loading. Try again in a few seconds."
 msgstr ""
 
@@ -4022,6 +4113,9 @@ msgstr ""
 msgid ""
 "Their consent is not recorded yet: reception records it at each patient's"
 " next visit."
+msgstr ""
+
+msgid "These medicines match an allergy on the patient’s record:"
 msgstr ""
 
 msgid ""
@@ -4141,6 +4235,11 @@ msgid "Today"
 msgstr ""
 
 msgid "Today at a glance"
+msgstr ""
+
+msgid ""
+"Today’s patients for this doctor. Call the next one in, write the "
+"consultation and sign it; the patient then goes to billing."
 msgstr ""
 
 msgid "Token"
@@ -4305,6 +4404,9 @@ msgstr ""
 msgid "Value at cost, before GST, where the cost was entered."
 msgstr ""
 
+msgid "Version"
+msgstr ""
+
 msgid "View"
 msgstr ""
 
@@ -4327,6 +4429,9 @@ msgid "Vitals again"
 msgstr ""
 
 msgid "Vitals chart"
+msgstr ""
+
+msgid "Vitals today"
 msgstr ""
 
 msgid "Void line"
@@ -4492,6 +4597,9 @@ msgstr ""
 msgid "Works offline"
 msgstr ""
 
+msgid "Write consultation"
+msgstr ""
+
 msgid "Write note"
 msgstr ""
 
@@ -4508,6 +4616,11 @@ msgid "Yes"
 msgstr ""
 
 msgid "Yesterday"
+msgstr ""
+
+msgid ""
+"You are writing for another doctor. The consultation is saved in their "
+"name, and you as the person who typed it."
 msgstr ""
 
 msgid "You cannot do this"
