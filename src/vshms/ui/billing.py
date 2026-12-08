@@ -31,8 +31,11 @@ def parse_money(raw: str, default: Decimal = Decimal(0)) -> Decimal:
     return value.quantize(TWO_PLACES, rounding=ROUND_HALF_UP)
 
 
-def build_lines(store: Reception, items: list[tuple[str, int]]) -> list[BillLine]:
-    """Turn (service id, quantity) pairs into priced lines; repeats merge, unknowns drop."""
+def build_lines(
+    store: Reception, items: list[tuple[str, int]], free: frozenset[str] = frozenset()
+) -> list[BillLine]:
+    """Turn (service id, quantity) pairs into priced lines; repeats merge, unknowns drop.
+    Services in ``free`` are charged at nothing (a free revisit's consultation)."""
     merged: dict[str, int] = {}
     for service_id, qty in items:
         merged[service_id] = min(MAX_QTY, merged.get(service_id, 0) + max(qty, 0))
@@ -41,14 +44,16 @@ def build_lines(store: Reception, items: list[tuple[str, int]]) -> list[BillLine
         service = store.service(service_id)
         if service is None or qty < 1:
             continue
+        rate = Decimal(0) if service_id in free else service.rate
         lines.append(
             BillLine(
                 service_id=service.service_id,
                 name=service.name,
                 department=service.department,
                 qty=qty,
-                rate=service.rate,
-                amount=(service.rate * qty).quantize(TWO_PLACES, rounding=ROUND_HALF_UP),
+                rate=rate,
+                amount=(rate * qty).quantize(TWO_PLACES, rounding=ROUND_HALF_UP),
+                free=service_id in free,
             )
         )
     return lines

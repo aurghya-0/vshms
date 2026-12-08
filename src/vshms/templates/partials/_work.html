@@ -86,6 +86,8 @@
             <div class="cell-name"><b>{{ row.patient.name }}</b><span>{{ row.patient.age_label }} · {{ row.patient.sex }} · {{ row.patient.uhid }}</span></div>
             {% if row.patient.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ row.patient.allergy }}</span>{% endif %}
             {% if row.patient.consent_needed %}<a class="badge badge--warn" style="margin-top: 4px" href="/patients/{{ row.patient.uhid }}">{{ icon('info') }}{{ _('Consent not taken') }}</a>{% endif %}
+            {% if row.asked_back_on %}<span class="badge" style="margin-top: 4px">{{ icon('undo') }}{{ _('Follow-up') }} · {{ _('asked for') }} {{ row.asked_back_on|dmy }}</span>{% endif %}
+            {% if row.free_revisit %}<span class="badge badge--ok" style="margin-top: 4px">{{ icon('check') }}{{ _('Free revisit') }}</span>{% endif %}
             {% if row.vitals %}<span class="hint" style="display: block; margin-top: 4px">{{ row.vitals }}</span>{% endif %}
           </td>
           <td class="c-doc">{{ row.doctor }}</td>

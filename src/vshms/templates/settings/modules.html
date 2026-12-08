@@ -102,4 +102,16 @@
     <div class="doc-foot"><span></span><button class="btn btn--primary" type="submit">{{ _('Save') }}</button></div>
   </section>
 </form>
+{% if 'opd' in on %}
+<form method="post" action="/settings/modules/revisit" style="margin-top: 12px">
+  <section class="panel" aria-labelledby="revisit-title">
+    <div class="panel__head"><h2 id="revisit-title">{{ _('Free revisits') }}</h2></div>
+    <div class="form-grid" style="padding: 12px 16px">
+      <p class="hint c12">{{ _('A patient who comes back to the same doctor within this many days of a paid consultation is not charged the consultation fee. The bill still records the visit. 0 charges every visit.') }}</p>
+      <div class="field c4"><label for="free_days">{{ _('Free for (days)') }}</label><input id="free_days" class="input input--num" name="free_days" inputmode="numeric" value="{{ free_days }}" autocomplete="off" maxlength="2"></div>
+    </div>
+    <div class="doc-foot"><span></span><button class="btn btn--primary" type="submit">{{ _('Save') }}</button></div>
+  </section>
+</form>
+{% endif %}
 {% endblock %}

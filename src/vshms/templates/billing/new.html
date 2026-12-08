@@ -33,6 +33,7 @@
     <span>{{ patient.category }} · {{ _('Self pay') }}</span>
     {% if patient.allergy %}<span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ patient.allergy }}</span>{% endif %}
     {% if token %}<span class="badge">{{ _('Token') }} {{ token }}</span>{% endif %}
+    {% if free_revisit %}<span class="badge badge--ok">{{ icon('check') }}{{ _('Free revisit') }}: {{ _('paid consultation on') }} {{ free_revisit.paid_on|dmy }}, {{ _('free until') }} {{ free_revisit.until|dmy }}</span>{% endif %}
   </div>
 
   <div class="bill">

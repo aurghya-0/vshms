@@ -55,6 +55,9 @@ def get_service(session: Session, code: str) -> ServiceRate | None:
     ).first()
 
 
+FREE_NOTE = " (free revisit)"  # added to the name of a service charged at nothing
+
+
 @dataclass(frozen=True)
 class BillRequest:
     patient_id: str
@@ -66,6 +69,9 @@ class BillRequest:
     doctor_name: str = ""
     billed_by_id: str = ""
     billed_by_name: str = ""
+    # Services charged at nothing on this bill: the consultation on a free revisit, decided by
+    # the caller from the hospital's rule (vshms.opd.revisit), never from the form.
+    free_codes: frozenset[str] = frozenset()
 
 
 def create_invoice(
@@ -78,14 +84,15 @@ def create_invoice(
     merged: dict[str, int] = {}
     for code, qty in request.items:
         merged[code] = min(MAX_QTY, merged.get(code, 0) + max(qty, 0))
-    priced: list[tuple[ServiceRate, int]] = []
+    priced: list[tuple[ServiceRate, int, int, bool]] = []  # service, rate, quantity, free
     for code, qty in merged.items():
         service = get_service(session, code)
         if service is not None and qty >= 1:
-            priced.append((service, qty))
+            free = code in request.free_codes
+            priced.append((service, 0 if free else service.rate_paise, qty, free))
     if not priced:
         raise BillingError("Add at least one service before saving the bill.")
-    subtotal = sum(s.rate_paise * q for s, q in priced)
+    subtotal = sum(rate * q for _, rate, q, _ in priced)
     discount = min(max(request.discount_paise, 0), subtotal)
     net = subtotal - discount
     received = net if request.received_paise is None else request.received_paise
@@ -106,12 +113,12 @@ def create_invoice(
     )
     session.add(invoice)
     session.flush()
-    for service, qty in priced:
+    for service, rate, qty, free in priced:
         session.add(
             InvoiceLine(
-                invoice_id=invoice.id, service_code=service.code, name=service.name,
-                department=service.department, qty=qty, rate_paise=service.rate_paise,
-                amount_paise=service.rate_paise * qty,
+                invoice_id=invoice.id, service_code=service.code,
+                name=f"{service.name}{FREE_NOTE if free else ''}"[:120],
+                department=service.department, qty=qty, rate_paise=rate, amount_paise=rate * qty,
             )
         )  # fmt: skip
     if received > 0:

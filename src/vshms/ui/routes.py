@@ -27,6 +27,7 @@ from vshms.core.permissions import Principal
 from vshms.db import get_session
 from vshms.i18n import LANGUAGES, request_language, t
 from vshms.masters.loader import lookup_pin
+from vshms.opd import revisit
 from vshms.opd.reception import (
     CATEGORIES,
     BillLine,
@@ -137,6 +138,7 @@ def home_context(store: Reception, doctor: str = "", query: str = "") -> dict[st
         "shared": shared_mobile(results),
         "query_is_number": bool(query) and all(c.isdigit() or c == " " for c in query),
         "collected": store.collected_today(),
+        "due_back": store.due_back(),
     }
 
 
@@ -421,7 +423,10 @@ def bill_context(
     except ValueError:
         discount = Decimal(0)
         errors.messages["discount"] = "Enter the discount as an amount."
-    lines: list[BillLine] = billing.build_lines(store, items)
+    free = store.free_revisit(patient.uhid, token)
+    lines: list[BillLine] = billing.build_lines(
+        store, items, frozenset({revisit.CONSULT_CODE}) if free else frozenset()
+    )
     sums = billing.totals(lines, discount)
     try:
         received = billing.parse_money(received_raw, default=sums.net)
@@ -443,6 +448,7 @@ def bill_context(
         "errors": errors,
         "invoice_number": store.next_invoice_number(),
         "token": token,
+        "free_revisit": free,
     }
 
 

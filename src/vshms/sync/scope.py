@@ -41,6 +41,7 @@ SCOPE: dict[str, str] = {
     "billing_day_closing": HOSPITAL,  # a manager anywhere sees every computer's closing
     "print_style": HOSPITAL,  # header colour and report style on printouts
     "upi_payee": HOSPITAL,  # the UPI ID for the payment QR on bills
+    "opd_revisit_policy": HOSPITAL,  # days a revisit to the same doctor is free
     "billing_closing_policy": HOSPITAL,  # when the day ends, and manual or automatic closing
     # IPD bills from the tariff card (no wards or beds)
     "tariff_room": HOSPITAL,

@@ -8,6 +8,7 @@ from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, Unique
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vshms.core.append_only import append_only
+from vshms.core.ids import fixed_id
 from vshms.core.sync_base import SyncBase
 from vshms.db import Base
 
@@ -108,3 +109,15 @@ class RxLine(SyncBase, Base):
     food: Mapped[str] = mapped_column(String(2), default="")
     quantity: Mapped[int | None] = mapped_column(Integer)
     instructions: Mapped[str] = mapped_column(Text, default="")
+
+
+REVISIT_POLICY_ID = fixed_id("opd_revisit_policy")  # one row, the same id on every computer
+
+
+class RevisitPolicy(SyncBase, Base):
+    """How many days after a paid consultation a revisit to the same doctor is free (owner's
+    decision, 08-12-2026; vshms.opd.revisit). 0: never free. Set by an administrator."""
+
+    __tablename__ = "opd_revisit_policy"
+
+    free_days: Mapped[int] = mapped_column(Integer, default=0, server_default="0")

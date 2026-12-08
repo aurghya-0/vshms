@@ -12,6 +12,7 @@ from vshms.api.deps import DbSession, ModuleOff, Now, enabled_for
 from vshms.billing import closing
 from vshms.core import modules
 from vshms.core.permissions import Principal
+from vshms.opd import revisit
 from vshms.ui import formparse
 from vshms.ui.access import require_ui
 
@@ -48,7 +49,7 @@ def modules_page(
             "registry": modules.REGISTRY, "by_code": modules.BY_CODE, "on": on, "done": done,
             "presets": modules.PRESETS, "closing": closing.policy(db),
             "style": print_style.current(db), "colours": print_style.COLOURS,
-            "upi": upi.current(db),
+            "upi": upi.current(db), "free_days": revisit.free_days(db),
             "accent": request.app.state.settings.hospital_accent,
             "day_ends_choices": DAY_ENDS_CHOICES, "problem": problem, "nav": "settings",
         },
@@ -101,6 +102,22 @@ async def upi_save(request: Request, db: DbSession, user: Manager, now: Now) -> 
                       actor_id=user.user_id, now=now)  # fmt: skip
         db.commit()
     except upi.UpiError as error:
+        db.rollback()
+        return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
+    return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
+
+
+@router.post("/settings/modules/revisit")
+async def revisit_save(request: Request, db: DbSession, user: Manager, now: Now) -> Response:
+    """How many days a revisit to the same doctor is free (vshms.opd.revisit); 0 turns it off."""
+    form = await request.form()
+    raw = formparse.text(form, "free_days") or "0"
+    try:
+        if not raw.isdigit():
+            raise revisit.RevisitError("Type the number of days, or 0.")
+        revisit.set_free_days(db, int(raw), actor_id=user.user_id, now=now)
+        db.commit()
+    except revisit.RevisitError as error:
         db.rollback()
         return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
     return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
