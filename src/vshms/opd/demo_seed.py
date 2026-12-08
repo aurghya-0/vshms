@@ -90,6 +90,7 @@ def seed(session: Session, now: datetime, site_code: str = "KM", device_code: st
             uhid=f"{prefix}-{number:06d}", name=name, sex=sex, age_value=age, age_unit=unit,
             age_recorded_on=today, mobile=mobile, guardian_relation=relation,
             guardian_name=guardian, allergy=allergy, registered_on=today - timedelta(days=ago),
+            consent_at=(now - timedelta(days=ago)).astimezone(UTC),  # registered at the desk
         )  # fmt: skip
         session.add(patient)
         by_number[number] = patient

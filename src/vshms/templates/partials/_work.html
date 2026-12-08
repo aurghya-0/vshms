@@ -22,6 +22,7 @@
             <td>
               <div class="cell-name"><b><a href="/patients/{{ p.uhid }}">{{ p.name }}</a></b><span>{{ p.age_label }} · {{ p.sex }}{% if p.guardian %} · {{ p.guardian }}{% endif %}</span></div>
               {% if p.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ p.allergy }}</span>{% endif %}
+              {% if p.consent_needed %}<a class="badge badge--warn" style="margin-top: 4px" href="/patients/{{ p.uhid }}">{{ icon('info') }}{{ _('Consent not taken') }}</a>{% endif %}
             </td>
             <td><div class="cell-name"><b>{{ p.uhid }}</b><span>{{ p.mobile }}</span></div></td>
             <td class="nowrap">{{ p.last_visit|dmy }}</td>
@@ -84,6 +85,7 @@
           <td class="c-pat">
             <div class="cell-name"><b>{{ row.patient.name }}</b><span>{{ row.patient.age_label }} · {{ row.patient.sex }} · {{ row.patient.uhid }}</span></div>
             {% if row.patient.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ row.patient.allergy }}</span>{% endif %}
+            {% if row.patient.consent_needed %}<a class="badge badge--warn" style="margin-top: 4px" href="/patients/{{ row.patient.uhid }}">{{ icon('info') }}{{ _('Consent not taken') }}</a>{% endif %}
           </td>
           <td class="c-doc">{{ row.doctor }}</td>
           <td class="c-st">{{ status_badge(row.status) }}</td>

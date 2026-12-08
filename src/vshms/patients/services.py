@@ -63,8 +63,11 @@ def register(
     now: datetime,
     today: date,
     actor_id: str = "",
+    consented: bool = True,
+    old_number: str = "",
 ) -> Patient:
-    """Add a patient. Does not commit."""
+    """Add a patient. Does not commit. A patient imported from a list (vshms.patients.importer)
+    comes with ``consented=False`` and the hospital's old number."""
     if data.sex not in SEXES:
         raise PatientError("Choose the sex.")
     if data.category not in CATEGORIES:
@@ -91,8 +94,9 @@ def register(
         state=data.state,
         category=data.category,
         abha=data.abha,
+        old_number=old_number,
         registered_on=today,
-        consent_at=now,
+        consent_at=now if consented else None,
     )
     session.add(patient)
     session.flush()
@@ -101,6 +105,14 @@ def register(
         entity_type="patient", entity_id=patient.id,
     )  # fmt: skip
     return patient
+
+
+def record_consent(session: Session, patient: Patient, *, actor_id: str, now: datetime) -> None:
+    """The patient agreed to the consent notice: for an imported patient, at a later visit."""
+    patient.consent_at = now
+    session.flush()
+    audit.record(session, action="patient.consent_recorded", now=now, actor_id=actor_id,
+                 entity_type="patient", entity_id=patient.id)  # fmt: skip
 
 
 def age_label(patient: Patient, today: date) -> str:
@@ -139,7 +151,8 @@ def search(session: Session, query: str, limit: int = 12) -> list[Patient]:
     if not needle:
         return []
     like = f"%{needle}%"
-    conditions = [func.lower(Patient.name).like(like), func.lower(Patient.uhid).like(like)]
+    conditions = [func.lower(Patient.name).like(like), func.lower(Patient.uhid).like(like),
+                  func.lower(Patient.old_number) == needle]  # fmt: skip
     number = digits(needle)
     if len(number) >= 3:
         conditions.append(Patient.mobile.like(f"%{number}%"))

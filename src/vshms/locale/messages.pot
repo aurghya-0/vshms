@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 10:09+0530\n"
+"POT-Creation-Date: 2026-12-08 10:49+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,6 +38,11 @@ msgstr ""
 msgid ""
 "1 to 3 letters or digits, different on every computer. It is part of "
 "every bill and UHID number made here, so do not change it later."
+msgstr ""
+
+msgid ""
+"10 digits. A +91 or a leading 0 is dropped. Family members may share one "
+"number."
 msgstr ""
 
 msgid "12 means leaving after 12 noon counts the discharge day"
@@ -106,6 +111,12 @@ msgid "A prescription is needed for"
 msgstr ""
 
 msgid "A room charge: on every bill, a rate for each room"
+msgstr ""
+
+msgid ""
+"A row with the same mobile number and name as a patient already in VSHMS "
+"is skipped, so importing the same file twice adds nothing. Aadhaar "
+"numbers are never read."
 msgstr ""
 
 msgid ""
@@ -398,6 +409,9 @@ msgstr ""
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr ""
 
+msgid "Another 10-digit number. Optional."
+msgstr ""
+
 msgid ""
 "Another computer made something with a code this computer had already "
 "used. Give the one made here a new code; the other one is then saved "
@@ -622,6 +636,9 @@ msgid "CANCELLED"
 msgstr ""
 
 msgid "CSV file"
+msgstr ""
+
+msgid "CSV or Excel file"
 msgstr ""
 
 msgid ""
@@ -928,6 +945,9 @@ msgstr ""
 msgid "Consciousness (ACVPU)"
 msgstr ""
 
+msgid "Consent not taken"
+msgstr ""
+
 msgid "Continue"
 msgstr ""
 
@@ -999,6 +1019,11 @@ msgid "Date of admission"
 msgstr ""
 
 msgid "Date of birth"
+msgstr ""
+
+msgid ""
+"Date of birth as 15-08-1990, or an age in years such as 58, or 7 M "
+"(months) or 10 days for a baby."
 msgstr ""
 
 msgid "Date of the move"
@@ -1312,6 +1337,11 @@ msgstr ""
 msgid "Families often share a phone, so this is only a note."
 msgstr ""
 
+msgid ""
+"Father's, husband's or guardian's name, and S/o, D/o, W/o or C/o (C/o if "
+"left empty)."
+msgstr ""
+
 msgid "Father, husband or guardian"
 msgstr ""
 
@@ -1387,6 +1417,12 @@ msgid "First visits"
 msgstr ""
 
 msgid "Fix the highlighted fields and save again."
+msgstr ""
+
+msgid ""
+"Fix these rows in the file and import the whole file again: the patients "
+"already imported are skipped as repeats, so only the fixed rows are "
+"added."
 msgstr ""
 
 msgid ""
@@ -1530,6 +1566,9 @@ msgid "General store"
 msgstr ""
 
 msgid "General ward"
+msgstr ""
+
+msgid "General, BPL, Staff, PM-JAY or TPA / insurance. General if left empty."
 msgstr ""
 
 msgid "Generic composition"
@@ -1705,10 +1744,21 @@ msgstr ""
 msgid "Import opening stock from a CSV file"
 msgstr ""
 
+msgid "Import patients"
+msgstr ""
+
+msgid "Import these patients"
+msgstr ""
+
 msgid "Import these rows"
 msgstr ""
 
 msgid "Imported"
+msgstr ""
+
+msgid ""
+"Imported patients have not given consent in VSHMS yet: their page asks "
+"reception to record it at the next visit."
 msgstr ""
 
 msgid "In"
@@ -1925,6 +1975,11 @@ msgid "Lines without an MRP have no amount."
 msgstr ""
 
 msgid ""
+"Load the hospital's existing patient list from a CSV or Excel file. Each "
+"patient gets a new UHID; the old number is kept and can be searched."
+msgstr ""
+
+msgid ""
 "Load the stock already on your shelves from a CSV file, saved from Excel "
 "or your old software. Medicines not yet in VSHMS are added from the file."
 msgstr ""
@@ -1948,6 +2003,9 @@ msgid "Low–medium"
 msgstr ""
 
 msgid "Low–medium: a 3 in one sign"
+msgstr ""
+
+msgid "M, F or O (Male, Female and Other are understood too)."
 msgstr ""
 
 msgid "MRP"
@@ -2199,6 +2257,9 @@ msgid "New PIN again"
 msgstr ""
 
 msgid "New PIN on this computer"
+msgstr ""
+
+msgid "New UHID"
 msgstr ""
 
 msgid "New UHIDs and bill numbers made here start with these codes."
@@ -2610,6 +2671,9 @@ msgstr ""
 msgid "Offline since %(when)s"
 msgstr ""
 
+msgid "Old number"
+msgstr ""
+
 msgid ""
 "On every bill, at the rate of the patient’s room. Leave a rate blank if "
 "that room has no such charge."
@@ -2640,6 +2704,11 @@ msgstr ""
 msgid ""
 "One row per batch. The first line names the columns. Start from the "
 "sample file:"
+msgstr ""
+
+msgid ""
+"One row per patient. The first line names the columns; in an Excel file, "
+"the first sheet is read. Start from the sample file:"
 msgstr ""
 
 msgid "Online sync"
@@ -2679,6 +2748,9 @@ msgid "Opening stock imported"
 msgstr ""
 
 msgid "Optional"
+msgstr ""
+
+msgid "Optional. The PIN code has 6 digits."
 msgstr ""
 
 msgid "Or describe it"
@@ -2831,7 +2903,13 @@ msgstr ""
 msgid "Patient's belongings handed over"
 msgstr ""
 
+msgid "Patients"
+msgstr ""
+
 msgid "Patients found"
+msgstr ""
+
+msgid "Patients imported"
 msgstr ""
 
 msgid "Pay refund"
@@ -3048,6 +3126,9 @@ msgid "Reception and OPD, the pharmacy and stock. IPD stays as it is."
 msgstr ""
 
 msgid "Recommendation"
+msgstr ""
+
+msgid "Record consent"
 msgstr ""
 
 msgid "Records"
@@ -3523,6 +3604,9 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid "Skipped or refused"
+msgstr ""
+
 msgid ""
 "Skipping writes nothing; these questions come back the next time VSHMS "
 "starts."
@@ -3859,6 +3943,11 @@ msgid ""
 "matched by this name."
 msgstr ""
 
+msgid ""
+"The number the hospital gave the patient before, such as OPD/2019/114. "
+"Kept and searchable."
+msgstr ""
+
 msgid "The original line stays on record."
 msgstr ""
 
@@ -3871,6 +3960,9 @@ msgid ""
 msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
+msgstr ""
+
+msgid "The patient's full name."
 msgstr ""
 
 msgid ""
@@ -3913,6 +4005,11 @@ msgid "The ward sees this reason."
 msgstr ""
 
 msgid "The whole amount"
+msgstr ""
+
+msgid ""
+"Their consent is not recorded yet: reception records it at each patient's"
+" next visit."
 msgstr ""
 
 msgid ""
@@ -3973,6 +4070,11 @@ msgid "This month"
 msgstr ""
 
 msgid "This page has expired"
+msgstr ""
+
+msgid ""
+"This patient was imported from the old patient list. At this visit, tell "
+"them how their data is used and record that they agree."
 msgstr ""
 
 msgid "This screen"
@@ -4354,6 +4456,9 @@ msgstr ""
 msgid "Will be refused"
 msgstr ""
 
+msgid "Will be skipped or refused"
+msgstr ""
+
 msgid "Window"
 msgstr ""
 
@@ -4501,6 +4606,9 @@ msgstr ""
 msgid "given"
 msgstr ""
 
+msgid "given on import"
+msgstr ""
+
 msgid "hours"
 msgstr ""
 
@@ -4585,6 +4693,9 @@ msgid "optional"
 msgstr ""
 
 msgid "optional, before GST"
+msgstr ""
+
+msgid "or"
 msgstr ""
 
 msgid "order"

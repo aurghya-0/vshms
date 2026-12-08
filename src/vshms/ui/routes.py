@@ -597,6 +597,7 @@ def patient_page(
     store: Desk,
     user: Annotated[Principal, Depends(require_ui("patient.view"))],
     uhid: str,
+    done: str = "",
 ) -> Response:
     """One patient: details, OPD visits, bills and admissions. Bills need "billing.view" and
     admissions "ipd.view"; without them those parts are left out."""
@@ -604,7 +605,7 @@ def patient_page(
     if found is None:
         return Response("Patient not found.", status_code=404)
     return render(request, "patients/profile.html", {
-        "p": found, "can": user.permissions,
+        "p": found, "can": user.permissions, "done": t(request, done) if done else "",
         "statuses": {s.value: label for s, label in STATUS_LABELS.items()},
         "local": lambda moment: moment.astimezone(INDIA),
         "modules_on": enabled_for(request),
