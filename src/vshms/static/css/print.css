@@ -18,7 +18,11 @@ body.preview {
   min-height: 100vh;
   background: oklch(90% 0.006 255);
 }
+/* app.css gives the main screens' .toolbar a fixed 40 px height; this bar holds taller controls,
+   so it grows to fit them. */
 .toolbar {
+  height: auto;
+  min-height: 56px;
   position: sticky;
   top: 0;
   z-index: 10;
