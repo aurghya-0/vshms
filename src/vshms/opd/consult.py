@@ -271,7 +271,7 @@ def newer_version(session: Session, consult_id: str) -> Consult | None:
     return session.scalars(select(Consult).where(Consult.supersedes_id == consult_id)).first()
 
 
-def _newest(session: Session, consult: Consult) -> Consult:
+def newest(session: Session, consult: Consult) -> Consult:
     seen = {consult.id}
     while (newer := newer_version(session, consult.id)) is not None and newer.id not in seen:
         seen.add(newer.id)
@@ -285,7 +285,7 @@ def current_for_token(session: Session, token_id: str) -> Consult | None:
         select(Consult).where(Consult.token_id == token_id, Consult.version == 1)
         .order_by(Consult.signed_at)
     ).first()  # fmt: skip
-    return _newest(session, first) if first is not None else None
+    return newest(session, first) if first is not None else None
 
 
 def lines_of(session: Session, consult_id: str) -> list[RxLine]:
@@ -300,7 +300,7 @@ def history(session: Session, patient_id: str, limit: int = 20) -> list[Consult]
         select(Consult).where(Consult.patient_id == patient_id, Consult.version == 1)
         .order_by(Consult.signed_at.desc()).limit(limit)
     ).all()  # fmt: skip
-    return [_newest(session, c) for c in firsts]
+    return [newest(session, c) for c in firsts]
 
 
 def last_prescription(session: Session, patient_id: str) -> list[RxLine]:

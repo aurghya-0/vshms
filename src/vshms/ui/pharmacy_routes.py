@@ -4,7 +4,7 @@ Routes stay thin: read the form, call the pharmacy service, render. Lines live i
 (hidden item ids and quantities) and are re-priced from the database on every change.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Annotated, Any
 from urllib.parse import quote
@@ -17,6 +17,9 @@ from sqlalchemy.orm import Session
 from vshms.api.deps import DbSession, Now, Today, require_module
 from vshms.core.clock import INDIA
 from vshms.core.permissions import Principal
+from vshms.opd import consult as consults
+from vshms.opd.models import RxLine
+from vshms.pharmacy import from_rx
 from vshms.pharmacy import services as ph
 from vshms.stock import queries
 from vshms.stock.errors import StockError
@@ -64,6 +67,8 @@ class Counter:
     values: dict[str, str]
     errors: dict[str, str]
     page_error: str = ""
+    rx: from_rx.Prescription | None = None  # the prescription being filled, if any
+    picks: list[from_rx.Pick] = field(default_factory=list)
 
 
 RX_FIELDS = (
@@ -79,6 +84,7 @@ def build_counter(
     values: dict[str, str],
     store_id: str,
     today: date,
+    rx_id: str = "",
 ) -> Counter:
     stores = pharmacy_stores(db)
     store = next((s for s in stores if s.id == store_id), stores[0] if stores else None)
@@ -90,7 +96,7 @@ def build_counter(
             requests=[ph.DispenseRequest(i, q) for i, q in pairs], today=today,
         )  # fmt: skip
     scheduled = [x.item for x in lines if x.item.schedule != DrugSchedule.NONE]
-    return Counter(
+    counter = Counter(
         on=today,
         stores=stores,
         store=store,
@@ -101,22 +107,57 @@ def build_counter(
         values=values,
         errors={},
     )
+    rx = from_rx.get(db, rx_id) if rx_id else None
+    if rx is not None and store is not None:
+        counter.rx, counter.picks = rx, from_rx.picks(db, rx, store_id=store.id, today=today)
+        filled = {
+            "patient_name": rx.patient.name, "patient_uhid": rx.patient.uhid,
+            "patient_address": rx.patient.address,
+            "prescriber_name": rx.doctor.full_name if rx.doctor else "",
+            "prescriber_reg": rx.prescriber_reg, "prescription_ref": rx.reference,
+        }  # fmt: skip
+        for name, value in filled.items():
+            values[name] = values.get(name) or value
+    return counter
 
 
 def _values(form: Any) -> dict[str, str]:
     return {name: formparse.text(form, name) for name in RX_FIELDS}
 
 
+def _how(line: RxLine) -> str:
+    """How to take a prescribed medicine, in English, for the pharmacist."""
+    return " · ".join(consults.instructions(line, lambda text: text))
+
+
 def _counter_response(request: Request, name: str, counter: Counter, status: int = 200) -> Response:
-    return render(
-        request, name, {"c": counter, "schedule_note": SCHEDULE_NOTE, "nav": "pharmacy"}, status
-    )
+    ctx = {"c": counter, "schedule_note": SCHEDULE_NOTE, "nav": "pharmacy", "how": _how}
+    return render(request, name, ctx, status)
 
 
 @router.get("/pharmacy", response_class=HTMLResponse)
-def counter_page(request: Request, db: DbSession, _: Dispenser, today: Today) -> Response:
-    counter = build_counter(db, [], [], {n: "" for n in RX_FIELDS}, "", today)
+def counter_page(
+    request: Request, db: DbSession, _: Dispenser, today: Today, rx: str = ""
+) -> Response:
+    """The counter; ``?rx=<consultation id>`` fills it from that signed prescription."""
+    blank = {n: "" for n in RX_FIELDS}
+    counter = build_counter(db, [], [], blank, "", today, rx)
+    if rx and counter.rx is None and counter.store is not None:
+        return Response("Prescription not found.", status_code=404)
+    if counter.picks:
+        chosen = [p for p in counter.picks if p.item is not None]
+        counter = build_counter(
+            db, [p.item.id for p in chosen if p.item], [str(p.quantity) for p in chosen], blank,
+            "", today, rx,
+        )  # fmt: skip
     return _counter_response(request, "pharmacy/counter.html", counter)
+
+
+@router.get("/pharmacy/prescriptions", response_class=HTMLResponse)
+def prescriptions_page(request: Request, db: DbSession, _: Dispenser, today: Today) -> Response:
+    """Today's signed OPD prescriptions, to fill a sale from one (docs/OPD.md part 5)."""
+    ctx = {"rows": from_rx.signed_on(db, today), "today": today, "nav": "prescriptions"}
+    return render(request, "pharmacy/prescriptions.html", ctx)
 
 
 @router.get("/pharmacy/items", response_class=HTMLResponse)
@@ -174,7 +215,8 @@ async def update_lines(
     if add:
         ids.append(add)
         qty.append("1")
-    counter = build_counter(db, ids, qty, _values(form), formparse.text(form, "store"), today)
+    counter = build_counter(db, ids, qty, _values(form), formparse.text(form, "store"), today,
+                            formparse.text(form, "rx"))  # fmt: skip
     return _counter_response(request, "pharmacy/_body.html", counter)
 
 
@@ -186,7 +228,7 @@ async def dispense(
     values = _values(form)
     counter = build_counter(
         db, formparse.column(form, "iid"), formparse.column(form, "qty"), values,
-        formparse.text(form, "store"), today,
+        formparse.text(form, "store"), today, formparse.text(form, "rx"),
     )  # fmt: skip
     if counter.store is None or not counter.lines:
         counter.page_error = "Add at least one medicine before dispensing."
@@ -209,12 +251,15 @@ async def dispense(
             second_signer_id=values["second_signer"],
             may_dispense_scheduled="pharmacy.dispense_scheduled" in user.permissions,
         )  # fmt: skip
+        if counter.rx is not None:
+            from_rx.mark_given(db, counter.rx, dispense_id=sale.dispense_id,
+                               actor_id=user.user_id, now=now)  # fmt: skip
         db.commit()
     except StockError as error:
         db.rollback()
         counter = build_counter(
             db, formparse.column(form, "iid"), formparse.column(form, "qty"), values,
-            formparse.text(form, "store"), today,
+            formparse.text(form, "store"), today, formparse.text(form, "rx"),
         )  # fmt: skip
         counter.page_error = str(error)
         return _counter_response(request, "pharmacy/counter.html", counter, 422)
@@ -244,6 +289,7 @@ def sale_page(
             "returned": returned,
             "problem": problem,
             "when": lines[0].when.astimezone(INDIA),
+            "rx": from_rx.for_sale(db, dispense_id),
             "nav": "pharmacy",
         },
     )
