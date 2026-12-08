@@ -9,7 +9,7 @@ for a confirmation once: a warning for the doctor, never a block. Routes stay th
 are in vshms.opd.consult.
 """
 
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
@@ -25,7 +25,7 @@ from vshms.i18n import t
 from vshms.masters import catalogue
 from vshms.nursing import vitals
 from vshms.opd import consult, services
-from vshms.opd.models import QueueToken
+from vshms.opd.models import QueueToken, RxLine
 from vshms.opd.reception import vitals_line
 from vshms.patients.models import Patient as PatientRow
 from vshms.stock import services as stock
@@ -92,34 +92,74 @@ def call_in(db: DbSession, user: Doctor, now: Now, token_id: str) -> Response:
 
 
 def _visit_page(
-    request: Request, db: DbSession, store: Desk, token: QueueToken, *,
+    request: Request, db: DbSession, store: Desk, token: QueueToken, *, changing: bool = False,
     values: dict[str, str] | None = None, lines: list[dict[str, str]] | None = None,
     problem: str = "", allergy_hits: list[str] | None = None, status_code: int = 200,
 ) -> Response:  # fmt: skip
+    """The visit: the form while unsigned or being changed, else what was signed."""
     row = db.get(PatientRow, token.patient_id)
     patient = store.get(row.uhid) if row is not None else None
     doctor = db.get(Practitioner, token.practitioner_id)
     signed = consult.current_for_token(db, token.id)
     blank = {key: "" for key in LINE_FIELDS}
     earlier = [c for c in consult.history(db, token.patient_id, limit=6) if c.token_id != token.id]
+    rows = lines or [dict(blank) for _ in range(BLANK_ROWS)]
+    if len(rows) < BLANK_ROWS:
+        rows += [dict(blank) for _ in range(BLANK_ROWS - len(rows))]
     return render(request, "opd/visit.html", {
         "token": token, "patient": patient, "doctor": doctor, "signed": signed,
-        "signed_lines": consult.lines_of(db, signed.id) if signed else [],
+        "changing": changing, "signed_lines": consult.lines_of(db, signed.id) if signed else [],
         "vitals": vitals_line(consult.latest_triage(db, token.id), vitals.temp_unit(db)),
         "earlier": [(c, consult.lines_of(db, c.id)) for c in earlier[:5]],
+        "can_repeat": not signed and bool(consult.last_prescription(db, token.patient_id)),
         "favourites": consult.favourite_diagnoses(db, token.practitioner_id),
-        "values": values or {}, "lines": lines or [dict(blank) for _ in range(BLANK_ROWS)],
+        "values": values or {}, "lines": rows,
         "problem": problem, "allergy_hits": allergy_hits or [], "today": store.today,
         "nav": "doctor",
     }, status_code=status_code)  # fmt: skip
 
 
+def _shown(line: RxLine) -> dict[str, str]:
+    """A saved medicine line as the form shows it."""
+    return {"generic": line.generic, "brand": line.brand, "dose": line.dose,
+            "quantity": "" if line.quantity is None else str(line.quantity),
+            "instructions": line.instructions}  # fmt: skip
+
+
 @router.get("/doctor/visits/{token_id}", response_class=HTMLResponse)
-def visit_form(request: Request, db: DbSession, store: Desk, _: Doctor, token_id: str) -> Response:
+def visit_form(
+    request: Request, db: DbSession, store: Desk, _: Doctor, token_id: str, repeat: str = ""
+) -> Response:
+    """``repeat=1`` fills the medicine rows from the patient's last prescription; nothing is
+    saved until the doctor signs. The quantity is left to be worked out from the dose again."""
     token = _token(db, token_id)
     if token is None:
         return Response("This token is not in the queue.", status_code=404)
-    return _visit_page(request, db, store, token)
+    lines = None
+    if repeat == "1":
+        lines = [_shown(line) | {"quantity": ""}
+                 for line in consult.last_prescription(db, token.patient_id)]  # fmt: skip
+    return _visit_page(request, db, store, token, lines=lines)
+
+
+@router.get("/doctor/visits/{token_id}/change", response_class=HTMLResponse)
+def change_form(request: Request, db: DbSession, store: Desk, _: Doctor, token_id: str) -> Response:
+    """The signed consultation in the form, to change. Saving makes a new version."""
+    token = _token(db, token_id)
+    signed = consult.current_for_token(db, token_id) if token is not None else None
+    if token is None or signed is None:
+        return Response("No signed consultation for this visit.", status_code=404)
+    values = {key: getattr(signed, key) for key in TEXTS}
+    values["follow_up_on"] = signed.follow_up_on.isoformat() if signed.follow_up_on else ""
+    lines = [_shown(line) | ({"quantity": ""} if _worked_out(line) else {})
+             for line in consult.lines_of(db, signed.id)]  # fmt: skip
+    return _visit_page(request, db, store, token, changing=True, values=values, lines=lines)
+
+
+def _worked_out(line: RxLine) -> bool:
+    """The quantity is the one the dose gives, not one the doctor typed: left empty in the form
+    so a changed dose works it out again."""
+    return line.quantity is not None and line.quantity == consult.dose_of(line).quantity
 
 
 def _rows(form: FormData) -> list[dict[str, str]]:
@@ -152,31 +192,61 @@ def _follow_up(raw: str) -> date | None:
         raise consult.ConsultError("Choose the follow-up date from the calendar") from error
 
 
-@router.post("/doctor/visits/{token_id}", response_class=HTMLResponse)
-async def visit_sign(
-    request: Request, db: DbSession, store: Desk, user: Doctor, now: Now, token_id: str
-) -> Response:
+async def _save(
+    request: Request, db: DbSession, store: Desk, user: Principal, now: datetime, token_id: str,
+    *, changing: bool,
+) -> Response:  # fmt: skip
+    """Sign the visit, or save a change to it as a new version. A medicine matching an allergy
+    shows the form again with the warning once; the second time it saves."""
     token = _token(db, token_id)
     if token is None:
         return Response("This token is not in the queue.", status_code=404)
+    signed = consult.current_for_token(db, token.id)
+    if changing and signed is None:
+        return Response("No signed consultation for this visit.", status_code=404)
     form = await request.form()
-    values = {key: formparse.text(form, key) for key in (*TEXTS, "follow_up_on")}
+    values = {key: formparse.text(form, key) for key in (*TEXTS, "follow_up_on", "reason")}
     rows = _rows(form)
+
+    def again(problem: str = "", hits: list[str] | None = None) -> Response:
+        return _visit_page(
+            request, db, store, token, changing=changing, values=values, lines=rows,
+            problem=problem, allergy_hits=hits, status_code=422,
+        )  # fmt: skip
+
     try:
         lines = [_line(row) for row in rows]
         hits = consult.allergy_warnings(db, token.patient_id, lines)
         if hits and formparse.text(form, "allergy_checked") != "1":
-            return _visit_page(request, db, store, token, values=values, lines=rows,
-                               allergy_hits=hits, status_code=422)  # fmt: skip
+            return again(hits=hits)
         given = consult.ConsultInput(
             **{key: values[key] for key in TEXTS}, follow_up_on=_follow_up(values["follow_up_on"]),
             lines=lines,
         )  # fmt: skip
-        consult.sign(db, token_id=token.id, practitioner_id=token.practitioner_id, given=given,
-                     actor_id=user.user_id, now=now)  # fmt: skip
+        if changing and signed is not None:
+            consult.amend(db, consult_id=signed.id, given=given, reason=values["reason"],
+                          actor_id=user.user_id, now=now)  # fmt: skip
+        else:
+            consult.sign(db, token_id=token.id, practitioner_id=token.practitioner_id,
+                         given=given, actor_id=user.user_id, now=now)  # fmt: skip
     except consult.ConsultError as error:
         db.rollback()
-        return _visit_page(request, db, store, token, values=values, lines=rows,
-                           problem=str(error), status_code=422)  # fmt: skip
+        return again(problem=str(error))
     db.commit()
+    if changing:
+        return RedirectResponse(f"/doctor/visits/{token.id}", status_code=303)
     return RedirectResponse(f"/doctor?doctor={token.practitioner_id}&done=Signed", status_code=303)
+
+
+@router.post("/doctor/visits/{token_id}", response_class=HTMLResponse)
+async def visit_sign(
+    request: Request, db: DbSession, store: Desk, user: Doctor, now: Now, token_id: str
+) -> Response:
+    return await _save(request, db, store, user, now, token_id, changing=False)
+
+
+@router.post("/doctor/visits/{token_id}/change", response_class=HTMLResponse)
+async def visit_change(
+    request: Request, db: DbSession, store: Desk, user: Doctor, now: Now, token_id: str
+) -> Response:
+    return await _save(request, db, store, user, now, token_id, changing=True)

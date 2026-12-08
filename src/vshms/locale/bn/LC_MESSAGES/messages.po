@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:50+0530\n"
+"POT-Creation-Date: 2026-12-08 13:21+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -771,10 +771,19 @@ msgstr "আমার পিন বদলান"
 msgid "Change store"
 msgstr "স্টোর বদলান"
 
+msgid "Change this consultation"
+msgstr "এই পরামর্শ বদলান"
+
+msgid "Changed because:"
+msgstr "বদলের কারণ:"
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
 msgstr "হার বদলালে তা এখন থেকে হওয়া চার্জে লাগবে। আগে তৈরি বিলে পুরোনো হার থাকবে।"
+
+msgid "Changing the signed consultation"
+msgstr "সই করা পরামর্শ বদলানো হচ্ছে"
 
 msgid "Charged"
 msgstr "কীভাবে চার্জ"
@@ -3404,6 +3413,9 @@ msgstr ""
 msgid "Reorder level (units)"
 msgstr "পুনরায় অর্ডারের স্তর (একক)"
 
+msgid "Repeat last prescription"
+msgstr "আগের প্রেসক্রিপশন আবার দিন"
+
 msgid "Reports"
 msgstr "রিপোর্ট"
 
@@ -3563,6 +3575,9 @@ msgstr "বিল সংরক্ষণ করুন"
 msgid "Save the card"
 msgstr "কার্ড সংরক্ষণ করুন"
 
+msgid "Save the change"
+msgstr "পরিবর্তন সংরক্ষণ করুন"
+
 msgid "Save this bill?"
 msgstr "এই বিল সংরক্ষণ করবেন?"
 
@@ -3574,6 +3589,9 @@ msgstr "সেভ করুন, ওষুধ দিন বা গ্রহণ �
 
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
+
+msgid "Saving makes version"
+msgstr "সংরক্ষণ করলে হবে সংস্করণ"
 
 msgid ""
 "Scale 2 is only for a patient with hypercapnic respiratory failure "
@@ -4112,6 +4130,9 @@ msgstr "প্রশাসক পরে মডিউল-এ গিয়ে এ�
 msgid "The batch number printed on the strip."
 msgstr "স্ট্রিপে ছাপা ব্যাচ নম্বর।"
 
+msgid "The change is saved as a new version; this one stays on record."
+msgstr "পরিবর্তন নতুন সংস্করণ হিসেবে রাখা হয়; এটি রেকর্ডে থাকে।"
+
 msgid "The chart day starts at"
 msgstr "চার্ট দিন শুরু হয়"
 
@@ -4243,6 +4264,9 @@ msgstr "একই পিন আবার"
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "ছায়া করা অংশটি NEWS2-এ 0 পাওয়ার সীমা।"
+
+msgid "The signed version stays on record as it was."
+msgstr "সই করা সংস্করণ যেমন ছিল তেমনই রেকর্ডে থাকে।"
 
 msgid "The stay"
 msgstr "ভর্তি"
@@ -4757,6 +4781,9 @@ msgstr "কার সিদ্ধান্ত, এবং কেন"
 
 msgid "Why"
 msgstr "কারণ"
+
+msgid "Why it is being changed"
+msgstr "কেন বদলানো হচ্ছে"
 
 msgid "Why it is entered now"
 msgstr "এখন কেন লেখা হচ্ছে"

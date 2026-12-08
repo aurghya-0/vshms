@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:50+0530\n"
+"POT-Creation-Date: 2026-12-08 13:21+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -774,12 +774,21 @@ msgstr "माझा पिन बदला"
 msgid "Change store"
 msgstr "स्टोअर बदला"
 
+msgid "Change this consultation"
+msgstr "हा सल्ला बदला"
+
+msgid "Changed because:"
+msgstr "बदलाचे कारण:"
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
 msgstr ""
 "दर बदलल्यास तो आतापासूनच्या शुल्कांना लागू होतो. आधी केलेल्या बिलांत जुना"
 " दर राहतो."
+
+msgid "Changing the signed consultation"
+msgstr "सही केलेला सल्ला बदलत आहे"
 
 msgid "Charged"
 msgstr "आकारणी"
@@ -3419,6 +3428,9 @@ msgstr ""
 msgid "Reorder level (units)"
 msgstr "पुन्हा मागणी पातळी (एकके)"
 
+msgid "Repeat last prescription"
+msgstr "मागील प्रिस्क्रिप्शन पुन्हा द्या"
+
 msgid "Reports"
 msgstr "अहवाल"
 
@@ -3578,6 +3590,9 @@ msgstr "बिल जतन करा"
 msgid "Save the card"
 msgstr "कार्ड जतन करा"
 
+msgid "Save the change"
+msgstr "बदल जतन करा"
+
 msgid "Save this bill?"
 msgstr "हे बिल जतन करायचे?"
 
@@ -3589,6 +3604,9 @@ msgstr "जतन करा, औषध द्या किंवा स्वी
 
 msgid "Saved. The stock book now shows these items in"
 msgstr ""
+
+msgid "Saving makes version"
+msgstr "जतन केल्यावर होईल आवृत्ती"
 
 msgid ""
 "Scale 2 is only for a patient with hypercapnic respiratory failure "
@@ -4125,6 +4143,9 @@ msgstr "प्रशासक हे नंतर मॉड्यूलमध्
 msgid "The batch number printed on the strip."
 msgstr "स्ट्रिपवर छापलेला बॅच क्रमांक."
 
+msgid "The change is saved as a new version; this one stays on record."
+msgstr "बदल नवी आवृत्ती म्हणून जतन होतो; ही नोंदीत राहते."
+
 msgid "The chart day starts at"
 msgstr "चार्ट दिवस सुरू होतो"
 
@@ -4252,6 +4273,9 @@ msgstr "तोच पिन पुन्हा"
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
 msgstr "छायांकित पट्टा म्हणजे NEWS2 मध्ये 0 गुण मिळणारी मर्यादा."
+
+msgid "The signed version stays on record as it was."
+msgstr "सही केलेली आवृत्ती जशी होती तशीच नोंदीत राहते."
 
 msgid "The stay"
 msgstr "भरती"
@@ -4770,6 +4794,9 @@ msgstr "कोणाचा निर्णय, आणि का"
 
 msgid "Why"
 msgstr "कारण"
+
+msgid "Why it is being changed"
+msgstr "का बदलत आहे"
 
 msgid "Why it is entered now"
 msgstr "आता का नोंदवले जात आहे"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:50+0530\n"
+"POT-Creation-Date: 2026-12-08 13:21+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -738,9 +738,18 @@ msgstr ""
 msgid "Change store"
 msgstr ""
 
+msgid "Change this consultation"
+msgstr ""
+
+msgid "Changed because:"
+msgstr ""
+
 msgid ""
 "Changing a rate applies to charges made from now on. Bills already made "
 "keep the old rate."
+msgstr ""
+
+msgid "Changing the signed consultation"
 msgstr ""
 
 msgid "Charged"
@@ -3289,6 +3298,9 @@ msgstr ""
 msgid "Reorder level (units)"
 msgstr ""
 
+msgid "Repeat last prescription"
+msgstr ""
+
 msgid "Reports"
 msgstr ""
 
@@ -3446,6 +3458,9 @@ msgstr ""
 msgid "Save the card"
 msgstr ""
 
+msgid "Save the change"
+msgstr ""
+
 msgid "Save this bill?"
 msgstr ""
 
@@ -3456,6 +3471,9 @@ msgid "Save, dispense or accept"
 msgstr ""
 
 msgid "Saved. The stock book now shows these items in"
+msgstr ""
+
+msgid "Saving makes version"
 msgstr ""
 
 msgid ""
@@ -3974,6 +3992,9 @@ msgstr ""
 msgid "The batch number printed on the strip."
 msgstr ""
 
+msgid "The change is saved as a new version; this one stays on record."
+msgstr ""
+
 msgid "The chart day starts at"
 msgstr ""
 
@@ -4082,6 +4103,9 @@ msgid "The same PIN again"
 msgstr ""
 
 msgid "The shaded band is the range that scores 0 in NEWS2."
+msgstr ""
+
+msgid "The signed version stays on record as it was."
 msgstr ""
 
 msgid "The stay"
@@ -4565,6 +4589,9 @@ msgid "Whose decision, and why"
 msgstr ""
 
 msgid "Why"
+msgstr ""
+
+msgid "Why it is being changed"
 msgstr ""
 
 msgid "Why it is entered now"
