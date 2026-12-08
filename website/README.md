@@ -16,30 +16,27 @@ it. The design plan is in [DESIGN.md](DESIGN.md).
 
 All links are relative, so the site works at `https://<user>.github.io/<repo>/` as well as from disk.
 
-## Placeholders to fill in before publishing
+## Details filled in (owner, 08-12-2026)
 
-Search for `_TODO` to find them all.
-
-| Placeholder | Where | What to put |
+| What | Value | Where |
 |---|---|---|
-| `DOWNLOAD_LINK_TODO` | `index.html` (hero button and step 2) | Link to the installer, for example a GitHub Release asset `VSHMS-Setup-<version>.exe` |
-| `CONTACT_EMAIL_TODO` | `index.html`, `features.html`, `faq.html` (header text, "Getting started" note, footers) | The email address for enquiries. Replace both the `mailto:` link and the visible text |
-| `PRICE_TODO` | `faq.html`, "What does it cost?" | The price or how pricing works. It is shown highlighted in yellow until replaced; remove the `todo` class when you fill it in |
+| Download | `https://github.com/aurghya-0/vshms/releases/latest`: upload `VSHMS-Setup-<version>.exe` to each release | `index.html` (hero button and step 2) |
+| Contact | `contact@vaaknote.in` | `index.html`, `features.html`, `faq.html` |
+| Price | Free on one computer; more than one computer: ₹50 a month up to 20 beds, ₹100 a month for 21 to 50 beds | `faq.html`, "What does it cost?" |
 
 ## Facts on the site that should be re-checked when the program changes
 
 The site describes the program as it is on `main` at the time of writing. Update these when they change:
 
-- "Coming" items: the doctor's screen and e-prescription, pharmacy from a prescription, day-end
-  closing (in progress), reports, nursing care plans and ward view, scheduled
-  backups inside the program, translated pharmacy and stock screens, laboratory. Move each to "Ready"
-  (home page register and features page) when it ships.
-- The first administrator is set up on the sign-in screen the first time VSHMS opens (commit 6b00566,
-  branch `claude/first-admin`). Step 4 on the home page and the FAQ say so.
+- "Coming" items: OPD refunds and cancelled bills, the UPI QR on bills, Schedule X and narcotics
+  register screens, patient list import, the doctor's screen and e-prescription, pharmacy from a
+  prescription, nursing care plans and ward view, scheduled backups inside the program, translated
+  pharmacy and stock screens, laboratory. Move each to "Ready" (home page register and features
+  page) when it ships. Day-end closing, reports and print styles moved to "Ready" on 08-12-2026.
+- The first administrator is set up on the sign-in screen the first time VSHMS opens. Step 4 on
+  the home page and the FAQ say so.
 - The medicine catalogue: about 2.5 lakh brands plus about 2,600 Jan Aushadhi and NLEM generics,
-  and composition search at the counter and in the stock list (ADR 0010, commit 75251b5 on
-  `claude/first-admin`). If the site goes live before that branch is on `main`, these are not yet in
-  the released program.
+  and composition search at the counter and in the stock list (ADR 0010).
 - The power-cut test result (500 cycles, docs/adr/0004; that run was on Linux).
 - Online sync stores data with Cloudflare in its Asia-Pacific location (docs/SYNC.md). If that
   changes, update the FAQ.

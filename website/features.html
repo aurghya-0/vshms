@@ -38,6 +38,7 @@
       <li><a href="#stock">Stock and purchasing</a></li>
       <li><a href="#ipd-bill">IPD bills</a></li>
       <li><a href="#wards">Wards and nursing</a></li>
+      <li><a href="#closing">Closing and reports</a></li>
       <li><a href="#running">Running the hospital</a></li>
       <li><a href="#coming">Coming next</a></li>
     </ul>
@@ -251,6 +252,43 @@
     </div>
   </section>
 
+  <section id="closing" aria-labelledby="closing-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="closing-h">Closing the day and reports</h2>
+        <p>At the end of the day each computer records what it took, by cash, UPI and card. Reports show the money, the patients and what is still owed, over any days you choose.</p>
+        <ul>
+          <li>The day closes by itself at 10 pm, or at the time you set. A computer that was switched off closes the missed days when it next starts.</li>
+          <li>Prefer to count the cash? Switch on manual closing: the cashier enters the cash counted, and any difference is kept with a reason. A closing slip prints on the receipt printer.</li>
+          <li>Reports: collections, every computer’s closings, the daily census, doctor-wise revenue and outstanding dues.</li>
+          <li>Pharmacy reports: sales and returns by day, sales by medicine, and the Schedule H1 register. Pharmacists see these and not the hospital’s money.</li>
+          <li>Every report saves as a CSV file that opens in Excel, and prints on A4.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample collections report">
+        <div class="title"><span>Reports</span><span>Collections</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <p class="sheet-title">Collections: 06-12-2026 to 07-12-2026</p>
+            <table>
+              <thead><tr><th>Day</th><th class="opt">Computer</th><th>For</th><th class="r">Cash ₹</th><th class="r">UPI ₹</th><th class="r">Total ₹</th></tr></thead>
+              <tbody>
+                <tr><td>06-12-2026</td><td class="opt">1</td><td class="w">OPD bills</td><td class="r">4,250.00</td><td class="r">1,800.00</td><td class="r">6,050.00</td></tr>
+                <tr class="sel"><td>06-12-2026</td><td class="opt">1</td><td class="w">IPD deposits and refunds</td><td class="r">5,000.00</td><td class="r">0.00</td><td class="r">5,000.00</td></tr>
+                <tr><td>07-12-2026</td><td class="opt">1</td><td class="w">OPD bills</td><td class="r">3,900.00</td><td class="r">2,350.00</td><td class="r">6,250.00</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Total</td><td class="opt"></td><td class="r">13,150.00</td><td class="r">4,150.00</td><td class="r">17,300.00</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+        <div class="sbar"><span>Works offline</span><span>Computer 1</span><span>08-12-2026</span></div>
+      </figure>
+    </div>
+  </section>
+
   <section id="running" aria-labelledby="running-h">
     <div class="wrap">
       <h2 id="running-h">Running the hospital</h2>
@@ -273,6 +311,7 @@
           <ul>
             <li>A4 bills, 80 mm thermal receipts and patient cards, with the hospital’s name, address, registration number and GSTIN.</li>
             <li>A4 IPD bills, an A5 discharge slip and a ward handover sheet.</li>
+            <li>Choose the header colour (green, red, blue or black) and the look of printed bills and reports: classic, ledger (every cell boxed, like a register) or plain.</li>
             <li>Bill numbers carry the computer code and financial year, for example R1/26-27/00124, and start again each April.</li>
           </ul>
           <h3>Backups and more computers</h3>
@@ -293,8 +332,10 @@
       <ul class="coming">
         <li><strong>Doctor’s screen and e-prescription:</strong> consultation notes, favourite diagnoses, dose shorthand such as 1-0-1, an allergy warning, and an A5 prescription with instructions in English and the patient’s language.</li>
         <li><strong>Pharmacy from a prescription:</strong> the counter fills the sale from the doctor’s prescription.</li>
-        <li><strong>Day-end closing</strong> (being built now): each counter’s takings by cash, UPI and card, with the cash counted.</li>
-        <li><strong>Reports:</strong> collections, daily census, doctor-wise revenue, pharmacy sales and dues, as CSV files that open in Excel.</li>
+        <li><strong>Refunds and cancelled OPD bills</strong> from the bill screen.</li>
+        <li><strong>A UPI QR code</strong> on bills and receipts for the amount due, made without the internet.</li>
+        <li><strong>Schedule X and narcotics registers</strong> on screen and printed.</li>
+        <li><strong>Importing your patient list</strong> from a spreadsheet.</li>
         <li><strong>Nursing care plans</strong> and a ward view for nurses with doses due and the latest NEWS2.</li>
         <li><strong>Backups on a schedule</strong> from inside the program.</li>
         <li><strong>Translated pharmacy and stock screens</strong> in Hindi, Bengali and Marathi.</li>
@@ -314,7 +355,7 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="faq.html">Questions</a></li>
-      <li><a href="mailto:CONTACT_EMAIL_TODO">Contact</a></li>
+      <li><a href="mailto:contact@vaaknote.in">Contact</a></li>
     </ul>
   </div>
 </footer>
