@@ -54,9 +54,9 @@ COMPUTER = [
         "device_code",
         "Code for this computer",
         default="1",
-        hint="1 to 4 letters or digits, different on every computer. It is part of every "
+        hint="1 to 3 letters or digits, different on every computer. It is part of every "
         "bill and UHID number made here, so do not change it later.",
-        rule="use 1 to 4 letters or digits, with no spaces or dashes",
+        rule="use 1 to 3 letters or digits, with no spaces or dashes",
     ),
     Question(
         "default_language",

@@ -13,7 +13,7 @@
   {% from "partials/_icon.html" import icon %}
   {% set rules = {
     'edition': _('Choose whole hospital or pharmacy and stock only.'),
-    'device_code': _('Use 1 to 4 letters or digits, with no spaces or dashes.'),
+    'device_code': _('Use 1 to 3 letters or digits, with no spaces or dashes.'),
     'default_language': _('Choose one of the languages in the list.'),
     'idle_lock_minutes': _('Type a whole number of minutes from 1 to 480.'),
     'cloud_url': _('The address must start with https:// and have no spaces.'),
@@ -58,8 +58,8 @@
 
         <fieldset class="grid">
           <legend><h2>{{ _('About this computer') }}</h2></legend>
-          <div class="field c4"><label for="device_code">{{ _('Code for this computer') }}</label><input id="device_code" class="input" name="device_code" value="{{ values.device_code }}" maxlength="4" autocomplete="off"{{ bad('device_code') }}>{{ problem('device_code') }}</div>
-          <div class="field c8"><p class="hint" style="margin-top: 26px">{{ _('1 to 4 letters or digits, different on every computer. It is part of every bill and UHID number made here, so do not change it later.') }}</p></div>
+          <div class="field c4"><label for="device_code">{{ _('Code for this computer') }}</label><input id="device_code" class="input" name="device_code" value="{{ values.device_code }}" maxlength="3" autocomplete="off"{{ bad('device_code') }}>{{ problem('device_code') }}</div>
+          <div class="field c8"><p class="hint" style="margin-top: 26px">{{ _('1 to 3 letters or digits, different on every computer. It is part of every bill and UHID number made here, so do not change it later.') }}</p></div>
           <div class="field c6"><label for="default_language">{{ _('Screen language') }}</label>
             <select id="default_language" class="input" name="default_language"{{ bad('default_language') }}>{% for code, name in languages.items() %}<option value="{{ code }}" {{ 'selected' if values.default_language == code }}>{{ name }}</option>{% endfor %}</select>
             <p class="hint">{{ _('Each person can change their own.') }}</p>{{ problem('default_language') }}</div>

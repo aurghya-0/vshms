@@ -91,6 +91,22 @@ def test_cloud_details_are_saved_only_when_chosen(fresh: FastAPI, env_path: Path
     assert (saved.cloud_url, saved.hospital_code) == ("https://relay.example.workers.dev", "KMH")
 
 
+def test_the_computer_code_hint_gives_the_length_the_setting_accepts(
+    fresh: FastAPI, env_path: Path
+) -> None:
+    """The setting takes 1 to 3 letters or digits; the screen once said 1 to 4, so a four-letter
+    code that the hint allowed was then refused."""
+    form = local(fresh).get("/first-start").text
+
+    page = answer(local(fresh), action="save", hospital_name="Asha Nursing Home",
+                  device_code="ABCD")  # fmt: skip
+
+    assert "1 to 3 letters or digits" in form and "1 to 4" not in form
+    assert 'name="device_code"' in form and 'maxlength="3"' in form
+    assert page.status_code == 422 and "Use 1 to 3 letters or digits" in page.text
+    assert not env_path.exists()
+
+
 def test_a_refused_answer_shows_why_and_keeps_what_was_typed(
     fresh: FastAPI, env_path: Path
 ) -> None:
@@ -100,7 +116,7 @@ def test_a_refused_answer_shows_why_and_keeps_what_was_typed(
     )  # fmt: skip
 
     assert page.status_code == 422
-    assert "Use 1 to 4 letters or digits" in page.text
+    assert "Use 1 to 3 letters or digits" in page.text
     assert "must start with https://" in page.text
     assert 'value="Asha Nursing Home"' in page.text and 'value="KM-01"' in page.text
     assert not env_path.exists()
@@ -179,7 +195,7 @@ def test_after_a_refused_save_the_cursor_goes_to_the_answer_to_fix(fresh: FastAP
     page = answer(local(fresh), action="save", device_code="KM-01", idle_lock_minutes="0").text
 
     assert (
-        'name="device_code" value="KM-01" maxlength="4" autocomplete="off" aria-invalid="true"'
+        'name="device_code" value="KM-01" maxlength="3" autocomplete="off" aria-invalid="true"'
         in page
     )
     assert (
