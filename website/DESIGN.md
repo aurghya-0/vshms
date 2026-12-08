@@ -115,3 +115,16 @@ Text is left-aligned throughout. Content column 72rem wide at most; prose 40rem.
 First version of the plan had a header in the program's blue. Changed to the icon's green: blue made
 the site look like any software company's page, while the green "H" is what a hospital owner
 recognises from their own building.
+
+## Added 08-12-2026
+
+- **Price as a rate card.** Small hospitals print a tariff card, so the price is set as one: a real
+  two-way table (beds down the side, one computer or two or more across the top) inside a double
+  ruled frame, ink-coloured, not green. "Free" is one merged cell for the one-computer column, so the
+  only number a reader has to find is the monthly charge. Not three tier cards: the content is a
+  matrix, so it is a table.
+- **The A5 prescription** on the features page is drawn in HTML like the receipt, but in the
+  program's print style (sans text, a small serif "Rx"), with each instruction in English and Hindi.
+  It is the only other paper object on the site; it sits on the features page, not the home page, so
+  the receipt stays the one bold thing on arrival.
+- Mock screens and the prescription stay in view (sticky) beside long feature lists on wide screens.

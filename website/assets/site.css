@@ -342,3 +342,65 @@ main > section:last-of-type, main > .wrap:last-child { padding-bottom: clamp(3re
   .band a, .foot a { color: #000; }
   .actions, .skip { display: none; }
 }
+
+/* ---------- Price: set as a hospital rate card ---------- */
+
+.rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem 3.5rem; align-items: start; }
+.ratecard {
+  background: var(--paper); margin: 0;
+  border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px;
+  padding: 1.25rem 1.4rem 1.1rem;
+}
+.ratecard h3 { text-align: center; font-size: var(--t-md); margin: 0 0 0.15rem; }
+.ratecard .sub { text-align: center; color: var(--muted); font-size: var(--t-sm); margin: 0 0 1rem; }
+.ratecard table { width: 100%; border-collapse: collapse; margin: 0; }
+.ratecard th, .ratecard td { padding: 0.85rem 0.75rem; border-bottom: 1px solid #dde5e0; vertical-align: middle; }
+.ratecard thead th { font-size: var(--t-sm); color: var(--muted); font-weight: 650; text-align: right; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.ratecard thead th:first-child { text-align: left; }
+.ratecard tbody th { text-align: left; font-weight: 650; }
+.ratecard td { text-align: right; white-space: nowrap; }
+.ratecard tbody tr:last-child th, .ratecard tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+.ratecard .amt { font-size: var(--t-lg); font-weight: 750; letter-spacing: -0.01em; }
+.ratecard .per { display: block; font-size: var(--t-sm); color: var(--muted); font-weight: 400; }
+.ratecard .free { font-size: var(--t-lg); font-weight: 750; color: var(--green); }
+.ratecard .foot-note { font-size: var(--t-sm); color: var(--muted); margin: 0.8rem 0 0; }
+.ticks { list-style: none; padding: 0; }
+.ticks li { padding-left: 1.6rem; position: relative; margin-bottom: 0.45rem; }
+.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+/* ---------- The printed A5 prescription, drawn small ---------- */
+
+.rx {
+  margin: 0; background: var(--paper); color: #1a1a1a; border: 1px solid #c9cdd3;
+  padding: 1rem 1.15rem 1.2rem; font-size: 0.8125rem; line-height: 1.45; max-width: 26rem;
+  box-shadow: 0 1px 0 #c9cdd3, 0 2px 0 var(--paper), 0 3px 0 #c9cdd3;
+}
+.rx .hosp { text-align: center; font-weight: 700; font-size: 0.95rem; }
+.rx .addr { text-align: center; color: #555; border-bottom: 2px solid #1a1a1a; padding-bottom: 0.4rem; margin-bottom: 0.5rem; }
+.rx .pt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.4rem; }
+.rx .sym { font-size: 1.3rem; font-weight: 700; font-family: Georgia, "Times New Roman", serif; line-height: 1; margin: 0.3rem 0; }
+.rx ol { margin: 0 0 0.5rem; padding-left: 1.3rem; }
+.rx li { margin-bottom: 0.35rem; }
+.rx li b { font-weight: 650; }
+.rx .how { display: block; color: #333; }
+.rx .how [lang] { display: block; }
+.rx .sign { text-align: right; margin-top: 0.9rem; border-top: 1px dotted #888; padding-top: 0.3rem; color: #444; }
+
+@media (min-width: 861px) {
+  .feature > figure, .feature > .stack { position: sticky; top: 1.5rem; }
+}
+.stack { display: grid; gap: 1rem; }
+@media (max-width: 860px) { .rate { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) {
+  .ratecard { padding: 1rem 0.75rem; }
+  .ratecard th, .ratecard td { padding: 0.7rem 0.4rem; }
+  .ratecard .amt, .ratecard .free { font-size: var(--t-md); }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ratecard tbody th { white-space: nowrap; }
+.ratecard td.one { text-align: center; border-bottom: 2px solid var(--ink); background: #f3f8f5; }
+.ratecard thead th:nth-child(2) { text-align: center; }
+.nw { white-space: nowrap; }
+sub, sup { line-height: 0; }
+.rx { max-width: 30rem; }
+.stack .screen-cap { margin-top: 0; }

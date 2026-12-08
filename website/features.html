@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Features: what VSHMS does today | VSHMS</title>
-  <meta name="description" content="Reception and OPD billing, the pharmacy counter, stock and purchasing, IPD bills from a tariff card, wards and nursing charts: what VSHMS does today and what is coming.">
+  <meta name="description" content="Reception and OPD billing, the doctor’s screen and printed prescription, the pharmacy counter, stock and purchasing, IPD bills from a tariff card, wards and nursing charts: what VSHMS does today and what is coming.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -20,6 +20,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="features.html" aria-current="page">Features</a></li>
         <li><a href="faq.html">Questions</a></li>
+        <li><a href="index.html#price">Price</a></li>
         <li><a href="index.html#start">Getting started</a></li>
       </ul>
     </nav>
@@ -34,11 +35,13 @@
   <nav class="wrap toc-nav" aria-label="On this page">
     <ul class="toc">
       <li><a href="#reception">Reception and OPD</a></li>
+      <li><a href="#doctor">Doctor’s screen</a></li>
       <li><a href="#pharmacy">Pharmacy counter</a></li>
       <li><a href="#stock">Stock and purchasing</a></li>
       <li><a href="#ipd-bill">IPD bills</a></li>
       <li><a href="#wards">Wards and nursing</a></li>
       <li><a href="#closing">Closing and reports</a></li>
+      <li><a href="#checks">Checks and records</a></li>
       <li><a href="#running">Running the hospital</a></li>
       <li><a href="#coming">Coming next</a></li>
     </ul>
@@ -54,8 +57,12 @@
           <li>An approximate age is fine when the date of birth is not known.</li>
           <li>A patient with the same mobile number is shown before saving, so families sharing a phone are not registered twice by mistake.</li>
           <li>OPD bills with cash, UPI or card, and a balance if not fully paid.</li>
+          <li>When something is still owed, the A4 bill and the 80 mm receipt carry a UPI QR code for that amount. It is made on the computer, without the internet.</li>
+          <li>Free revisits: set a number of days, and a patient who comes back to the same doctor within them is billed nothing for the consultation. The queue marks who qualifies.</li>
+          <li>Patients the doctor asked to come back today are listed on the reception screen.</li>
           <li>Prints an 80 mm receipt, an A4 bill and a patient card with a barcode.</li>
-          <li>A wrong bill is cancelled with a reason and made again. The cancelled bill stays on record.</li>
+          <li>A wrong bill is cancelled with a reason and made again. A reprint of the cancelled bill says CANCELLED.</li>
+          <li>Moving from another program? Load your old patient list from an Excel or CSV file. Each patient gets a new UHID, and the old number is kept beside it.</li>
         </ul>
       </div>
       <figure class="screen" role="group" aria-label="Sample OPD queue screen">
@@ -84,12 +91,50 @@
     </div>
   </section>
 
+  <section id="doctor" aria-labelledby="doctor-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="doctor-h">Doctor’s screen and prescription</h2>
+        <p>The doctor, or an assistant beside them, writes the consultation on one screen and prints the prescription on A5 paper.</p>
+        <ul>
+          <li>The nurse or assistant can take the basic vitals first: temperature, pulse, BP, SpO<sub>2</sub>, weight and height. Leaving any out does not hold up the queue.</li>
+          <li>Complaints, findings, diagnosis and advice in plain text, with the doctor’s frequent diagnoses one click away.</li>
+          <li>Medicines by generic name, brand optional. Doses in the shorthand doctors already write, such as <span class="nw">1-0-1 x5d AF</span>, <span class="nw">BD x3d</span> or SOS; the quantity is worked out from it.</li>
+          <li>A medicine that matches an allergy on the patient’s record is flagged before signing.</li>
+          <li>Repeat last visit’s prescription in one step, and see earlier visits alongside.</li>
+          <li>A follow-up date on the prescription puts the patient on reception’s list for that day.</li>
+          <li>Instructions print in English and in the patient’s own language.</li>
+          <li>A signed prescription is never overwritten. A change is saved as a new version with the reason, and the first stays on record.</li>
+        </ul>
+      </div>
+      <div class="stack">
+      <figure class="rx" role="img" aria-label="A sample A5 prescription as VSHMS prints it, with each medicine’s instructions in English and Hindi. Patient and doctor are invented.">
+        <div class="hosp">Sample Hospital</div>
+        <div class="addr">Station Road, Your Town. Ph. 00000 00000</div>
+        <div class="pt"><span><b>Sunita Devi</b>, 46 y/F</span><span>A1-000248</span><span>08-12-2026</span></div>
+        <div><b>Diagnosis:</b> Acute pharyngitis</div>
+        <div class="sym" aria-hidden="true">Rx</div>
+        <ol>
+          <li><b>Amoxicillin 500 mg capsule</b>, 15
+            <span class="how">1-1-1 for 5 days, after food<span lang="hi">दिन में 3 बार, 5 दिन, खाने के बाद</span></span></li>
+          <li><b>Paracetamol 650 mg tablet</b>, 6
+            <span class="how">When needed for fever<span lang="hi">बुखार होने पर</span></span></li>
+        </ol>
+        <div><b>Come back on:</b> 15-12-2026</div>
+        <div class="sign">Dr. A. Kumar, Reg. No. 00000</div>
+      </figure>
+      <p class="screen-cap">An A5 prescription as VSHMS prints it, drawn smaller. Patient and doctor are invented.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="pharmacy" aria-labelledby="pharmacy-h">
     <div class="wrap feature">
       <div>
         <h2 id="pharmacy-h">Pharmacy counter</h2>
         <p>Find a medicine by brand name or by composition, type the quantity, and VSHMS picks the batch that expires first. Expired stock is never sold.</p>
         <ul>
+          <li>Fill a sale from the doctor’s prescription: pick the patient’s prescription and the medicines come onto the counter, ready to dispense.</li>
           <li>Typing a composition, such as paracetamol 650, lists every brand of it you keep, those in stock first, so the pharmacist can offer an alternative.</li>
           <li>Sells by the strip or by the tablet; the price of a loose tablet is worked out from the strip’s MRP.</li>
           <li>For Schedule H, H1, X and narcotic drugs it asks for the prescription details, and H1, X and narcotic sales go into the register automatically.</li>
@@ -260,8 +305,8 @@
         <ul>
           <li>The day closes by itself at 10 pm, or at the time you set. A computer that was switched off closes the missed days when it next starts.</li>
           <li>Prefer to count the cash? Switch on manual closing: the cashier enters the cash counted, and any difference is kept with a reason. A closing slip prints on the receipt printer.</li>
-          <li>Reports: collections, every computer’s closings, the daily census, doctor-wise revenue and outstanding dues.</li>
-          <li>Pharmacy reports: sales and returns by day, sales by medicine, and the Schedule H1 register. Pharmacists see these and not the hospital’s money.</li>
+          <li>Reports: collections, every computer’s closings, the daily census, doctor-wise revenue, discounts and outstanding dues.</li>
+          <li>Pharmacy reports: sales and returns by day, sales by medicine, and the Schedule H1, Schedule X and narcotics (NDPS) registers. Pharmacists see these and not the hospital’s money.</li>
           <li>Every report saves as a CSV file that opens in Excel, and prints on A4.</li>
         </ul>
       </div>
@@ -278,6 +323,42 @@
                 <tr><td>07-12-2026</td><td class="w">OPD bills</td><td class="r">3,900.00</td><td class="r">2,350.00</td><td class="r">6,250.00</td></tr>
               </tbody>
               <tfoot><tr><td colspan="2">Total</td><td class="r">13,150.00</td><td class="r">4,150.00</td><td class="r">17,300.00</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="keys" aria-label="Keys">
+            <span><kbd>Esc</kbd>Back</span>
+          </div>
+        </div>
+        <div class="sbar"><span>Works offline</span><span>Computer 1</span><span>08-12-2026</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="checks" aria-labelledby="checks-h">
+    <div class="wrap feature">
+      <div>
+        <h2 id="checks-h">Checks and records</h2>
+        <p>The owner can see who did what, and nothing that has been saved can be quietly changed.</p>
+        <ul>
+          <li><strong>Discounts need a reason.</strong> Anyone who bills may give one, but the bill is not saved until the reason is typed. The discounts report lists each one with who gave it and why.</li>
+          <li><strong>Audit log.</strong> Bills, payments, cancellations, sign-ins, and changes to rates and settings are recorded with who did it and when. Search it by date, person or kind of record, and save it as a file.</li>
+          <li><strong>A check that the log is whole.</strong> Each entry is chained to the one before it. One key checks the whole log and says if any entry was altered, removed or put out of order.</li>
+          <li>Bills, payments, stock movements and charts are never edited or deleted. A correction is a new entry that points to the old one.</li>
+        </ul>
+      </div>
+      <figure class="screen" role="group" aria-label="Sample discounts report">
+        <div class="title"><span>Reports</span><span>Discounts</span></div>
+        <div class="body">
+          <div class="sheet scroll" tabindex="0">
+            <p class="sheet-title">Discounts: 01-12-2026 to 08-12-2026</p>
+            <table>
+              <thead><tr><th>Bill</th><th>Billed by</th><th class="r">Discount ₹</th><th>Reason</th></tr></thead>
+              <tbody>
+                <tr><td>R1/26-27/00119</td><td>Priya</td><td class="r">100.00</td><td class="w">Senior citizen</td></tr>
+                <tr class="sel"><td>R1/26-27/00124</td><td>Anil</td><td class="r">50.00</td><td class="w">Staff family</td></tr>
+                <tr><td>I1/26-27/00007</td><td>Anil</td><td class="r">1,500.00</td><td class="w">Charity, approved by the owner</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Total</td><td class="r">1,650.00</td><td></td></tr></tfoot>
             </table>
           </div>
           <div class="keys" aria-label="Keys">
@@ -309,6 +390,7 @@
         <div>
           <h3>Printing</h3>
           <ul>
+            <li>A5 prescriptions with instructions in the patient’s language.</li>
             <li>A4 bills, 80 mm thermal receipts and patient cards, with the hospital’s name, address, registration number and GSTIN.</li>
             <li>A4 IPD bills, an A5 discharge slip and a ward handover sheet.</li>
             <li>Choose the header colour (green, red, blue or black) and the look of printed bills and reports: classic, ledger (every cell boxed, like a register) or plain.</li>
@@ -330,12 +412,7 @@
       <h2 id="coming-h">Coming next</h2>
       <p class="prose">These are planned and being built. They are not in the program yet.</p>
       <ul class="coming">
-        <li><strong>Doctor’s screen and e-prescription:</strong> consultation notes, favourite diagnoses, dose shorthand such as 1-0-1, an allergy warning, and an A5 prescription with instructions in English and the patient’s language.</li>
-        <li><strong>Pharmacy from a prescription:</strong> the counter fills the sale from the doctor’s prescription.</li>
-        <li><strong>Refunds and cancelled OPD bills</strong> from the bill screen.</li>
-        <li><strong>A UPI QR code</strong> on bills and receipts for the amount due, made without the internet.</li>
-        <li><strong>Schedule X and narcotics registers</strong> on screen and printed.</li>
-        <li><strong>Importing your patient list</strong> from a spreadsheet.</li>
+        <li><strong>A narcotics stock book</strong> alongside the NDPS register.</li>
         <li><strong>Nursing care plans</strong> and a ward view for nurses with doses due and the latest NEWS2.</li>
         <li><strong>Backups on a schedule</strong> from inside the program.</li>
         <li><strong>Translated pharmacy and stock screens</strong> in Hindi, Bengali and Marathi.</li>
@@ -355,6 +432,7 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="faq.html">Questions</a></li>
+      <li><a href="index.html#price">Price</a></li>
       <li><a href="mailto:contact@vaaknote.in">Contact</a></li>
     </ul>
   </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VSHMS: hospital software for small Indian hospitals that works without internet</title>
-  <meta name="description" content="VSHMS runs reception, OPD billing, pharmacy, stock, IPD billing and nursing charts for 5 to 50 bed hospitals on one Windows PC. No internet needed.">
+  <meta name="description" content="VSHMS runs reception, OPD billing, the doctor’s prescription, pharmacy, stock, IPD billing and nursing charts for 5 to 50 bed hospitals on one Windows PC. No internet needed.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -20,6 +20,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="features.html">Features</a></li>
         <li><a href="faq.html">Questions</a></li>
+        <li><a href="index.html#price">Price</a></li>
         <li><a href="index.html#start">Getting started</a></li>
       </ul>
     </nav>
@@ -28,7 +29,7 @@
   <div class="wrap hero">
     <div class="hero-text">
       <h1>Hospital software that keeps working when the internet doesn’t.</h1>
-      <p class="lede">VSHMS runs a <strong>5 to 50 bed hospital</strong> on one Windows computer: reception, OPD bills, the pharmacy counter, stock, inpatient bills and nursing charts. <strong>No internet needed.</strong></p>
+      <p class="lede">VSHMS runs a <strong>5 to 50 bed hospital</strong> on one Windows computer: reception, OPD bills, the doctor’s prescription, the pharmacy counter, stock, inpatient bills and nursing charts. <strong>No internet needed.</strong></p>
       <div class="actions">
         <a class="btn btn--light" href="https://github.com/aurghya-0/vshms/releases/latest">Download for Windows</a>
         <a class="btn btn--line" href="features.html">See what it does</a>
@@ -99,16 +100,17 @@
             <tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Reception and OPD</th><td>Register patients with a UHID, warn about a possible duplicate, give queue tokens, make OPD bills, print receipts and patient cards with a barcode.</td><td class="status status--ready">Ready</td></tr>
-            <tr><th scope="row">Pharmacy counter</th><td>Sell medicines batch by batch, earliest expiry first. Asks for prescription details for scheduled drugs and writes the Schedule H1, X and narcotic register for you.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Reception and OPD</th><td>Register patients with a UHID, warn about a possible duplicate, give queue tokens, make OPD bills with a UPI QR for what is owed, give free revisits within the days you set, and print receipts and patient cards with a barcode.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Doctor’s screen and prescription</th><td>Vitals, consultation notes, medicines in dose shorthand with an allergy check, a follow-up date, and an A5 prescription with instructions in the patient’s language.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Pharmacy counter</th><td>Sell medicines batch by batch, earliest expiry first. Fills a sale from the doctor’s prescription. Asks for prescription details for scheduled drugs and writes the Schedule H1, X and narcotic registers for you.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Stock and purchasing</th><td>Goods received, orders to suppliers, ward indents, opening stock from a spreadsheet file, and a stock card for every medicine.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Medicine catalogue</th><td>About 2.5 lakh brands, plus the Jan Aushadhi and NLEM generics, built in. Picking a brand fills its name, composition and pack. A medicine that is not listed can be added by hand.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Find by composition</th><td>Type a composition at the pharmacy counter or in the stock list to see every brand of it you keep. The counter shows those in stock first.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">IPD bills from a tariff card</th><td>Type in your hospital’s price card once. Make a discharge bill from room days, daily charges and extras, without setting up beds.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">IPD and wards</th><td>Admissions, a bed board, transfers, deposits and refunds, interim and final bills, and a discharge slip.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Nursing</th><td>Vitals with the NEWS2 early-warning score, intake and output, nursing notes, shift handover and a drug chart for each dose.</td><td class="status status--ready">Ready</td></tr>
-            <tr><th scope="row">Doctor’s screen and e-prescription</th><td>Consultation notes and a printed prescription with instructions in the patient’s language.</td><td class="status status--coming">Coming</td></tr>
-            <tr><th scope="row">Day-end closing and reports</th><td>Each computer’s takings closed by cash, UPI and card; collections, census, doctor-wise revenue, dues, pharmacy sales and the Schedule H1 register, as Excel-ready files or printed.</td><td class="status status--ready">Ready</td></tr>
+                        <tr><th scope="row">Day-end closing and reports</th><td>Each computer’s takings closed by cash, UPI and card; collections, census, doctor-wise revenue, discounts, dues, pharmacy sales and the H1, X and NDPS registers, as Excel-ready files or printed.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Checks and records</th><td>Every discount carries a reason. An audit log of who did what and when, with a check that no entry has been altered.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Laboratory</th><td>Lab orders and reports.</td><td class="status status--coming">Coming</td></tr>
           </tbody>
         </table>
@@ -153,6 +155,37 @@
     </div>
   </section>
 
+  <section aria-labelledby="price-h" id="price">
+    <div class="wrap rate">
+      <div class="prose">
+        <h2 id="price-h">Price</h2>
+        <p class="lead">Free for a hospital that runs on one computer. With more computers, a small monthly charge by the size of the hospital.</p>
+        <p>The price is for the whole hospital, not for each computer. Every hospital gets the same program:</p>
+        <ul class="ticks">
+          <li>Every part described on this site</li>
+          <li>Updates as new parts are added</li>
+          <li>Your records stay on your own computers</li>
+        </ul>
+        <p class="muted small">More than 50 beds? Write to <a href="mailto:contact@vaaknote.in">contact@vaaknote.in</a>.</p>
+      </div>
+      <figure class="ratecard">
+        <h3>Rate card</h3>
+        <p class="sub">For the whole hospital</p>
+        <table>
+          <caption class="visually-hidden">Monthly price by number of beds and number of computers</caption>
+          <thead>
+            <tr><th scope="col">Beds</th><th scope="col">One computer</th><th scope="col">Two or more computers</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Up to 20</th><td rowspan="2" class="one"><span class="free">Free</span></td><td><span class="amt">₹50</span><span class="per">a month</span></td></tr>
+            <tr><th scope="row">21 to 50</th><td><span class="amt">₹100</span><span class="per">a month</span></td></tr>
+          </tbody>
+        </table>
+        <p class="foot-note">Counted by the computers that use VSHMS for the hospital, whether or not they are online.</p>
+      </figure>
+    </div>
+  </section>
+
   <section aria-labelledby="start" id="start">
     <div class="wrap">
       <h2 id="start-h">Getting started</h2>
@@ -194,6 +227,7 @@
     <ul>
       <li><a href="features.html">Features</a></li>
       <li><a href="faq.html">Questions</a></li>
+      <li><a href="index.html#price">Price</a></li>
       <li><a href="mailto:contact@vaaknote.in">Contact</a></li>
     </ul>
   </div>
