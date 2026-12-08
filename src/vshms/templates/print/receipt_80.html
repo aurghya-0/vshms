@@ -1,5 +1,6 @@
 {% extends "print/_frame.html" %}
 {% from "partials/_barcode.html" import barcode %}
+{% from "partials/_upi_qr.html" import upi_qr as draw_upi_qr with context %}
 {% block title %}{{ _('Receipt') }} {{ invoice.number }}{% endblock %}
 {% block page_rule %}@page { size: 80mm {{ page_height_mm }}mm; margin: 0; }{% endblock %}
 {% block heading %}{{ _('Receipt') }} {{ invoice.number }} · 80 mm{% endblock %}
@@ -51,6 +52,11 @@
     <div class="rw"><span>{{ _('Paid by') }} {{ _(invoice.mode) }}</span><span class="r">{{ invoice.received|inr }}</span></div>
     <div class="rw"><span>{{ _('Balance') }}</span><span class="r">{{ invoice.balance|inr }}</span></div>
   </div>
+  {% if upi_qr %}
+  <div class="c" style="margin-top: 6px">{{ draw_upi_qr(upi_qr, upi_mm, invoice.balance|inr) }}
+    <div style="font-weight: 700">{{ _('Scan to pay ₹%(amount)s by UPI') % {'amount': invoice.balance|inr} }}</div>
+    <div>{{ _('Show the payment at the counter.') }}</div></div>
+  {% endif %}
 
   <div class="dash"></div>
 

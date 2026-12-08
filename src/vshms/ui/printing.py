@@ -9,8 +9,9 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, Response
+from sqlalchemy.orm import Session
 
-from vshms.admin import print_style
+from vshms.admin import print_style, upi
 from vshms.api.deps import require_module
 from vshms.config import Settings
 from vshms.core.clock import INDIA, now_utc
@@ -21,6 +22,18 @@ from vshms.ui.routes import Desk, render
 router = APIRouter(dependencies=[Depends(require_module("opd"))])
 
 SEX_WORDS = {"M": "Male", "F": "Female", "O": "Other"}
+UPI_QR_MM = 30  # the QR's printed width; a phone camera reads it easily at this size
+UPI_QR_EXTRA_MM = UPI_QR_MM + 3 * 4.45  # on the receipt: the QR, its two caption rows and a gap
+
+
+def upi_qr(session: Session, invoice: Invoice) -> upi.QrShape | None:
+    """The UPI payment QR for what is still due on a bill (owner's decision, 08-12-2026): none
+    without a UPI ID, on a cancelled bill or once it is paid."""
+    payee = upi.current(session)
+    if payee is None or invoice.cancelled or invoice.balance <= 0:
+        return None
+    paise = int(invoice.balance * 100)
+    return upi.qr_shape(upi.payment_link(payee, paise, f"Bill {invoice.number}"))
 
 
 def hospital_context(settings: Settings) -> dict[str, Any]:
@@ -111,6 +124,8 @@ def print_bill(request: Request, store: Desk, sequence: str) -> Response:
         invoice=invoice,
         patient=patient,
         sex_word=SEX_WORDS.get(patient.sex, patient.sex),
+        upi_qr=upi_qr(store.session, invoice),
+        upi_mm=UPI_QR_MM,
     )
     return render(request, "print/bill_a4.html", ctx)
 
@@ -125,8 +140,11 @@ def print_receipt(request: Request, store: Desk, sequence: str) -> Response:
     patient = store.invoice_patient(sequence)
     if invoice is None or patient is None:
         return Response("Bill not found.", status_code=404)
-    ctx = context(request, f"/billing/bills/{sequence}", invoice=invoice, patient=patient)
-    ctx["page_height_mm"] = receipt_page_height_mm(invoice, patient, ctx["hospital"])
+    qr = upi_qr(store.session, invoice)
+    ctx = context(request, f"/billing/bills/{sequence}", invoice=invoice, patient=patient,
+                  upi_qr=qr, upi_mm=UPI_QR_MM)  # fmt: skip
+    height = receipt_page_height_mm(invoice, patient, ctx["hospital"])
+    ctx["page_height_mm"] = height + (math.ceil(UPI_QR_EXTRA_MM) if qr else 0)
     return render(request, "print/receipt_80.html", ctx)
 
 
