@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:59+0530\n"
+"POT-Creation-Date: 2026-12-08 15:37+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -217,6 +217,9 @@ msgstr "গ্রহণ করুন: এই স্ক্রিন সেভ ক
 
 msgid "Account"
 msgstr "হিসাব"
+
+msgid "Action"
+msgstr "কাজ"
 
 msgid "Actions"
 msgstr "কাজ"
@@ -485,6 +488,9 @@ msgstr ""
 msgid "Approve order"
 msgstr ""
 
+msgid "Area"
+msgstr "বিভাগ"
+
 msgid "As printed on the box, like Crocin 500"
 msgstr "বাক্সে যেমন ছাপা, যেমন Crocin 500"
 
@@ -517,6 +523,9 @@ msgid ""
 msgstr ""
 "অন্তত ৮টি অক্ষর। ব্যক্তিকে এটি জানান: প্রথমবার তিনি এটি দিয়ে সাইন ইন "
 "করবেন, তারপর নিজের পাসওয়ার্ড ও PIN বেছে নেবেন।"
+
+msgid "Audit log"
+msgstr "অডিট লগ"
 
 msgid "Authorised signatory"
 msgstr "অনুমোদিত স্বাক্ষরকারী"
@@ -857,6 +866,9 @@ msgstr "যোগ হওয়া বেডের দিন মিলিয়�
 msgid "Check the file"
 msgstr "ফাইল যাচাই করুন"
 
+msgid "Check the log"
+msgstr "লগ যাচাই করুন"
+
 msgid "Check the spelling, or register the patient first."
 msgstr "বানান দেখুন, অথবা আগে রোগীকে নিবন্ধন করুন।"
 
@@ -901,6 +913,9 @@ msgstr "অন্য ফাইল বেছে নিন"
 
 msgid "Choose one of the languages in the list."
 msgstr "তালিকা থেকে একটি ভাষা বেছে নিন।"
+
+msgid "Choose other days, another person or Everything."
+msgstr "অন্য দিন, অন্য ব্যক্তি বা সবকিছু বেছে নিন।"
 
 msgid "Choose the bed"
 msgstr "বেড বেছে নিন"
@@ -1290,6 +1305,9 @@ msgstr ""
 msgid "Doses struck out"
 msgstr ""
 
+msgid "Download CSV"
+msgstr "CSV ডাউনলোড করুন"
+
 msgid "Download the sample file"
 msgstr "নমুনা ফাইল ডাউনলোড করুন"
 
@@ -1419,12 +1437,18 @@ msgstr ""
 msgid "Every item is above its reorder level."
 msgstr ""
 
+msgid "Everyone"
+msgstr "সবাই"
+
 msgid ""
 "Everyone who uses VSHMS. Each person signs in by choosing their name and "
 "typing their 4-digit PIN."
 msgstr ""
 "যাঁরা VSHMS ব্যবহার করেন। প্রত্যেকে নিজের নাম বেছে ৪ অঙ্কের PIN দিয়ে "
 "সাইন ইন করেন।"
+
+msgid "Everything"
+msgstr "সবকিছু"
 
 msgid "Everything, including staff and settings"
 msgstr "সবকিছু, কর্মী ও সেটিংস সহ"
@@ -2097,6 +2121,11 @@ msgstr ""
 msgid "Items received"
 msgstr ""
 
+msgid ""
+"Keep a backup of this computer as it is and tell the hospital’s "
+"administrator."
+msgstr "এই কম্পিউটারের ব্যাকআপ যেমন আছে তেমন রাখুন এবং হাসপাতালের প্রশাসককে জানান।"
+
 msgid "Kept in"
 msgstr "রাখা হয়"
 
@@ -2543,6 +2572,9 @@ msgstr ""
 msgid "New ward request"
 msgstr "ওয়ার্ডের নতুন চাহিদা"
 
+msgid "Newer"
+msgstr "নতুন"
+
 msgid "Newest first."
 msgstr ""
 
@@ -2836,6 +2868,9 @@ msgstr "এখনও কিছু লেখা হয়নি।"
 msgid "Nothing here"
 msgstr ""
 
+msgid "Nothing in the log for this choice"
+msgstr "এই বাছাইয়ে লগে কিছু নেই"
+
 msgid "Nothing is imported until you have seen the check."
 msgstr "যাচাই দেখার আগে কিছুই ইমপোর্ট হয় না।"
 
@@ -2941,6 +2976,9 @@ msgstr "%(when)s থেকে অফলাইন"
 
 msgid "Old number"
 msgstr "পুরোনো নম্বর"
+
+msgid "Older"
+msgstr "পুরোনো"
 
 msgid ""
 "On every bill, at the rate of the patient’s room. Leave a rate blank if "
@@ -3203,6 +3241,9 @@ msgstr "পেমেন্ট"
 msgid "Per day"
 msgstr "প্রতিদিন"
 
+msgid "Person"
+msgstr "ব্যক্তি"
+
 msgid "Pharmacist"
 msgstr "ফার্মাসিস্ট"
 
@@ -3419,6 +3460,9 @@ msgstr "রিসেপশন ও ওপিডি, ফার্মেসি ও 
 
 msgid "Recommendation"
 msgstr "সুপারিশ"
+
+msgid "Record"
+msgstr "রেকর্ড"
 
 msgid "Record consent"
 msgstr "সম্মতি লিখুন"
@@ -4153,6 +4197,9 @@ msgstr "সিঙ্ক হয়েছে %(when)s"
 msgid "Syncing"
 msgstr ""
 
+msgid "System"
+msgstr "সিস্টেম"
+
 msgid "TOTAL ₹"
 msgstr "মোট ₹"
 
@@ -4297,6 +4344,19 @@ msgid ""
 msgstr ""
 "VSHMS-এ আইটেম কোড, যদি ওষুধ আগে থেকে থাকে। ঐচ্ছিক; নামের আগে এটি দিয়ে "
 "মেলানো হয়।"
+
+msgid "The log has been altered at entry"
+msgstr "লগে এই এন্ট্রিতে পরিবর্তন হয়েছে"
+
+msgid "The log is intact."
+msgstr "লগ অক্ষত আছে।"
+
+msgid ""
+"The log keeps every change to records, sign-ins and settings. Nothing in "
+"it can be edited or deleted."
+msgstr ""
+"লগে রেকর্ড, সাইন-ইন ও সেটিংসের প্রতিটি পরিবর্তন থাকে। এতে কিছুই বদলানো বা"
+" মোছা যায় না।"
 
 msgid ""
 "The match is on the words written; it cannot know drug classes. Change "
@@ -4975,6 +5035,9 @@ msgstr ""
 msgid "afternoon"
 msgstr "দুপুর"
 
+msgid "an event is missing or out of order"
+msgstr "কোনো এন্ট্রি নেই বা ক্রমের বাইরে"
+
 msgid "asked for"
 msgstr "বলা হয়েছিল"
 
@@ -5019,6 +5082,12 @@ msgstr "যেমন NS 500 ml, RT ফিড"
 
 msgid "e.g. nil by mouth, BP 84/50, patient asleep"
 msgstr ""
+
+msgid "entries"
+msgstr "এন্ট্রি"
+
+msgid "entries checked: none was changed, removed or put out of order."
+msgstr "এন্ট্রি যাচাই হয়েছে: কোনোটি বদলানো, মোছা বা ক্রমের বাইরে নেওয়া হয়নি।"
 
 msgid "evening"
 msgstr "সন্ধ্যা"
@@ -5184,6 +5253,9 @@ msgstr "প্যাক"
 msgid "pack of"
 msgstr ""
 
+msgid "page"
+msgstr "পৃষ্ঠা"
+
 msgid "paid consultation on"
 msgstr "সশুল্ক পরামর্শ"
 
@@ -5249,6 +5321,12 @@ msgstr ""
 
 msgid "taken back into stock."
 msgstr ""
+
+msgid "the event was changed"
+msgstr "এন্ট্রিটি বদলানো হয়েছে"
+
+msgid "the link to the previous event is broken"
+msgstr "আগের এন্ট্রির সঙ্গে যোগসূত্র ভাঙা"
 
 msgid "the queue"
 msgstr "সারি"

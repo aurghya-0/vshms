@@ -143,7 +143,7 @@
             {% endif %}
           </ul>
           {% endif %}
-          {% if can_manage_people or can_manage_modules %}
+          {% if can_manage_people or can_manage_modules or can_view_audit %}
           <ul class="nav nav--end">
             {% if can_manage_people %}
             <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
@@ -158,6 +158,7 @@
             {% endif %}
             {% if can_manage_modules %}
             <li><a href="/settings/modules" title="{{ _('Modules') }}" {% if nav == 'settings' %}aria-current="page"{% endif %}>{{ icon('switch') }}<span>{{ _('Modules') }}</span></a></li>{% endif %}
+            {% if can_view_audit %}<li><a href="/settings/audit" title="{{ _('Audit log') }}" {% if nav == 'audit' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Audit log') }}</span></a></li>{% endif %}
           </ul>
           {% endif %}
         </nav>

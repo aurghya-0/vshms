@@ -98,6 +98,7 @@ def render(
             )
         ),
         "can_manage_people": user is not None and "admin.masters" in user.permissions,
+        "can_view_audit": user is not None and "audit.view" in user.permissions,
         # Connected to the hospital's cloud sync: staff get passwords, and computers are listed.
         "online": bool(
             request.app.state.settings.online and getattr(request.app.state, "enrolled", False)

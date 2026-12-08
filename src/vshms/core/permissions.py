@@ -99,6 +99,7 @@ CATALOGUE: dict[str, str] = {
     "nursing.transcribe": "Transcribe the doctor's written drug orders into the drug chart",
     "settings.modules": "Turn modules on and off",
     "admin.masters": "Open the master-data screens (users, roles, departments)",
+    "audit.view": "See the audit log: who did what and when",
 }
 
 # Who holds what by default. A small hospital gives one person several roles; what they may do
