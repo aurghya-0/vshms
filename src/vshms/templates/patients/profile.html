@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/_icon.html" import icon %}
 {% from "partials/_keys.html" import key %}
+{% from "stock/_macros.html" import flash %}
 {% set pt = p.patient %}
 {% block title %}{{ pt.name }} · {{ pt.uhid }}{% endblock %}
 {% block keys %}
@@ -10,6 +11,13 @@
 {% block content %}
 <div class="page-head"><h1>{{ pt.name }}</h1>
   <p>{{ pt.uhid }} · {{ p.age }}{% if p.age %} · {% endif %}{{ pt.sex }}{% if pt.guardian_name %} · {{ pt.guardian_relation }} {{ pt.guardian_name }}{% endif %}</p></div>
+{{ flash(done, '') }}
+{% if pt.consent_at is none %}
+<div class="notice notice--warn" role="status" style="margin-bottom: 12px">{{ icon('info') }}<div class="notice__body"><strong>{{ _('Consent not taken') }}</strong>
+  <p>{{ _('This patient was imported from the old patient list. At this visit, tell them how their data is used and record that they agree.') }}</p>
+  {% if 'patient.register' in can %}<form method="post" action="/patients/{{ pt.uhid }}/consent" data-ask="{{ _('The patient has been told how their data is used and agrees.') }}" style="margin-top: 6px">
+    <button class="btn" type="submit">{{ _('Record consent') }}</button></form>{% endif %}</div></div>
+{% endif %}
 {% if pt.allergy %}<p><span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ pt.allergy }}</span></p>{% endif %}
 
 <div class="grid">
@@ -21,6 +29,7 @@
     {% if pt.address or pt.district %}<dt>{{ _('Address') }}</dt><dd>{{ [pt.address, pt.district, pt.state, pt.pin]|select|join(', ') }}</dd>{% endif %}
     <dt>{{ _('Category') }}</dt><dd>{{ pt.category }}</dd>
     {% if p.abha %}<dt>{{ _('ABHA') }}</dt><dd>{{ p.abha }}</dd>{% endif %}
+    {% if pt.old_number %}<dt>{{ _('Old number') }}</dt><dd>{{ pt.old_number }}</dd>{% endif %}
     <dt>{{ _('Registered') }}</dt><dd>{{ pt.registered_on|dmy }}</dd>
   </dl>
 </div></section>

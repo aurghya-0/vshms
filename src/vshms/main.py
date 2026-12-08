@@ -42,6 +42,7 @@ from vshms.ui.modules_ui import router as modules_ui_router
 from vshms.ui.nursing_routes import router as nursing_ui_router
 from vshms.ui.opening_routes import router as opening_ui_router
 from vshms.ui.orders_routes import router as orders_ui_router
+from vshms.ui.patient_import_routes import router as patient_import_ui_router
 from vshms.ui.people_routes import router as people_ui_router
 from vshms.ui.pharmacy_routes import router as pharmacy_ui_router
 from vshms.ui.printing import router as print_router
@@ -134,6 +135,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(reports_ui_router)
     app.include_router(masters_ui_router)
     app.include_router(opening_ui_router)
+    app.include_router(patient_import_ui_router)
     app.include_router(people_ui_router)
     app.include_router(computers_ui_router)
     app.include_router(ward_ui_router)

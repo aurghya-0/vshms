@@ -59,6 +59,7 @@ class Patient:
     category: str = "General"
     last_visit: date | None = None
     allergy: str = ""
+    consent_needed: bool = False  # imported from the old list; consent is taken at this visit
 
 
 @dataclass(frozen=True)
@@ -153,6 +154,7 @@ class Reception:
             category=row.category,
             last_visit=self._last_visit(row),
             allergy=row.allergy,
+            consent_needed=row.consent_at is None,
         )
 
     def _last_visit(self, row: PatientRow) -> date | None:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 10:09+0530\n"
+"POT-Creation-Date: 2026-12-08 10:49+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -42,6 +42,13 @@ msgid ""
 msgstr ""
 "1 ते 3 अक्षरे किंवा अंक, प्रत्येक संगणकावर वेगळे. येथे बनणाऱ्या प्रत्येक "
 "बिल आणि UHID क्रमांकाचा हा भाग आहे, म्हणून नंतर बदलू नका."
+
+msgid ""
+"10 digits. A +91 or a leading 0 is dropped. Family members may share one "
+"number."
+msgstr ""
+"10 अंक. +91 किंवा सुरुवातीचा 0 काढला जातो. कुटुंबातील लोक एकच क्रमांक "
+"वापरू शकतात."
 
 msgid "12 means leaving after 12 noon counts the discharge day"
 msgstr "12 म्हणजे: दुपारी 12 नंतर गेल्यास डिस्चार्जचा दिवस मोजला जाईल"
@@ -122,6 +129,15 @@ msgstr ""
 
 msgid "A room charge: on every bill, a rate for each room"
 msgstr "खोलीचे शुल्क: प्रत्येक बिलावर, प्रत्येक खोलीचा वेगळा दर"
+
+msgid ""
+"A row with the same mobile number and name as a patient already in VSHMS "
+"is skipped, so importing the same file twice adds nothing. Aadhaar "
+"numbers are never read."
+msgstr ""
+"VSHMS मध्ये आधीपासून असलेल्या रुग्णासारखा मोबाइल आणि नाव असलेली ओळ वगळली "
+"जाते, त्यामुळे तीच फाइल दोनदा आयात केल्यास काही जोडले जात नाही. आधार "
+"क्रमांक कधीही वाचले जात नाहीत."
 
 msgid ""
 "A sale cannot be edited. If something was wrong, take the medicine back "
@@ -423,6 +439,9 @@ msgstr "आधी अॅडमिनने सेटिंग्जमध्य�
 msgid "An admission more than 30 minutes ago must be entered by a manager."
 msgstr "30 मिनिटांपेक्षा जुनी भरती व्यवस्थापकानेच नोंदवावी."
 
+msgid "Another 10-digit number. Optional."
+msgstr "दुसरा 10 अंकी क्रमांक. ऐच्छिक."
+
 msgid ""
 "Another computer made something with a code this computer had already "
 "used. Give the one made here a new code; the other one is then saved "
@@ -652,6 +671,9 @@ msgstr "रद्द"
 
 msgid "CSV file"
 msgstr "CSV फाइल"
+
+msgid "CSV or Excel file"
+msgstr "CSV किंवा Excel फाइल"
 
 msgid ""
 "Calendar days: the discharge day counts only if the patient leaves after "
@@ -969,6 +991,9 @@ msgstr ""
 msgid "Consciousness (ACVPU)"
 msgstr "शुद्ध (ACVPU)"
 
+msgid "Consent not taken"
+msgstr "संमती घेतली नाही"
+
 msgid "Continue"
 msgstr "पुढे जा"
 
@@ -1043,6 +1068,13 @@ msgstr "दाखल तारीख"
 
 msgid "Date of birth"
 msgstr "जन्मतारीख"
+
+msgid ""
+"Date of birth as 15-08-1990, or an age in years such as 58, or 7 M "
+"(months) or 10 days for a baby."
+msgstr ""
+"जन्मतारीख 15-08-1990 सारखी, किंवा वय वर्षांत जसे 58, किंवा बाळासाठी 7 M "
+"(महिने) किंवा 10 days."
 
 msgid "Date of the move"
 msgstr "हलवल्याची तारीख"
@@ -1361,6 +1393,13 @@ msgstr "अतिरिक्त शुल्क"
 msgid "Families often share a phone, so this is only a note."
 msgstr "कुटुंबे अनेकदा एकच फोन वापरतात, म्हणून ही केवळ एक सूचना आहे."
 
+msgid ""
+"Father's, husband's or guardian's name, and S/o, D/o, W/o or C/o (C/o if "
+"left empty)."
+msgstr ""
+"वडील, पती किंवा पालकाचे नाव, आणि S/o, D/o, W/o किंवा C/o (रिकामे असल्यास "
+"C/o)."
+
 msgid "Father, husband or guardian"
 msgstr "वडील, पती किंवा पालक"
 
@@ -1439,6 +1478,15 @@ msgstr "पहिली भेट"
 
 msgid "Fix the highlighted fields and save again."
 msgstr "चिन्हांकित रकाने दुरुस्त करा आणि पुन्हा जतन करा."
+
+msgid ""
+"Fix these rows in the file and import the whole file again: the patients "
+"already imported are skipped as repeats, so only the fixed rows are "
+"added."
+msgstr ""
+"फाइलमधील या ओळी दुरुस्त करा आणि संपूर्ण फाइल पुन्हा आयात करा: आधी आयात "
+"झालेले रुग्ण पुनरावृत्ती म्हणून वगळले जातात, त्यामुळे फक्त दुरुस्त ओळी "
+"जोडल्या जातात."
 
 msgid ""
 "Fix these rows in the file and import the whole file again: the rows "
@@ -1599,6 +1647,9 @@ msgstr "सामान्य भांडार"
 
 msgid "General ward"
 msgstr "जनरल वॉर्ड"
+
+msgid "General, BPL, Staff, PM-JAY or TPA / insurance. General if left empty."
+msgstr "General, BPL, Staff, PM-JAY किंवा TPA / insurance. रिकामे असल्यास General."
 
 msgid "Generic composition"
 msgstr "जेनेरिक घटक"
@@ -1775,11 +1826,24 @@ msgstr "सुरुवातीचा स्टॉक इम्पोर्ट 
 msgid "Import opening stock from a CSV file"
 msgstr "CSV फाइलमधून सुरुवातीचा स्टॉक इम्पोर्ट करा"
 
+msgid "Import patients"
+msgstr "रुग्ण आयात करा"
+
+msgid "Import these patients"
+msgstr "हे रुग्ण आयात करा"
+
 msgid "Import these rows"
 msgstr "या ओळी इम्पोर्ट करा"
 
 msgid "Imported"
 msgstr "इम्पोर्ट झाल्या"
+
+msgid ""
+"Imported patients have not given consent in VSHMS yet: their page asks "
+"reception to record it at the next visit."
+msgstr ""
+"आयात झालेल्या रुग्णांनी VSHMS मध्ये अजून संमती दिलेली नाही: त्यांचे पान "
+"रिसेप्शनला पुढच्या भेटीत संमती नोंदवायला सांगते."
 
 msgid "In"
 msgstr "सेवन"
@@ -2001,6 +2065,13 @@ msgid "Lines without an MRP have no amount."
 msgstr "एमआरपी नसलेल्या ओळींना रक्कम नाही."
 
 msgid ""
+"Load the hospital's existing patient list from a CSV or Excel file. Each "
+"patient gets a new UHID; the old number is kept and can be searched."
+msgstr ""
+"रुग्णालयाची सध्याची रुग्ण यादी CSV किंवा Excel फाइलमधून आणा. प्रत्येक "
+"रुग्णाला नवीन UHID मिळतो; जुना क्रमांक ठेवला जातो आणि शोधता येतो."
+
+msgid ""
 "Load the stock already on your shelves from a CSV file, saved from Excel "
 "or your old software. Medicines not yet in VSHMS are added from the file."
 msgstr ""
@@ -2028,6 +2099,9 @@ msgstr "कमी–मध्यम"
 
 msgid "Low–medium: a 3 in one sign"
 msgstr "कमी–मध्यम: एका लक्षणात 3"
+
+msgid "M, F or O (Male, Female and Other are understood too)."
+msgstr "M, F किंवा O (Male, Female आणि Other देखील समजतात)."
 
 msgid "MRP"
 msgstr "एमआरपी"
@@ -2287,6 +2361,9 @@ msgstr "नवीन पिन पुन्हा"
 
 msgid "New PIN on this computer"
 msgstr ""
+
+msgid "New UHID"
+msgstr "नवीन UHID"
 
 msgid "New UHIDs and bill numbers made here start with these codes."
 msgstr "येथे तयार होणारे नवीन UHID आणि बिल क्रमांक या कोडने सुरू होतात."
@@ -2704,6 +2781,9 @@ msgstr "ऑफलाइन"
 msgid "Offline since %(when)s"
 msgstr "%(when)s पासून ऑफलाइन"
 
+msgid "Old number"
+msgstr "जुना क्रमांक"
+
 msgid ""
 "On every bill, at the rate of the patient’s room. Leave a rate blank if "
 "that room has no such charge."
@@ -2743,6 +2823,13 @@ msgid ""
 msgstr ""
 "प्रत्येक बॅचची एक ओळ. पहिल्या ओळीत कॉलमची नावे. नमुना फाइलपासून सुरुवात "
 "करा:"
+
+msgid ""
+"One row per patient. The first line names the columns; in an Excel file, "
+"the first sheet is read. Start from the sample file:"
+msgstr ""
+"प्रत्येक रुग्णासाठी एक ओळ. पहिल्या ओळीत स्तंभांची नावे; Excel फाइलची "
+"पहिली शीट वाचली जाते. नमुना फाइलपासून सुरुवात करा:"
 
 msgid "Online sync"
 msgstr "ऑनलाइन सिंक"
@@ -2784,6 +2871,9 @@ msgstr "सुरुवातीचा स्टॉक इम्पोर्ट 
 
 msgid "Optional"
 msgstr "ऐच्छिक"
+
+msgid "Optional. The PIN code has 6 digits."
+msgstr "ऐच्छिक. PIN कोड 6 अंकी असतो."
 
 msgid "Or describe it"
 msgstr "किंवा वर्णन लिहा"
@@ -2935,8 +3025,14 @@ msgstr "रुग्ण किंवा नातेवाईक"
 msgid "Patient's belongings handed over"
 msgstr "रुग्णाचे सामान सुपूर्द"
 
+msgid "Patients"
+msgstr "रुग्ण"
+
 msgid "Patients found"
 msgstr "सापडलेले रुग्ण"
+
+msgid "Patients imported"
+msgstr "रुग्ण आयात झाले"
 
 msgid "Pay refund"
 msgstr "परतावा द्या"
@@ -3159,6 +3255,9 @@ msgstr "स्वागतकक्ष आणि ओपीडी, फार्�
 
 msgid "Recommendation"
 msgstr "शिफारस"
+
+msgid "Record consent"
+msgstr "संमती नोंदवा"
 
 msgid "Records"
 msgstr "नोंदी"
@@ -3647,6 +3746,9 @@ msgstr "परिस्थिती"
 msgid "Skip to content"
 msgstr "मजकुराकडे जा"
 
+msgid "Skipped or refused"
+msgstr "वगळले किंवा नाकारले"
+
 msgid ""
 "Skipping writes nothing; these questions come back the next time VSHMS "
 "starts."
@@ -3998,6 +4100,13 @@ msgstr ""
 "खोक्यावरील नाव, जसे Paracip 500. VSHMS मध्ये आधीच असलेले औषध या नावाने "
 "जुळवले जाते."
 
+msgid ""
+"The number the hospital gave the patient before, such as OPD/2019/114. "
+"Kept and searchable."
+msgstr ""
+"रुग्णालयाने रुग्णाला आधी दिलेला क्रमांक, जसे OPD/2019/114. ठेवला जातो आणि"
+" शोधता येतो."
+
 msgid "The original line stays on record."
 msgstr ""
 
@@ -4013,6 +4122,9 @@ msgstr ""
 
 msgid "The patient has been told how their data is used and agrees."
 msgstr "रुग्णाला त्यांची माहिती कशी वापरली जाते हे सांगितले आहे आणि ते सहमत आहेत."
+
+msgid "The patient's full name."
+msgstr "रुग्णाचे पूर्ण नाव."
 
 msgid ""
 "The pharmacy counter, stock and purchasing. Reception, OPD and IPD are "
@@ -4059,6 +4171,13 @@ msgstr ""
 
 msgid "The whole amount"
 msgstr "संपूर्ण रक्कम"
+
+msgid ""
+"Their consent is not recorded yet: reception records it at each patient's"
+" next visit."
+msgstr ""
+"त्यांची संमती अजून नोंदवलेली नाही: रिसेप्शन प्रत्येक रुग्णाच्या पुढच्या "
+"भेटीत नोंदवेल."
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4125,6 +4244,13 @@ msgstr "हा महिना"
 
 msgid "This page has expired"
 msgstr "या पानाची मुदत संपली आहे"
+
+msgid ""
+"This patient was imported from the old patient list. At this visit, tell "
+"them how their data is used and record that they agree."
+msgstr ""
+"हा रुग्ण जुन्या रुग्ण यादीतून आयात झाला आहे. या भेटीत त्यांची माहिती कशी "
+"वापरली जाते ते सांगा आणि संमती नोंदवा."
 
 msgid "This screen"
 msgstr "ही स्क्रीन"
@@ -4526,6 +4652,9 @@ msgstr "याशिवाय रुग्ण का जाऊ शकतो"
 msgid "Will be refused"
 msgstr "नाकारल्या जातील"
 
+msgid "Will be skipped or refused"
+msgstr "वगळले किंवा नाकारले जातील"
+
 msgid "Window"
 msgstr "विंडो"
 
@@ -4679,6 +4808,9 @@ msgstr "पासून"
 msgid "given"
 msgstr "दिला"
 
+msgid "given on import"
+msgstr "आयात करताना मिळेल"
+
 msgid "hours"
 msgstr ""
 
@@ -4764,6 +4896,9 @@ msgstr "ऐच्छिक"
 
 msgid "optional, before GST"
 msgstr "ऐच्छिक, GST आधी"
+
+msgid "or"
+msgstr ""
 
 msgid "order"
 msgstr ""

@@ -39,5 +39,10 @@ class Patient(SyncBase, Base):
     # The language prescription instructions print in, besides English ("hi", "bn", "mr"; empty
     # means English only). See docs/OPD.md.
     language: Mapped[str] = mapped_column(String(5), default="", server_default="")
+    # The number the hospital gave the patient before VSHMS, kept when a patient list is imported
+    # (vshms.patients.importer), so old cards and files can still be looked up.
+    old_number: Mapped[str] = mapped_column(String(40), default="", server_default="", index=True)
     registered_on: Mapped[date] = mapped_column(Date)
+    # When the patient agreed to the consent notice. Empty for a patient imported from a list:
+    # reception records it at the next visit (owner's decision, 08-12-2026).
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

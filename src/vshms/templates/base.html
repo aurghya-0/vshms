@@ -144,6 +144,7 @@
           <ul class="nav nav--end">
             {% if can_manage_people %}
             <li><a href="/settings/staff" title="{{ _('Staff') }}" {% if nav == 'staff' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Staff') }}</span></a></li>
+            <li><a href="/settings/patients/import" title="{{ _('Import patients') }}" {% if nav == 'patient-import' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Import patients') }}</span></a></li>
             {% if online %}<li><a href="/settings/computers" title="{{ _('Computers') }}" {% if nav == 'computers' %}aria-current="page"{% endif %}>{{ icon('drive') }}<span>{{ _('Computers') }}</span></a></li>{% endif %}
             {% if 'opd' in modules or 'ipd' in modules or 'ipdbill' in modules %}
             <li><a href="/settings/doctors" title="{{ _('Doctors') }}" {% if nav == 'doctors' %}aria-current="page"{% endif %}>{{ icon('user') }}<span>{{ _('Doctors') }}</span></a></li>

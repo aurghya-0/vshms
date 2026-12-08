@@ -20,6 +20,7 @@ dependencies = [
     "babel>=2.19.0",
     "greenlet>=3.5.6",
     "segno>=1.6.6",
+    "openpyxl>=3.1.5",
 ]
 
 [project.scripts]
@@ -70,7 +71,7 @@ plugins = ["pydantic.mypy"]
 files = ["src", "desktop"]
 
 [[tool.mypy.overrides]]
-module = ["barcode", "barcode.*"]
+module = ["barcode", "barcode.*", "openpyxl", "openpyxl.*"]  # no type hints shipped
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
