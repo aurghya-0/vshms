@@ -128,3 +128,19 @@ recognises from their own building.
   It is the only other paper object on the site; it sits on the features page, not the home page, so
   the receipt stays the one bold thing on arrival.
 - Mock screens and the prescription stay in view (sticky) beside long feature lists on wide screens.
+
+## Motion and the tour (08-12-2026, owner asked for more life)
+
+- **One entrance moment:** on load the receipt prints out of a thermal printer's slot (stepped, as a
+  printer feeds), the headline rises in, and a faint heartbeat trace draws once across the left of
+  the band. Nothing loops in the hero.
+- **The tour** ("A day at the hospital") is a window built like the real program: navy menu bar,
+  cyan ground, sidebar, F-key rail, the yellow selected-row bar, status bar. Five tabs (Reception,
+  Doctor, Pharmacy, IPD bill, Reports) switch screens; it plays through on its own while in view,
+  with a time bar on the active tab, pauses on hover, and stops for good once someone clicks or
+  focuses a tab. Proper tabs: arrow keys, Home and End. Every name, brand and amount is invented.
+- **The offline claim, shown:** the internet dot turns red and the bills keep saving.
+- Smaller: the facts strip counts up once; the register's Ready ticks mark themselves in turn;
+  sections settle in once as they scroll into view; the masthead stays on top and darkens.
+- `prefers-reduced-motion`: no animation at all, the tour does not play, everything is shown at once.
+- `assets/site.js` is plain, dependency-free JavaScript; every page works without it.
