@@ -70,6 +70,47 @@ def _stay_invoices(session: Session) -> set[str]:
     return set(session.scalars(select(StayBill.invoice_id)))
 
 
+# ---- discounts ---------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class DiscountRow:
+    day: date
+    number: str
+    kind: str  # "OPD" or "IPD" (a tariff-card bill)
+    patient: str
+    uhid: str
+    doctor: str
+    billed_by: str
+    subtotal_paise: int
+    discount_paise: int
+    reason: str
+
+
+def discounts(session: Session, first: date, last: date) -> list[DiscountRow]:
+    """Every bill with a discount, by bill date, with who gave it and why (owner's decision,
+    08-12-2026). Cancelled bills are left out."""
+    check_range(first, last)
+    cancelled = _voided_invoices(session)
+    stays = _stay_invoices(session)
+    found = session.execute(
+        select(Invoice, Patient.name, Patient.uhid)
+        .join(Patient, Patient.id == Invoice.patient_id)
+        .where(Invoice.invoice_date >= first, Invoice.invoice_date <= last,
+               Invoice.discount_paise > 0)
+        .order_by(Invoice.invoice_date, Invoice.number)
+    ).all()  # fmt: skip
+    return [
+        DiscountRow(
+            invoice.invoice_date, invoice.number, "IPD" if invoice.id in stays else "OPD", name,
+            uhid, invoice.doctor_name, invoice.billed_by_name, invoice.subtotal_paise,
+            invoice.discount_paise, invoice.discount_reason,
+        )
+        for invoice, name, uhid in found
+        if invoice.id not in cancelled
+    ]  # fmt: skip
+
+
 # ---- every computer's closing ------------------------------------------------------------------
 
 

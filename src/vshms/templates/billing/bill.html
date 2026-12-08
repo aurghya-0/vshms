@@ -83,6 +83,7 @@
     <dl>
       <div class="row"><dt>{{ _('Subtotal') }}</dt><dd>₹{{ invoice.subtotal|inr }}</dd></div>
       <div class="row"><dt>{{ _('Discount') }}</dt><dd>₹{{ invoice.discount|inr }}</dd></div>
+      {% if invoice.discount_reason %}<p class="hint" style="margin: 0 0 6px">{{ _('Reason') }}: {{ invoice.discount_reason }}</p>{% endif %}
       <div class="row net"><dt>{{ _('Net amount') }}</dt><dd>₹{{ invoice.net|inr }}</dd></div>
       <div class="row"><dt>{{ _('Received') }} ({{ invoice.mode }})</dt><dd>₹{{ invoice.received|inr }}</dd></div>
     </dl>

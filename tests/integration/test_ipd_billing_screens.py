@@ -402,3 +402,16 @@ def test_the_bills_list_leaves_out_ipd_bills_when_ipd_billing_is_off(
         listed = client.get("/billing/bills", params={"start": "2026-12-04"}).text
 
     assert "/ipd-bills/" not in listed
+
+
+def test_an_ipd_bill_discount_needs_a_reason(app: FastAPI, ready: dict[str, str]) -> None:
+    with signed_in_client(app) as client:
+        refused = client.post("/ipd-bills/new", data=bill_form(ready, discount="100"))
+        reasoned = bill_form(ready, discount="100", discount_reason="BPL card")
+        saved = client.post("/ipd-bills/new", data=reasoned)
+
+    assert refused.status_code == 422 and "reason for the discount" in refused.text
+    assert saved.status_code == 303, saved.text[:400]
+    with app.state.session_factory() as session:
+        invoice = session.scalars(select(Invoice)).one()
+    assert (invoice.discount_paise, invoice.discount_reason) == (10000, "BPL card")

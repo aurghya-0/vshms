@@ -97,6 +97,9 @@ REPORTS = [
     Report("doctors", _("Doctor-wise revenue"),
            _("Amounts billed by doctor (billed, not collected). Cancelled bills are left out."),
            True),
+    Report("discounts", _("Discounts"),
+           _("Every bill with a discount: who gave it and why. Cancelled bills are left out."),
+           True),
     Report("dues", _("Outstanding dues"),
            _("What patients owe now: bills not fully paid, and stays whose charges are more than "
              "the deposits kept."), False),
@@ -188,6 +191,20 @@ def _doctors(db: Session, first: date, last: date) -> Table:
                    "they are for."))  # fmt: skip
 
 
+def _discounts(db: Session, first: date, last: date) -> Table:
+    found = reports.discounts(db, first, last)
+    rows: list[list[Cell]] = [
+        [r.day, r.number, Word(r.kind), r.patient, r.uhid, r.doctor, r.billed_by,
+         Money(r.subtotal_paise), Money(r.discount_paise), r.reason]
+        for r in found
+    ]  # fmt: skip
+    totals: list[Cell] = [Word(_("Total")), len(rows), None, None, None, None, None,
+                          _sum(rows, 7), _sum(rows, 8), None]  # fmt: skip
+    return Table([_("Date"), _("Bill"), _("What"), _("Patient"), _("UHID"), _("Doctor"),
+                  _("Billed by"), _("Bill before discount ₹"), _("Discount ₹"), _("Reason")],
+                 rows, totals)  # fmt: skip
+
+
 def _dues(db: Session, now: datetime, request: Request) -> Table:
     found = reports.dues(db, now=now, room_gst=room_gst(request))
     rows: list[list[Cell]] = [
@@ -253,7 +270,7 @@ def _register(
 
 BUILDERS: dict[str, Callable[[Session, date, date], Table]] = {
     "collections": _collections, "closings": _closings, "census": _census, "doctors": _doctors,
-    "pharmacy": _pharmacy, "medicines": _medicines,
+    "pharmacy": _pharmacy, "medicines": _medicines, "discounts": _discounts,
 }  # fmt: skip
 
 

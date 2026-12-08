@@ -81,6 +81,7 @@ class StayRequest:
     moves: list[Move] = field(default_factory=list)
     doctor_name: str = ""
     discount_paise: int = 0
+    discount_reason: str = ""
     received_paise: int | None = None  # None: the whole amount
     billed_by_id: str = ""
     billed_by_name: str = ""
@@ -240,6 +241,10 @@ def make_bill(
         raise StayBillError("Add at least one charge before saving the bill.")
     subtotal = sum(line.amount_paise for line in lines)
     discount = min(max(request.discount_paise, 0), subtotal)
+    try:
+        reason = billing.discount_reason(discount, request.discount_reason)
+    except billing.BillingError as error:
+        raise StayBillError(str(error)) from error
     gst = gst_paise(lines, room_gst)
     net = subtotal - discount + gst
     received = net if request.received_paise is None else request.received_paise
@@ -252,7 +257,8 @@ def make_bill(
     invoice = Invoice(
         number=number, invoice_date=today, created=now, patient_id=patient.id,
         doctor_name=" ".join(request.doctor_name.split())[:120], subtotal_paise=subtotal,
-        discount_paise=discount, net_paise=net, billed_by_id=request.billed_by_id,
+        discount_paise=discount, discount_reason=reason, net_paise=net,
+        billed_by_id=request.billed_by_id,
         billed_by_name=request.billed_by_name,
     )  # fmt: skip
     session.add(invoice)

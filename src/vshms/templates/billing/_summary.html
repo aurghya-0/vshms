@@ -12,6 +12,13 @@
       </dd>
     </div>
     {{ error(errors, 'discount') }}
+    {% if sums.discount > 0 or discount_reason %}
+    <div class="field" style="margin: 4px 0 8px">
+      <label for="discount_reason">{{ _('Reason for the discount') }} <span class="req">*</span></label>
+      <input id="discount_reason" name="discount_reason" class="input" autocomplete="off" maxlength="200" value="{{ discount_reason }}"{{ invalid(errors, 'discount_reason') }}>
+      {{ error(errors, 'discount_reason') }}
+    </div>
+    {% endif %}
     <div class="row net"><dt>{{ _('Net amount') }}</dt><dd>₹{{ sums.net|inr }}</dd></div>
   </dl>
 

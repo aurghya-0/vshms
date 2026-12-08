@@ -100,6 +100,7 @@
   <section class="sheet sheet--part stay-foot" style="margin-top: 12px">
     <div class="stay-foot__fields">
       <div class="field"><label for="discount">{{ _('Discount ₹') }}</label><input id="discount" class="input input--num" name="discount" x-model="discount" value="{{ values.discount or '' }}" inputmode="decimal" autocomplete="off"></div>
+      <div class="field" x-show="discountPaise"><label for="discount_reason">{{ _('Reason for the discount') }} <span class="req">*</span></label><input id="discount_reason" class="input" name="discount_reason" value="{{ values.discount_reason or '' }}" maxlength="200" autocomplete="off"></div>
       <div class="field"><label for="mode">{{ _('Paid by') }}</label><select id="mode" class="input" name="mode">{% for m in modes %}<option value="{{ m }}" {{ 'selected' if values.mode == m }}>{{ _(m) }}</option>{% endfor %}</select></div>
       <div class="field"><label for="received">{{ _('Amount received ₹') }}</label><input id="received" class="input input--num" name="received" value="{{ values.received or '' }}" inputmode="decimal" autocomplete="off" placeholder="{{ _('The whole amount') }}"></div>
     </div>

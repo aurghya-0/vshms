@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 15:37+0530\n"
+"POT-Creation-Date: 2026-12-08 15:44+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -634,6 +634,9 @@ msgstr "অন্য রোগীর বিল করুন"
 msgid "Bill at discharge"
 msgstr "ছুটির সময় বিল"
 
+msgid "Bill before discount ₹"
+msgstr "ছাড়ের আগে বিল ₹"
+
 msgid "Bill date"
 msgstr "বিলের তারিখ"
 
@@ -1241,6 +1244,9 @@ msgstr "ছাড়"
 msgid "Discount ₹"
 msgstr "ছাড় ₹"
 
+msgid "Discounts"
+msgstr "ছাড়"
+
 msgid "Dispense"
 msgstr "ওষুধ দিন"
 
@@ -1423,6 +1429,11 @@ msgstr ""
 
 msgid "Every (hours)"
 msgstr ""
+
+msgid ""
+"Every bill with a discount: who gave it and why. Cancelled bills are left"
+" out."
+msgstr "ছাড় দেওয়া প্রতিটি বিল: কে দিয়েছেন এবং কেন। বাতিল বিল বাদ।"
 
 msgid "Every cell and the totals in a box, like a printed register."
 msgstr "প্রতিটি ঘর ও মোট অঙ্ক বাক্সে, ছাপা রেজিস্টারের মতো।"
@@ -3424,6 +3435,9 @@ msgstr "রিডিং সবসময় °C-তে রাখা হয়, �
 
 msgid "Reason"
 msgstr "কারণ"
+
+msgid "Reason for the discount"
+msgstr "ছাড়ের কারণ"
 
 msgid "Reason, if entered later"
 msgstr "পরে লিখলে কারণ"

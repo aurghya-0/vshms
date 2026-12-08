@@ -117,7 +117,8 @@ def test_a_discount_and_part_payment_leave_the_rest_due(
     session: Session, card: tariff.Card
 ) -> None:
     invoice = make(session, request(session, card, discount_paise=rupees(100),
-                                    received_paise=rupees(3000), mode="UPI"))  # fmt: skip
+                                    discount_reason="Charity", received_paise=rupees(3000),
+                                    mode="UPI"))  # fmt: skip
 
     sheet = bills.sheet(session, invoice.id)
     assert sheet is not None
