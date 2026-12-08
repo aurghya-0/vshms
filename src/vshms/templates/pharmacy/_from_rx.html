@@ -1,0 +1,29 @@
+{#- The prescription a sale is being filled from (docs/OPD.md part 5): what the doctor wrote, and what the counter filled in for each line. -#}
+{% from "partials/_icon.html" import icon %}
+{% set rx = c.rx %}
+<section class="panel" style="margin-bottom: 16px" aria-label="{{ _('Prescription') }}">
+  <div class="panel__head">
+    <h2>{{ _('Prescription') }} · {{ rx.patient.name }} · {{ rx.patient.uhid }}</h2>
+    <span class="hint">{{ rx.doctor.full_name if rx.doctor }} · {{ rx.consult.signed_at|ist|dmy }}{% if rx.token %} · {{ _('Token') }} {{ rx.token.token }}{% endif %}</span>
+  </div>
+  {% if rx.given %}
+  <div class="notice notice--warn" role="status" style="margin: 0 12px 12px">{{ icon('info') }}<div class="notice__body"><strong>{{ _('Medicines were already given against this prescription.') }}</strong><span>{{ _('Check with the patient before giving them again.') }}</span></div></div>
+  {% endif %}
+  {% if rx.patient.allergy %}
+  <div class="notice notice--danger" role="note" style="margin: 0 12px 12px">{{ icon('alert') }}<div class="notice__body"><strong>{{ _('Allergy') }}: {{ rx.patient.allergy }}</strong></div></div>
+  {% endif %}
+  <table class="table">
+    <thead><tr><th>{{ _('Prescribed') }}</th><th>{{ _('How to take') }}</th><th class="num">{{ _('Qty') }}</th><th>{{ _('Filled with') }}</th></tr></thead>
+    <tbody>
+    {% for p in c.picks %}
+      <tr>
+        <td><b>{{ p.line.generic }}</b>{% if p.line.brand %} <span class="hint">({{ p.line.brand }})</span>{% endif %}</td>
+        <td>{{ how(p.line) }}{% if p.line.instructions %} · <i>{{ p.line.instructions }}</i>{% endif %}</td>
+        <td class="num">{{ p.line.quantity or '' }}</td>
+        <td>{% if p.item %}{{ p.item.name }}{% else %}<span class="badge badge--warn">{{ _('Not on the shelf') }}</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="hint" style="margin: 8px 12px 12px">{{ _('Change a brand by removing the line and searching the composition: alternatives on the shelf are listed first. Batches go earliest expiry first.') }}</p>
+</section>

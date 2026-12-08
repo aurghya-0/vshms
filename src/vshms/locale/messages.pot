@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 13:54+0530\n"
+"POT-Creation-Date: 2026-12-08 14:29+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -105,6 +105,9 @@ msgid ""
 msgstr ""
 
 msgid "A pharmacy store holds the medicines you sell."
+msgstr ""
+
+msgid "A prescription appears here once the doctor signs the consultation."
 msgstr ""
 
 msgid "A prescription is needed for"
@@ -338,6 +341,9 @@ msgid "Advice"
 msgstr ""
 
 msgid "Against purchase order"
+msgstr ""
+
+msgid "Against the prescription of"
 msgstr ""
 
 msgid "Age"
@@ -734,6 +740,12 @@ msgstr ""
 msgid "Change PIN"
 msgstr ""
 
+msgid ""
+"Change a brand by removing the line and searching the composition: "
+"alternatives on the shelf are listed first. Batches go earliest expiry "
+"first."
+msgstr ""
+
 msgid "Change code"
 msgstr ""
 
@@ -805,6 +817,9 @@ msgstr ""
 msgid ""
 "Check the spelling, or search by the last digits of the mobile number. If"
 " this is a new patient, register them now."
+msgstr ""
+
+msgid "Check with the patient before giving them again."
 msgstr ""
 
 msgid "Checked. Nothing has been imported yet."
@@ -1410,6 +1425,12 @@ msgstr ""
 msgid "Fill in the form by hand."
 msgstr ""
 
+msgid "Fill the sale"
+msgstr ""
+
+msgid "Filled with"
+msgstr ""
+
 msgid "Filter by doctor"
 msgstr ""
 
@@ -1571,6 +1592,9 @@ msgstr ""
 msgid "From 5 pm"
 msgstr ""
 
+msgid "From a prescription"
+msgstr ""
+
 msgid ""
 "From now on you sign in here by choosing your name and typing this PIN, "
 "even without internet. It works only on this computer."
@@ -1655,6 +1679,9 @@ msgid "Give money back"
 msgstr ""
 
 msgid "Give ours a new code"
+msgstr ""
+
+msgid "Given"
 msgstr ""
 
 msgid "Given back"
@@ -2191,6 +2218,9 @@ msgstr ""
 msgid "Medicines on this sale"
 msgstr ""
 
+msgid "Medicines were already given against this prescription."
+msgstr ""
+
 msgid ""
 "Medicines without an MRP are given with no amount. Set the MRP on the "
 "stock card."
@@ -2535,6 +2565,9 @@ msgstr ""
 msgid "No pharmacy store is set up"
 msgstr ""
 
+msgid "No prescriptions yet today"
+msgstr ""
+
 msgid "No role yet"
 msgstr ""
 
@@ -2616,6 +2649,9 @@ msgid "Not in the list, or forgot your PIN? Sign in with your password."
 msgstr ""
 
 msgid "Not listed: add a new medicine by hand"
+msgstr ""
+
+msgid "Not on the shelf"
 msgstr ""
 
 msgid "Not recorded"
@@ -3058,6 +3094,9 @@ msgstr ""
 msgid "Please reload"
 msgstr ""
 
+msgid "Prescribed"
+msgstr ""
+
 msgid "Prescriber"
 msgstr ""
 
@@ -3068,6 +3107,9 @@ msgid "Prescription number or date"
 msgstr ""
 
 msgid "Prescription, for scheduled drugs"
+msgstr ""
+
+msgid "Prescriptions"
 msgstr ""
 
 msgid ""
@@ -3716,6 +3758,9 @@ msgid "Sign out"
 msgstr ""
 
 msgid "Signed"
+msgstr ""
+
+msgid "Signed in the OPD today"
 msgstr ""
 
 msgid ""

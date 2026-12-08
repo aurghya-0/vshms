@@ -76,7 +76,15 @@ Each part is small, tested, and merged after the full check.
    the registration number is missing. The language is chosen on the preview ("Instructions
    also in": English only, हिन्दी, বাংলা, मराठी) by reception or the doctor and kept on the
    patient (audited). A reprint is the newest version, with "Version N" in the footer.
-5. **Pharmacy against a prescription:** the counter opens a patient's signed prescription and
-   fills the sale lines from it; the pharmacist picks the brand and batch.
+5. **Pharmacy against a prescription.** *Done (08-12-2026)* (`pharmacy/from_rx.py`): Pharmacy →
+   Prescriptions (F9 on the counter) lists the day's signed prescriptions; "Fill the sale" puts a
+   shelf medicine on the counter for each line: the item the doctor picked, else the brand
+   written, else the generic, preferring what is in stock now, with the prescribed quantity.
+   Above the sale the prescription shows what was written, how to take it, what was filled and
+   what is not on the shelf, with the patient's allergy. The patient, doctor, registration
+   number and reference ("OPD <token> <date>") fill the register for scheduled drugs. The
+   pharmacist changes brands and quantities as on any sale; batches go earliest expiry first.
+   A sale against a prescription is audited against its first version, so the list marks it
+   Given, the counter warns before giving again, and the sale page names the prescription.
 6. **Follow-up visits:** the follow-up date on the queue and the revisit fee rule (to decide with
    the owner before building).

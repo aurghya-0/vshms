@@ -5,6 +5,7 @@
 {% block back %}/{% endblock %}
 {% block keys %}
 {{ key('F4', _('Find a medicine'), focus='svc-q') }}
+{{ key('F9', _('From a prescription'), href='/pharmacy/prescriptions') }}
 {{ key('F5', _('Dispense'), form='bill-form', primary=True) }}
 {{ key('Alt+D', _('Remove line'), click='removeLine()') }}
 {{ key('Alt+C', _('Clear sale'), href='/pharmacy') }}
@@ -35,6 +36,7 @@
 </section>
 {% else %}
 <form id="bill-form" method="post" action="/pharmacy/dispense" novalidate>
+  {% if c.rx %}<input type="hidden" name="rx" value="{{ c.rx.consult.id }}">{% include "pharmacy/_from_rx.html" %}{% endif %}
   <div class="bill">
     <div>
       <div class="combo" x-data @click.outside="document.getElementById('suggest').innerHTML = ''">

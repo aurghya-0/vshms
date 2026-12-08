@@ -34,6 +34,7 @@
             <li role="separator"></li>
             {% endif %}
             {% if 'pharmacy' in modules %}<li role="none"><a role="menuitem" href="/pharmacy">{{ icon('pill') }}<span>{{ _('Sell medicines') }}</span></a></li>{% endif %}
+            {% if 'pharmacy' in modules %}<li role="none"><a role="menuitem" href="/pharmacy/prescriptions">{{ icon('clipboard') }}<span>{{ _('Prescriptions') }}</span></a></li>{% endif %}
             {% if 'stock' in modules %}<li role="none"><a role="menuitem" href="/stock/receive">{{ icon('inbox') }}<span>{{ _('Goods received') }}</span></a></li>{% endif %}
             {% if 'pharmacy' in modules or 'stock' in modules %}<li role="separator"></li>{% endif %}
             <li role="none"><button role="menuitem" type="button" @click="close(); window.print()">{{ icon('receipt') }}<span>{{ _('Print this page') }}</span><kbd>Ctrl+P</kbd></button></li>
@@ -131,6 +132,7 @@
           {% if 'opd' in modules %}<p class="nav__group">{{ _('Pharmacy and stock') }}</p>{% endif %}
           <ul class="nav">
             {% if 'pharmacy' in modules %}<li><a href="/pharmacy" title="{{ _('Sell medicines') }}" {% if nav == 'pharmacy' %}aria-current="page"{% endif %}>{{ icon('pill') }}<span>{{ _('Sell medicines') }}</span></a></li>{% endif %}
+            {% if 'pharmacy' in modules %}<li><a href="/pharmacy/prescriptions" title="{{ _('Prescriptions') }}" {% if nav == 'prescriptions' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Prescriptions') }}</span></a></li>{% endif %}
             {% if 'stock' in modules %}
             <li><a href="/stock" title="{{ _('Stock in hand') }}" {% if nav == 'stock' %}aria-current="page"{% endif %}>{{ icon('boxes') }}<span>{{ _('Stock in hand') }}</span></a></li>
             <li><a href="/stock/receive" title="{{ _('Goods received') }}" {% if nav == 'receive' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ _('Goods received') }}</span></a></li>

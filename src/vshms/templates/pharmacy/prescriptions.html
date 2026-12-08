@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "partials/_keys.html" import key %}
+{% from "partials/_icon.html" import icon %}
+{% block title %}{{ _('Prescriptions') }}{% endblock %}
+{% block back %}/pharmacy{% endblock %}
+{% block keys %}
+{{ key('Alt+C', _('Sell medicines'), href='/pharmacy') }}
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ _('Prescriptions') }}</h1>
+  <p>{{ _('Signed in the OPD today') }} · {{ today|dmy }}</p>
+</div>
+<section class="panel">
+{% if rows %}
+  <table class="table">
+    <thead><tr><th>{{ _('Signed') }}</th><th>{{ _('Patient') }}</th><th>{{ _('Doctor') }}</th><th class="num">{{ _('Medicines') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for rx in rows %}
+      <tr>
+        <td>{{ rx.consult.signed_at|ist|hm }}{% if rx.token %} · {{ rx.token.token }}{% endif %}</td>
+        <td><b>{{ rx.patient.name }}</b> <span class="hint">{{ rx.patient.uhid }}</span></td>
+        <td>{{ rx.doctor.full_name if rx.doctor }}</td>
+        <td class="num">{{ rx.lines|length }}</td>
+        <td>{% if rx.given %}<span class="badge">{{ _('Given') }}</span> {% endif %}<a class="btn{{ '' if rx.given else ' btn--primary' }}" href="/pharmacy?rx={{ rx.consult.id }}">{{ icon('arrow-right') }}{{ _('Fill the sale') }}</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="empty">
+    <h2>{{ _('No prescriptions yet today') }}</h2>
+    <p>{{ _('A prescription appears here once the doctor signs the consultation.') }}</p>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

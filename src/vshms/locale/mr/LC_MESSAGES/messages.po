@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 13:54+0530\n"
+"POT-Creation-Date: 2026-12-08 14:29+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -123,6 +123,9 @@ msgstr ""
 
 msgid "A pharmacy store holds the medicines you sell."
 msgstr "फार्मसी स्टोअरमध्ये तुम्ही विकत असलेली औषधे असतात."
+
+msgid "A prescription appears here once the doctor signs the consultation."
+msgstr "डॉक्टरांनी सल्ल्यावर सही केल्यावर प्रिस्क्रिप्शन येथे दिसते."
 
 msgid "A prescription is needed for"
 msgstr ""
@@ -369,6 +372,9 @@ msgstr "सल्ला"
 
 msgid "Against purchase order"
 msgstr ""
+
+msgid "Against the prescription of"
+msgstr "यांच्या प्रिस्क्रिप्शननुसार"
 
 msgid "Age"
 msgstr "वय"
@@ -772,6 +778,14 @@ msgstr "GST बदला"
 msgid "Change PIN"
 msgstr "पिन बदला"
 
+msgid ""
+"Change a brand by removing the line and searching the composition: "
+"alternatives on the shelf are listed first. Batches go earliest expiry "
+"first."
+msgstr ""
+"ब्रँड बदलण्यासाठी ओळ काढा आणि घटक शोधा: शेल्फवरील पर्याय आधी दिसतात. "
+"सर्वात आधी मुदत संपणारी बॅच आधी जाते."
+
 msgid "Change code"
 msgstr ""
 
@@ -848,6 +862,9 @@ msgid ""
 msgstr ""
 "स्पेलिंग तपासा, किंवा मोबाईल क्रमांकाच्या शेवटच्या अंकांनी शोधा. हा नवीन "
 "रुग्ण असल्यास आता नोंदवा."
+
+msgid "Check with the patient before giving them again."
+msgstr "पुन्हा देण्यापूर्वी रुग्णाकडे खात्री करा."
 
 msgid "Checked. Nothing has been imported yet."
 msgstr "तपासणी झाली. अजून काहीही इम्पोर्ट झालेले नाही."
@@ -1470,6 +1487,12 @@ msgstr "फाइल"
 msgid "Fill in the form by hand."
 msgstr "फॉर्म हाताने भरा."
 
+msgid "Fill the sale"
+msgstr "विक्री भरा"
+
+msgid "Filled with"
+msgstr "दिलेले औषध"
+
 msgid "Filter by doctor"
 msgstr "डॉक्टरनुसार गाळा"
 
@@ -1651,6 +1674,9 @@ msgstr "पासून"
 msgid "From 5 pm"
 msgstr "संध्याकाळी ५ पासून"
 
+msgid "From a prescription"
+msgstr "प्रिस्क्रिप्शनवरून"
+
 msgid ""
 "From now on you sign in here by choosing your name and typing this PIN, "
 "even without internet. It works only on this computer."
@@ -1740,6 +1766,9 @@ msgstr "पैसे परत द्या"
 
 msgid "Give ours a new code"
 msgstr ""
+
+msgid "Given"
+msgstr "दिले"
 
 msgid "Given back"
 msgstr "परत दिले"
@@ -2294,6 +2323,9 @@ msgstr ""
 msgid "Medicines on this sale"
 msgstr ""
 
+msgid "Medicines were already given against this prescription."
+msgstr "या प्रिस्क्रिप्शनवर औषधे आधीच दिली आहेत."
+
 msgid ""
 "Medicines without an MRP are given with no amount. Set the MRP on the "
 "stock card."
@@ -2646,6 +2678,9 @@ msgstr "या वॉर्डमध्ये रुग्ण नाहीत."
 msgid "No pharmacy store is set up"
 msgstr ""
 
+msgid "No prescriptions yet today"
+msgstr "आज अजून प्रिस्क्रिप्शन नाही"
+
 msgid "No role yet"
 msgstr "अद्याप भूमिका नाही"
 
@@ -2728,6 +2763,9 @@ msgstr "यादीत नाव नाही, किंवा PIN विसर
 
 msgid "Not listed: add a new medicine by hand"
 msgstr "यादीत नाही: नवीन औषध हाताने जोडा"
+
+msgid "Not on the shelf"
+msgstr "शेल्फवर नाही"
 
 msgid "Not recorded"
 msgstr "नोंद नाही"
@@ -3184,6 +3222,9 @@ msgstr "कृपया प्रत्येक भेटीत हे का�
 msgid "Please reload"
 msgstr "कृपया पान पुन्हा उघडा"
 
+msgid "Prescribed"
+msgstr "लिहिलेले"
+
 msgid "Prescriber"
 msgstr "प्रिस्क्रिप्शन लिहिणारे डॉक्टर"
 
@@ -3195,6 +3236,9 @@ msgstr "प्रिस्क्रिप्शन क्रमांक कि�
 
 msgid "Prescription, for scheduled drugs"
 msgstr "प्रिस्क्रिप्शन, शेड्यूल औषधांसाठी"
+
+msgid "Prescriptions"
+msgstr "प्रिस्क्रिप्शन"
 
 msgid ""
 "Press Alt+C to add a visiting doctor, or add a staff member with the "
@@ -3863,6 +3907,9 @@ msgstr "साइन आउट"
 
 msgid "Signed"
 msgstr "सही केली"
+
+msgid "Signed in the OPD today"
+msgstr "आज ओपीडीमध्ये सही केलेले"
 
 msgid ""
 "Signing sends the patient to billing. A change after signing is saved as "
