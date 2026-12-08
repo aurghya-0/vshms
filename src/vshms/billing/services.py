@@ -58,6 +58,22 @@ def get_service(session: Session, code: str) -> ServiceRate | None:
 FREE_NOTE = " (free revisit)"  # added to the name of a service charged at nothing
 
 
+REASON_MAX = 200
+
+
+def discount_reason(discount_paise: int, reason: str) -> str:
+    """The reason for a discount, tidied; refused when a discount has none (owner's decision,
+    08-12-2026: anyone billing may give a discount, with a reason)."""
+    reason = " ".join(reason.split())
+    if discount_paise <= 0:
+        return ""
+    if not reason:
+        raise BillingError("Type the reason for the discount.")
+    if len(reason) > REASON_MAX:
+        raise BillingError(f"Keep the reason for the discount to {REASON_MAX} letters or fewer.")
+    return reason
+
+
 @dataclass(frozen=True)
 class BillRequest:
     patient_id: str
@@ -72,6 +88,7 @@ class BillRequest:
     # Services charged at nothing on this bill: the consultation on a free revisit, decided by
     # the caller from the hospital's rule (vshms.opd.revisit), never from the form.
     free_codes: frozenset[str] = frozenset()
+    discount_reason: str = ""
 
 
 def create_invoice(
@@ -94,6 +111,7 @@ def create_invoice(
         raise BillingError("Add at least one service before saving the bill.")
     subtotal = sum(rate * q for _, rate, q, _ in priced)
     discount = min(max(request.discount_paise, 0), subtotal)
+    reason = discount_reason(discount, request.discount_reason)
     net = subtotal - discount
     received = net if request.received_paise is None else request.received_paise
     if received < 0 or received > net:
@@ -107,6 +125,7 @@ def create_invoice(
         doctor_name=request.doctor_name,
         subtotal_paise=subtotal,
         discount_paise=discount,
+        discount_reason=reason,
         net_paise=net,
         billed_by_id=request.billed_by_id,
         billed_by_name=request.billed_by_name,

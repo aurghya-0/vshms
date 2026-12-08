@@ -43,6 +43,9 @@ class Invoice(SyncBase, Base):
     doctor_name: Mapped[str] = mapped_column(String(120), default="")
     subtotal_paise: Mapped[int] = mapped_column(Integer)
     discount_paise: Mapped[int] = mapped_column(Integer, default=0)
+    # Why the discount was given: required with any discount (owner's decision, 08-12-2026),
+    # shown in the Discounts report. Empty on bills without one, and on older bills.
+    discount_reason: Mapped[str] = mapped_column(String(200), default="", server_default="")
     net_paise: Mapped[int] = mapped_column(Integer)
     billed_by_id: Mapped[str] = mapped_column(String(36), default="")
     billed_by_name: Mapped[str] = mapped_column(String(120), default="")

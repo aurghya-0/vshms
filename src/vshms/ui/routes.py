@@ -417,6 +417,7 @@ def bill_context(
     mode: str,
     received_raw: str,
     token: str = "",
+    discount_reason: str = "",
 ) -> dict[str, Any]:
     errors = FormErrors()
     try:
@@ -441,6 +442,7 @@ def bill_context(
         "lines": lines,
         "sums": sums,
         "discount_raw": discount_raw,
+        "discount_reason": discount_reason,
         "mode": mode if mode in billing.PAYMENT_MODES else "Cash",
         "modes": billing.PAYMENT_MODES,
         "received_raw": received_raw,
@@ -504,6 +506,7 @@ async def update_bill_lines(
         field(form, "mode"),
         field(form, "received"),
         field(form, "token"),
+        field(form, "discount_reason"),
     )
     return render(request, "billing/_body.html", {**context, "page_error": ""})
 
@@ -526,9 +529,14 @@ async def save_bill(
         field(form, "mode"),
         field(form, "received"),
         field(form, "token"),
+        field(form, "discount_reason"),
     )
+    if context["sums"].discount > 0 and not context["discount_reason"].strip():
+        context["errors"].messages["discount_reason"] = "Type the reason for the discount."
     if not context["lines"]:
         context["page_error"] = "Add at least one service before saving the bill."
+    elif set(context["errors"].messages) == {"discount_reason"}:
+        context["page_error"] = "Type the reason for the discount."
     elif context["errors"]:
         context["page_error"] = "Fix the highlighted amounts before saving."
     else:
@@ -537,6 +545,7 @@ async def save_bill(
                 patient.uhid,
                 parse_items(form),
                 discount=context["sums"].discount,
+                discount_reason=context["discount_reason"],
                 mode=context["mode"],
                 received=context["received"],
                 token=context["token"],

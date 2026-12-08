@@ -45,7 +45,13 @@ def bill(
 def test_an_invoice_prices_its_lines_from_the_tariff_in_paise(
     session: Session, patient: Patient
 ) -> None:
-    invoice = bill(session, patient, items=[("consult", 1), ("cbc", 2)], discount_paise=5000)
+    invoice = bill(
+        session,
+        patient,
+        items=[("consult", 1), ("cbc", 2)],
+        discount_paise=5000,
+        discount_reason="Senior citizen",
+    )
 
     assert (invoice.subtotal_paise, invoice.discount_paise, invoice.net_paise) == (
         110000,
@@ -84,7 +90,7 @@ def test_more_than_the_bill_cannot_be_received(session: Session, patient: Patien
 
 
 def test_a_discount_never_exceeds_the_subtotal(session: Session, patient: Patient) -> None:
-    invoice = bill(session, patient, discount_paise=10**7)
+    invoice = bill(session, patient, discount_paise=10**7, discount_reason="Charity")
 
     assert (invoice.discount_paise, invoice.net_paise) == (50000, 0)
 
@@ -170,3 +176,18 @@ def test_money_is_stored_as_whole_paise_without_float_drift(
     raw = session.execute(text("select typeof(net_paise), net_paise from billing_invoice")).one()
     assert tuple(raw) == ("integer", 24000)
     assert invoice.net_paise == 24000
+
+
+def test_a_discount_needs_a_reason_and_keeps_it(session: Session, patient: Patient) -> None:
+    with pytest.raises(BillingError, match="reason for the discount"):
+        bill(session, patient, discount_paise=5000, discount_reason="   ")
+
+    invoice = bill(session, patient, discount_paise=5000, discount_reason="  Staff   family ")
+
+    assert invoice.discount_reason == "Staff family"
+
+
+def test_a_bill_without_a_discount_keeps_no_reason(session: Session, patient: Patient) -> None:
+    invoice = bill(session, patient, discount_reason="Typed by mistake")
+
+    assert invoice.discount_reason == ""

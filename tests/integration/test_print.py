@@ -105,7 +105,7 @@ def test_the_a4_bill_never_claims_a_page_count(ui: TestClient, bill: str) -> Non
 
 def test_the_a4_discount_row_appears_only_when_a_discount_was_given(ui: TestClient) -> None:
     plain = save_bill(ui, uhid="KM1-002871")
-    discounted = save_bill(ui, uhid="KM1-004102", discount="50")
+    discounted = save_bill(ui, uhid="KM1-004102", discount="50", discount_reason="Staff family")
 
     assert "Discount" not in paper(ui.get(f"/billing/bills/{plain}/print").text)
     assert "Discount" in paper(ui.get(f"/billing/bills/{discounted}/print").text)
@@ -229,7 +229,7 @@ def test_the_receipt_page_is_80_mm_wide_and_as_long_as_its_rows(ui: TestClient, 
 def test_the_receipt_marks_a_duplicate_and_shows_a_discount_only_when_given(
     ui: TestClient,
 ) -> None:
-    first = save_bill(ui, discount="50")
+    first = save_bill(ui, discount="50", discount_reason="Staff family")
     second = save_bill(ui, uhid="KM1-004102")
 
     with_discount = paper(ui.get(f"/billing/bills/{first}/receipt").text)

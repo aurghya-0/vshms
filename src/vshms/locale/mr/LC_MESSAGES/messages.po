@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 15:37+0530\n"
+"POT-Creation-Date: 2026-12-08 15:44+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -637,6 +637,9 @@ msgstr "दुसऱ्या रुग्णाचे बिल करा"
 msgid "Bill at discharge"
 msgstr "डिस्चार्जला बिल"
 
+msgid "Bill before discount ₹"
+msgstr "सवलतीपूर्वी बिल ₹"
+
 msgid "Bill date"
 msgstr "बिलाची तारीख"
 
@@ -1244,6 +1247,9 @@ msgstr "सवलत"
 msgid "Discount ₹"
 msgstr "सवलत ₹"
 
+msgid "Discounts"
+msgstr "सवलती"
+
 msgid "Dispense"
 msgstr "औषध द्या"
 
@@ -1426,6 +1432,11 @@ msgstr ""
 
 msgid "Every (hours)"
 msgstr ""
+
+msgid ""
+"Every bill with a discount: who gave it and why. Cancelled bills are left"
+" out."
+msgstr "सवलत दिलेले प्रत्येक बिल: कोणी आणि का दिली. रद्द बिले वगळली आहेत."
 
 msgid "Every cell and the totals in a box, like a printed register."
 msgstr "प्रत्येक रकाना आणि एकूण रक्कम चौकटीत, छापील रजिस्टरसारखे."
@@ -3439,6 +3450,9 @@ msgstr ""
 
 msgid "Reason"
 msgstr "कारण"
+
+msgid "Reason for the discount"
+msgstr "सवलतीचे कारण"
 
 msgid "Reason, if entered later"
 msgstr "नंतर नोंदवल्यास कारण"

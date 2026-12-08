@@ -126,6 +126,7 @@ class Invoice:
     token: str = ""
     doctor: str = ""
     billed_by: str = ""
+    discount_reason: str = ""
     cancelled: bool = False
     cancel_reason: str = ""
 
@@ -368,6 +369,7 @@ class Reception:
             lines=lines,
             subtotal=rupees(row.subtotal_paise),
             discount=rupees(row.discount_paise),
+            discount_reason=row.discount_reason,
             net=rupees(row.net_paise),
             mode=pays[0].mode if pays else "",
             received=rupees(received),
@@ -413,6 +415,7 @@ class Reception:
         items: list[tuple[str, int]],
         *,
         discount: Decimal,
+        discount_reason: str = "",
         mode: str,
         received: Decimal,
         token: str = "",
@@ -441,6 +444,7 @@ class Reception:
                 patient_id=patient_row.id,
                 items=items,
                 discount_paise=billing_services.to_paise(discount),
+                discount_reason=discount_reason,
                 mode=mode,
                 received_paise=billing_services.to_paise(received),
                 token_id=token_row.id if token_row else None,

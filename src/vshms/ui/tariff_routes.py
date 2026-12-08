@@ -273,6 +273,7 @@ async def make_bill(
 ) -> Response:
     form = await request.form()
     keys = ("uhid", "room_id", "in_day", "in_time", "out_day", "out_time", "doctor", "discount",
+            "discount_reason",
             "mode", "received")  # fmt: skip
     values = {key: formparse.text(form, key) for key in keys}
     patient = patients.get_by_uhid(db, values["uhid"]) if values["uhid"] else None
@@ -288,6 +289,7 @@ async def make_bill(
             moves=_moves(formparse.column(form, "move_room"), formparse.column(form, "move_day"),
                          formparse.column(form, "move_time")),
             discount_paise=beds.parse_rupees(values["discount"], what="discount"),
+            discount_reason=values["discount_reason"],
             received_paise=(beds.parse_rupees(received, what="amount received")
                             if received else None),
             billed_by_id=user.user_id, billed_by_name=user.name,
