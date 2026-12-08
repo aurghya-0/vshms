@@ -50,14 +50,14 @@ def days(first: date, last: date) -> list[date]:
     return [first + timedelta(days=n) for n in range((last - first).days + 1)]
 
 
-def _local_bounds(first: date, last: date) -> tuple[datetime, datetime]:
+def local_bounds(first: date, last: date) -> tuple[datetime, datetime]:
     """Calendar days in Indian time, as UTC without a zone (as SQLite stores times)."""
     start = datetime.combine(first, time(), INDIA).astimezone(UTC).replace(tzinfo=None)
     end = datetime.combine(last + timedelta(days=1), time(), INDIA).astimezone(UTC)
     return start, end.replace(tzinfo=None)
 
 
-def _local_day(moment: datetime) -> date:
+def local_day(moment: datetime) -> date:
     return adm.utc(moment).astimezone(INDIA).date()
 
 
@@ -218,8 +218,8 @@ def census(session: Session, first: date, last: date) -> list[CensusRow]:
         visits = [p for d, p in tokens if d == day]
         rows.append(CensusRow(
             day, len(visits), sum(1 for p in visits if first_visit.get(p) == day),
-            sum(1 for s in stays if _local_day(s.admitted) == day),
-            sum(1 for s in stays if s.discharged and _local_day(s.discharged) == day),
+            sum(1 for s in stays if local_day(s.admitted) == day),
+            sum(1 for s in stays if s.discharged and local_day(s.discharged) == day),
             sum(1 for s in stays
                 if s.admitted < midnight and (s.discharged is None or s.discharged >= midnight)),
         ))  # fmt: skip
@@ -333,7 +333,7 @@ def dues(session: Session, *, now: datetime, room_gst: RoomGst) -> list[DueRow]:
             continue
         state = adm.state(session, admission, voided)
         kept = account.deposits_paise - account.refunds_paise
-        rows.append(DueRow("IPD stay", admission.number, _local_day(admission.admitted_at),
+        rows.append(DueRow("IPD stay", admission.number, local_day(admission.admitted_at),
                            patient.name, patient.uhid, account.charges_paise, kept,
                            in_hospital=state.discharge is None))  # fmt: skip
     return sorted(rows, key=lambda r: (r.day, r.number))

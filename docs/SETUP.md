@@ -47,7 +47,7 @@ Linux, macOS, WSL or Git Bash:
 
 **On the first start** there is no `.env` settings file yet, so the script asks a few questions first:
 - the hospital's name, address, phones, email, registration number and GSTIN (press Enter to skip any);
-- a code for this computer (1 to 4 letters or digits, different on every computer, because it is part of every bill and UHID number);
+- a code for this computer (1 to 3 letters or digits, different on every computer, because it is part of every bill and UHID number);
 - the screen language, and the minutes before the screen locks;
 - optionally, cloud sync details from your provider (sync itself is not available yet).
 

@@ -65,7 +65,7 @@ def test_a_bad_answer_is_explained_and_asked_again(tmp_path: Path) -> None:
     assert (settings.device_code, settings.default_language, settings.idle_lock_minutes) == (
         "R2", "hi", 15)  # fmt: skip
     assert sum("Not accepted" in line for line in said) == 3
-    assert any("1 to 4 letters or digits" in line for line in said)  # plain words, no pattern
+    assert any("1 to 3 letters or digits" in line for line in said)  # plain words, no pattern
     assert not any("pattern" in line for line in said)
 
 
@@ -143,7 +143,7 @@ def test_screen_answers_that_break_a_rule_say_why_in_plain_words() -> None:
     )
 
     assert set(problems) == {"device_code", "idle_lock_minutes", "default_language"}
-    assert "1 to 4 letters or digits" in problems["device_code"]
+    assert "1 to 3 letters or digits" in problems["device_code"]
 
 
 def test_cloud_answers_count_only_when_cloud_is_chosen() -> None:

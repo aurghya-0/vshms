@@ -2,6 +2,10 @@
 doctor-wise revenue and outstanding dues, each over a date range, on screen, as a CSV file and
 printed on A4. Needs ``reports.view``.
 
+The pharmacy tabs (sales by day, sales by medicine, the Schedule H1 register; owner's decisions,
+08-12-2026) show while the pharmacy is switched on, to ``reports.view`` and also to whoever may
+dispense scheduled drugs (pharmacists), who see nothing else here. Their days are calendar days.
+
 Each report becomes one ``Table`` (headings, typed cells, a totals row) so the screen, the CSV
 file and the printout always show the same thing. Thin: parse, call
 ``vshms.reports.services``, render.
@@ -15,23 +19,27 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, Response
 from sqlalchemy.orm import Session
 
 from vshms.api.deps import DbSession, Now
 from vshms.billing import closing
-from vshms.core.permissions import Principal
+from vshms.core import modules
+from vshms.core.clock import INDIA
+from vshms.core.permissions import Principal, current_user
 from vshms.i18n import t
+from vshms.reports import pharmacy
 from vshms.reports import services as reports
 from vshms.ui import filters, stockfmt
-from vshms.ui.access import require_ui
 from vshms.ui.ipd_routes import room_gst
 from vshms.ui.printing import context as print_context
 from vshms.ui.routes import render
 
 router = APIRouter()
-Viewer = Annotated[Principal, Depends(require_ui("reports.view"))]
+Signed = Annotated[Principal, Depends(current_user)]
+READERS = frozenset({"reports.view"})
+PHARMACY_READERS = frozenset({"reports.view", "pharmacy.dispense_scheduled"})
 
 
 def _(text: str) -> str:  # marks text for message extraction; the template or t() translates it
@@ -73,6 +81,7 @@ class Report:
     title: str
     about: str
     dated: bool  # False: the report is "as of now" and takes no date range
+    pharmacy: bool = False  # a pharmacy tab: calendar days, shown while the pharmacy is on
 
 
 REPORTS = [
@@ -89,6 +98,15 @@ REPORTS = [
     Report("dues", _("Outstanding dues"),
            _("What patients owe now: bills not fully paid, and stays whose charges are more than "
              "the deposits kept."), False),
+    Report("pharmacy", _("Pharmacy sales"),
+           _("Counter sales and returns at MRP by day, and medicines charged to inpatients."),
+           True, pharmacy=True),
+    Report("medicines", _("Sales by medicine"),
+           _("Each medicine sold, returned and net over the days, counter and inpatients "
+             "together."), True, pharmacy=True),
+    Report("h1", _("Schedule H1 register"),
+           _("Who was given each Schedule H1 medicine, on whose prescription. Every look at the "
+             "register is recorded."), True, pharmacy=True),
 ]  # fmt: skip
 BY_CODE = {r.code: r for r in REPORTS}
 
@@ -176,8 +194,50 @@ def _dues(db: Session, now: datetime, request: Request) -> Table:
                  _("For a stay, paid is the deposits kept."))  # fmt: skip
 
 
+def _pharmacy(db: Session, first: date, last: date) -> Table:
+    found = pharmacy.days(db, first, last)
+    rows: list[list[Cell]] = [
+        [r.day, r.sales, Money(r.sold_paise), Money(r.returned_paise), Money(r.net_paise),
+         r.unpriced_lines, Money(r.inpatient_paise)]
+        for r in found
+    ]  # fmt: skip
+    totals: list[Cell] = [Word(_("Total")), _count(rows, 1), *(_sum(rows, i) for i in (2, 3, 4)),
+                          _count(rows, 5), _sum(rows, 6)]  # fmt: skip
+    return Table([_("Day"), _("Sales"), _("Sales ₹"), _("Returns ₹"), _("Net ₹"),
+                  _("Lines with no MRP"), _("To inpatients ₹")], rows, totals,
+                 _("Sales, returns and net are counter money at the MRP sold at. Medicines for "
+                   "inpatients are charged on their IPD bill instead."))  # fmt: skip
+
+
+def _medicines(db: Session, first: date, last: date) -> Table:
+    found = pharmacy.medicines(db, first, last)
+    rows: list[list[Cell]] = [
+        [r.medicine, r.schedule, r.sold, r.returned, r.net_units, Money(r.sold_paise),
+         Money(r.returned_paise), Money(r.net_paise)]
+        for r in found
+    ]  # fmt: skip
+    totals: list[Cell] = [Word(_("Total")), None, None, None, None,
+                          *(_sum(rows, i) for i in (5, 6, 7))]  # fmt: skip
+    return Table([_("Medicine"), _("Schedule"), _("Sold"), _("Returned"), _("Net"),
+                  _("Sales ₹"), _("Returns ₹"), _("Net ₹")], rows, totals,
+                 _("Quantities are in tablets, ml or pieces, not packs."))  # fmt: skip
+
+
+def _h1(db: Session, first: date, last: date, user: Principal, now: datetime) -> Table:
+    found = pharmacy.h1_register(db, first, last, actor_id=user.user_id, now=now)
+    rows: list[list[Cell]] = [
+        [r.day, r.patient, r.address, r.prescriber, r.prescriber_reg_no, r.prescription_ref,
+         r.medicine, r.batch_no, r.quantity, r.dispensed_by]
+        for r in found
+    ]  # fmt: skip
+    return Table([_("Date"), _("Patient"), _("Address"), _("Prescriber"), _("Registration no."),
+                  _("Prescription"), _("Medicine"), _("Batch"), _("Quantity"),
+                  _("Dispensed by")], rows)  # fmt: skip
+
+
 BUILDERS: dict[str, Callable[[Session, date, date], Table]] = {
     "collections": _collections, "closings": _closings, "census": _census, "doctors": _doctors,
+    "pharmacy": _pharmacy, "medicines": _medicines,
 }  # fmt: skip
 
 
@@ -188,19 +248,55 @@ def _day(text: str, fallback: date) -> date:
         return fallback
 
 
-def _choice(db: Session, now: datetime, kind: str, first: str, last: str) -> dict[str, Any]:
-    report = BY_CODE.get(kind, REPORTS[0])
-    today = closing.day_of(now, closing.policy(db).day_ends_min)
+def _visible(db: Session, user: Principal) -> list[Report]:
+    """The tabs this person may open, in menu order."""
+    pharmacy_on = "pharmacy" in modules.enabled_codes(db)
+    return [
+        r for r in REPORTS
+        if (bool(user.permissions & PHARMACY_READERS) and pharmacy_on if r.pharmacy
+            else bool(user.permissions & READERS))
+    ]  # fmt: skip
+
+
+def _pick(db: Session, user: Principal, kind: str) -> tuple[list[Report], Report]:
+    """The tabs to show and the one asked for: 403 if this person may not open it, 404 if it is
+    a pharmacy tab while the pharmacy is switched off."""
+    visible = _visible(db, user)
+    asked = BY_CODE.get(kind)
+    if asked is not None and asked in visible:
+        return visible, asked
+    if asked is None and visible:
+        return visible, visible[0]
+    if asked is not None and asked.pharmacy and user.permissions & PHARMACY_READERS:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "The pharmacy is switched off")
+    raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have permission")
+
+
+def _choice(
+    db: Session, user: Principal, now: datetime, kind: str, first: str, last: str
+) -> dict[str, Any]:
+    tabs, report = _pick(db, user, kind)
+    today = (
+        now.astimezone(INDIA).date() if report.pharmacy  # the pharmacy keeps calendar days
+        else closing.day_of(now, closing.policy(db).day_ends_min)
+    )  # fmt: skip
     end = _day(last, today)
-    return {"report": report, "first": _day(first, end), "last": end, "today": today,
+    return {"report": report, "reports": tabs, "first": _day(first, end), "last": end,
+            "today": today,
             "yesterday": today - timedelta(days=1),
             "month_start": today.replace(day=1)}  # fmt: skip
 
 
-def _table(request: Request, db: Session, now: datetime, chosen: dict[str, Any]) -> Table:
+def _table(
+    request: Request, db: Session, user: Principal, now: datetime, chosen: dict[str, Any]
+) -> Table:
     report: Report = chosen["report"]
     if not report.dated:
         return _dues(db, now, request)
+    if report.code == "h1":
+        table = _h1(db, chosen["first"], chosen["last"], user, now)
+        db.commit()  # the audited read
+        return table
     return BUILDERS[report.code](db, chosen["first"], chosen["last"])
 
 
@@ -210,17 +306,17 @@ def _query(chosen: dict[str, Any]) -> str:
 
 @router.get("/reports", response_class=HTMLResponse)
 def reports_page(
-    request: Request, db: DbSession, _v: Viewer, now: Now, kind: str = "", first: str = "",
+    request: Request, db: DbSession, user: Signed, now: Now, kind: str = "", first: str = "",
     last: str = "",
 ) -> Response:  # fmt: skip
-    chosen = _choice(db, now, kind, first, last)
+    chosen = _choice(db, user, now, kind, first, last)
     table, problem = None, ""
     try:
-        table = _table(request, db, now, chosen)
+        table = _table(request, db, user, now, chosen)
     except reports.ReportError as error:
         problem = str(error)
     return render(request, "reports/index.html", chosen | {
-        "nav": "reports", "reports": REPORTS, "problem": problem,
+        "nav": "reports", "problem": problem,
         "table": _shown(request, table) if table is not None else None,
         "range_query": _query(chosen),
     })  # fmt: skip
@@ -259,12 +355,12 @@ def _shown(request: Request, table: Table) -> dict[str, Any]:
 
 @router.get("/reports/{kind}.csv")
 def reports_csv(
-    request: Request, db: DbSession, _v: Viewer, now: Now, kind: str, first: str = "",
+    request: Request, db: DbSession, user: Signed, now: Now, kind: str, first: str = "",
     last: str = "",
 ) -> Response:  # fmt: skip
-    chosen = _choice(db, now, kind, first, last)
+    chosen = _choice(db, user, now, kind, first, last)
     try:
-        table = _table(request, db, now, chosen)
+        table = _table(request, db, user, now, chosen)
     except reports.ReportError as error:
         return Response(t(request, str(error)), status_code=400)
     out = io.StringIO()
@@ -284,13 +380,13 @@ def reports_csv(
 
 @router.get("/reports/{kind}/print", response_class=HTMLResponse)
 def reports_print(
-    request: Request, db: DbSession, _v: Viewer, now: Now, kind: str, first: str = "",
+    request: Request, db: DbSession, user: Signed, now: Now, kind: str, first: str = "",
     last: str = "",
 ) -> Response:  # fmt: skip
-    chosen = _choice(db, now, kind, first, last)
+    chosen = _choice(db, user, now, kind, first, last)
     back = f"/reports?kind={chosen['report'].code}&{_query(chosen)}"
     try:
-        table = _table(request, db, now, chosen)
+        table = _table(request, db, user, now, chosen)
     except reports.ReportError as error:
         return Response(t(request, str(error)), status_code=400)
     return render(request, "print/report_a4.html",

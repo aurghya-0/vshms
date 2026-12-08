@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 05:51+0530\n"
+"POT-Creation-Date: 2026-12-08 07:00+0530\n"
 "PO-Revision-Date: 2026-12-04 11:39+0000\n"
 "Last-Translator: VSHMS (machine-drafted, needs native-speaker review)\n"
 "Language: hi\n"
@@ -37,10 +37,10 @@ msgid "%(n)d min ago"
 msgstr "%(n)d मिनट पहले"
 
 msgid ""
-"1 to 4 letters or digits, different on every computer. It is part of "
+"1 to 3 letters or digits, different on every computer. It is part of "
 "every bill and UHID number made here, so do not change it later."
 msgstr ""
-"1 से 4 अक्षर या अंक, हर कंप्यूटर पर अलग। यह यहाँ बने हर बिल और UHID नंबर "
+"1 से 3 अक्षर या अंक, हर कंप्यूटर पर अलग। यह यहाँ बने हर बिल और UHID नंबर "
 "का हिस्सा है, इसलिए बाद में न बदलें।"
 
 msgid "12 means leaving after 12 noon counts the discharge day"
@@ -980,6 +980,13 @@ msgstr "स्टॉक गिनें"
 msgid "Counted on the shelf"
 msgstr ""
 
+msgid ""
+"Counter sales and returns at MRP by day, and medicines charged to "
+"inpatients."
+msgstr ""
+"काउंटर की बिक्री और वापसी MRP पर, दिन के अनुसार, और भर्ती मरीज़ों के बिल "
+"में जुड़ी दवाएँ।"
+
 msgid "Create an order from the low-stock list, or start a blank one."
 msgstr ""
 
@@ -1106,6 +1113,9 @@ msgstr "छूट ₹"
 msgid "Dispense"
 msgstr "दवा दें"
 
+msgid "Dispensed by"
+msgstr "दवा देने वाले"
+
 msgid "Dispenses ordinary medicines, sees stock, asks the store for stock"
 msgstr "सामान्य दवाइयाँ देते हैं, स्टॉक देखते हैं, स्टोर से स्टॉक मँगाते हैं"
 
@@ -1193,6 +1203,13 @@ msgstr "डुप्लिकेट प्रति"
 
 msgid "Each computer's closing for each day, and whether cash was counted."
 msgstr "हर दिन हर कंप्यूटर की क्लोज़िंग, और क्या नकद गिना गया।"
+
+msgid ""
+"Each medicine sold, returned and net over the days, counter and "
+"inpatients together."
+msgstr ""
+"इन दिनों में हर दवा की बिक्री, वापसी और शुद्ध, काउंटर और भर्ती मरीज़ "
+"मिलाकर।"
 
 msgid "Each person can change their own."
 msgstr "हर व्यक्ति अपनी भाषा खुद बदल सकता है।"
@@ -1964,6 +1981,9 @@ msgstr "जो दिन अब लागू नहीं, उनकी पह�
 msgid "Lines sold"
 msgstr ""
 
+msgid "Lines with no MRP"
+msgstr "बिना MRP की पंक्तियाँ"
+
 msgid "Lines without an MRP have no amount."
 msgstr "जिन पंक्तियों की एमआरपी नहीं है, उनकी कोई राशि नहीं है।"
 
@@ -2221,11 +2241,17 @@ msgstr "जब भर्ती 30 मिनट से पहले हुई ह
 msgid "Needs"
 msgstr "ज़रूरत"
 
+msgid "Net"
+msgstr "शुद्ध"
+
 msgid "Net amount"
 msgstr "शुद्ध राशि"
 
 msgid "Net amount ₹"
 msgstr "शुद्ध राशि ₹"
+
+msgid "Net ₹"
+msgstr "शुद्ध ₹"
 
 msgid "Never admitted."
 msgstr "कभी भर्ती नहीं हुए।"
@@ -2917,6 +2943,9 @@ msgstr "फ़ार्मेसी और स्टॉक"
 msgid "Pharmacy and stock only"
 msgstr "केवल फ़ार्मेसी और स्टॉक"
 
+msgid "Pharmacy sales"
+msgstr "फ़ार्मेसी बिक्री"
+
 msgid "Phone"
 msgstr "फ़ोन"
 
@@ -2936,7 +2965,7 @@ msgid "Prescriber"
 msgstr "पर्चा लिखने वाले डॉक्टर"
 
 msgid "Prescription"
-msgstr ""
+msgstr "पर्चा"
 
 msgid "Prescription number or date"
 msgstr "पर्चे का नंबर या तारीख"
@@ -3029,6 +3058,9 @@ msgstr "योग्यता"
 
 msgid "Quantities are in packs, as the supplier sells them."
 msgstr ""
+
+msgid "Quantities are in tablets, ml or pieces, not packs."
+msgstr "मात्रा गोली, ml या नग में है, पैक में नहीं।"
 
 msgid "Quantity"
 msgstr "मात्रा"
@@ -3156,6 +3188,9 @@ msgstr "मरीज़ों का पंजीकरण, टोकन, बि
 msgid "Registration"
 msgstr "पंजीकरण"
 
+msgid "Registration no."
+msgstr "पंजीकरण सं."
+
 msgid "Registration number"
 msgstr "पंजीकरण संख्या"
 
@@ -3209,6 +3244,12 @@ msgstr "आवाज़ पर प्रतिक्रिया"
 
 msgid "Return"
 msgstr "वापस लें"
+
+msgid "Returned"
+msgstr "वापस"
+
+msgid "Returns ₹"
+msgstr "वापसी ₹"
 
 msgid "Reversal"
 msgstr "उलटी प्रविष्टि"
@@ -3278,6 +3319,22 @@ msgstr ""
 msgid "Sale total"
 msgstr ""
 
+msgid "Sales"
+msgstr "बिक्री"
+
+msgid "Sales by medicine"
+msgstr "दवा के अनुसार बिक्री"
+
+msgid "Sales ₹"
+msgstr "बिक्री ₹"
+
+msgid ""
+"Sales, returns and net are counter money at the MRP sold at. Medicines "
+"for inpatients are charged on their IPD bill instead."
+msgstr ""
+"बिक्री, वापसी और शुद्ध काउंटर का पैसा है, बिक्री के समय के MRP पर। भर्ती "
+"मरीज़ों की दवाएँ उनके IPD बिल में जुड़ती हैं।"
+
 msgid "Save"
 msgstr "सहेजें"
 
@@ -3346,6 +3403,9 @@ msgstr ""
 
 msgid "Schedule"
 msgstr "अनुसूची"
+
+msgid "Schedule H1 register"
+msgstr "शेड्यूल H1 रजिस्टर"
 
 msgid ""
 "Schedule H1, X and narcotic sales are entered in the statutory register "
@@ -3570,6 +3630,9 @@ msgstr "क्र. सं."
 
 msgid "Smaller text"
 msgstr "छोटे अक्षर"
+
+msgid "Sold"
+msgstr "बिका"
 
 msgid "Solo · works offline"
 msgstr "अकेला · ऑफ़लाइन चलता है"
@@ -4080,6 +4143,9 @@ msgstr "किसी पंक्ति को सुधारने के ल�
 msgid "To import"
 msgstr "इम्पोर्ट होंगी"
 
+msgid "To inpatients ₹"
+msgstr "भर्ती मरीज़ों को ₹"
+
 msgid "To issue"
 msgstr ""
 
@@ -4224,8 +4290,8 @@ msgstr ""
 msgid "Usable now"
 msgstr ""
 
-msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
-msgstr "1 से 4 अक्षर या अंक लिखें, बिना खाली जगह या डैश के।"
+msgid "Use 1 to 3 letters or digits, with no spaces or dashes."
+msgstr "1 से 3 अक्षर या अंक लिखें, बिना खाली जगह या डैश के।"
 
 msgid "Use this"
 msgstr "यह चुनें"
@@ -4385,6 +4451,13 @@ msgstr "यह कंप्यूटर कौन इस्तेमाल क�
 
 msgid "Who stopped it, and why"
 msgstr ""
+
+msgid ""
+"Who was given each Schedule H1 medicine, on whose prescription. Every "
+"look at the register is recorded."
+msgstr ""
+"हर शेड्यूल H1 दवा किसे दी गई, किसके पर्चे पर। रजिस्टर को हर बार देखना "
+"दर्ज होता है।"
 
 msgid "Whole hospital"
 msgstr "पूरा अस्पताल"
@@ -5030,4 +5103,19 @@ msgstr "वर्ष"
 
 #~ msgid "Printed reports"
 #~ msgstr "छपी रिपोर्ट"
+
+#~ msgid ""
+#~ "1 to 4 letters or digits, "
+#~ "different on every computer. It is "
+#~ "part of every bill and UHID number"
+#~ " made here, so do not change it"
+#~ " later."
+#~ msgstr ""
+#~ "1 से 4 अक्षर या अंक, हर "
+#~ "कंप्यूटर पर अलग। यह यहाँ बने हर"
+#~ " बिल और UHID नंबर का हिस्सा है,"
+#~ " इसलिए बाद में न बदलें।"
+
+#~ msgid "Use 1 to 4 letters or digits, with no spaces or dashes."
+#~ msgstr "1 से 4 अक्षर या अंक लिखें, बिना खाली जगह या डैश के।"
 
