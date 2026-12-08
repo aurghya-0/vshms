@@ -154,10 +154,12 @@ def void_invoice(
 
 
 def voided(session: Session, invoice_id: str) -> bool:
-    return (
-        session.scalar(select(InvoiceVoid.id).where(InvoiceVoid.invoice_id == invoice_id))
-        is not None
-    )
+    return void_of(session, invoice_id) is not None
+
+
+def void_of(session: Session, invoice_id: str) -> InvoiceVoid | None:
+    """The cancellation of an invoice, if it was cancelled."""
+    return session.scalar(select(InvoiceVoid).where(InvoiceVoid.invoice_id == invoice_id))
 
 
 def invoice_lines(session: Session, invoice_id: str) -> list[InvoiceLine]:

@@ -108,3 +108,12 @@ computer that cancelled it, because that is when and where the money went back.
    - Sales by medicine: units and money sold, returned and net, counter and inpatients together.
    - Schedule H1 register for the days chosen. Every read (screen, CSV, print) is audited as
      `pharmacy.register_read`, because the register holds patients' names and addresses.
+
+## Cancelling an OPD bill (owner's decision, 08-12-2026)
+
+A wrong or partly undone OPD bill is cancelled whole, with a reason, and the counter makes a new
+bill for what was done. There are no part refunds. On the bill screen, Alt+X (Cancel this bill)
+needs `billing.refund` and asks for a reason; the bill stays as it was, with an `InvoiceVoid` row
+and an `invoice.voided` audit event. Its payments count as money given back on the day it was
+cancelled (`opd_cancel` above). A reprint of the A4 bill or the receipt shows CANCELLED and the
+reason; no separate refund slip is printed.

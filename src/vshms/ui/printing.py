@@ -76,7 +76,8 @@ def receipt_page_height_mm(invoice: Invoice, patient: Patient, hospital: dict[st
     totals = 3 + (1 if invoice.discount > 0 else 0)
     billed = wrapped_rows(f"Billed by {invoice.billed_by} · Computer generated", 40)
     fixed = 6 + billed  # title, number under the barcode, three thank-you lines, bring-card
-    rows = header + patient_rows + items + totals + fixed
+    cancelled = 1 + wrapped_rows(invoice.cancel_reason, 38) if invoice.cancelled else 0
+    rows = header + patient_rows + items + totals + fixed + cancelled
     return math.ceil(49 + rows * 4.45) + 5
 
 
