@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 07:42+0530\n"
+"POT-Creation-Date: 2026-12-08 07:50+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -428,6 +428,9 @@ msgid ""
 "used. Give the one made here a new code; the other one is then saved "
 "here, and every computer gets the new code."
 msgstr ""
+
+msgid "Any UPI app. Show the payment at the counter."
+msgstr "कोणतेही UPI ॲप. पेमेंट काउंटरवर दाखवा."
 
 msgid "Any money paid on it is counted as given back."
 msgstr "यावर भरलेले पैसे परत दिलेले धरले जातात."
@@ -2234,6 +2237,9 @@ msgstr "या संगणकाचे नाव"
 msgid "Name of item"
 msgstr "वस्तूचे नाव"
 
+msgid "Name the payer sees"
+msgstr "पैसे भरणाऱ्याला दिसणारे नाव"
+
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
 
@@ -3408,6 +3414,10 @@ msgstr ""
 "88–92%), डॉक्टरांच्या निर्णयानुसार. हे आतापासून लागू होते; आधीच्या नोंदी "
 "त्यांचा स्केल ठेवतात."
 
+#, python-format
+msgid "Scan to pay ₹%(amount)s by UPI"
+msgstr "UPI ने ₹%(amount)s भरण्यासाठी स्कॅन करा"
+
 msgid "Schedule"
 msgstr "अनुसूची"
 
@@ -3585,6 +3595,9 @@ msgstr "दाखवा"
 
 msgid "Show or hide this list"
 msgstr "ही यादी दाखवा किंवा लपवा"
+
+msgid "Show the payment at the counter."
+msgstr "पेमेंट काउंटरवर दाखवा."
 
 msgid "Show this slip at the gate."
 msgstr "ही स्लिप गेटवर दाखवा."
@@ -4249,13 +4262,23 @@ msgstr "UHID आणि मोबाईल"
 msgid "UPI"
 msgstr "UPI"
 
+msgid "UPI ID"
+msgstr "UPI ID"
+
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
 msgstr "या रकमेचा UPI QR इथे दिसेल, पावती तयार होताना ऑफलाइन बनवला जाईल (काम C6)."
 
+#, python-format
+msgid "UPI QR to pay ₹%(amount)s"
+msgstr "₹%(amount)s भरण्यासाठी UPI QR"
+
 msgid "UPI or card reference"
 msgstr "UPI किंवा कार्ड संदर्भ"
+
+msgid "UPI payment QR"
+msgstr "UPI पेमेंट QR"
 
 msgid "UPI ₹"
 msgstr "UPI ₹"
@@ -4482,6 +4505,15 @@ msgstr "नाकारल्या जातील"
 
 msgid "Window"
 msgstr "विंडो"
+
+msgid ""
+"With a UPI ID, the A4 bill and the 80 mm receipt print a QR for the "
+"amount still due. The patient scans it with any UPI app; record the "
+"payment at the counter as usual. Leave it blank for no QR."
+msgstr ""
+"UPI ID असल्यास A4 बिल आणि 80 mm पावतीवर बाकी रकमेचा QR छापला जातो. रुग्ण "
+"कोणत्याही UPI ॲपने तो स्कॅन करतो; पेमेंट काउंटरवर नेहमीप्रमाणे नोंदवा. QR"
+" नको असल्यास रिकामे ठेवा."
 
 msgid "With doctor"
 msgstr "डॉक्टरांकडे"

@@ -62,3 +62,15 @@ class PrintStyle(SyncBase, Base):
     report_theme: Mapped[str] = mapped_column(
         String(8), default="classic", server_default="classic"
     )
+
+
+UPI_PAYEE_ID = fixed_id("upi_payee")  # one row, the same id on every computer
+
+
+class UpiPayee(SyncBase, Base):
+    """The hospital's UPI ID for the payment QR on bills (vshms.admin.upi). Blank: no QR."""
+
+    __tablename__ = "upi_payee"
+
+    vpa: Mapped[str] = mapped_column(String(100), default="", server_default="")
+    payee_name: Mapped[str] = mapped_column(String(60), default="", server_default="")

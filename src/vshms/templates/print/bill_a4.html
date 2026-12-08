@@ -1,4 +1,5 @@
 {% extends "print/_frame.html" %}
+{% from "partials/_upi_qr.html" import upi_qr as draw_upi_qr with context %}
 {% block title %}{{ _('Bill') }} {{ invoice.number }}{% endblock %}
 {% block page_rule %}@page { size: 210mm 297mm; margin: 11mm 12.5mm 9mm; }{% endblock %}
 {% block heading %}{{ _('OPD bill') }} {{ invoice.number }} · A4{% endblock %}
@@ -53,6 +54,8 @@
       <div><div class="k">{{ _('Amount in words') }}</div><div class="v" style="margin-top: 2px">{{ invoice.net|words }}</div></div>
       <div><div class="k">{{ _('Payment') }}</div><div class="v" style="margin-top: 2px">{{ _(invoice.mode) }} · {{ invoice.created_at|dmy }}</div></div>
       {% if hospital.tax_note %}<div class="k" style="line-height: 1.45">{{ hospital.tax_note }}</div>{% endif %}
+      {% if upi_qr %}<div class="upi-pay" style="display: flex; gap: 10px; align-items: center">{{ draw_upi_qr(upi_qr, upi_mm, invoice.balance|inr) }}
+        <div><div class="v"><b>{{ _('Scan to pay ₹%(amount)s by UPI') % {'amount': invoice.balance|inr} }}</b></div><div class="k">{{ _('Any UPI app. Show the payment at the counter.') }}</div></div></div>{% endif %}
     </div>
     <div class="bill-totals">
       <div class="tot"><span>{{ _('Subtotal') }}</span><span class="r">{{ invoice.subtotal|inr }}</span></div>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 07:42+0530\n"
+"POT-Creation-Date: 2026-12-08 07:50+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -402,6 +402,9 @@ msgid ""
 "Another computer made something with a code this computer had already "
 "used. Give the one made here a new code; the other one is then saved "
 "here, and every computer gets the new code."
+msgstr ""
+
+msgid "Any UPI app. Show the payment at the counter."
 msgstr ""
 
 msgid "Any money paid on it is counted as given back."
@@ -2147,6 +2150,9 @@ msgstr ""
 msgid "Name of item"
 msgstr ""
 
+msgid "Name the payer sees"
+msgstr ""
+
 msgid "Name, strength and form, like Ceftriaxone 1 g injection"
 msgstr ""
 
@@ -3293,6 +3299,10 @@ msgid ""
 "readings keep their scale."
 msgstr ""
 
+#, python-format
+msgid "Scan to pay ₹%(amount)s by UPI"
+msgstr ""
+
 msgid "Schedule"
 msgstr ""
 
@@ -3462,6 +3472,9 @@ msgid "Show"
 msgstr ""
 
 msgid "Show or hide this list"
+msgstr ""
+
+msgid "Show the payment at the counter."
 msgstr ""
 
 msgid "Show this slip at the gate."
@@ -4089,12 +4102,22 @@ msgstr ""
 msgid "UPI"
 msgstr ""
 
+msgid "UPI ID"
+msgstr ""
+
 msgid ""
 "UPI QR for this amount appears here, made offline when the receipt is "
 "built (task C6)."
 msgstr ""
 
+#, python-format
+msgid "UPI QR to pay ₹%(amount)s"
+msgstr ""
+
 msgid "UPI or card reference"
+msgstr ""
+
+msgid "UPI payment QR"
 msgstr ""
 
 msgid "UPI ₹"
@@ -4313,6 +4336,12 @@ msgid "Will be refused"
 msgstr ""
 
 msgid "Window"
+msgstr ""
+
+msgid ""
+"With a UPI ID, the A4 bill and the 80 mm receipt print a QR for the "
+"amount still due. The patient scans it with any UPI app; record the "
+"payment at the counter as usual. Leave it blank for no QR."
 msgstr ""
 
 msgid "With doctor"

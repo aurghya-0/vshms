@@ -7,7 +7,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
-from vshms.admin import print_style
+from vshms.admin import print_style, upi
 from vshms.api.deps import DbSession, ModuleOff, Now, enabled_for
 from vshms.billing import closing
 from vshms.core import modules
@@ -48,6 +48,7 @@ def modules_page(
             "registry": modules.REGISTRY, "by_code": modules.BY_CODE, "on": on, "done": done,
             "presets": modules.PRESETS, "closing": closing.policy(db),
             "style": print_style.current(db), "colours": print_style.COLOURS,
+            "upi": upi.current(db),
             "accent": request.app.state.settings.hospital_accent,
             "day_ends_choices": DAY_ENDS_CHOICES, "problem": problem, "nav": "settings",
         },
@@ -86,6 +87,20 @@ async def printing_save(request: Request, db: DbSession, user: Manager, now: Now
         )  # fmt: skip
         db.commit()
     except print_style.StyleError as error:
+        db.rollback()
+        return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
+    return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
+
+
+@router.post("/settings/modules/upi")
+async def upi_save(request: Request, db: DbSession, user: Manager, now: Now) -> Response:
+    """The hospital's UPI ID for the payment QR on bills; blank turns the QR off."""
+    form = await request.form()
+    try:
+        upi.set_payee(db, vpa=formparse.text(form, "vpa"), name=formparse.text(form, "payee_name"),
+                      actor_id=user.user_id, now=now)  # fmt: skip
+        db.commit()
+    except upi.UpiError as error:
         db.rollback()
         return RedirectResponse(f"/settings/modules?problem={quote(str(error))}", status_code=303)
     return RedirectResponse(f"/settings/modules?done={quote('Saved.')}", status_code=303)
