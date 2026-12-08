@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VSHMS: hospital software for small Indian hospitals that works without internet</title>
-  <meta name="description" content="VSHMS runs reception, OPD billing, pharmacy, stock, IPD billing and nursing charts for 5 to 50 bed hospitals on one Windows PC. No internet needed.">
+  <meta name="description" content="VSHMS runs reception, OPD billing, the doctor’s prescription, pharmacy, stock, IPD billing and nursing charts for 5 to 50 bed hospitals on one Windows PC. No internet needed.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
 
-<header class="band">
+<header class="band masthead">
   <div class="wrap top">
     <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="40" height="40">VSHMS</a>
     <nav aria-label="Site">
@@ -20,15 +21,23 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="features.html">Features</a></li>
         <li><a href="faq.html">Questions</a></li>
+        <li><a href="index.html#price">Price</a></li>
         <li><a href="index.html#start">Getting started</a></li>
       </ul>
     </nav>
+    <a class="btn btn--light btn--sm nav-cta" href="https://github.com/aurghya-0/vshms/releases/latest">Download</a>
   </div>
+</header>
+
+<div class="band band--lead hero-band">
+  <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="ecg__line" pathLength="1" d="M0 80 H300 l12 -6 l10 6 H360 l8 14 l12 -78 l12 92 l9 -22 H470 l16 -12 l16 12 H760 l12 -6 l10 6 H800 l8 14 l12 -78 l12 92 l9 -22 H930 l16 -12 l16 12 H1200"/>
+  </svg>
 
   <div class="wrap hero">
     <div class="hero-text">
       <h1>Hospital software that keeps working when the internet doesn’t.</h1>
-      <p class="lede">VSHMS runs a <strong>5 to 50 bed hospital</strong> on one Windows computer: reception, OPD bills, the pharmacy counter, stock, inpatient bills and nursing charts. <strong>No internet needed.</strong></p>
+      <p class="lede">VSHMS runs a <strong>5 to 50 bed hospital</strong> on one Windows computer: reception, OPD bills, the doctor’s prescription, the pharmacy counter, stock, inpatient bills and nursing charts. <strong>No internet needed.</strong></p>
       <div class="actions">
         <a class="btn btn--light" href="https://github.com/aurghya-0/vshms/releases/latest">Download for Windows</a>
         <a class="btn btn--line" href="features.html">See what it does</a>
@@ -36,6 +45,8 @@
     </div>
 
     <figure class="slip">
+      <div class="printer" aria-hidden="true"><span class="printer__led"></span><span class="printer__mouth"></span></div>
+      <div class="feed">
       <div class="receipt" role="img" aria-label="A sample 80 mm receipt as VSHMS prints it: receipt R1/26-27/00124 dated 07-12-2026, consultation ₹300.00 and registration ₹50.00, total ₹350.00 paid by UPI.">
         <div class="c hosp">Sample Hospital</div>
         <div class="c">Station Road, Your Town</div>
@@ -61,12 +72,191 @@
         <div class="c"><b>Thank you. Get well soon.</b></div>
         <div class="c hi" lang="hi">धन्यवाद। जल्दी स्वस्थ हों।</div>
       </div>
+      </div>
       <figcaption>The 80 mm receipt VSHMS prints at reception. Hospital, patient and amounts are invented.</figcaption>
     </figure>
   </div>
-</header>
+</div>
+
+<div class="factbar">
+  <dl class="wrap facts-strip">
+    <div><dt>Medicine brands built in</dt><dd><span data-count="2.5" data-decimals="1">2.5</span> lakh</dd></div>
+    <div><dt>Power cuts survived in testing, in a row</dt><dd><span data-count="500">500</span></dd></div>
+    <div><dt>Screen languages</dt><dd><span data-count="4">4</span></dd></div>
+    <div><dt>Internet needed to work</dt><dd>None</dd></div>
+  </dl>
+</div>
 
 <main id="main">
+  <section class="tour" aria-labelledby="tour-h">
+    <div class="wrap">
+      <h2 id="tour-h">A day at the hospital, on one program</h2>
+      <p class="prose">From the token at reception to the bill at discharge. These screens are drawn to match the program; every name and amount is invented.</p>
+      <div class="tour__tabs" role="tablist" aria-label="Parts of the program">
+        <button class="tour__tab" role="tab" id="tab-reception" aria-controls="tour-reception" aria-selected="true"><b>Reception</b><span>Register, queue and bill</span><i class="tour__time" aria-hidden="true"></i></button>
+        <button class="tour__tab" role="tab" id="tab-doctor" aria-controls="tour-doctor" aria-selected="false" tabindex="-1"><b>Doctor</b><span>Notes and prescription</span><i class="tour__time" aria-hidden="true"></i></button>
+        <button class="tour__tab" role="tab" id="tab-pharmacy" aria-controls="tour-pharmacy" aria-selected="false" tabindex="-1"><b>Pharmacy</b><span>Sell by composition</span><i class="tour__time" aria-hidden="true"></i></button>
+        <button class="tour__tab" role="tab" id="tab-ipd" aria-controls="tour-ipd" aria-selected="false" tabindex="-1"><b>IPD bill</b><span>From your tariff card</span><i class="tour__time" aria-hidden="true"></i></button>
+        <button class="tour__tab" role="tab" id="tab-reports" aria-controls="tour-reports" aria-selected="false" tabindex="-1"><b>Reports</b><span>Day-end and registers</span><i class="tour__time" aria-hidden="true"></i></button>
+      </div>
+      <div class="app" data-tour>
+        <div class="app__bar" aria-hidden="true"><span class="app__mark">V</span><span>File</span><span>View</span><span>Help</span><span class="app__who"><i>PD</i>Priya Das</span></div>
+        <div class="app__screens">
+        <div class="app__screen" id="tour-reception" role="tabpanel" aria-labelledby="tab-reception" aria-label="Reception screen">
+          <ul class="app__side" aria-hidden="true"><li class="on">Home</li>
+<li>Doctor’s queue</li>
+<li>Register patient</li>
+<li>Billing</li>
+<li>Reports</li>
+<li>Sell medicines</li>
+<li>Stock in hand</li>
+<li>Bed board</li>
+<li>Enter a past stay</li></ul>
+          <div class="app__main">
+            <div class="app__title"><b>Home</b><span>Today’s queue</span></div>
+            <div class="app__body">
+              <div class="app__cols">
+                <div>
+                  <div class="app__search">Search by mobile, name or UHID <kbd>F3</kbd></div>
+                  <table class="app__table">
+                    <thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr class="in"><td class="n">T-11</td><td>Ramesh Yadav, 58 y/M</td><td>Dr. Kumar</td><td><span class="pill pill--ok">Billed</span></td></tr>
+                      <tr class="in bar"><td class="n">T-12</td><td>Sunita Devi, 46 y/F <span class="pill pill--info">Free revisit</span></td><td>Dr. Kumar</td><td><span class="pill pill--warn">Waiting</span></td></tr>
+                      <tr class="in"><td class="n">T-13</td><td>Baby of Rekha, 3 m/F</td><td>Dr. Sen</td><td><span class="pill pill--warn">Waiting</span></td></tr>
+                      <tr class="in"><td class="n">T-14</td><td>Imran Shaikh, 31 y/M</td><td>Dr. Sen</td><td><span class="pill">With doctor</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <aside class="app__panel in">
+                  <b>Due back today</b>
+                  <p>Gita Rao, 62 y/F<br><small>Dr. Kumar asked on 01-12-2026</small></p>
+                  <p>Arjun Pal, 9 y/M<br><small>Dr. Sen asked on 05-12-2026</small></p>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <div class="app__keys" aria-hidden="true"><span><kbd>F2</kbd>New patient</span><span><kbd>F4</kbd>Add a service</span><span><kbd>F5</kbd>Save bill</span></div>
+        </div>
+        <div class="app__screen" id="tour-doctor" role="tabpanel" aria-labelledby="tab-doctor" aria-label="Doctor’s screen" hidden>
+          <ul class="app__side" aria-hidden="true"><li>Home</li>
+<li class="on">Doctor’s queue</li>
+<li>Register patient</li>
+<li>Billing</li>
+<li>Reports</li>
+<li>Sell medicines</li>
+<li>Stock in hand</li>
+<li>Bed board</li>
+<li>Enter a past stay</li></ul>
+          <div class="app__main">
+            <div class="app__title"><b>Consultation</b><span>Token T-12</span></div>
+            <div class="app__body">
+              <div class="app__vitals in"><span>Temp <b>99.1 °F</b></span><span>Pulse <b>88</b></span><span>BP <b>128/82</b></span><span>SpO<sub>2</sub> <b>98%</b></span><span>Wt <b>61 kg</b></span></div>
+              <div class="app__field in"><small>Diagnosis</small><span>Acute pharyngitis</span><span class="chips"><i>Fever</i><i>URTI</i><i>Acute pharyngitis</i></span></div>
+              <table class="app__table">
+                <thead><tr><th>Medicine (generic)</th><th>Dose</th><th class="r">Qty</th></tr></thead>
+                <tbody>
+                  <tr class="in"><td>Amoxicillin 500 mg capsule</td><td class="n"><span class="typed" data-text="1-1-1 x5d AF">1-1-1 x5d AF</span></td><td class="r n">15</td></tr>
+                  <tr class="in"><td>Paracetamol 650 mg tablet</td><td class="n">SOS</td><td class="r n">6</td></tr>
+                </tbody>
+              </table>
+              <div class="app__alert in"><b>Check the allergy before signing.</b> Amoxicillin is written as an allergy on this patient’s record.</div>
+            </div>
+          </div>
+          <div class="app__keys" aria-hidden="true"><span><kbd>F5</kbd>Sign</span><span><kbd>Esc</kbd>Back</span></div>
+        </div>
+        <div class="app__screen" id="tour-pharmacy" role="tabpanel" aria-labelledby="tab-pharmacy" aria-label="Pharmacy counter" hidden>
+          <ul class="app__side" aria-hidden="true"><li>Home</li>
+<li>Doctor’s queue</li>
+<li>Register patient</li>
+<li>Billing</li>
+<li>Reports</li>
+<li class="on">Sell medicines</li>
+<li>Stock in hand</li>
+<li>Bed board</li>
+<li>Enter a past stay</li></ul>
+          <div class="app__main">
+            <div class="app__title"><b>Sell medicines</b><span>Counter 1</span></div>
+            <div class="app__body">
+              <div class="app__search app__search--open in">paracetamol 650</div>
+              <ul class="app__drop in">
+                <li class="bar"><span>Sampara 650 tablet</span><small>paracetamol 650 mg</small><b>In stock 240</b></li>
+                <li><span>Demopar 650 tablet</span><small>paracetamol 650 mg</small><b>In stock 90</b></li>
+                <li><span>Febrista 650 tablet</span><small>paracetamol 650 mg</small><em>Not in stock</em></li>
+              </ul>
+              <table class="app__table">
+                <thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th class="r">Qty</th><th class="r">₹</th></tr></thead>
+                <tbody>
+                  <tr class="in"><td>Amoxicillin 500 mg capsule <span class="pill pill--bad">Sch. H</span></td><td class="n">AMX2502</td><td class="n">02-2027</td><td class="r n">15</td><td class="r n">142.50</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="app__keys" aria-hidden="true"><span><kbd>F4</kbd>Find a medicine</span><span><kbd>F9</kbd>From a prescription</span><span><kbd>F5</kbd>Dispense</span></div>
+        </div>
+        <div class="app__screen" id="tour-ipd" role="tabpanel" aria-labelledby="tab-ipd" aria-label="IPD bill" hidden>
+          <ul class="app__side" aria-hidden="true"><li>Home</li>
+<li>Doctor’s queue</li>
+<li>Register patient</li>
+<li>Billing</li>
+<li>Reports</li>
+<li>Sell medicines</li>
+<li>Stock in hand</li>
+<li>Bed board</li>
+<li class="on">Enter a past stay</li></ul>
+          <div class="app__main">
+            <div class="app__title"><b>IPD bill</b><span>From the tariff card</span></div>
+            <div class="app__body">
+              <div class="app__kv in"><span>Patient <b>Mohan Lal, 67 y/M</b></span><span>Stay <b>26-11-2026 to 06-12-2026, 11 days</b></span></div>
+              <table class="app__table">
+                <thead><tr><th>Particulars</th><th class="r">Days</th><th class="r">Rate ₹</th><th class="r">Amount ₹</th></tr></thead>
+                <tbody>
+                  <tr class="in"><td>ICU bed</td><td class="r n">6</td><td class="r n">8,000.00</td><td class="r n">48,000.00</td></tr>
+                  <tr class="in"><td>General bed</td><td class="r n">5</td><td class="r n">1,200.00</td><td class="r n">6,000.00</td></tr>
+                  <tr class="in"><td>Consultation, nursing, monitor</td><td class="r n">11</td><td class="r n">2,350.00</td><td class="r n">25,850.00</td></tr>
+                  <tr class="in"><td>Medicines from the pharmacy</td><td class="r n"></td><td class="r n"></td><td class="r n">7,100.00</td></tr>
+                </tbody>
+                <tfoot><tr><td colspan="3">Total</td><td class="r n">86,950.00</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="app__keys" aria-hidden="true"><span><kbd>F5</kbd>Save bill</span><span><kbd>Esc</kbd>Back</span></div>
+        </div>
+        <div class="app__screen" id="tour-reports" role="tabpanel" aria-labelledby="tab-reports" aria-label="Reports" hidden>
+          <ul class="app__side" aria-hidden="true"><li>Home</li>
+<li>Doctor’s queue</li>
+<li>Register patient</li>
+<li>Billing</li>
+<li class="on">Reports</li>
+<li>Sell medicines</li>
+<li>Stock in hand</li>
+<li>Bed board</li>
+<li>Enter a past stay</li></ul>
+          <div class="app__main">
+            <div class="app__title"><b>Reports</b><span>Discounts: 01-12-2026 to 08-12-2026</span></div>
+            <div class="app__body">
+              <div class="app__tabs in"><i>Collections</i><i>Closings</i><i>Census</i><i class="on">Discounts</i><i>Dues</i><i>H1 register</i></div>
+              <table class="app__table">
+                <thead><tr><th>Bill</th><th>Billed by</th><th class="r">Discount ₹</th><th>Reason</th></tr></thead>
+                <tbody>
+                  <tr class="in"><td class="n">R1/26-27/00119</td><td>Priya</td><td class="r n">100.00</td><td>Senior citizen</td></tr>
+                  <tr class="in bar"><td class="n">R1/26-27/00124</td><td>Anil</td><td class="r n">50.00</td><td>Staff family</td></tr>
+                  <tr class="in"><td class="n">I1/26-27/00007</td><td>Anil</td><td class="r n">1,500.00</td><td>Charity, approved by the owner</td></tr>
+                </tbody>
+                <tfoot><tr><td colspan="2">Total</td><td class="r n">1,650.00</td><td></td></tr></tfoot>
+              </table>
+              <div class="app__btns in"><span>Save as CSV</span><span>Print A4</span></div>
+            </div>
+          </div>
+          <div class="app__keys" aria-hidden="true"><span><kbd>Ctrl+A</kbd>Show</span><span><kbd>Esc</kbd>Back</span></div>
+        </div>
+        </div>
+        <div class="app__status" aria-hidden="true"><span class="on">Solo, works offline</span><span>Last backup 12 min ago</span><span class="fill"></span><span>Sample Hospital</span><span>Computer 1</span><span>08-12-2026</span></div>
+      </div>
+      <p class="tour__hint muted small">Use the tabs, or the arrow keys once a tab is selected.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="who">
     <div class="wrap split">
       <div class="prose">
@@ -99,16 +289,17 @@
             <tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Reception and OPD</th><td>Register patients with a UHID, warn about a possible duplicate, give queue tokens, make OPD bills, print receipts and patient cards with a barcode.</td><td class="status status--ready">Ready</td></tr>
-            <tr><th scope="row">Pharmacy counter</th><td>Sell medicines batch by batch, earliest expiry first. Asks for prescription details for scheduled drugs and writes the Schedule H1, X and narcotic register for you.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Reception and OPD</th><td>Register patients with a UHID, warn about a possible duplicate, give queue tokens, make OPD bills with a UPI QR for what is owed, give free revisits within the days you set, and print receipts and patient cards with a barcode.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Doctor’s screen and prescription</th><td>Vitals, consultation notes, medicines in dose shorthand with an allergy check, a follow-up date, and an A5 prescription with instructions in the patient’s language.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Pharmacy counter</th><td>Sell medicines batch by batch, earliest expiry first. Fills a sale from the doctor’s prescription. Asks for prescription details for scheduled drugs and writes the Schedule H1, X and narcotic registers for you.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Stock and purchasing</th><td>Goods received, orders to suppliers, ward indents, opening stock from a spreadsheet file, and a stock card for every medicine.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Medicine catalogue</th><td>About 2.5 lakh brands, plus the Jan Aushadhi and NLEM generics, built in. Picking a brand fills its name, composition and pack. A medicine that is not listed can be added by hand.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Find by composition</th><td>Type a composition at the pharmacy counter or in the stock list to see every brand of it you keep. The counter shows those in stock first.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">IPD bills from a tariff card</th><td>Type in your hospital’s price card once. Make a discharge bill from room days, daily charges and extras, without setting up beds.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">IPD and wards</th><td>Admissions, a bed board, transfers, deposits and refunds, interim and final bills, and a discharge slip.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Nursing</th><td>Vitals with the NEWS2 early-warning score, intake and output, nursing notes, shift handover and a drug chart for each dose.</td><td class="status status--ready">Ready</td></tr>
-            <tr><th scope="row">Doctor’s screen and e-prescription</th><td>Consultation notes and a printed prescription with instructions in the patient’s language.</td><td class="status status--coming">Coming</td></tr>
-            <tr><th scope="row">Day-end closing and reports</th><td>Each computer’s takings closed by cash, UPI and card; collections, census, doctor-wise revenue, dues, pharmacy sales and the Schedule H1 register, as Excel-ready files or printed.</td><td class="status status--ready">Ready</td></tr>
+                        <tr><th scope="row">Day-end closing and reports</th><td>Each computer’s takings closed by cash, UPI and card; collections, census, doctor-wise revenue, discounts, dues, pharmacy sales and the H1, X and NDPS registers, as Excel-ready files or printed.</td><td class="status status--ready">Ready</td></tr>
+            <tr><th scope="row">Checks and records</th><td>Every discount carries a reason. An audit log of who did what and when, with a check that no entry has been altered.</td><td class="status status--ready">Ready</td></tr>
             <tr><th scope="row">Laboratory</th><td>Lab orders and reports.</td><td class="status status--coming">Coming</td></tr>
           </tbody>
         </table>
@@ -125,10 +316,17 @@
         <p>The bar at the bottom of every screen tells staff the truth: whether this computer is working on its own or in sync, and when the last backup was made.</p>
       </div>
       <div>
-        <div class="statusbar" role="img" aria-label="The status bar of VSHMS: works offline, last backup 12 minutes ago, computer 1, 07-12-2026.">
-          <span class="on">Solo, works offline</span><span>Last backup 12 min ago</span><span class="fill"></span><span>Computer 1</span><span>07-12-2026</span>
+        <div class="offline" data-offline role="img" aria-label="A demonstration: the internet line drops, and the computer keeps saving bills. The status bar reads: Solo, works offline.">
+          <div class="offline__net"><span class="offline__dot"></span><span class="offline__state">Internet connected</span></div>
+          <ol class="offline__log">
+            <li>R1/26-27/00121 saved, ₹350.00</li>
+            <li>R1/26-27/00122 saved, ₹500.00</li>
+          </ol>
+          <div class="statusbar">
+            <span class="on">Solo, works offline</span><span>Last backup 12 min ago</span><span class="fill"></span><span>Computer 1</span><span>08-12-2026</span>
+          </div>
         </div>
-        <p class="screen-cap">The status bar along the bottom of the program.</p>
+        <p class="screen-cap">The line goes down; the bills keep saving. The status bar along the bottom of the program says so.</p>
         <ul class="facts">
           <li><b>Power cuts:</b> the program is tested by stopping it dead in the middle of saving, as a power cut would, 500 times in a row. Each time the data is checked: nothing half-saved, nothing lost.</li>
           <li><b>Backups:</b> a copy is taken before every update. Backups can be checked and restored, and the old data is always kept beside the restored copy.</li>
@@ -150,6 +348,37 @@
         <div class="lang"><h3>Marathi</h3><ul lang="mr"><li>नवीन रुग्ण</li><li>औषधे विक्री</li><li>उपलब्ध साठा</li><li>ऑफलाइन चालते</li></ul></div>
       </div>
       <p class="muted small prose">Words as they appear in the program. The translations are drafts: have a staff member who reads the language check them before you rely on them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="price-h" id="price">
+    <div class="wrap rate">
+      <div class="prose">
+        <h2 id="price-h">Price</h2>
+        <p class="lead">Free for a hospital that runs on one computer. With more computers, a small monthly charge by the size of the hospital.</p>
+        <p>The price is for the whole hospital, not for each computer. Every hospital gets the same program:</p>
+        <ul class="ticks">
+          <li>Every part described on this site</li>
+          <li>Updates as new parts are added</li>
+          <li>Your records stay on your own computers</li>
+        </ul>
+        <p class="muted small">More than 50 beds? Write to <a href="mailto:contact@vaaknote.in">contact@vaaknote.in</a>.</p>
+      </div>
+      <figure class="ratecard">
+        <h3>Rate card</h3>
+        <p class="sub">For the whole hospital</p>
+        <table>
+          <caption class="visually-hidden">Monthly price by number of beds and number of computers</caption>
+          <thead>
+            <tr><th scope="col">Beds</th><th scope="col">One computer</th><th scope="col">Two or more computers</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Up to 20</th><td rowspan="2" class="one"><span class="free">Free</span></td><td><span class="amt">₹50</span><span class="per">a month</span></td></tr>
+            <tr><th scope="row">21 to 50</th><td><span class="amt">₹100</span><span class="per">a month</span></td></tr>
+          </tbody>
+        </table>
+        <p class="foot-note">Counted by the computers that use VSHMS for the hospital, whether or not they are online.</p>
+      </figure>
     </div>
   </section>
 
@@ -185,6 +414,19 @@
   </section>
 </main>
 
+<section class="cta band" aria-labelledby="cta-h">
+  <div class="wrap cta__in">
+    <div>
+      <h2 id="cta-h">Start on one computer, free.</h2>
+      <p>Install it at reception today. Add computers when the hospital needs them.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--light" href="https://github.com/aurghya-0/vshms/releases/latest">Download for Windows</a>
+      <a class="btn btn--line" href="mailto:contact@vaaknote.in">Write to us</a>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <div>
@@ -194,6 +436,7 @@
     <ul>
       <li><a href="features.html">Features</a></li>
       <li><a href="faq.html">Questions</a></li>
+      <li><a href="index.html#price">Price</a></li>
       <li><a href="mailto:contact@vaaknote.in">Contact</a></li>
     </ul>
   </div>
