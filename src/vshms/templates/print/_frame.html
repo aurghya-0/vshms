@@ -41,6 +41,7 @@
   </header>
 
   <div class="preview-notes no-print">
+    {% block notes %}{% endblock %}
     {% if hospital.missing %}
     <div class="notice notice--warn" role="status">
       {{ icon('info') }}

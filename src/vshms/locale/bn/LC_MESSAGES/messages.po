@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 13:21+0530\n"
+"POT-Creation-Date: 2026-12-08 13:54+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -124,6 +124,13 @@ msgstr "ফার্মেসি স্টোরে সেই ওষুধগু
 
 msgid "A prescription is needed for"
 msgstr ""
+
+msgid ""
+"A prescription must show the doctor’s registration number. An "
+"administrator adds it under Doctors."
+msgstr ""
+"প্রেসক্রিপশনে ডাক্তারের রেজিস্ট্রেশন নম্বর থাকা আবশ্যক। প্রশাসক ডাক্তার "
+"অংশে এটি যোগ করেন।"
 
 msgid "A room charge: on every bill, a rate for each room"
 msgstr "ঘরের চার্জ: প্রতিটি বিলে, প্রতিটি ঘরের আলাদা হার"
@@ -979,6 +986,9 @@ msgstr "কলাম"
 msgid "Columns not used"
 msgstr "ব্যবহার না হওয়া কলাম"
 
+msgid "Come again on"
+msgstr "আবার আসবেন"
+
 msgid "Coming later"
 msgstr "পরে আসছে"
 
@@ -1323,6 +1333,9 @@ msgstr "জরুরি, ২৪ ঘণ্টা"
 
 msgid "Ends"
 msgstr "শেষ"
+
+msgid "English only"
+msgstr "শুধু ইংরেজি"
 
 msgid "Enter a delivery as it reads on the supplier invoice."
 msgstr ""
@@ -1822,6 +1835,9 @@ msgstr "রোগী কীভাবে গেলেন"
 msgid "How to reach them"
 msgstr "যোগাযোগের উপায়"
 
+msgid "How to take"
+msgstr "কীভাবে খাবেন"
+
 msgid "I/O today"
 msgstr "আজ গ্রহণ/নির্গমন"
 
@@ -1943,6 +1959,9 @@ msgstr "ভর্তি রোগী"
 
 msgid "Instructions"
 msgstr ""
+
+msgid "Instructions also in"
+msgstr "নির্দেশ এই ভাষাতেও"
 
 msgid "Intake"
 msgstr "গ্রহণ"
@@ -3032,6 +3051,9 @@ msgstr "পিন কোড"
 msgid "PIN digit"
 msgstr "পিনের অঙ্ক"
 
+msgid "PRESCRIPTION"
+msgstr "প্রেসক্রিপশন"
+
 msgid "Pack"
 msgstr "প্যাক"
 
@@ -3201,6 +3223,9 @@ msgstr "কার্ড প্রিন্ট করুন"
 
 msgid "Print patient card"
 msgstr "রোগীর কার্ড প্রিন্ট করুন"
+
+msgid "Print prescription"
+msgstr "প্রেসক্রিপশন প্রিন্ট করুন"
 
 msgid "Print receipt (80 mm)"
 msgstr "রসিদ প্রিন্ট করুন (৮০ মিমি)"
@@ -4580,6 +4605,9 @@ msgstr ""
 msgid "Usable now"
 msgstr ""
 
+msgid "Use"
+msgstr "ব্যবহার করুন"
+
 msgid "Use 1 to 3 letters or digits, with no spaces or dashes."
 msgstr "১ থেকে ৩টি অক্ষর বা সংখ্যা দিন, ফাঁকা জায়গা বা ড্যাশ ছাড়া।"
 
@@ -4965,6 +4993,9 @@ msgstr "দেওয়া হয়েছে"
 
 msgid "given on import"
 msgstr "আমদানিতে দেওয়া হবে"
+
+msgid "has no registration number"
+msgstr "-এর রেজিস্ট্রেশন নম্বর নেই"
 
 msgid "hours"
 msgstr ""

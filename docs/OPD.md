@@ -67,8 +67,15 @@ Each part is small, tested, and merged after the full check.
    the medicine rows from the patient's last prescription (quantities worked out again from
    the doses; nothing saved until signing). "Change this consultation" opens the signed one in
    the form; saving needs a reason and makes a new version, the signed one stays as it was.
-4. **The printout:** A5 prescription with the letterhead, the doctor's registration number, the
-   generic-first drug list, bilingual instructions and the follow-up date; reprint and versions.
+4. **The printout.** *Done (08-12-2026)* (`print/rx_a5.html`, Alt+P on a signed visit): A5 with
+   the letterhead (or room for a pre-printed one), patient, vitals and allergy, complaints,
+   findings and diagnosis, then each medicine with the generic name in bold and the brand under
+   it, how to take it in English and, below, in the patient's language, the doctor's own
+   instructions, advice and "Come again on" the follow-up date. The doctor's name,
+   qualification and registration number (with the council) sign it off; the preview warns when
+   the registration number is missing. The language is chosen on the preview ("Instructions
+   also in": English only, हिन्दी, বাংলা, मराठी) by reception or the doctor and kept on the
+   patient (audited). A reprint is the newest version, with "Version N" in the footer.
 5. **Pharmacy against a prescription:** the counter opens a patient's signed prescription and
    fills the sale lines from it; the pharmacist picks the brand and batch.
 6. **Follow-up visits:** the follow-up date on the queue and the revisit fee rule (to decide with

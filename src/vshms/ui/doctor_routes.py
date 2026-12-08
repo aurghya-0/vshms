@@ -9,6 +9,7 @@ for a confirmation once: a warning for the doctor, never a block. Routes stay th
 are in vshms.opd.consult.
 """
 
+from collections.abc import Callable
 from datetime import date, datetime
 from typing import Annotated
 
@@ -21,16 +22,18 @@ from vshms.admin import staff
 from vshms.admin.models import Practitioner
 from vshms.api.deps import DbSession, Now, require_module
 from vshms.core.permissions import Principal
-from vshms.i18n import t
+from vshms.i18n import LANGUAGES, t, translate
 from vshms.masters import catalogue
 from vshms.nursing import vitals
 from vshms.opd import consult, services
 from vshms.opd.models import QueueToken, RxLine
 from vshms.opd.reception import vitals_line
+from vshms.patients import services as patients
 from vshms.patients.models import Patient as PatientRow
+from vshms.patients.services import PRINT_LANGUAGES
 from vshms.stock import services as stock
 from vshms.stock.models import StoreKind
-from vshms.ui import formparse
+from vshms.ui import formparse, printing
 from vshms.ui.access import require_ui
 from vshms.ui.routes import Desk, render
 
@@ -236,6 +239,63 @@ async def _save(
     if changing:
         return RedirectResponse(f"/doctor/visits/{token.id}", status_code=303)
     return RedirectResponse(f"/doctor?doctor={token.practitioner_id}&done=Signed", status_code=303)
+
+
+Viewer = Annotated[Principal, Depends(require_ui("patient.view"))]
+
+
+def _lang(tables: dict[str, dict[str, str]], language: str) -> Callable[[str], str]:
+    return lambda text: translate(tables, language, text)
+
+
+@router.get("/doctor/visits/{token_id}/print", response_class=HTMLResponse)
+def print_rx(request: Request, db: DbSession, store: Desk, _: Viewer, token_id: str) -> Response:
+    """The A5 prescription of the visit's newest signed version (docs/OPD.md part 4): how to take
+    each medicine in English and, when chosen for the patient, in their language too."""
+    token = _token(db, token_id)
+    signed = consult.current_for_token(db, token_id) if token is not None else None
+    if token is None or signed is None:
+        return Response("No signed prescription for this visit.", status_code=404)
+    row = db.get(PatientRow, token.patient_id)
+    patient = store.get(row.uhid) if row is not None else None
+    if row is None or patient is None:
+        return Response("Patient not found.", status_code=404)
+    tables = getattr(request.app.state, "translations", {})
+    english, own = _lang(tables, "en"), _lang(tables, row.language)
+    lines = [(line, consult.instructions(line, english),
+              consult.instructions(line, own) if row.language else [])
+             for line in consult.lines_of(db, signed.id)]  # fmt: skip
+    ctx = printing.context(
+        request, f"/doctor/visits/{token.id}", consult=signed, lines=lines, patient=patient,
+        token=token, doctor=db.get(Practitioner, signed.practitioner_id),
+        language=row.language, languages={code: LANGUAGES[code] for code in PRINT_LANGUAGES},
+        sex_word=printing.SEX_WORDS.get(patient.sex, patient.sex),
+        vitals=vitals_line(consult.latest_triage(db, token.id), vitals.temp_unit(db)),
+    )  # fmt: skip
+    return render(request, "print/rx_a5.html", ctx)
+
+
+@router.post("/doctor/visits/{token_id}/print/language")
+async def print_language(
+    request: Request, db: DbSession, user: Viewer, now: Now, token_id: str
+) -> Response:
+    """The patient's print language, chosen on the preview and kept for next time. Reception
+    (patient.register) or the doctor (opd.consult) may set it."""
+    if not {"patient.register", "opd.consult"} & set(user.permissions):
+        return Response("You do not have permission", status_code=403)
+    token = _token(db, token_id)
+    row = db.get(PatientRow, token.patient_id) if token is not None else None
+    if token is None or row is None:
+        return Response("This token is not in the queue.", status_code=404)
+    form = await request.form()
+    try:
+        patients.set_language(db, row, formparse.text(form, "language"), actor_id=user.user_id,
+                              now=now)  # fmt: skip
+    except ValueError as error:
+        db.rollback()
+        return Response(str(error), status_code=422)
+    db.commit()
+    return RedirectResponse(f"/doctor/visits/{token.id}/print", status_code=303)
 
 
 @router.post("/doctor/visits/{token_id}", response_class=HTMLResponse)

@@ -115,6 +115,25 @@ def record_consent(session: Session, patient: Patient, *, actor_id: str, now: da
                  entity_type="patient", entity_id=patient.id)  # fmt: skip
 
 
+PRINT_LANGUAGES = ("hi", "bn", "mr")  # besides English, which always prints (vshms.i18n)
+
+
+def set_language(
+    session: Session, patient: Patient, language: str, *, actor_id: str, now: datetime
+) -> None:
+    """The language the patient's prescription instructions print in besides English; empty
+    for English only (owner's decision, 05-12-2026: chosen per patient)."""
+    if language not in ("", *PRINT_LANGUAGES):
+        raise ValueError("Choose Hindi, Bengali, Marathi or English only")
+    if patient.language == language:
+        return
+    patient.language = language
+    session.flush()
+    audit.record(session, action="patient.language_changed", now=now, actor_id=actor_id,
+                 entity_type="patient", entity_id=patient.id,
+                 detail={"language": language})  # fmt: skip
+
+
 def age_label(patient: Patient, today: date) -> str:
     """The age as the desk shows it: from the date of birth, or from the typed age carried
     forward from the day it was recorded (a patient recorded as 58 Y is 59 Y a year later)."""

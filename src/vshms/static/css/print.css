@@ -360,6 +360,35 @@ html[data-letterhead="preprinted"] .letterhead {
   flex: 1 1 0;
 }
 
+/* ---- A5 OPD prescription (docs/OPD.md part 4) ----------------------------------------- */
+.rx-note {
+  margin: 0;
+  line-height: 1.4;
+}
+.rx-lines td {
+  vertical-align: top;
+}
+.rx-lines td:last-child,
+.rx-lines th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.rx-lines tr {
+  break-inside: avoid;
+}
+.rx-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  break-inside: avoid;
+}
+.rx-sign__line {
+  width: 55mm;
+  margin-bottom: 2mm;
+  border-top: 1px solid var(--paper-rule);
+}
+
 /* ---- A4 landscape ward handover sheet ------------------------------------------------- */
 .sheet--handover {
   display: flex;
