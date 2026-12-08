@@ -1,6 +1,6 @@
-"""The pharmacy daily report, sales by medicine and the Schedule H1 register (owner's decisions,
-08-12-2026): calendar days in Indian time, counter money apart from medicines charged to inpatients,
-voided sales left out. Synthetic data only."""
+"""The pharmacy daily report, sales by medicine and the Schedule H1, X and NDPS registers (owner's
+decisions, 08-12-2026): calendar days in Indian time, counter money apart from medicines charged
+to inpatients, voided sales left out. Synthetic data only."""
 
 import json
 from datetime import UTC, date, datetime
@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from tests.unit.ipd.conftest import make_patient
 from tests.unit.ipd.conftest import ward_beds as ward_beds  # a fixture
 from tests.unit.stock.factories import USER, make_item, receive
+from vshms.core.accounts import User
 from vshms.core.audit import AuditEvent
 from vshms.core.clock import INDIA
 from vshms.ipd import admissions as adm
@@ -135,7 +136,9 @@ def test_the_h1_register_lists_who_got_what_on_whose_prescription(
          patient=PatientRef("p-1", "Test Patient Roy", "12 Sample Road"),
          prescriber=Prescriber("Dr Test Sen", "WBMC-0000"), prescription_ref="Rx 41")  # fmt: skip
 
-    (row,) = report.h1_register(session, DAY1, DAY2, actor_id="manager-1", now=at(DAY2, 18))
+    (row,) = report.register(
+        session, DrugSchedule.H1, DAY1, DAY2, actor_id="manager-1", now=at(DAY2, 18)
+    )
 
     assert (row.day, row.patient, row.address, row.prescriber, row.prescriber_reg_no) == (
         DAY1,
@@ -154,7 +157,7 @@ def test_the_h1_register_lists_who_got_what_on_whose_prescription(
 
 def test_every_read_of_the_h1_register_is_audited(session: Session) -> None:
     """The register holds patients' names and addresses, so each look at it is recorded."""
-    report.h1_register(session, DAY1, DAY2, actor_id="manager-1", now=at(DAY2, 18))
+    report.register(session, DrugSchedule.H1, DAY1, DAY2, actor_id="manager-1", now=at(DAY2, 18))
 
     event = session.scalars(select(AuditEvent)).one()
 
@@ -165,3 +168,79 @@ def test_every_read_of_the_h1_register_is_audited(session: Session) -> None:
         "2026-12-08",
         "2026-12-09",
     )
+
+
+def scheduled_sales(session: Session, pharmacy: Store, supplier: Supplier) -> None:
+    """One H1, one Schedule X and one narcotic sale on DAY1, the narcotic countersigned."""
+    for code, schedule in (("CEFIX", DrugSchedule.H1), ("ALPRAX", DrugSchedule.X),
+                           ("MORPH", DrugSchedule.NDPS)):  # fmt: skip
+        drug = make_item(session, code, schedule=schedule)
+        receive(session, pharmacy, supplier, drug, quantity=30, batch_no=f"B-{code}",
+                today=date(2026, 12, 1))  # fmt: skip
+        sell(session, pharmacy, drug, 2, at(DAY1, 12),
+             patient=PatientRef("p-1", "Test Patient Roy", "12 Sample Road"),
+             prescriber=Prescriber("Dr Test Sen", "WBMC-0000"), prescription_ref=f"Rx {code}",
+             second_signer_id="u-second" if schedule == DrugSchedule.NDPS else "")  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("schedule", "medicine"),
+    [(DrugSchedule.H1, "Item CEFIX"), (DrugSchedule.X, "Item ALPRAX"),
+     (DrugSchedule.NDPS, "Item MORPH")],
+)  # fmt: skip
+def test_each_register_lists_only_its_own_schedule(
+    session: Session, pharmacy: Store, supplier: Supplier, schedule: DrugSchedule, medicine: str
+) -> None:
+    scheduled_sales(session, pharmacy, supplier)
+
+    rows = report.register(session, schedule, DAY1, DAY2, actor_id="m-1", now=at(DAY2, 18))
+
+    assert [(r.medicine, r.quantity, r.patient) for r in rows] == [
+        (medicine, 2, "Test Patient Roy")]  # fmt: skip
+
+
+def test_the_narcotics_register_shows_who_countersigned(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    session.add(User(id="u-second", username="second", full_name="Test Pharmacist Two"))
+    scheduled_sales(session, pharmacy, supplier)
+
+    (row,) = report.register(session, DrugSchedule.NDPS, DAY1, DAY2, actor_id="m-1",
+                             now=at(DAY2, 18))  # fmt: skip
+
+    assert row.countersigned_by == "Test Pharmacist Two"
+
+
+@pytest.mark.parametrize("schedule", [DrugSchedule.X, DrugSchedule.NDPS])
+def test_every_read_of_the_x_and_narcotics_registers_is_audited(
+    session: Session, schedule: DrugSchedule
+) -> None:
+    report.register(session, schedule, DAY1, DAY2, actor_id="m-1", now=at(DAY2, 18))
+
+    event = session.scalars(select(AuditEvent)).one()
+
+    assert (event.action, json.loads(event.detail)["schedule"]) == (
+        "pharmacy.register_read", str(schedule))  # fmt: skip
+
+
+@pytest.mark.parametrize("schedule", [DrugSchedule.NONE, DrugSchedule.H])
+def test_there_is_no_register_for_other_schedules(session: Session, schedule: DrugSchedule) -> None:
+    with pytest.raises(ValueError, match="register"):
+        report.register(session, schedule, DAY1, DAY2, actor_id="m-1", now=at(DAY2, 18))
+
+
+def test_a_second_signer_typed_at_the_counter_shows_as_typed(
+    session: Session, pharmacy: Store, supplier: Supplier
+) -> None:
+    """The counter takes the second person's name as typed, not a user picked from a list."""
+    drug = make_item(session, "MORPH", schedule=DrugSchedule.NDPS)
+    receive(session, pharmacy, supplier, drug, quantity=30, today=date(2026, 12, 1))
+    sell(session, pharmacy, drug, 2, at(DAY1, 12),
+         patient=PatientRef("p-1", "Test Patient Roy", "12 Sample Road"),
+         prescriber=Prescriber("Dr Test Sen", "WBMC-0000"), prescription_ref="Rx 9",
+         second_signer_id="Sister Test Bose")  # fmt: skip
+
+    (row,) = report.register(session, DrugSchedule.NDPS, DAY1, DAY2, actor_id="m-1",
+                             now=at(DAY2, 18))  # fmt: skip
+
+    assert row.countersigned_by == "Sister Test Bose"

@@ -2,9 +2,10 @@
 doctor-wise revenue and outstanding dues, each over a date range, on screen, as a CSV file and
 printed on A4. Needs ``reports.view``.
 
-The pharmacy tabs (sales by day, sales by medicine, the Schedule H1 register; owner's decisions,
-08-12-2026) show while the pharmacy is switched on, to ``reports.view`` and also to whoever may
-dispense scheduled drugs (pharmacists), who see nothing else here. Their days are calendar days.
+The pharmacy tabs (sales by day, sales by medicine, the Schedule H1, X and narcotics registers;
+owner's decisions, 08-12-2026) show while the pharmacy is switched on, to ``reports.view`` and
+also to whoever may dispense scheduled drugs (pharmacists), who see nothing else here. Their days
+are calendar days.
 
 Each report becomes one ``Table`` (headings, typed cells, a totals row) so the screen, the CSV
 file and the printout always show the same thing. Thin: parse, call
@@ -31,6 +32,7 @@ from vshms.core.permissions import Principal, current_user
 from vshms.i18n import t
 from vshms.reports import pharmacy
 from vshms.reports import services as reports
+from vshms.stock.models import DrugSchedule
 from vshms.ui import filters, stockfmt
 from vshms.ui.ipd_routes import room_gst
 from vshms.ui.printing import context as print_context
@@ -107,6 +109,12 @@ REPORTS = [
     Report("h1", _("Schedule H1 register"),
            _("Who was given each Schedule H1 medicine, on whose prescription. Every look at the "
              "register is recorded."), True, pharmacy=True),
+    Report("x", _("Schedule X register"),
+           _("Who was given each Schedule X medicine, on whose prescription. Every look at the "
+             "register is recorded."), True, pharmacy=True),
+    Report("ndps", _("Narcotics (NDPS) register"),
+           _("Who was given each narcotic, on whose prescription, and who countersigned. Every "
+             "look at the register is recorded."), True, pharmacy=True),
 ]  # fmt: skip
 BY_CODE = {r.code: r for r in REPORTS}
 
@@ -223,16 +231,24 @@ def _medicines(db: Session, first: date, last: date) -> Table:
                  _("Quantities are in tablets, ml or pieces, not packs."))  # fmt: skip
 
 
-def _h1(db: Session, first: date, last: date, user: Principal, now: datetime) -> Table:
-    found = pharmacy.h1_register(db, first, last, actor_id=user.user_id, now=now)
+REGISTERS = {"h1": DrugSchedule.H1, "x": DrugSchedule.X, "ndps": DrugSchedule.NDPS}
+
+
+def _register(
+    db: Session, schedule: DrugSchedule, first: date, last: date, user: Principal, now: datetime
+) -> Table:
+    found = pharmacy.register(db, schedule, first, last, actor_id=user.user_id, now=now)
+    narcotics = schedule == DrugSchedule.NDPS  # a second person countersigns each line
     rows: list[list[Cell]] = [
         [r.day, r.patient, r.address, r.prescriber, r.prescriber_reg_no, r.prescription_ref,
-         r.medicine, r.batch_no, r.quantity, r.dispensed_by]
+         r.medicine, r.batch_no, r.quantity, r.dispensed_by,
+         *([r.countersigned_by] if narcotics else [])]
         for r in found
     ]  # fmt: skip
     return Table([_("Date"), _("Patient"), _("Address"), _("Prescriber"), _("Registration no."),
                   _("Prescription"), _("Medicine"), _("Batch"), _("Quantity"),
-                  _("Dispensed by")], rows)  # fmt: skip
+                  _("Dispensed by"), *([_("Countersigned by")] if narcotics else [])],
+                 rows)  # fmt: skip
 
 
 BUILDERS: dict[str, Callable[[Session, date, date], Table]] = {
@@ -293,8 +309,8 @@ def _table(
     report: Report = chosen["report"]
     if not report.dated:
         return _dues(db, now, request)
-    if report.code == "h1":
-        table = _h1(db, chosen["first"], chosen["last"], user, now)
+    if report.code in REGISTERS:
+        table = _register(db, REGISTERS[report.code], chosen["first"], chosen["last"], user, now)
         db.commit()  # the audited read
         return table
     return BUILDERS[report.code](db, chosen["first"], chosen["last"])

@@ -98,7 +98,7 @@ computer that cancelled it, because that is when and where the money went back.
      reads Indian scripts; the printout is A4 landscape.
    - Pharmacy sales stays with the pharmacy daily report, next in the work order.
 
-   **Pharmacy reports (08-12-2026).** Three more tabs on `/reports`, shown while the pharmacy is
+   **Pharmacy reports (08-12-2026).** Five more tabs on `/reports`, shown while the pharmacy is
    switched on, to `reports.view` and to whoever may dispense scheduled drugs (pharmacists, who
    see only these tabs). Owner's choices:
    - Calendar days in Indian time, like the register, not the 10 pm closing day.
@@ -106,8 +106,13 @@ computer that cancelled it, because that is when and where the money went back.
      at, lines sold with no MRP, and medicines charged to inpatients kept in their own column
      (they are paid on the IPD bill, not at the counter). Voided sales and returns are left out.
    - Sales by medicine: units and money sold, returned and net, counter and inpatients together.
-   - Schedule H1 register for the days chosen. Every read (screen, CSV, print) is audited as
-     `pharmacy.register_read`, because the register holds patients' names and addresses.
+   - Schedule H1, Schedule X and narcotics (NDPS) registers for the days chosen, each in its own
+     tab. Every read (screen, CSV, print) is audited as `pharmacy.register_read` with the
+     schedule, because the registers hold patients' names and addresses. The narcotics register
+     also shows who countersigned each line (as typed at the counter). The narcotics stock book
+     (opening, received, given out, wasted, closing for each drug) is not built yet (owner's
+     decision, 08-12-2026). TODO(compliance): verify the register columns against rule 65 of the
+     Drugs and Cosmetics Rules 1945 and the NDPS Rules.
 
 ## Cancelling an OPD bill (owner's decision, 08-12-2026)
 
