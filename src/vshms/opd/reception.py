@@ -20,8 +20,10 @@ from vshms.billing.models import Invoice as InvoiceRow
 from vshms.billing.models import ServiceRate
 from vshms.config import Settings
 from vshms.core.clock import INDIA, Clock
+from vshms.nursing import vitals
+from vshms.opd import consult
 from vshms.opd import services as queue
-from vshms.opd.models import QueueToken, Status
+from vshms.opd.models import QueueToken, Status, Triage
 from vshms.patients import services as patient_services
 from vshms.patients.models import CATEGORIES
 from vshms.patients.models import Patient as PatientRow
@@ -62,6 +64,27 @@ class Patient:
     consent_needed: bool = False  # imported from the old list; consent is taken at this visit
 
 
+def vitals_line(reading: Triage | None, unit: str) -> str:
+    """The vitals taken at triage in one line for the queue, such as "BP 128/84 · P 88 · 99.1 °F
+    · SpO2 97% · 62.5 kg". Only what was taken is shown."""
+    if reading is None:
+        return ""
+    parts = []
+    if reading.systolic is not None and reading.diastolic is not None:
+        parts.append(f"BP {reading.systolic}/{reading.diastolic}")
+    if reading.pulse is not None:
+        parts.append(f"P {reading.pulse}")
+    if reading.temp_c10 is not None:
+        parts.append(f"{vitals.from_c10(reading.temp_c10, unit)} °{unit}")
+    if reading.spo2 is not None:
+        parts.append(f"SpO2 {reading.spo2}%")
+    if reading.weight_g is not None:
+        parts.append(f"{Decimal(reading.weight_g) / 1000:.1f} kg")
+    if reading.height_mm is not None:
+        parts.append(f"{Decimal(reading.height_mm) / 10:.0f} cm")
+    return " · ".join(parts)
+
+
 @dataclass(frozen=True)
 class QueueRow:
     token: str
@@ -70,6 +93,8 @@ class QueueRow:
     status: Status
     waiting_minutes: int
     invoice_sequence: str | None = None
+    token_id: str = ""
+    vitals: str = ""  # the newest triage set, in one line (vitals_line)
 
 
 @dataclass(frozen=True)
@@ -215,6 +240,7 @@ class Reception:
 
     def queue_rows(self, doctor: str | None = None) -> list[QueueRow]:
         now = self.clock()
+        unit = vitals.temp_unit(self.session)
         rows: list[QueueRow] = []
         for token in queue.todays_tokens(self.session, self.today):
             patient_row = self.session.get(PatientRow, token.patient_id)
@@ -237,6 +263,8 @@ class Reception:
                     invoice_sequence=self._invoice_id_for(patient_row.id)
                     if status == Status.DONE
                     else None,
+                    token_id=token.id,
+                    vitals=vitals_line(consult.latest_triage(self.session, token.id), unit),
                 )
             )
         order = {Status.WITH_DOCTOR: 0, Status.WAITING: 1, Status.TO_BILLING: 2, Status.DONE: 3}

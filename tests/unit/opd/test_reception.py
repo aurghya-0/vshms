@@ -138,3 +138,17 @@ def test_active_token_finds_a_patient_who_is_still_queued(store: Reception) -> N
     assert store.active_token("KM1-002871") == "A-08"
     assert store.active_token("KM1-004390") == ""  # done
     assert store.active_token("KM1-000812") == ""  # not in the queue
+
+
+def test_the_queue_line_shows_only_the_vitals_that_were_taken() -> None:
+    from vshms.opd.models import Triage
+    from vshms.opd.reception import vitals_line
+
+    full = Triage(systolic=128, diastolic=84, pulse=88, temp_c10=373, spo2=97,
+                  weight_g=62_500, height_mm=1_580)  # fmt: skip
+    weight_only = Triage(weight_g=8_200)
+
+    assert vitals_line(full, "F") == "BP 128/84 · P 88 · 99.1 °F · SpO2 97% · 62.5 kg · 158 cm"
+    assert vitals_line(full, "C") == "BP 128/84 · P 88 · 37.3 °C · SpO2 97% · 62.5 kg · 158 cm"
+    assert vitals_line(weight_only, "F") == "8.2 kg"
+    assert vitals_line(None, "F") == ""

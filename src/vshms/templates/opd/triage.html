@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Vitals') }} · {{ patient.name }}{% endblock %}
+{% block back %}/{% endblock %}
+{% block keys %}
+{{ key('F5', _('Save vitals'), form='vitals-form', primary=True) }}
+{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ _('Vitals') }}: {{ patient.name }}</h1>
+  <p>{{ _('Token') }} {{ token.token }} · {{ patient.uhid }}{% if taken %} · {{ _('Taken at') }} {{ taken.taken_at|ist|hm }}{% endif %}</p></div>
+{{ flash('', problem) }}
+
+<form id="vitals-form" method="post" action="/queue/{{ token.id }}/vitals" novalidate class="panel rx"><div class="rx__body">
+  <div class="grid">
+    <div class="field c3"><label for="v-sys">{{ _('BP systolic') }}</label><input id="v-sys" class="input input--num input--big" name="systolic" value="{{ values.systolic }}" inputmode="numeric" autocomplete="off" autofocus></div>
+    <div class="field c3"><label for="v-dia">{{ _('BP diastolic') }}</label><input id="v-dia" class="input input--num input--big" name="diastolic" value="{{ values.diastolic }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-pulse">{{ _('Pulse /min') }}</label><input id="v-pulse" class="input input--num input--big" name="pulse" value="{{ values.pulse }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-temp">{{ _('Temperature') }} °{{ unit }}</label><input id="v-temp" class="input input--num input--big" name="temp" value="{{ values.temp }}" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c3"><label for="v-spo2">{{ _('SpO2 %') }}</label><input id="v-spo2" class="input input--num input--big" name="spo2" value="{{ values.spo2 }}" inputmode="numeric" autocomplete="off"></div>
+    <div class="field c3"><label for="v-weight">{{ _('Weight kg') }}</label><input id="v-weight" class="input input--num input--big" name="weight" value="{{ values.weight }}" inputmode="decimal" autocomplete="off"></div>
+    <div class="field c3"><label for="v-height">{{ _('Height cm') }}</label><input id="v-height" class="input input--num input--big" name="height" value="{{ values.height }}" inputmode="decimal" autocomplete="off"></div>
+  </div>
+  <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Save vitals') }}<kbd class="kbd">F5</kbd></button> <span class="hint">{{ _('Leave out what was not taken. Nothing here holds up the queue.') }}</span></p>
+</div></form>
+{% endblock %}

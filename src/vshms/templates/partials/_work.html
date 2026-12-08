@@ -86,11 +86,15 @@
             <div class="cell-name"><b>{{ row.patient.name }}</b><span>{{ row.patient.age_label }} · {{ row.patient.sex }} · {{ row.patient.uhid }}</span></div>
             {% if row.patient.allergy %}<span class="badge badge--danger" style="margin-top: 4px">{{ icon('alert') }}{{ _('Allergy') }}: {{ row.patient.allergy }}</span>{% endif %}
             {% if row.patient.consent_needed %}<a class="badge badge--warn" style="margin-top: 4px" href="/patients/{{ row.patient.uhid }}">{{ icon('info') }}{{ _('Consent not taken') }}</a>{% endif %}
+            {% if row.vitals %}<span class="hint" style="display: block; margin-top: 4px">{{ row.vitals }}</span>{% endif %}
           </td>
           <td class="c-doc">{{ row.doctor }}</td>
           <td class="c-st">{{ status_badge(row.status) }}</td>
           <td class="num c-wait">{% if row.status.value in ('waiting', 'to_billing') %}{{ row.waiting_minutes }} {{ _('min') }}{% else %}<span class="faint" aria-label="{{ _('not applicable') }}">–</span>{% endif %}</td>
           <td class="actions c-act">
+            {% if user and 'opd.triage' in user.permissions and row.status.value in ('waiting', 'with_doctor') %}
+            <a class="btn btn--sm" href="/queue/{{ row.token_id }}/vitals">{{ icon('clipboard') }}{{ _('Vitals') if not row.vitals else _('Vitals again') }}</a>
+            {% endif %}
             {% if row.invoice_sequence %}
             <a class="btn btn--sm" href="/billing/bills/{{ row.invoice_sequence }}">{{ icon('receipt') }}{{ _('View bill') }}</a>
             {% else %}

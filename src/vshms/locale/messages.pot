@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 10:49+0530\n"
+"POT-Creation-Date: 2026-12-08 12:17+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1633,6 +1633,9 @@ msgstr ""
 msgid "Header colour"
 msgstr ""
 
+msgid "Height cm"
+msgstr ""
+
 msgid "Help"
 msgstr ""
 
@@ -1930,6 +1933,9 @@ msgid "Leave empty if the hospital is not registered."
 msgstr ""
 
 msgid "Leave out what was not taken."
+msgstr ""
+
+msgid "Leave out what was not taken. Nothing here holds up the queue."
 msgstr ""
 
 msgid "Leave the field, close, or go back"
@@ -3374,6 +3380,9 @@ msgstr ""
 msgid "Save this bill?"
 msgstr ""
 
+msgid "Save vitals"
+msgstr ""
+
 msgid "Save, dispense or accept"
 msgstr ""
 
@@ -3831,6 +3840,9 @@ msgid "Take out of service"
 msgstr ""
 
 msgid "Taken"
+msgstr ""
+
+msgid "Taken at"
 msgstr ""
 
 msgid "Taken over by"
@@ -4311,6 +4323,9 @@ msgstr ""
 msgid "Vitals"
 msgstr ""
 
+msgid "Vitals again"
+msgstr ""
+
 msgid "Vitals chart"
 msgstr ""
 
@@ -4359,6 +4374,9 @@ msgid "Ward requests"
 msgstr ""
 
 msgid "Wards and beds"
+msgstr ""
+
+msgid "Weight kg"
 msgstr ""
 
 msgid "What"
