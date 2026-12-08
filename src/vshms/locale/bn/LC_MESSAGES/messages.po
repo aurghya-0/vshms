@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:17+0530\n"
+"POT-Creation-Date: 2026-12-08 12:50+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -187,6 +187,9 @@ msgstr "হাসপাতাল সম্পর্কে"
 msgid "About this computer"
 msgstr "এই কম্পিউটার সম্পর্কে"
 
+msgid "About this patient"
+msgstr "এই রোগী সম্পর্কে"
+
 msgid "Absconded"
 msgstr "না জানিয়ে চলে গেছেন"
 
@@ -352,6 +355,9 @@ msgstr "ভর্তির তারিখ"
 
 msgid "Admitted to"
 msgstr "ভর্তি হয়েছেন"
+
+msgid "Advice"
+msgstr "পরামর্শ"
 
 msgid "Against purchase order"
 msgstr ""
@@ -651,6 +657,9 @@ msgstr "নীল"
 msgid "Branch"
 msgstr "শাখা"
 
+msgid "Brand"
+msgstr "ব্র্যান্ড"
+
 msgid "Breathing"
 msgstr "শ্বাস"
 
@@ -676,6 +685,9 @@ msgid ""
 "Calendar days: the discharge day counts only if the patient leaves after "
 "the cut-off hour"
 msgstr "ক্যালেন্ডার দিন: রোগী নির্দিষ্ট সময়ের পরে গেলে তবেই ছুটির দিন গোনা হয়"
+
+msgid "Call in"
+msgstr "ডাকুন"
 
 msgid "Can be changed for one admission when the patient is admitted."
 msgstr "ভর্তির সময় একটি ভর্তির জন্য বদলানো যায়।"
@@ -797,6 +809,9 @@ msgstr "ভাইটালস লিখুন"
 msgid "Charts"
 msgstr "চার্ট"
 
+msgid "Check the allergy before signing"
+msgstr "সই করার আগে অ্যালার্জি দেখে নিন"
+
 msgid "Check the bed days to be added"
 msgstr "যোগ হওয়া বেডের দিন মিলিয়ে নিন"
 
@@ -847,6 +862,9 @@ msgstr "তালিকা থেকে একটি ভাষা বেছে �
 
 msgid "Choose the bed"
 msgstr "বেড বেছে নিন"
+
+msgid "Choose the doctor"
+msgstr "ডাক্তার বেছে নিন"
 
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
@@ -955,6 +973,9 @@ msgstr "ব্যবহার না হওয়া কলাম"
 msgid "Coming later"
 msgstr "পরে আসছে"
 
+msgid "Complaints"
+msgstr "অভিযোগ"
+
 msgid "Composition missing"
 msgstr "উপাদান লেখা নেই"
 
@@ -990,6 +1011,9 @@ msgstr "চেতনা (ACVPU)"
 
 msgid "Consent not taken"
 msgstr "সম্মতি নেওয়া হয়নি"
+
+msgid "Consultation"
+msgstr "পরামর্শ"
 
 msgid "Continue"
 msgstr "এগিয়ে যান"
@@ -1115,6 +1139,9 @@ msgstr "জমা পাওয়া গেছে"
 msgid "Details"
 msgstr "বিবরণ"
 
+msgid "Diagnosis"
+msgstr "রোগনির্ণয়"
+
 msgid "Diagnosis, history, what has been done"
 msgstr "রোগনির্ণয়, ইতিহাস, কী করা হয়েছে"
 
@@ -1200,6 +1227,9 @@ msgstr ""
 msgid "Doctor’s name"
 msgstr ""
 
+msgid "Doctor’s queue"
+msgstr "ডাক্তারের সারি"
+
 msgid "Done"
 msgstr "সম্পন্ন"
 
@@ -1266,6 +1296,9 @@ msgstr ""
 
 msgid "Earlier closings of this day"
 msgstr "এই দিনের আগের ক্লোজিং"
+
+msgid "Earlier visits"
+msgstr "আগের ভিজিট"
 
 msgid "Earliest-expiring batches are used first."
 msgstr ""
@@ -1459,6 +1492,9 @@ msgstr "ওষুধ খুঁজুন: ব্র্যান্ড বা জ�
 msgid "Find this patient"
 msgstr "এই রোগীকে খুঁজুন"
 
+msgid "Findings"
+msgstr "পরীক্ষার ফল"
+
 msgid "First bed number"
 msgstr "প্রথম বেড নম্বর"
 
@@ -1467,6 +1503,9 @@ msgstr "এই কম্পিউটারে প্রথম সাইন ই�
 
 msgid "First start"
 msgstr "প্রথম চালু"
+
+msgid "First visit with a consultation in VSHMS"
+msgstr "VSHMS-এ পরামর্শ সহ প্রথম ভিজিট"
 
 msgid "First visits"
 msgstr "প্রথম ভিজিট"
@@ -1489,6 +1528,9 @@ msgid ""
 msgstr ""
 "ফাইলে এই সারিগুলি ঠিক করে পুরো ফাইল আবার ইমপোর্ট করুন: আগে ইমপোর্ট হওয়া "
 "সারিগুলি পুনরাবৃত্তি হিসেবে বাতিল হবে, তাই শুধু ঠিক করা সারিগুলি যোগ হবে।"
+
+msgid "Follow-up on"
+msgstr "ফলো-আপের তারিখ"
 
 msgid "For"
 msgstr "কীসের জন্য"
@@ -1569,6 +1611,9 @@ msgstr ""
 msgid "Free packs of"
 msgstr ""
 
+msgid "Frequent:"
+msgstr "প্রায়ই:"
+
 msgid "From"
 msgstr "থেকে"
 
@@ -1647,6 +1692,14 @@ msgstr "জেনেরিক উপাদান"
 
 msgid "Generic name and strength, like amoxicillin 500"
 msgstr "জেনেরিক নাম ও মাত্রা, যেমন amoxicillin 500"
+
+msgid ""
+"Generic name first; the brand is optional. Dose as shorthand, like 1-0-1 "
+"x5d AF, or BD x3d, or SOS. The quantity is worked out from the dose when "
+"left empty."
+msgstr ""
+"আগে জেনেরিক নাম; ব্র্যান্ড ঐচ্ছিক। ডোজ সংক্ষেপে, যেমন 1-0-1 x5d AF, বা BD"
+" x3d, বা SOS। পরিমাণ ফাঁকা রাখলে ডোজ থেকে হিসাব করা হয়।"
 
 msgid "Give handover"
 msgstr "হ্যান্ডওভার দিন"
@@ -2176,6 +2229,9 @@ msgstr "মেডিক্যাল কাউন্সিল"
 msgid "Medicine"
 msgstr "ওষুধ"
 
+msgid "Medicine (generic)"
+msgstr "ওষুধ (জেনেরিক)"
+
 msgid "Medicine list"
 msgstr "ওষুধের তালিকা"
 
@@ -2457,8 +2513,14 @@ msgstr ""
 msgid "No deposits yet."
 msgstr "এখনও কোনো জমা নেই।"
 
+msgid "No diagnosis written"
+msgstr "রোগনির্ণয় লেখা নেই"
+
 msgid "No doctor named"
 msgstr "কোনো ডাক্তারের নাম নেই"
+
+msgid "No doctors are set up. An administrator adds them under Doctors."
+msgstr "কোনো ডাক্তার যোগ করা নেই। প্রশাসক ডাক্তার অংশে তাঁদের যোগ করেন।"
 
 msgid "No doctors yet"
 msgstr "এখনও কোনো ডাক্তার নেই"
@@ -2533,6 +2595,9 @@ msgstr "কোনো রোগী পাওয়া যায়নি। আ�
 msgid "No patient matches"
 msgstr "কোনো রোগী মেলেনি"
 
+msgid "No patients for this doctor today yet. Reception issues the tokens."
+msgstr "আজ এই ডাক্তারের জন্য এখনও কোনো রোগী নেই। টোকেন রিসেপশন দেয়।"
+
 msgid "No patients in"
 msgstr "কোনো রোগী নেই:"
 
@@ -2586,6 +2651,9 @@ msgstr "কারও কিছু বাকি নেই।"
 msgid "None"
 msgstr "কোনোটি নয়"
 
+msgid "None recorded"
+msgstr "কিছু লেখা নেই"
+
 msgid "Normal size"
 msgstr "সাধারণ মাপ"
 
@@ -2638,6 +2706,9 @@ msgstr "সিঙ্ক হয়নি"
 
 msgid "Not synced yet"
 msgstr "এখনও সিঙ্ক হয়নি"
+
+msgid "Not taken"
+msgstr "নেওয়া হয়নি"
 
 msgid "Not taking patients"
 msgstr "রোগী দেখছেন না"
@@ -3590,6 +3661,9 @@ msgstr "বিভাগ"
 msgid "See a printed report"
 msgstr "ছাপা রিপোর্ট দেখুন"
 
+msgid "See consultation"
+msgstr "পরামর্শ দেখুন"
+
 msgid "See the stock"
 msgstr "স্টক দেখুন"
 
@@ -3707,6 +3781,12 @@ msgstr "এই স্লিপ গেটে দেখান।"
 msgid "Showing the first"
 msgstr "প্রথম দেখানো হচ্ছে"
 
+msgid "Sign"
+msgstr "সই করুন"
+
+msgid "Sign anyway"
+msgstr "তবুও সই করুন"
+
 msgid "Sign in"
 msgstr "সাইন ইন"
 
@@ -3722,6 +3802,16 @@ msgstr "আপনার পাসওয়ার্ড দিয়ে সাই
 
 msgid "Sign out"
 msgstr "সাইন আউট"
+
+msgid "Signed"
+msgstr "সই করা হয়েছে"
+
+msgid ""
+"Signing sends the patient to billing. A change after signing is saved as "
+"a new version."
+msgstr ""
+"সই করলে রোগী বিলিং-এ যায়। সইয়ের পরে পরিবর্তন নতুন সংস্করণ হিসেবে রাখা "
+"হয়।"
 
 msgid "Signs in"
 msgstr "সাইন ইন করেন"
@@ -4091,6 +4181,13 @@ msgstr ""
 "VSHMS-এ আইটেম কোড, যদি ওষুধ আগে থেকে থাকে। ঐচ্ছিক; নামের আগে এটি দিয়ে "
 "মেলানো হয়।"
 
+msgid ""
+"The match is on the words written; it cannot know drug classes. Change "
+"the medicine, or sign if it is safe."
+msgstr ""
+"মিল লেখা শব্দের উপর; এটি ওষুধের শ্রেণি জানে না। ওষুধ বদলান, বা নিরাপদ হলে"
+" সই করুন।"
+
 msgid "The medicine catalogue is still loading. Try again in a few seconds."
 msgstr "ওষুধের ক্যাটালগ এখনও লোড হচ্ছে। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।"
 
@@ -4179,6 +4276,9 @@ msgid ""
 "Their consent is not recorded yet: reception records it at each patient's"
 " next visit."
 msgstr "তাঁদের সম্মতি এখনও লেখা হয়নি: রিসেপশন প্রতিটি রোগীর পরের ভিজিটে লিখবে।"
+
+msgid "These medicines match an allergy on the patient’s record:"
+msgstr "এই ওষুধগুলি রোগীর রেকর্ডের অ্যালার্জির সাথে মেলে:"
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4306,6 +4406,13 @@ msgstr "আজ"
 
 msgid "Today at a glance"
 msgstr "আজ এক নজরে"
+
+msgid ""
+"Today’s patients for this doctor. Call the next one in, write the "
+"consultation and sign it; the patient then goes to billing."
+msgstr ""
+"এই ডাক্তারের আজকের রোগী। পরের জনকে ডাকুন, পরামর্শ লিখে সই করুন; তারপর "
+"রোগী বিলিং-এ যায়।"
 
 msgid "Token"
 msgstr "টোকেন"
@@ -4480,6 +4587,9 @@ msgstr ""
 msgid "Value at cost, before GST, where the cost was entered."
 msgstr "খরচ দরে মূল্য, GST-এর আগে, যেখানে খরচ লেখা হয়েছে।"
 
+msgid "Version"
+msgstr "সংস্করণ"
+
 msgid "View"
 msgstr "দেখুন"
 
@@ -4503,6 +4613,9 @@ msgstr "আবার ভাইটালস"
 
 msgid "Vitals chart"
 msgstr "ভাইটালস চার্ট"
+
+msgid "Vitals today"
+msgstr "আজকের ভাইটালস"
 
 msgid "Void line"
 msgstr "লাইন বাতিল করুন"
@@ -4678,6 +4791,9 @@ msgstr "ডাক্তারের কাছে"
 msgid "Works offline"
 msgstr "অফলাইনে চলে"
 
+msgid "Write consultation"
+msgstr "পরামর্শ লিখুন"
+
 msgid "Write note"
 msgstr "নোট লিখুন"
 
@@ -4695,6 +4811,13 @@ msgstr "হ্যাঁ"
 
 msgid "Yesterday"
 msgstr "গতকাল"
+
+msgid ""
+"You are writing for another doctor. The consultation is saved in their "
+"name, and you as the person who typed it."
+msgstr ""
+"আপনি অন্য ডাক্তারের হয়ে লিখছেন। পরামর্শ তাঁর নামে রাখা হয়, আর আপনাকে "
+"যিনি লিখেছেন হিসেবে।"
 
 msgid "You cannot do this"
 msgstr "আপনি এটি করতে পারবেন না"

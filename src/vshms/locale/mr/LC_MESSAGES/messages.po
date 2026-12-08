@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VSHMS VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:17+0530\n"
+"POT-Creation-Date: 2026-12-08 12:50+0530\n"
 "PO-Revision-Date: 2026-12-04 13:25+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: mr\n"
@@ -188,6 +188,9 @@ msgstr "रुग्णालयाबद्दल"
 msgid "About this computer"
 msgstr "या संगणकाबद्दल"
 
+msgid "About this patient"
+msgstr "या रुग्णाविषयी"
+
 msgid "Absconded"
 msgstr "न सांगता निघून गेले"
 
@@ -353,6 +356,9 @@ msgstr "दाखल तारीख"
 
 msgid "Admitted to"
 msgstr "दाखल केले"
+
+msgid "Advice"
+msgstr "सल्ला"
 
 msgid "Against purchase order"
 msgstr ""
@@ -654,6 +660,9 @@ msgstr "निळा"
 msgid "Branch"
 msgstr "शाखा"
 
+msgid "Brand"
+msgstr "ब्रँड"
+
 msgid "Breathing"
 msgstr "श्वास"
 
@@ -679,6 +688,9 @@ msgid ""
 "Calendar days: the discharge day counts only if the patient leaves after "
 "the cut-off hour"
 msgstr "कॅलेंडर दिवस: रुग्ण ठरलेल्या वेळेनंतर गेल्यासच डिस्चार्जचा दिवस मोजला जातो"
+
+msgid "Call in"
+msgstr "बोलवा"
 
 msgid "Can be changed for one admission when the patient is admitted."
 msgstr "दाखल करताना एका दाखल्यासाठी बदलता येते."
@@ -802,6 +814,9 @@ msgstr "व्हायटल्स नोंदवा"
 msgid "Charts"
 msgstr "तक्ते"
 
+msgid "Check the allergy before signing"
+msgstr "सही करण्यापूर्वी ॲलर्जी तपासा"
+
 msgid "Check the bed days to be added"
 msgstr "जोडले जाणारे खाट दिवस तपासा"
 
@@ -850,6 +865,9 @@ msgstr "यादीतील एक भाषा निवडा."
 
 msgid "Choose the bed"
 msgstr "खाट निवडा"
+
+msgid "Choose the doctor"
+msgstr "डॉक्टर निवडा"
 
 msgid ""
 "Choose which parts of VSHMS this hospital uses. Turned-off parts "
@@ -958,6 +976,9 @@ msgstr "न वापरलेले कॉलम"
 msgid "Coming later"
 msgstr "नंतर येणार"
 
+msgid "Complaints"
+msgstr "तक्रारी"
+
 msgid "Composition missing"
 msgstr "घटक लिहिलेले नाहीत"
 
@@ -993,6 +1014,9 @@ msgstr "शुद्ध (ACVPU)"
 
 msgid "Consent not taken"
 msgstr "संमती घेतली नाही"
+
+msgid "Consultation"
+msgstr "सल्लामसलत"
 
 msgid "Continue"
 msgstr "पुढे जा"
@@ -1118,6 +1142,9 @@ msgstr "मिळालेली ठेव"
 msgid "Details"
 msgstr "तपशील"
 
+msgid "Diagnosis"
+msgstr "निदान"
+
 msgid "Diagnosis, history, what has been done"
 msgstr "निदान, इतिहास, काय केले आहे"
 
@@ -1203,6 +1230,9 @@ msgstr ""
 msgid "Doctor’s name"
 msgstr ""
 
+msgid "Doctor’s queue"
+msgstr "डॉक्टरांची रांग"
+
 msgid "Done"
 msgstr "पूर्ण"
 
@@ -1269,6 +1299,9 @@ msgstr ""
 
 msgid "Earlier closings of this day"
 msgstr "या दिवसाच्या आधीच्या क्लोजिंग"
+
+msgid "Earlier visits"
+msgstr "आधीच्या भेटी"
 
 msgid "Earliest-expiring batches are used first."
 msgstr ""
@@ -1464,6 +1497,9 @@ msgstr "औषध शोधा: ब्रँड किंवा जेनेर�
 msgid "Find this patient"
 msgstr "या रुग्णाला शोधा"
 
+msgid "Findings"
+msgstr "तपासणीतील निष्कर्ष"
+
 msgid "First bed number"
 msgstr "पहिला खाट क्रमांक"
 
@@ -1472,6 +1508,9 @@ msgstr "या संगणकावर पहिले साइन इन"
 
 msgid "First start"
 msgstr "पहिली सुरुवात"
+
+msgid "First visit with a consultation in VSHMS"
+msgstr "VSHMS मध्ये सल्ल्यासह पहिली भेट"
 
 msgid "First visits"
 msgstr "पहिली भेट"
@@ -1496,6 +1535,9 @@ msgstr ""
 "फाइलमध्ये या ओळी दुरुस्त करा आणि संपूर्ण फाइल पुन्हा इम्पोर्ट करा: आधी "
 "इम्पोर्ट झालेल्या ओळी पुनरावृत्ती म्हणून नाकारल्या जातील, म्हणून फक्त "
 "दुरुस्त केलेल्या ओळी जोडल्या जातील."
+
+msgid "Follow-up on"
+msgstr "फॉलो-अपची तारीख"
 
 msgid "For"
 msgstr "कशासाठी"
@@ -1578,6 +1620,9 @@ msgstr ""
 msgid "Free packs of"
 msgstr ""
 
+msgid "Frequent:"
+msgstr "नेहमीचे:"
+
 msgid "From"
 msgstr "पासून"
 
@@ -1656,6 +1701,14 @@ msgstr "जेनेरिक घटक"
 
 msgid "Generic name and strength, like amoxicillin 500"
 msgstr "जेनेरिक नाव आणि मात्रा, जसे amoxicillin 500"
+
+msgid ""
+"Generic name first; the brand is optional. Dose as shorthand, like 1-0-1 "
+"x5d AF, or BD x3d, or SOS. The quantity is worked out from the dose when "
+"left empty."
+msgstr ""
+"आधी जेनेरिक नाव; ब्रँड ऐच्छिक आहे. डोस संक्षेपात, जसे 1-0-1 x5d AF, किंवा"
+" BD x3d, किंवा SOS. प्रमाण रिकामे ठेवल्यास डोसवरून काढले जाते."
 
 msgid "Give handover"
 msgstr "हँडओव्हर द्या"
@@ -2185,6 +2238,9 @@ msgstr "वैद्यकीय परिषद"
 msgid "Medicine"
 msgstr "औषध"
 
+msgid "Medicine (generic)"
+msgstr "औषध (जेनेरिक)"
+
 msgid "Medicine list"
 msgstr "औषधांची यादी"
 
@@ -2468,8 +2524,14 @@ msgstr ""
 msgid "No deposits yet."
 msgstr "अजून अनामत नाही."
 
+msgid "No diagnosis written"
+msgstr "निदान लिहिलेले नाही"
+
 msgid "No doctor named"
 msgstr "डॉक्टरचे नाव नाही"
+
+msgid "No doctors are set up. An administrator adds them under Doctors."
+msgstr "कोणतेही डॉक्टर जोडलेले नाहीत. प्रशासक त्यांना डॉक्टर मध्ये जोडतात."
 
 msgid "No doctors yet"
 msgstr "अजून कोणतेही डॉक्टर नाहीत"
@@ -2544,6 +2606,9 @@ msgstr "रुग्ण सापडला नाही. आधी रुग्�
 msgid "No patient matches"
 msgstr "कोणताही रुग्ण जुळला नाही"
 
+msgid "No patients for this doctor today yet. Reception issues the tokens."
+msgstr "आज या डॉक्टरांसाठी अजून रुग्ण नाहीत. टोकन रिसेप्शन देते."
+
 msgid "No patients in"
 msgstr "कोणीही रुग्ण नाही:"
 
@@ -2597,6 +2662,9 @@ msgstr "कोणाकडेही काही बाकी नाही."
 msgid "None"
 msgstr "काहीही नाही"
 
+msgid "None recorded"
+msgstr "काही नोंदलेले नाही"
+
 msgid "Normal size"
 msgstr "सामान्य आकार"
 
@@ -2647,6 +2715,9 @@ msgstr "सिंक नाही"
 
 msgid "Not synced yet"
 msgstr "अजून सिंक झाले नाही"
+
+msgid "Not taken"
+msgstr "घेतले नाही"
 
 msgid "Not taking patients"
 msgstr "रुग्ण तपासत नाहीत"
@@ -3605,6 +3676,9 @@ msgstr "विभाग"
 msgid "See a printed report"
 msgstr "छापील अहवाल पहा"
 
+msgid "See consultation"
+msgstr "सल्ला पहा"
+
 msgid "See the stock"
 msgstr "स्टॉक पहा"
 
@@ -3722,6 +3796,12 @@ msgstr "ही स्लिप गेटवर दाखवा."
 msgid "Showing the first"
 msgstr "पहिले दाखवले"
 
+msgid "Sign"
+msgstr "सही करा"
+
+msgid "Sign anyway"
+msgstr "तरीही सही करा"
+
 msgid "Sign in"
 msgstr "साइन इन"
 
@@ -3737,6 +3817,16 @@ msgstr "तुमच्या पासवर्डने साइन इन �
 
 msgid "Sign out"
 msgstr "साइन आउट"
+
+msgid "Signed"
+msgstr "सही केली"
+
+msgid ""
+"Signing sends the patient to billing. A change after signing is saved as "
+"a new version."
+msgstr ""
+"सही केल्यावर रुग्ण बिलिंगकडे जातो. सहीनंतरचा बदल नवी आवृत्ती म्हणून जतन "
+"होतो."
 
 msgid "Signs in"
 msgstr "साइन इन करतात"
@@ -4102,6 +4192,13 @@ msgid ""
 " matched before the name."
 msgstr "VSHMS मधील आयटम कोड, औषध आधीच असल्यास. ऐच्छिक; नावाआधी याने जुळवले जाते."
 
+msgid ""
+"The match is on the words written; it cannot know drug classes. Change "
+"the medicine, or sign if it is safe."
+msgstr ""
+"जुळणी लिहिलेल्या शब्दांवर आहे; त्याला औषधांचे वर्ग कळत नाहीत. औषध बदला, "
+"किंवा सुरक्षित असल्यास सही करा."
+
 msgid "The medicine catalogue is still loading. Try again in a few seconds."
 msgstr "औषध कॅटलॉग अजून लोड होत आहे. काही सेकंदांनी पुन्हा प्रयत्न करा."
 
@@ -4190,6 +4287,9 @@ msgid ""
 msgstr ""
 "त्यांची संमती अजून नोंदवलेली नाही: रिसेप्शन प्रत्येक रुग्णाच्या पुढच्या "
 "भेटीत नोंदवेल."
+
+msgid "These medicines match an allergy on the patient’s record:"
+msgstr "ही औषधे रुग्णाच्या नोंदीतील ॲलर्जीशी जुळतात:"
 
 msgid ""
 "This PIN code is not in the PIN directory on this computer. Type the "
@@ -4319,6 +4419,13 @@ msgstr "आज"
 
 msgid "Today at a glance"
 msgstr "आज एका दृष्टिक्षेपात"
+
+msgid ""
+"Today’s patients for this doctor. Call the next one in, write the "
+"consultation and sign it; the patient then goes to billing."
+msgstr ""
+"या डॉक्टरांचे आजचे रुग्ण. पुढच्याला बोलवा, सल्ला लिहा आणि सही करा; मग "
+"रुग्ण बिलिंगकडे जातो."
 
 msgid "Token"
 msgstr "टोकन"
@@ -4491,6 +4598,9 @@ msgstr ""
 msgid "Value at cost, before GST, where the cost was entered."
 msgstr "खर्चाच्या दराने मूल्य, GST पूर्वी, जिथे खर्च नोंदवला आहे."
 
+msgid "Version"
+msgstr "आवृत्ती"
+
 msgid "View"
 msgstr "पहा"
 
@@ -4514,6 +4624,9 @@ msgstr "पुन्हा व्हायटल्स"
 
 msgid "Vitals chart"
 msgstr "व्हायटल्स चार्ट"
+
+msgid "Vitals today"
+msgstr "आजचे व्हायटल्स"
 
 msgid "Void line"
 msgstr "ओळ रद्द करा"
@@ -4691,6 +4804,9 @@ msgstr "डॉक्टरांकडे"
 msgid "Works offline"
 msgstr "ऑफलाइन चालते"
 
+msgid "Write consultation"
+msgstr "सल्ला लिहा"
+
 msgid "Write note"
 msgstr "नोंद लिहा"
 
@@ -4708,6 +4824,13 @@ msgstr "होय"
 
 msgid "Yesterday"
 msgstr "काल"
+
+msgid ""
+"You are writing for another doctor. The consultation is saved in their "
+"name, and you as the person who typed it."
+msgstr ""
+"तुम्ही दुसऱ्या डॉक्टरांसाठी लिहीत आहात. सल्ला त्यांच्या नावाने जतन होतो, "
+"आणि तुम्ही लिहिणारे म्हणून."
 
 msgid "You cannot do this"
 msgstr "तुम्ही हे करू शकत नाही"

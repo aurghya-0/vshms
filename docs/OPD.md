@@ -53,9 +53,18 @@ Each part is small, tested, and merged after the full check.
    permissions, dose shorthand parsing and expansion (English and the three languages), versioning
    and the allergy match. Services take a `Session`.
 2. **Done (08-12-2026). Triage** from the queue (`ui/triage_routes.py`): a Vitals button on each waiting patient for anyone with `opd.triage`; the newest set shows under the name in the queue. The temperature uses the hospital unit set for the wards.
-3. **The doctor's screen:** the doctor's own queue; the consultation form with prescription lines
-   (search the stock items and the medicine catalogue), shorthand, favourite diagnoses, "repeat
-   last prescription", the allergy warning; signing moves the token on to billing.
+3. **The doctor's screen.** *Done (08-12-2026), first half* (`ui/doctor_routes.py`): Doctor's
+   queue in the menu for `opd.consult`. A doctor signed in sees their own queue (Staff links the
+   person to their doctor record); an assistant picks the doctor and the consultation is saved
+   in that doctor's name with the assistant as the typist. Call in marks the token "with
+   doctor". The form: complaints, findings, diagnosis with the doctor's frequent diagnoses as
+   quick picks, medicine rows (the generic box suggests generic names from the hospital's
+   medicines and the catalogue, so typing a brand offers its composition), dose shorthand,
+   advice and a follow-up date. A medicine matching the allergy on record asks once before
+   signing; it never blocks. The allergy shows in the title bar at every width. Signing (F5)
+   moves the token on to billing, or straight to done when the visit was billed before the
+   doctor saw the patient. *Still to do:* "repeat last prescription" and changing a signed
+   consultation (a new version with a reason; the records already support it).
 4. **The printout:** A5 prescription with the letterhead, the doctor's registration number, the
    generic-first drug list, bilingual instructions and the follow-up date; reprint and versions.
 5. **Pharmacy against a prescription:** the counter opens a patient's signed prescription and

@@ -30,6 +30,7 @@ from vshms.ui.bills_routes import router as bills_ui_router
 from vshms.ui.closing_routes import router as closing_ui_router
 from vshms.ui.computers_routes import router as computers_ui_router
 from vshms.ui.connect_routes import install_connect
+from vshms.ui.doctor_routes import router as doctor_ui_router
 from vshms.ui.drug_routes import router as drug_ui_router
 from vshms.ui.first_signin_routes import router as first_signin_router
 from vshms.ui.first_start import env_for_this_start, install_first_start
@@ -138,6 +139,7 @@ def create_app(settings: Settings | None = None, *, first_start_env: Path | None
     app.include_router(opening_ui_router)
     app.include_router(patient_import_ui_router)
     app.include_router(triage_ui_router)
+    app.include_router(doctor_ui_router)
     app.include_router(people_ui_router)
     app.include_router(computers_ui_router)
     app.include_router(ward_ui_router)

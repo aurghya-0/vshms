@@ -100,6 +100,16 @@ def todays_tokens(session: Session, on: date) -> list[QueueToken]:
     )
 
 
+def call_in(session: Session, token: QueueToken, *, actor_id: str, now: datetime) -> None:
+    """The doctor calls a waiting patient in."""
+    if token.status != Status.WAITING.value:
+        return
+    token.status = Status.WITH_DOCTOR.value
+    audit.record(session, action="opd.called_in", now=now, actor_id=actor_id,
+                 entity_type="patient", entity_id=token.patient_id,
+                 detail={"token": token.id})  # fmt: skip
+
+
 def finish_billing(session: Session, patient_id: str, on: date) -> None:
     """A saved bill closes the patient's tokens that were waiting for billing."""
     for token in session.scalars(

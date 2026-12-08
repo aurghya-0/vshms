@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "partials/_icon.html" import icon %}
+{% from "partials/_keys.html" import key %}
+{% from "stock/_macros.html" import flash %}
+{% block title %}{{ _('Consultation') }} · {{ patient.name }}{% endblock %}
+{% block back %}/doctor?doctor={{ token.practitioner_id }}{% endblock %}
+{% block keys %}
+{% if not signed %}{{ key('F5', _('Sign'), form='visit-form', primary=True) }}{% endif %}
+{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ patient.name }}</h1>
+  <p>{{ patient.age_label }} · {{ patient.sex }} · {{ patient.uhid }} · {{ _('Token') }} {{ token.token }} · {{ doctor.full_name }}{% if patient.allergy %} <span class="badge badge--danger">{{ icon('alert') }}{{ _('Allergy') }}: {{ patient.allergy }}</span>{% endif %}</p></div>
+
+<div class="home">
+<div>
+{% if signed %}
+  <div class="notice notice--ok" role="status" style="margin-bottom: 16px">{{ icon('check-circle') }}<div class="notice__body"><strong>{{ _('Signed') }} {{ signed.signed_at|ist|hm }}</strong>{% if signed.version > 1 %} · {{ _('Version') }} {{ signed.version }}{% endif %}</div></div>
+  <section class="panel rx"><div class="rx__body">
+    {% for label, value in [(_('Complaints'), signed.complaints), (_('Findings'), signed.findings), (_('Diagnosis'), signed.diagnosis), (_('Advice'), signed.advice)] if value %}
+    <h2>{{ label }}</h2><p style="white-space: pre-line">{{ value }}</p>
+    {% endfor %}
+    {% if signed_lines %}
+    <h2>{{ _('Medicines') }}</h2>
+    <table class="table"><thead><tr><th scope="col">#</th><th scope="col">{{ _('Medicine') }}</th><th scope="col">{{ _('Dose') }}</th><th scope="col" class="num">{{ _('Quantity') }}</th></tr></thead>
+      <tbody>{% for line in signed_lines %}<tr><td>{{ line.position }}</td><td><b>{{ line.generic }}</b>{% if line.brand %} <span class="hint">({{ line.brand }})</span>{% endif %}{% if line.instructions %}<br><span class="hint">{{ line.instructions }}</span>{% endif %}</td><td>{{ line.dose }}</td><td class="num">{{ line.quantity or '' }}</td></tr>{% endfor %}</tbody></table>
+    {% endif %}
+    {% if signed.follow_up_on %}<p><b>{{ _('Follow-up on') }}</b> {{ signed.follow_up_on|dmy }}</p>{% endif %}
+  </div></section>
+{% else %}
+  {{ flash('', problem) }}
+  {% if allergy_hits %}
+  <div class="notice notice--danger" role="alert" style="margin-bottom: 16px">{{ icon('alert') }}<div class="notice__body">
+    <strong>{{ _('Check the allergy before signing') }}</strong>
+    <p>{{ _('These medicines match an allergy on the patient’s record:') }} {{ allergy_hits|join(', ') }}</p>
+    <p class="hint">{{ _('The match is on the words written; it cannot know drug classes. Change the medicine, or sign if it is safe.') }}</p></div></div>
+  {% endif %}
+  <form id="visit-form" method="post" action="/doctor/visits/{{ token.id }}" novalidate class="panel rx" x-data="{ diagnosis: {{ (values.diagnosis or '')|tojson|forceescape }} }"><div class="rx__body">
+    {% if allergy_hits %}<input type="hidden" name="allergy_checked" value="1">{% endif %}
+    <div class="grid">
+      <div class="field c6"><label for="c-complaints">{{ _('Complaints') }}</label><textarea id="c-complaints" class="input" name="complaints" rows="2" autofocus>{{ values.complaints }}</textarea></div>
+      <div class="field c6"><label for="c-findings">{{ _('Findings') }}</label><textarea id="c-findings" class="input" name="findings" rows="2">{{ values.findings }}</textarea></div>
+      <div class="field c12"><label for="c-diagnosis">{{ _('Diagnosis') }}</label><input id="c-diagnosis" class="input" name="diagnosis" x-model="diagnosis" autocomplete="off" maxlength="400">
+        {% if favourites %}<p class="hint" style="margin-top: 4px">{{ _('Frequent:') }} {% for f in favourites %}<button type="button" class="btn btn--sm" @click="diagnosis = {{ f|tojson|forceescape }}">{{ f }}</button> {% endfor %}</p>{% endif %}</div>
+    </div>
+
+    <h2 style="margin-top: 16px">{{ _('Medicines') }}</h2>
+    <p class="hint">{{ _('Generic name first; the brand is optional. Dose as shorthand, like 1-0-1 x5d AF, or BD x3d, or SOS. The quantity is worked out from the dose when left empty.') }}</p>
+    <datalist id="rx-names"></datalist>
+    <table class="table rx-lines">
+      <thead><tr><th scope="col" style="width: 3%">#</th><th scope="col" style="width: 34%">{{ _('Medicine (generic)') }}</th><th scope="col" style="width: 16%">{{ _('Brand') }}</th><th scope="col" style="width: 15%">{{ _('Dose') }}</th><th scope="col" class="num" style="width: 8%">{{ _('Quantity') }}</th><th scope="col">{{ _('Instructions') }}</th></tr></thead>
+      <tbody id="rx-rows">
+        {% for line in lines %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><input class="input" name="generic" value="{{ line.generic }}" list="rx-names" autocomplete="off" maxlength="200" aria-label="{{ _('Medicine (generic)') }} {{ loop.index }}" hx-get="/doctor/medicine-names" hx-trigger="input changed delay:200ms" hx-target="#rx-names" hx-swap="innerHTML"></td>
+          <td><input class="input" name="brand" value="{{ line.brand }}" autocomplete="off" maxlength="120" aria-label="{{ _('Brand') }} {{ loop.index }}"></td>
+          <td><input class="input" name="dose" value="{{ line.dose }}" autocomplete="off" maxlength="60" aria-label="{{ _('Dose') }} {{ loop.index }}"></td>
+          <td><input class="input input--num" name="quantity" value="{{ line.quantity }}" inputmode="numeric" autocomplete="off" aria-label="{{ _('Quantity') }} {{ loop.index }}"></td>
+          <td><input class="input" name="instructions" value="{{ line.instructions }}" autocomplete="off" maxlength="200" aria-label="{{ _('Instructions') }} {{ loop.index }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><button type="button" class="btn btn--sm" @click="const rows = document.getElementById('rx-rows'); const row = rows.lastElementChild.cloneNode(true); row.querySelectorAll('input').forEach(i => i.value = ''); row.firstElementChild.textContent = rows.children.length + 1; rows.appendChild(row); htmx.process(row); row.querySelector('input').focus()">{{ icon('plus') }}{{ _('Add a medicine') }}</button></p>
+
+    <div class="grid" style="margin-top: 12px">
+      <div class="field c8"><label for="c-advice">{{ _('Advice') }}</label><textarea id="c-advice" class="input" name="advice" rows="2">{{ values.advice }}</textarea></div>
+      <div class="field c4"><label for="c-follow">{{ _('Follow-up on') }}</label><input id="c-follow" class="input" type="date" name="follow_up_on" value="{{ values.follow_up_on }}" min="{{ today.isoformat() }}"></div>
+    </div>
+    <p style="margin-top: 12px"><button class="btn btn--primary" type="submit">{{ icon('check') }}{{ _('Sign anyway') if allergy_hits else _('Sign') }}<kbd class="kbd">F5</kbd></button> <span class="hint">{{ _('Signing sends the patient to billing. A change after signing is saved as a new version.') }}</span></p>
+  </div></form>
+{% endif %}
+</div>
+
+<aside class="side" aria-label="{{ _('About this patient') }}">
+  <section>
+    <h2>{{ _('Allergy') }}</h2>
+    {% if patient.allergy %}<p><span class="badge badge--danger">{{ icon('alert') }}{{ patient.allergy }}</span></p>{% else %}<p class="muted">{{ _('None recorded') }}</p>{% endif %}
+  </section>
+  <section>
+    <h2>{{ _('Vitals today') }}</h2>
+    {% if vitals %}<p>{{ vitals }}</p>{% else %}<p class="muted">{{ _('Not taken') }}</p>{% endif %}
+  </section>
+  <section>
+    <h2>{{ _('Earlier visits') }}</h2>
+    {% for c, rx in earlier %}
+    <p><b>{{ c.signed_at|ist|dmy }}</b> {{ c.diagnosis or _('No diagnosis written') }}{% if rx %}<br><span class="hint">{{ rx|map(attribute='generic')|join(', ') }}</span>{% endif %}</p>
+    {% else %}<p class="muted">{{ _('First visit with a consultation in VSHMS') }}</p>{% endfor %}
+  </section>
+</aside>
+</div>
+{% endblock %}

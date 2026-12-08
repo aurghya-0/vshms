@@ -110,6 +110,7 @@
           {% if 'opd' in modules or 'ipdbill' in modules %}
           <ul class="nav">
             {% if 'opd' in modules %}<li><a href="/" title="{{ _('Home') }}" {% if nav == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ _('Home') }}</span></a></li>{% endif %}
+            {% if 'opd' in modules and user and 'opd.consult' in user.permissions %}<li><a href="/doctor" title="{{ _('Doctor’s queue') }}" {% if nav == 'doctor' %}aria-current="page"{% endif %}>{{ icon('clipboard') }}<span>{{ _('Doctor’s queue') }}</span></a></li>{% endif %}
             <li><a href="/patients/new" title="{{ _('Register patient') }}" {% if nav == 'register' %}aria-current="page"{% endif %}>{{ icon('user-plus') }}<span>{{ _('Register patient') }}</span><kbd class="kbd">F2</kbd></a></li>
             {% if 'opd' in modules %}<li><a href="/billing/new" title="{{ _('Billing') }}" {% if nav == 'billing' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('Billing') }}</span></a></li>{% endif %}
             {% if 'ipdbill' in modules %}<li><a href="/ipd-bills/new" title="{{ _('IPD bill') }}" {% if nav == 'ipdbill' %}aria-current="page"{% endif %}>{{ icon('receipt') }}<span>{{ _('IPD bill') }}</span></a></li>{% endif %}
